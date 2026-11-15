@@ -15,21 +15,21 @@ def _mark(ok: bool) -> str:
 
 def _print_report(r: dict) -> None:
     print(f"module {r['module']}  (family {r['family']}, target {r['target']})")
-    print("\nequations                      reference  bit-level")
-    for a, b in zip(r["reference_equations"], r["encoding"]["equations"]):
+    print("\nequations                      algebraic  circuit")
+    for a, b in zip(r["algebraic_model"]["equations"], r["circuit_model"]["equations"]):
         print(f"  {a['label']:<28} {_mark(a['ok'])}       {_mark(b['ok'])}   x{a['trials']}")
-        for side, res in (("reference", a), ("bit-level", b)):
+        for side, res in (("algebraic model", a), ("circuit model", b)):
             if not res["ok"]:
                 print(f"      {side} counterexample: {res['counterexample']}")
-    enc = r["encoding"]
+    enc = r["circuit_model"]
     print("\nencoding")
-    for k, v in enc["representation"].items():
+    for k, v in enc["encoding"].items():
         print(f"  {k}: {v}")
     sc = enc["self_check"]
     print(f"  {_mark(sc['ok'])} {sc['check']} ({sc['mode']}, {sc['cases']} cases)")
-    bad = [h["op"] for h in enc["homomorphism"] if not h["ok"]]
-    print(f"  {_mark(not bad)} bit-level operators agree with the reference"
-          + (f" -- failing: {', '.join(bad)}" if bad else f" ({len(enc['homomorphism'])} operators)"))
+    bad = [h["op"] for h in enc["agreement"] if not h["ok"]]
+    print(f"  {_mark(not bad)} circuit-model operators agree with the algebraic model"
+          + (f" -- failing: {', '.join(bad)}" if bad else f" ({len(enc['agreement'])} operators)"))
     arch = r["architecture"]
     print(f"\narchitecture: {arch['architecture']}")
     if "selection" in arch:

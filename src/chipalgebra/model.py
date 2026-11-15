@@ -6,7 +6,7 @@ A *model* is any object with:
     const(name)           value of a named constant or numeral (KeyError if unknown)
     apply(op, args)       apply an operator to already-evaluated arguments
 
-Bit-level models additionally provide `encode(sort, reference_value)`.
+Circuit models additionally provide `encode(sort, algebraic_value)`.
 Values must support `==`.
 """
 from __future__ import annotations
@@ -92,16 +92,16 @@ def check_equations(module: Module, model, rng, trials: int) -> list[EqResult]:
     return results
 
 
-def check_homomorphism(ref, bits, family, rng, trials: int) -> list[dict]:
-    """Check encode(op_ref(x...)) == op_bits(encode(x)...) for every hardware operator."""
+def check_agreement(alg, circ, family, rng, trials: int) -> list[dict]:
+    """Check encode(op_algebraic(x...)) == op_circuit(encode(x)...) for every hardware operator."""
     results = []
     for op in family.hw_ops:
         arg_sorts, result_sort = family.signature[op]
         ok = True
         for _ in range(trials):
-            args = [ref.sample(s, rng) for s in arg_sorts]
-            want = bits.encode(result_sort, ref.apply(op, args))
-            got = bits.apply(op, [bits.encode(s, a) for s, a in zip(arg_sorts, args)])
+            args = [alg.sample(s, rng) for s in arg_sorts]
+            want = circ.encode(result_sort, alg.apply(op, args))
+            got = circ.apply(op, [circ.encode(s, a) for s, a in zip(arg_sorts, args)])
             if want != got:
                 ok = False
                 break

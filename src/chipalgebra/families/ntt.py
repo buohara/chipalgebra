@@ -1,8 +1,8 @@
 """Family: number-theoretic transform over a prime field (theories ZMOD{q} + NTT{n}).
 
-Reference semantics   NttRef           exact integers mod q, transform by its O(n^2) definition
+Algebraic model       NttAlgebra           exact integers mod q, transform by its O(n^2) definition
 Encoding              BarrettEncoding  canonical residues in ceil(log2 q) bits, Barrett multiply
-Bit-level model       NttBits / NttCoreModel   mirrors rtl/ca_ntt_core.v operation for operation
+Circuit model         NttCircuit / NttCoreModel   mirrors rtl/ca_ntt_core.v operation for operation
 Architecture          one butterfly, in-place, alternating DIF/DIT (no bit-reversal pass)
 """
 from __future__ import annotations
@@ -44,8 +44,8 @@ def bitrev(x: int, bits: int) -> int:
     return int(format(x, f"0{bits}b")[::-1], 2)
 
 
-class NttRef:
-    """Mathematical reference: Z/q and the length-n transform X[k] = sum_j x[j] w^(jk)."""
+class NttAlgebra:
+    """Algebraic software model: Z/q and the length-n transform X[k] = sum_j x[j] w^(jk)."""
 
     sorts = {"Elt", "Vec"}
 
@@ -122,7 +122,7 @@ class BarrettEncoding:
         return d - self.q if d >= self.q else d
 
     def self_check(self, rng) -> dict:
-        """Compare the bit-level multiply against a*b mod q: exhaustively when q is small."""
+        """Compare the circuit-model multiply against a*b mod q: exhaustively when q is small."""
         q = self.q
         if q <= 1024:
             pairs = ((a, b) for a in range(q) for b in range(q))
@@ -198,22 +198,22 @@ class NttCoreModel:
         return self.n * self.logn + (2 * self.n if inv else 0)
 
 
-class NttBits:
-    """Bit-level model of the spec's operators, built from the encoding and the core model."""
+class NttCircuit:
+    """Boolean circuit model of the spec's operators, built from the encoding and the core model."""
 
     sorts = {"Elt", "Vec"}
 
-    def __init__(self, enc: BarrettEncoding, ref: NttRef):
-        self.enc, self.ref = enc, ref
+    def __init__(self, enc: BarrettEncoding, alg: NttAlgebra):
+        self.enc, self.alg = enc, alg
 
     def sample(self, sort, rng):
-        return self.ref.sample(sort, rng)
+        return self.alg.sample(sort, rng)
 
     def encode(self, sort, value):
         return value  # canonical residues are their own encoding
 
     def const(self, name):
-        return self.ref.const(name)
+        return self.alg.const(name)
 
     def apply(self, op, args):
         enc = self.enc
@@ -226,14 +226,14 @@ class NttBits:
         if op == "neg":
             return enc.sub(0, args[0])
         if op in ("ntt", "intt"):
-            core = NttCoreModel(enc, self.ref.n, self.ref.omega)
+            core = NttCoreModel(enc, self.alg.n, self.alg.omega)
             core.load(args[0])
             core.transform(op == "intt")
             return core.dump()
         if op in ("vadd", "vsub", "vmul"):
             f = getattr(enc, op[1:])
             return tuple(f(x, y) for x, y in zip(*args))
-        return self.ref.apply(op, args)  # ghost operators
+        return self.alg.apply(op, args)  # ghost operators
 
 
 class NttFamily:
@@ -266,16 +266,16 @@ class NttFamily:
                 raise SpecError(f"omega={self.omega} is not a primitive {n}-th root of unity mod {q}")
         else:
             self.omega = find_root(q, n)
-        self._ref = NttRef(q, n, self.omega)
+        self._alg = NttAlgebra(q, n, self.omega)
 
-    def reference(self):
-        return self._ref
+    def algebraic_model(self):
+        return self._alg
 
     def encode(self, opts: dict):
         return BarrettEncoding(self.q)
 
-    def bits(self, enc):
-        return NttBits(enc, self._ref)
+    def circuit_model(self, enc):
+        return NttCircuit(enc, self._alg)
 
     def explore(self, enc: BarrettEncoding, target, opts: dict) -> dict:
         n, w, logn = self.n, enc.w, self.n.bit_length() - 1
@@ -344,9 +344,9 @@ endmodule
         return {"ca_ntt_twiddle_rom.v": rom_v, f"{top}.v": top_v}
 
     def testbench(self, enc, arch, top: str, rng) -> str:
-        """Self-checking testbench; expected values come from the bit model, which is itself
-        asserted against the mathematical reference here."""
-        ref, n = self._ref, self.n
+        """Self-checking testbench; expected values come from the circuit model, which is
+        itself asserted against the algebraic model here."""
+        alg, n = self._alg, self.n
         w, logn = arch["params"]["W"], arch["params"]["LOGN"]
         core = NttCoreModel(enc, n, self.omega)
         body = []
@@ -360,12 +360,12 @@ endmodule
             body.append(f"        run({int(inv)});")
 
         def check(expected, what):
-            assert core.dump() == tuple(expected), f"bit model disagrees with reference: {what}"
+            assert core.dump() == tuple(expected), f"circuit model disagrees with algebraic model: {what}"
             body.append(f'        $display("check: {what}");')
             body.extend(f"        chk({a}, {v});" for a, v in enumerate(expected))
 
-        x, y = ref.sample("Vec", rng), ref.sample("Vec", rng)
-        fx = ref.apply("ntt", [x])
+        x, y = alg.sample("Vec", rng), alg.sample("Vec", rng)
+        fx = alg.apply("ntt", [x])
         load(x)
         run(False)
         check(fx, "forward (DIF) == ntt(x)")
@@ -373,14 +373,14 @@ endmodule
         check(x, "inverse (DIT) recovers x")
         run(False)
         run(False)
-        check(ref.apply("ntt", [fx]), "forward twice (DIF, DIT) == ntt(ntt(x))")
+        check(alg.apply("ntt", [fx]), "forward twice (DIF, DIT) == ntt(ntt(x))")
         run(False)
         load(y)
         run(True)
-        check(ref.apply("intt", [y]), "load in bit-reversed state, inverse (DIT) == intt(y)")
+        check(alg.apply("intt", [y]), "load in bit-reversed state, inverse (DIT) == intt(y)")
         run(True)
         run(False)
-        check(ref.apply("intt", [y]), "inverse (DIF) then forward (DIT) is the identity")
+        check(alg.apply("intt", [y]), "inverse (DIF) then forward (DIT) is the identity")
         lines = "\n".join(body)
         return f"""// Generated by chipalgebra: self-checking testbench for {top}.
 `timescale 1ns/1ps

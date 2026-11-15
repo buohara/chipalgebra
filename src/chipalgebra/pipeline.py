@@ -1,4 +1,4 @@
-"""The chipalgebra pipeline: spec -> reference -> encoding -> architecture -> RTL -> checks.
+"""The chipalgebra pipeline: spec -> algebraic model -> circuit model -> architecture / Verilog.
 
 Every stage records what it decided and what evidence supports it in the returned report
 (also written to <outdir>/report.json). `report["ok"]` is False if any check failed.
@@ -13,7 +13,7 @@ from pathlib import Path
 
 from . import sim
 from .families import resolve
-from .model import check_equations, check_homomorphism, typecheck
+from .model import check_equations, check_agreement, typecheck
 from .spec import parse_file
 from .target import TARGETS
 
@@ -57,18 +57,20 @@ def build(spec_path, outdir=None, target: str = "stratix10", trials: int = 8, se
     report = {"module": module.name, "family": family.kind, "target": tgt.name, "seed": seed,
               "outdir": str(outdir)}
 
-    # 2. the equations must hold in the mathematical reference model
-    ref = family.reference()
-    report["reference_equations"] = [r.as_dict() for r in check_equations(module, ref, rng, trials)]
+    # 2. algebraic software model: the equations must hold in exact arithmetic
+    alg = family.algebraic_model()
+    report["algebraic_model"] = {
+        "equations": [r.as_dict() for r in check_equations(module, alg, rng, trials)]}
 
-    # 3. encoding: bit-level representation, checked against the reference and the equations
+    # 3. boolean circuit model: fixed-width operators, checked against the algebraic model
+    #    and against the equations
     enc = family.encode(opts)
-    bits = family.bits(enc)
-    report["encoding"] = {
-        "representation": enc.summary(),
+    circ = family.circuit_model(enc)
+    report["circuit_model"] = {
+        "encoding": enc.summary(),
         "self_check": enc.self_check(rng),
-        "homomorphism": check_homomorphism(ref, bits, family, rng, trials),
-        "equations": [r.as_dict() for r in check_equations(module, bits, rng, trials)],
+        "agreement": check_agreement(alg, circ, family, rng, trials),
+        "equations": [r.as_dict() for r in check_equations(module, circ, rng, trials)],
     }
 
     # 4. architecture
@@ -108,8 +110,8 @@ def build(spec_path, outdir=None, target: str = "stratix10", trials: int = 8, se
             rtl["simulation"] = {"skipped": "iverilog not found"}
     report["rtl_checks"] = rtl
 
-    checks = report["reference_equations"] + report["encoding"]["equations"]
-    checks += report["encoding"]["homomorphism"] + [report["encoding"]["self_check"]]
+    checks = report["algebraic_model"]["equations"] + report["circuit_model"]["equations"]
+    checks += report["circuit_model"]["agreement"] + [report["circuit_model"]["self_check"]]
     checks += [c for c in rtl.values() if "ok" in c]
     report["ok"] = all(c["ok"] for c in checks)
     (outdir / "report.json").write_text(json.dumps(report, indent=2) + "\n")

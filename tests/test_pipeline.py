@@ -53,4 +53,4 @@ def test_false_equation_is_reported(tmp_path):
                     "eq [commutes] : gp(A, B) = gp(B, A) . endfm")
     report = build(spec, tmp_path / "out", run_sim=False, run_lint=False)
     assert not report["ok"]
-    assert not report["reference_equations"][0]["ok"]
+    assert not report["algebraic_model"]["equations"][0]["ok"]

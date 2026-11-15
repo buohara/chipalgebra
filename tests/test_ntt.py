@@ -2,7 +2,7 @@ import random
 
 import pytest
 
-from chipalgebra.families.ntt import BarrettEncoding, NttCoreModel, NttRef, find_root
+from chipalgebra.families.ntt import BarrettEncoding, NttCoreModel, NttAlgebra, find_root
 
 
 @pytest.mark.parametrize("q", [5, 17, 97, 257, 769])
@@ -21,10 +21,10 @@ def test_core_model_matches_definition(q, n):
     """Every transform direction/ordering of the hardware algorithm equals the O(n^2) DFT."""
     rng = random.Random(q * n)
     omega = find_root(q, n)
-    ref, core = NttRef(q, n, omega), NttCoreModel(BarrettEncoding(q), n, omega)
-    expect = ref.sample("Vec", rng)
+    alg, core = NttAlgebra(q, n, omega), NttCoreModel(BarrettEncoding(q), n, omega)
+    expect = alg.sample("Vec", rng)
     core.load(expect)
     for inv in (False, False, True, False, True, True):   # mixes DIF/DIT with forward/inverse
         core.transform(inv)
-        expect = ref.apply("intt" if inv else "ntt", [expect])
+        expect = alg.apply("intt" if inv else "ntt", [expect])
         assert core.dump() == expect

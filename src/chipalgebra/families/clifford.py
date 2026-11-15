@@ -3,12 +3,12 @@
 Conformal geometric algebra is CLIFFORD{p: 4, q: 1}: basis e1 e2 e3 ep em with ep^2 = +1,
 em^2 = -1 (aliases for e4, e5). The null vectors are ni = em + ep and 2*no = em - ep.
 
-Reference semantics   CliffordModel(modulus=None)   coefficients in Z (Python integers)
+Algebraic model       CliffordModel(modulus=None)   coefficients in Z (Python integers)
 Encoding              blade index = bitmask of basis vectors; coefficients two's complement,
                       i.e. the quotient ring Z/2^W. Z -> Z/2^W is a ring homomorphism, so every
                       identity of the algebra holds bit-exactly, and results equal the integer
                       results whenever those fit in W bits.
-Bit-level model       CliffordModel(modulus=2^W)    mirrors rtl/ca_clifford_core.v
+Circuit model         CliffordModel(modulus=2^W)    mirrors rtl/ca_clifford_core.v
 Architecture          multivector register file + P parallel multiply-accumulate lanes
 """
 from __future__ import annotations
@@ -164,10 +164,10 @@ class CliffordFamily:
         self.consts.update({f"e{i + 1}": "MV" for i in range(self.dims)})
         if self.dims >= 5:
             self.consts.update({"ep": "MV", "em": "MV"})
-        self._ref = CliffordModel(self.p, self.q, self.r)
+        self._alg = CliffordModel(self.p, self.q, self.r)
 
-    def reference(self):
-        return self._ref
+    def algebraic_model(self):
+        return self._alg
 
     def encode(self, opts: dict):
         width = int(opts.get("width") or 16)
@@ -175,7 +175,7 @@ class CliffordFamily:
             raise SpecError(f"coefficient width {width} must be between 2 and 64")
         return CliffordEncoding(self, width)
 
-    def bits(self, enc):
+    def circuit_model(self, enc):
         return CliffordModel(self.p, self.q, self.r, modulus=1 << enc.width)
 
     def explore(self, enc, target, opts: dict) -> dict:
@@ -276,22 +276,22 @@ endmodule
         p = arch["params"]
         w, nb, logr = p["W"], p["NB"], p["LOGR"]
         nregs = 1 << logr
-        ref, bits = self._ref, self.bits(enc)
+        alg, circ = self._alg, self.circuit_model(enc)
         full = CliffordModel(self.p, self.q, self.r, bound=1 << (w - 1))
         sparse = CliffordModel(self.p, self.q, self.r, bound=4)
-        regs_ref = [ref.blade(0, 0)] * nregs   # integer shadow, reduced only when compared
+        regs_alg = [alg.blade(0, 0)] * nregs   # integer shadow, reduced only when compared
         regs = [None] * nregs                  # bit-model contents (None = never written)
         body = []
 
         def load(r, value):
-            regs_ref[r], regs[r] = value, bits.encode("MV", value)
+            regs_alg[r], regs[r] = value, circ.encode("MV", value)
             body.extend(f"        wr({r}, {b}, {w}'h{c:x});" for b, c in enumerate(regs[r]))
 
         def execute(op, rd, rs1, rs2):
             args = [rs1] if op in ("rev", "mov") else [rs1, rs2]
-            regs_ref[rd] = ref.apply(op, [regs_ref[r] for r in args])
-            regs[rd] = bits.apply(op, [regs[r] for r in args])
-            assert regs[rd] == bits.encode("MV", regs_ref[rd]), f"bit model disagrees with reference: {op}"
+            regs_alg[rd] = alg.apply(op, [regs_alg[r] for r in args])
+            regs[rd] = circ.apply(op, [regs[r] for r in args])
+            assert regs[rd] == circ.encode("MV", regs_alg[rd]), f"circuit model disagrees with algebraic model: {op}"
             body.append(f'        $display("check: r{rd} = {op}(r{rs1}, r{rs2})");')
             body.append(f"        exec({OPCODES[op]}, {rd}, {rs1}, {rs2});")
             body.extend(f"        chk({rd}, {b}, {w}'h{c:x});" for b, c in enumerate(regs[rd]))

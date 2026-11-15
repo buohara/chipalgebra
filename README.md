@@ -50,8 +50,8 @@ python3 -m pytest
 specs/                    algebra specifications (.calg)
 src/chipalgebra/
   spec.py                 parser
-  model.py                sort checking, equation checking, reference-vs-encoding checks
-  families/               per-algebra reference models, encodings, architectures, generators
+  model.py                sort checking, equation checking, checks between the algebraic and circuit models
+  families/               per-algebra algebraic models, circuit models, architectures, generators
   rtl/                    hand-written parameterised Verilog library
   target.py               FPGA target descriptors and cost estimates
   pipeline.py, cli.py     the build driver

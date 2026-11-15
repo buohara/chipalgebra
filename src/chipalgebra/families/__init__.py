@@ -1,4 +1,4 @@
-"""Algebra families: each one knows the reference semantics, encodings, architectures and RTL
+"""Algebra families: each one knows the algebraic model, circuit model, architectures and RTL
 for a class of algebras, and is selected by the theories a spec includes."""
 from __future__ import annotations
 

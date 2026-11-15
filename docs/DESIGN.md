@@ -5,7 +5,7 @@
 Take the definition of an algebra — its sorts, operators and the equations they satisfy — and
 produce hardware for it:
 
-1. an **exact machine representation**: a fixed-width bit encoding of every sort, and bit-level
+1. an **exact machine representation**: a fixed-width bit encoding of every sort, and fixed-width
    operations that implement every operator;
 2. an **architecture**: storage layout (register file, RAM, ROM) and a core that executes the
    operators, chosen for a specific FPGA target;
@@ -15,28 +15,44 @@ The search steps (which encoding, which architecture) are where AI tools are mea
 design principle is that nothing an AI proposes is trusted: every proposal has to pass the same
 mechanical checks, so the search can be as creative as it likes.
 
-## Pipeline
+## Layers
 
 ```
- .calg spec ──► reference model ──► encoding ──► architecture ──► Verilog ──► lint + simulation
-   (math)        (exact, slow)     (bit-level     (storage +       (rtl/)      (and Quartus
-                                    model)         core, costed)                project files)
+ spec ──► algebraic software model ──► boolean circuit model ──► architecture / Verilog
+      (a)                          (b)                       (c)
 ```
 
-| Stage | Produces | Checked by |
+| Layer | What it is | In the code today |
 |---|---|---|
-| Spec | parsed module, sort-checked | parser + sort checker |
-| Reference | executable mathematical semantics (Python integers) | the spec's equations, on random values |
-| Encoding | bit widths and a bit-level model of every operator | the spec's equations again, on the bit-level model; operator-by-operator agreement with the reference; an encoding-specific self-check (exhaustive where feasible) |
-| Architecture | parameters, storage plan, cycle counts, resource estimate | — (a choice among correct options, ranked by cost) |
-| RTL | Verilog, testbench, Quartus project | Verilator lint; Icarus simulation against vectors from the bit-level model |
+| Spec | the algebra: sorts, operators, laws | `.calg` file; operators come from a built-in theory, equations are laws to check |
+| Algebraic software model | executable, exact mathematics (unbounded integers) | `CliffordModel(modulus=None)`, `NttAlgebra` |
+| Boolean circuit model | every operator as a function on fixed-width bit patterns; no notion of time | hand-written per family: `CliffordModel(modulus=2^W)`, `BarrettEncoding` |
+| Architecture / Verilog | storage, schedule over clock cycles, synthesizable RTL | `explore()` + `rtl/` + generated files |
 
-The chain of trust is: *equations* ⇒ reference model ⇒ bit-level model ⇒ RTL. Each arrow is a
-check that runs on every build, and `report.json` records every decision and every check result.
+Each arrow is an obligation:
 
-What the checks are today: random testing (plus exhaustive checks for small carriers). They
-are evidence, not proof. Replacing the arrows with proofs (SMT / equivalence checking) is the
-main planned hardening — see Roadmap.
+- **(a)** the software model satisfies the spec's laws *and has not collapsed anything* (the
+  all-zero model satisfies every equation; for Clifford the 2ⁿ blades must be independent).
+- **(b)** the circuit model agrees with the software model under the encoding, to the degree of
+  exactness the spec asks for (e.g. "modulo 2^W" or "whenever results fit in W bits").
+- **(c)** the clocked machine, run to completion, computes the circuit model's function.
+
+**Today each obligation is discharged by testing** (random values, exhaustive for small
+carriers), and "has not collapsed" in (a) is not checked at all. The target is proof:
+
+- (a), (b): evaluate both sides on symbolic inputs and compare the resulting polynomials —
+  a complete proof for all inputs. For (b) this rests on wrap-around arithmetic preserving
+  +, −, ×.
+- (c): formal equivalence checking (Yosys / SymbiYosys + SMT), split so that multipliers are
+  treated as identical black boxes on both sides, sign logic is checked exhaustively, and the
+  data-independent control is model-checked.
+
+Two structural changes this requires: operators defined *in the spec* by generators and rules
+(so the software model is proven against the spec rather than being the definition), and the
+boolean circuit model expressed in one shared expression language rather than per-family code
+(so one prover and one Verilog emitter serve every algebra).
+
+Every build writes `report.json`, recording each decision and each check result.
 
 ## Specification language
 
@@ -52,7 +68,7 @@ endfm
 
 - `including THEORY{params}` brings in a built-in theory: its sorts, operators and constants.
 - `eq` states a law. Equations are **proof obligations**, not rewrite rules: they are checked
-  against the reference and against the encoding. A false equation fails the build.
+  against the algebraic model and the circuit model. A false equation fails the build.
 - Terms are prefix applications only (no Maude mixfix).
 
 Differences from real Maude, and why: an equational presentation alone does not pin down a
@@ -63,7 +79,7 @@ purely equational spec, and accepting user-defined sorts and operators, is futur
 ## Families
 
 A *family* (`src/chipalgebra/families/`) packages everything known about a class of algebras:
-signature, reference model, encodings, architecture generator, RTL generator, testbench
+signature, algebraic model, encoding and circuit model, architecture generator, RTL generator, testbench
 generator. A spec selects a family through the theories it includes.
 
 ### NTT — `ZMOD{q}` + `NTT{n}`
@@ -126,8 +142,7 @@ multiplier will need pipelining to reach a competitive clock rate.
 ## Roadmap
 
 1. Quartus in the loop: real area/Fmax per candidate, fed back to the explorer.
-2. Formal checks: SMT for encoding operators against the reference; equivalence checking of
-   RTL against the bit-level model.
+2. Proofs for obligations (a), (b), (c) in place of testing (see Layers).
 3. Wider design spaces: pipelined and multi-butterfly NTT, negacyclic NTT, sparse multivector
    types, RAM-backed register files.
 4. AI proposers for encodings and architectures behind the existing checks.
