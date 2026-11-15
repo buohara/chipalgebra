@@ -9,6 +9,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 
+from .. import prove
 from ..spec import SpecError
 
 _EE = (("Elt", "Elt"), "Elt")
@@ -433,3 +434,27 @@ module tb;
     end
 endmodule
 """
+
+    # ---- proofs ------------------------------------------------------------------------
+    def prove(self, module, enc, arch, top, rtl_files, workdir, timeout) -> list[dict]:
+        w, q = enc.w, self.q
+        harness = f"""module formal_top (input wire [{w - 1}:0] a, input wire [{w - 1}:0] b);
+    wire [{w - 1}:0] r;
+    ca_modmul_barrett #(.W({w}), .Q({w}'d{q}), .M({w + 1}'d{enc.m})) dut (.a(a), .b(b), .r(r));
+    wire [{2 * w - 1}:0] p = a * b;
+    always @(*) begin
+        assume(a < {w}'d{q});
+        assume(b < {w}'d{q});
+        assert(r == p % {2 * w}'d{q});
+    end
+endmodule
+"""
+        files = [f for f in rtl_files if f.name == "ca_modmul_barrett.v"]
+        status, secs, detail = prove.sby("barrett", harness, files, "formal_top", workdir,
+                                         timeout=timeout)
+        return [
+            prove.result("b+c", f"the Verilog multiplier returns a*b mod {q} for all a, b < {q}",
+                         "SMT, all inputs", status, secs, detail),
+            prove.result("c", "the NTT core computes the transform", "-", "skipped",
+                         detail="not yet attempted"),
+        ]

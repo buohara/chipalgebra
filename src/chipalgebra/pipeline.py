@@ -42,7 +42,8 @@ def _quartus(outdir: Path, top: str, rtl_files, ports, target) -> list[Path]:
 
 
 def build(spec_path, outdir=None, target: str = "stratix10", trials: int = 8, seed: int = 0,
-          opts: dict | None = None, run_sim: bool = True, run_lint: bool = True) -> dict:
+          opts: dict | None = None, run_sim: bool = True, run_lint: bool = True,
+          run_proofs: bool = False, proof_timeout: int = 300) -> dict:
     opts = opts or {}
     rng = random.Random(seed)
     tgt = TARGETS[target]
@@ -110,9 +111,15 @@ def build(spec_path, outdir=None, target: str = "stratix10", trials: int = 8, se
             rtl["simulation"] = {"skipped": "iverilog not found"}
     report["rtl_checks"] = rtl
 
+    # 7. proofs (optional): claims established for every input, not just sampled ones
+    if run_proofs:
+        report["proofs"] = family.prove(module, enc, arch, top, rtl_files, outdir / "proofs",
+                                        proof_timeout)
+
     checks = report["algebraic_model"]["equations"] + report["circuit_model"]["equations"]
     checks += report["circuit_model"]["agreement"] + [report["circuit_model"]["self_check"]]
     checks += [c for c in rtl.values() if "ok" in c]
-    report["ok"] = all(c["ok"] for c in checks)
+    report["ok"] = (all(c["ok"] for c in checks)
+                    and not any(p["status"] == "refuted" for p in report.get("proofs", [])))
     (outdir / "report.json").write_text(json.dumps(report, indent=2) + "\n")
     return report

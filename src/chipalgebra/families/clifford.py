@@ -13,6 +13,12 @@ Architecture          multivector register file + P parallel multiply-accumulate
 """
 from __future__ import annotations
 
+import itertools
+import time
+
+from .. import prove
+from ..model import evaluate
+from ..symbolic import Poly
 from ..spec import SpecError
 
 _MM = (("MV", "MV"), "MV")
@@ -33,6 +39,16 @@ def blade_sign(a: int, b: int, neg_mask: int, zero_mask: int) -> int:
         t >>= 1
     swaps += bin(a & b & neg_mask).count("1")
     return -1 if swaps & 1 else 1
+
+
+def conformal_point(x) -> tuple:
+    """The point x of R^3 as the Cl(4,1) vector 2x + |x|^2 (em + ep) + (em - ep), doubled so
+    that its coefficients are integers. Blade order e1 e2 e3 ep em."""
+    sq = sum(c * c for c in x)
+    v = [0] * 32
+    for k, c in enumerate((2 * x[0], 2 * x[1], 2 * x[2], sq - 1, sq + 1)):
+        v[1 << k] = c
+    return tuple(v)
 
 
 class CliffordModel:
@@ -279,7 +295,8 @@ endmodule
         alg, circ = self._alg, self.circuit_model(enc)
         full = CliffordModel(self.p, self.q, self.r, bound=1 << (w - 1))
         sparse = CliffordModel(self.p, self.q, self.r, bound=4)
-        regs_alg = [alg.blade(0, 0)] * nregs   # integer shadow, reduced only when compared
+        ref_zero = alg.blade(0, 0)
+        regs_alg = [ref_zero] * nregs   # integer shadow, reduced only when compared
         regs = [None] * nregs                  # bit-model contents (None = never written)
         body = []
 
@@ -304,6 +321,16 @@ endmodule
         execute("gp", c, b, a)
         execute("gp", c, c, c)        # destination aliases both sources
         execute("wedge", a, a, c)     # destination aliases one source
+        if (self.p, self.q, self.r) == (4, 1, 0) and w >= 12:
+            # Conformal points: 2P = 2x + |x|^2 ni + 2no. P.P = 0, and (2P).(2Q) = -2 |x - y|^2.
+            x, y = (3, -1, 4), (0, 2, -2)
+            load(a, conformal_point(x))
+            load(b, conformal_point(y))
+            execute("gp", c, a, a)
+            assert regs_alg[c] == ref_zero, "a conformal point must be null"
+            execute("lcont", c, a, b)
+            dist2 = sum((s - t) ** 2 for s, t in zip(x, y))
+            assert regs_alg[c] == alg.blade(0, -2 * dist2), "point inner product must be -2 d^2"
         load(a, full.sample("MV", rng))   # full-range coefficients: wraps mod 2^W
         load(b, full.sample("MV", rng))
         for op in ("gp", "wedge", "lcont", "sub", "rev"):
@@ -363,3 +390,81 @@ module tb;
     end
 endmodule
 """
+
+    # ---- proofs ------------------------------------------------------------------------
+    def prove(self, module, enc, arch, top, rtl_files, workdir, timeout) -> list[dict]:
+        nb, size, alg = self.dims, 1 << self.dims, self._alg
+        pairs = [(i, j) for i in reversed(range(size)) for j in reversed(range(size))]
+        neg = "".join("1" if alg.sign[i][j] < 0 else "0" for i, j in pairs)
+        zero = "".join("1" if alg.sign[i][j] == 0 else "0" for i, j in pairs)
+        harness = f"""module formal_top (input wire [{nb - 1}:0] i, input wire [{nb - 1}:0] j);
+    localparam [{size * size - 1}:0] NEG  = {size * size}'b{neg};
+    localparam [{size * size - 1}:0] ZERO = {size * size}'b{zero};
+    wire neg, zero;
+    ca_clifford_sign dut (.i(i), .j(j), .neg(neg), .zero(zero));
+    always @(*) begin
+        assert(zero == ZERO[{{i, j}}]);
+        if (!zero) assert(neg == NEG[{{i, j}}]);
+    end
+endmodule
+"""
+        files = [f for f in rtl_files if f.name == "ca_clifford_sign.v"]
+        status, secs, detail = prove.sby("sign", harness, files, "formal_top", workdir,
+                                         timeout=timeout)
+        results = self._prove_symbolic(module, enc)
+        results += [prove.result(
+            "b+c", f"the Verilog sign logic matches the algebraic model on all {size * size} blade pairs",
+            "SMT, all inputs", status, secs, detail)]
+        results.append(self._prove_core(enc, arch, top, rtl_files, workdir, timeout))
+        return results
+
+    def _prove_symbolic(self, module, enc) -> list[dict]:
+        """(a) and (b) by running the models on symbols: each coefficient of each side becomes
+        a polynomial in the input coefficients, and equal polynomials mean equal values for
+        every integer input."""
+        alg, circ, size = self._alg, self.circuit_model(enc), 1 << self.dims
+        fresh = itertools.count()
+
+        def symbolic_mv():
+            return tuple(Poly.symbol(next(fresh)) for _ in range(size))
+
+        t0 = time.time()
+        failed = []
+        for idx, eq in enumerate(module.equations):
+            names = sorted({s for s in (*eq.lhs.symbols(), *eq.rhs.symbols()) if s in module.vars})
+            env = {v: symbolic_mv() for v in names}
+            if evaluate(eq.lhs, env, alg) != evaluate(eq.rhs, env, alg):
+                failed.append(eq.label or f"eq{idx + 1}")
+        laws = prove.result(
+            "a", f"all {len(module.equations)} laws hold in the algebraic model, over the integers",
+            "symbolic expansion", "refuted" if failed else "proved", time.time() - t0,
+            f"failing: {', '.join(failed)}" if failed else "")
+
+        # (b) Each circuit operator, on symbols, must be the algebraic operator with its
+        # coefficients reduced modulo 2^W. Two polynomials that agree modulo 2^W take equal
+        # values in Z/2^W, so this covers every bit pattern.
+        t0 = time.time()
+        failed = []
+        for op in self.hw_ops:
+            args = [symbolic_mv() for _ in self.signature[op][0]]
+            want = circ.encode("MV", alg.apply(op, args))
+            got = circ.apply(op, [circ.encode("MV", a) for a in args])
+            if want != got:
+                failed.append(op)
+        agree = prove.result(
+            "b", f"every circuit-model operator equals the algebraic one modulo 2^{enc.width}",
+            "symbolic expansion", "refuted" if failed else "proved", time.time() - t0,
+            f"failing: {', '.join(failed)}" if failed else f"{len(self.hw_ops)} operators")
+        return [laws, agree]
+
+    def _prove_core(self, enc, arch, top, rtl_files, workdir, timeout) -> dict:
+        """Bounded check of the assertions the core carries under `ifdef FORMAL`: one operation,
+        started right after reset on arbitrary register contents, against the untimed sums."""
+        lanes = 1 << arch["params"]["LOGP"]
+        depth = (1 << (2 * self.dims)) // lanes + 6
+        status, secs, detail = prove.sby("core", None, rtl_files, top, workdir, depth=depth,
+                                         timeout=timeout)
+        return prove.result(
+            "c", "one operation on any register contents leaves the circuit model's result in rd "
+                 "(any op, rd, rs1, rs2; started right after reset)",
+            f"SMT, unrolled {depth} cycles", status, secs, detail)

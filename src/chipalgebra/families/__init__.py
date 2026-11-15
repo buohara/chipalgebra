@@ -4,9 +4,10 @@ from __future__ import annotations
 
 from ..spec import Module, SpecError
 from .clifford import CliffordFamily
+from .gf2m import GF2mFamily
 from .ntt import NttFamily
 
-FAMILIES = [NttFamily, CliffordFamily]
+FAMILIES = [NttFamily, CliffordFamily, GF2mFamily]
 
 
 def resolve(module: Module):

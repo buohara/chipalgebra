@@ -1,0 +1,22 @@
+--- The field GF(2^8) with the AES reduction polynomial x^8 + x^4 + x^3 + x + 1 (283).
+--- Elements are bytes; bit i is the coefficient of x^i.
+fmod GF256 is
+  including GF2M{m: 8, poly: 283} .
+
+  vars A B C : Elt .
+
+  --- field laws
+  eq [add-assoc]  : add(add(A, B), C) = add(A, add(B, C)) .
+  eq [add-comm]   : add(A, B) = add(B, A) .
+  eq [add-self]   : add(A, A) = zero .
+  eq [mul-assoc]  : mul(mul(A, B), C) = mul(A, mul(B, C)) .
+  eq [mul-comm]   : mul(A, B) = mul(B, A) .
+  eq [mul-unit]   : mul(A, one) = A .
+  eq [distrib]    : mul(A, add(B, C)) = add(mul(A, B), mul(A, C)) .
+  eq [inverse]    : mul(A, mul(A, inv(A))) = A .
+  eq [inv-invol]  : inv(inv(A)) = A .
+
+  --- worked values from the AES standard (FIPS 197): {57}*{83} = {c1}, inverse of {53} is {ca}
+  eq [aes-product] : mul(87, 131) = 193 .
+  eq [aes-inverse] : inv(83) = 202 .
+endfm

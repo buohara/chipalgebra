@@ -54,3 +54,16 @@ def test_false_equation_is_reported(tmp_path):
     report = build(spec, tmp_path / "out", run_sim=False, run_lint=False)
     assert not report["ok"]
     assert not report["algebraic_model"]["equations"][0]["ok"]
+
+
+@needs_tools
+def test_gf256(tmp_path):
+    assert_ok(build(SPECS / "gf256.calg", tmp_path))
+
+
+@needs_tools
+def test_reed_solomon_field(tmp_path):
+    spec = tmp_path / "t.calg"
+    spec.write_text("fmod RS is including GF2M{m: 8, poly: 285} . vars A B : Elt . "
+                    "eq mul(A, mul(B, inv(B))) = mul(A, mul(B, inv(B))) . eq mul(2, 128) = 29 . endfm")
+    assert_ok(build(spec, tmp_path / "out"))

@@ -46,7 +46,13 @@ def _print_report(r: dict) -> None:
             print(f"  {_mark(res['ok'])} {name} ({res['tool']})")
             if not res["ok"]:
                 print("      " + res["output"].replace("\n", "\n      "))
-    print(f"  output: {r['outdir']}/  (top module {r['files']['top']})")
+    if "proofs" in r:
+        print("\nproofs")
+        for p in r["proofs"]:
+            extra = f" [{p['detail']}]" if p["detail"] else ""
+            print(f"  {p['status']:<8} ({p['obligation']}) {p['claim']}")
+            print(f"           {p['method']}, {p['seconds']} s{extra}")
+    print(f"\n  output: {r['outdir']}/  (top module {r['files']['top']})")
     print("\nRESULT: " + ("all checks passed" if r["ok"] else "CHECKS FAILED"))
 
 
@@ -61,6 +67,9 @@ def main(argv=None) -> int:
     b.add_argument("--seed", type=int, default=0)
     b.add_argument("--no-sim", action="store_true", help="skip RTL simulation")
     b.add_argument("--no-lint", action="store_true", help="skip RTL lint")
+    b.add_argument("--prove", action="store_true",
+                   help="attempt the proof obligations (needs sby, yosys, bitwuzla)")
+    b.add_argument("--proof-timeout", type=int, default=300, help="seconds per proof")
     g = b.add_argument_group("clifford options")
     g.add_argument("--width", type=int, help="coefficient width in bits (default 16)")
     g.add_argument("--regs", type=int, help="multivector registers (default 4)")
@@ -71,7 +80,8 @@ def main(argv=None) -> int:
     opts = {k: getattr(args, k) for k in ("width", "regs", "mult_budget", "lanes")}
     try:
         report = build(args.spec, args.outdir, args.target, args.trials, args.seed, opts,
-                       run_sim=not args.no_sim, run_lint=not args.no_lint)
+                       run_sim=not args.no_sim, run_lint=not args.no_lint,
+                       run_proofs=args.prove, proof_timeout=args.proof_timeout)
     except (SpecError, OSError) as e:
         print(f"error: {e}", file=sys.stderr)
         return 2

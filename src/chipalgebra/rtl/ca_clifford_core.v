@@ -138,4 +138,75 @@ module ca_clifford_core #(
             endcase
         end
     end
+
+`ifdef FORMAL
+    // Obligation (c): an operation started on any register contents leaves the circuit model's
+    // result in rf[rd]. The reference f_ref is untimed: each coefficient of a product is one
+    // sum over blades, sign * a[i] * b[i ^ k], with no schedule and no storage.
+    reg                f_init = 1'b1;
+    reg                f_second = 1'b0;
+    reg                f_active = 1'b0;
+    reg [2:0]          f_op;
+    reg [LOGR-1:0]     f_rd;
+    reg [NBL*W-1:0]    f_a, f_b;      // operands as they were when the operation started
+    wire [NBL*W-1:0]   f_ref;
+    integer f;
+
+    always @(posedge clk) begin
+        f_init   <= 1'b0;
+        f_second <= f_init;
+        if (!rst && state == S_IDLE && start) begin
+            f_active <= 1'b1;
+            f_op     <= op;
+            f_rd     <= rd;
+            for (f = 0; f < NBL; f = f + 1) begin
+                f_a[f*W +: W] <= rf[{rs1, f[NB-1:0]}];
+                f_b[f*W +: W] <= rf[{rs2, f[NB-1:0]}];
+            end
+        end else if (done || rst) begin
+            f_active <= 1'b0;
+        end
+    end
+
+    genvar fk, fi;
+    generate
+        for (fk = 0; fk < NBL; fk = fk + 1) begin : f_coef
+            localparam [NB-1:0] FK = fk;
+            wire [(NBL+1)*W-1:0] part;
+            assign part[0 +: W] = {W{1'b0}};
+            for (fi = 0; fi < NBL; fi = fi + 1) begin : f_term
+                localparam [NB-1:0] FI = fi;
+                localparam [NB-1:0] FJ = fi ^ fk;
+                wire neg, zero;
+                ca_clifford_sign u_sign (.i(FI), .j(FJ), .neg(neg), .zero(zero));
+                wire keep = !zero && ((f_op == OP_GP)
+                                   || ((f_op == OP_WEDGE) && ((FI & FJ) == {NB{1'b0}}))
+                                   || ((f_op == OP_LCONT) && ((FI & ~FJ) == {NB{1'b0}})));
+                wire [W-1:0] prod = f_a[fi*W +: W] * f_b[(fi ^ fk)*W +: W];
+                assign part[(fi+1)*W +: W] = part[fi*W +: W]
+                                           + (keep ? (neg ? (~prod + 1'b1) : prod) : {W{1'b0}});
+            end
+            wire [W-1:0] av = f_a[fk*W +: W];
+            wire [W-1:0] bv = f_b[fk*W +: W];
+            assign f_ref[fk*W +: W] =
+                (f_op <= OP_LCONT) ? part[NBL*W +: W] :
+                (f_op == OP_ADD)   ? av + bv :
+                (f_op == OP_SUB)   ? av - bv :
+                (f_op == OP_REV)   ? (rev_neg(FK) ? (~av + 1'b1) : av) : av;
+        end
+    endgenerate
+
+    always @(*) begin
+        // Scope of the proof: reset for one cycle, then one operation started at once, on
+        // arbitrary register contents and with arbitrary op, rd, rs1, rs2. Fixing when the
+        // operation starts keeps the control state concrete at every step for the solver.
+        assume(rst == f_init);
+        assume(start == f_second);
+        if (start) assume(!we);   // loading a register in the cycle an operation starts is unspecified
+        if (done && f_active)
+            for (f = 0; f < NBL; f = f + 1)
+                assert(rf[{f_rd, f[NB-1:0]}] == f_ref[f*W +: W]);
+        if (f_active) cover(done);
+    end
+`endif
 endmodule
