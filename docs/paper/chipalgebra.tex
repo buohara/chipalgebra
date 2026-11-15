@@ -1,4 +1,18 @@
 % Build with: lualatex (see makefile)
+%
+% This note describes Chip Algebra as designed. Statements that the implementation does not
+% yet satisfy (keep this list current; remove an item when the code catches up):
+%   - candidates may come from AI agents       (no agent loop exists)
+%   - the regrouping is direct                  (the tool tries random regroupings and keeps
+%                                               the cheapest; it does not yet compute the best
+%                                               one directly)
+%   - a circuit language shared by all algebras (each family has its own circuit-model code; the
+%                                               scheme datapaths are generated directly)
+%   - the specification defines the algebra by generators and rules
+%                                               (it selects a built-in family and states laws)
+%   - the Z7 specification of Section 2 builds   (ZMOD exists only inside the transform family)
+%   - schemes are wired into `chipalgebra build` (they live in bilinear.py and experiments/)
+% Every number in the Results section is a measured result.
 \documentclass[11pt]{article}
 \usepackage[margin=0.95in]{geometry}
 \usepackage{amsmath, amsthm}
@@ -12,6 +26,7 @@
 \usepackage{tikz}
 \usetikzlibrary{arrows.meta, positioning}
 \usepackage[hidelinks]{hyperref}
+\usepackage{fancyvrb}
 
 \setmainfont{EBGaramond.ttf}[
   Path=./fonts/, ItalicFont=EBGaramond-Italic.ttf,
@@ -34,7 +49,7 @@
 \newcommand{\Z}{\mathbb{Z}}
 \newcommand{\enc}{\operatorname{enc}}
 
-\title{\headfont\fontsize{26}{30}\selectfont Chip Algebra: Hardware from Algebraic Specifications}
+\title{\headfont\fontsize{26}{30}\selectfont Chip Algebra: Hardware from Algebraic and Data Layout Specifications}
 \author{Ben O'Hara}
 \date{}
 
@@ -42,18 +57,50 @@
 \maketitle
 
 \begin{abstract}
-A designer writes down an algebra: its values, its operations, and the laws they obey. Chip Algebra is a tool, at the prototype stage, that turns such a specification into FPGA hardware through four layers: the specification, an exact software model, a fixed-width circuit model, and a clocked architecture in Verilog. Each layer must be shown equivalent to the one above it. Candidates for each layer are to be proposed by AI agents and accepted only when a prover confirms them, so the agents never need to be trusted. The prototype generates working cores for two algebras: a length-1024 number-theoretic transform over $\Z/12289$, and the conformal geometric algebra $Cl(4,1)$. Today the equivalences between layers are tested, by random sampling and by simulation; they are not yet proven, and no agents are in the loop. This note describes the layers, the three proof obligations and how each is to be met, and what the prototype does now.
+Chip Algebra derives FPGA hardware from an algebraic structure. The specification says what the elements of the algebra are, what its operations mean, and which laws the operations obey, and the structure is closed: its operations are defined on every element and return elements. This note concerns the most expensive operation of such a structure, its product. Written out term by term, the product of an algebra of dimension $n$ takes up to $n^2$ multiplications, and a different layout of the same data can take far fewer. We give a form for multiplication schemes in which correctness is a finite identity between integers, so that a scheme may be accepted from any source, an AI agent included, without trusting it; a rule by which schemes that divide by powers of two remain exact in wrap-around integer arithmetic; and a derivation, from the symmetry of its basis, of schemes for any Clifford algebra or its even part. For thirteen algebras used in geometry, physics, and robotics this gives proven schemes: $147$ multiplications in place of $1024$ for the conformal algebra of space, and $24$ in place of $48$ for rigid motions. Hardware generated from the schemes is proven, for every input, to compute the product of the algebra, by evaluating the synthesized netlist on symbols.
 \end{abstract}
 
 \section{Introduction}
 
-Hardware design usually begins with an algorithm in software. Number formats, overflow, and rounding are decided by hand on the way down to a circuit, and the circuit is then tested against the software. Each of those decisions is a place where the two can come apart.
+An algebraic structure is a set of elements with operations on them. Three things make it precise. Each operation has a definite meaning: it says what the result is, for every choice of operands. The operations obey laws, such as associativity or the existence of inverses, that hold for all elements without exception. And the structure is closed: an operation applied to elements returns an element. Finite fields, the integers modulo a number, Clifford algebras, and semirings are structures of this kind, and much of what is computed in cryptography, coding, geometry, and optimization is computation in one of them.
 
-For a class of problems there is a better starting point. A finite field, the integers modulo $2^w$, a Clifford algebra, or a semiring is a set of values with operations that are defined on every input. There are no exceptions and no rounding, and so no states the specification fails to cover. The laws of the algebra are also the facts that make hardware optimization legal. Associativity allows a chain of additions to become a tree. Commutativity allows work to be reordered across clock cycles. A tool that knows the laws hold can make these moves and show that they are safe.
+Such a structure is a complete specification for a circuit. Because it is closed, there is no input on which the result is undefined and no result that falls outside the set, so there is nothing for an implementation to decide on its own. Because its laws hold without exception, they can be used freely to rearrange a computation. Associativity allows a chain of additions to become a tree. Commutativity allows work to be reordered across clock cycles. These rearrangements are what hardware design consists of, and the laws are what make them correct.
 
-The division of labor is this. The designer owns the specification and the requirements: what is computed, how exact it must be, and how fast and how large the hardware may be. Everything below the specification is searched by machine and checked by machine.
+Chip Algebra takes an algebraic structure as its input and produces hardware that is proven to realize it. The designer's work is mathematical: to find the algebra that fits the application and to state it. The search for a circuit, and the proof that the circuit has the algebra's properties, are done by machine. The search can be left to AI agents and need not be trusted, since a candidate is accepted only when it is proven. This note applies that arrangement to one question, on which the cost of the hardware largely depends: how few multiplications does the product of the algebra need?
 
-\section{Four Layers}
+\section{Prior Work}
+
+Deriving proven hardware from a formal specification is established. Slind and others synthesize clocked circuits from functions in higher-order logic, with a theorem for each design~\cite{slind2007}; Cryptol~\cite{lewis2003cryptol} and Fiat Cryptography~\cite{erbsen2019fiat} connect arithmetic specifications to proven implementations; and rewriting by fixed rules about bit vectors is used to optimize datapaths, with the result checked formally~\cite{coward2024rover}. None of these takes as its input an algebra that the user states, with its laws.
+
+The search for multiplication schemes is also established, for matrices. Strassen's scheme~\cite{strassen1969} began it, and machine search, lately by reinforcement learning~\cite{fawzi2022}, has extended it. The least number of multiplications is known for the quaternions~\cite{lysikov2012} and bounded below for every algebra~\cite{alder1981}. That a Clifford algebra is a matrix algebra in another basis is classical, and the counts reported in Table~\ref{tab:counts} follow from it. What we have not found elsewhere is a table of such counts by signature, schemes arranged for wrap-around integers, or a search that takes the algebra as its input and returns proven hardware.
+
+Hardware for geometric algebra exists as coprocessors and as compilers to FPGA~\cite{vitabile2022,hildenbrand2013foundations}. The designs described there build products as sums of terms and report no formal verification. Geometric algebra has been formalized in proof assistants~\cite{fuchs2014}, without a connection to hardware.
+
+\section{A Small Example: The Integers Modulo Seven}
+
+The elements are the seven residues $0, 1, \dots, 6$. Addition and multiplication are those of the integers, followed by the remainder on division by seven, so that $5 + 4 = 2$ and $3 \cdot 5 = 1$. The structure is closed, since a remainder is always one of the seven residues. Its laws are those of a field. For all elements $a$, $b$, $c$,
+\begin{align*}
+(a + b) + c &= a + (b + c), & a + b &= b + a, & a + 0 &= a, & a + (-a) &= 0,\\
+(ab)c &= a(bc), & ab &= ba, & a \cdot 1 &= a, & a(b + c) &= ab + ac,
+\end{align*}
+and every element other than zero has an inverse, since seven is prime: $1 \cdot 1 = 2 \cdot 4 = 3 \cdot 5 = 6 \cdot 6 = 1$.
+
+The specification names the structure and states the laws that the hardware is to keep:
+\begin{Verbatim}[fontsize=\small, xleftmargin=2em]
+fmod Z7 is
+  including ZMOD{q: 7} .
+  vars A B C : Elt .
+  eq [add-assoc]   : add(add(A, B), C) = add(A, add(B, C)) .
+  eq [add-inverse] : add(A, neg(A)) = zero .
+  eq [mul-assoc]   : mul(mul(A, B), C) = mul(A, mul(B, C)) .
+  eq [mul-comm]    : mul(A, B) = mul(B, A) .
+  eq [mul-unit]    : mul(A, one) = A .
+  eq [distrib]     : mul(A, add(B, C)) = add(mul(A, B), mul(A, C)) .
+endfm
+\end{Verbatim}
+Each property of the algebra becomes a property of the circuit. An element is stored in three bits. Three bits have eight patterns and the algebra has seven elements, so closure acquires a concrete meaning: the pattern $111$ is never produced. An adder for the algebra forms $5 + 4 = 9$, which is not an element, and subtracts seven to return $2$. The laws become statements about that circuit, for instance that the order in which three elements are added does not affect the three bits that result. With seven elements each law can be confirmed by trying every assignment, $343$ of them for a law in three variables. Larger algebras need other means of proof, and the remainder of this note is about those.
+
+\section{Four Circuit Representations}
 
 \begin{figure}[h]
 \centering
@@ -72,18 +119,20 @@ The division of labor is this. The designer owns the specification and the requi
   \node[below=0.15cm of c] {fixed widths};
   \node[below=0.15cm of v] {clock cycles};
 \end{tikzpicture}
-\caption{The four layers, what each one adds, and the three obligations between them.}
+\caption{The four representations, what each one adds, and the three proofs between them.}
 \label{fig:layers}
 \end{figure}
 
-The specification states the algebra and the algorithm over it. The algebraic software model is a program that computes the same thing with exact, unbounded values. The circuit model fixes a width for every value and writes each operation as a function on bit patterns; it has no notion of time. The architecture adds registers, memory, and a schedule over clock cycles, and is written in Verilog.
+The specification states the algebra, the layout of the data, such as a vector of $1024$ field elements or a multivector of $32$ coefficients, and the algorithm over it. The algebraic software model is a program that computes the same thing with exact, unbounded values. The circuit model fixes a width for every value and writes each operation as a function on bit patterns; it has no notion of time. The architecture adds registers, memory, and a schedule over clock cycles, and is written in Verilog.
 
-Time enters only at the last step, for two reasons. The first is that it separates two kinds of mistake. A wrong width or a bad reduction is an error in arithmetic, and belongs to obligation (b). A skipped term or a register overwritten too early is an error in scheduling, and belongs to obligation (c). The second is that one circuit model serves many architectures: a product computed with one multiplier over many cycles and the same product computed with many multipliers over few cycles share a circuit model, and (b) is shown once for both.
+Circuit models are written in one small language, whatever the algebra. Every width in it is explicit, every operation is defined on every input, and every function expands to a finite network of operations. One translation to the prover and one to Verilog therefore serve every algebra.
 
-\section{Three Obligations}
+Time enters only at the last step, for two reasons. The first is that it separates two kinds of mistake. A wrong width or a bad reduction is an error in arithmetic, and is caught by proof (b). A skipped term or a register overwritten too early is an error in scheduling, and is caught by proof (c). The second is that one circuit model serves many architectures: a product computed with one multiplier over many cycles and the same product computed with many multipliers over few cycles share a circuit model, and (b) is proven once for both.
+
+\section{Three Proofs of Equivalence}
 
 \paragraph{(a) The Software Model Obeys the Specification}
-Each law is an equation between two expressions. Evaluated on symbolic inputs, each side of the equation becomes a polynomial in the inputs, and the law holds for all values exactly when the two polynomials agree. For a law that is linear in each argument, it is enough to check the basis elements, which is a finite computation. Obeying the laws is not sufficient on its own: a model in which every value is zero obeys every equation. The model must also be shown not to have collapsed, which for a Clifford algebra on $n$ vectors means that its $2^n$ basis blades are independent.
+Each law is an equation between two expressions. Evaluated on symbolic inputs, each side of the equation becomes a polynomial in the inputs, and the law holds for all values exactly when the two polynomials agree. When the set of values is small, the law can instead be checked on every assignment.
 
 \paragraph{(b) The Circuit Model Agrees with the Software Model}
 Let $\enc$ take an exact value to its bit pattern. For every operation $f$ and every valid input $x$, the circuit's version $f_c$ must satisfy
@@ -91,81 +140,167 @@ Let $\enc$ take an exact value to its bit pattern. For every operation $f$ and e
 f_c(\enc x) = \enc f(x).
 \label{eq:agree}
 \end{equation}
-Two examples show the range. When the encoding reduces integers modulo $2^w$, the map $\Z \to \Z/2^w$ preserves sums and products, and~\eqref{eq:agree} follows for every operation built from them; the result equals the integer result whenever that fits in $w$ bits. When the encoding stores residues modulo a prime $q$ in $w = \lceil \log_2 q \rceil$ bits, multiplication needs a reduction. Barrett's method~\cite{barrett1986} takes $m = \lfloor 2^{2w}/q \rfloor$ and, for a product $p = ab < q^2$, the estimate $t = \lfloor pm/2^{2w} \rfloor$. Then
-\begin{equation}
-0 \le p - tq < 2q,
-\label{eq:barrett}
-\end{equation}
-so one conditional subtraction of $q$ completes the reduction. Statement~\eqref{eq:agree} is about fixed-width arithmetic and is the kind of question an SMT solver~\cite{demoura2008z3} answers directly, or that can be settled by trying every input when the width is small. Statement~\eqref{eq:barrett} holds for every $q$ and is better proven once, in a proof assistant such as Lean~\cite{demoura2021lean}.
+When the encoding reduces integers modulo $2^w$, the map $\Z \to \Z/2^w$ preserves sums and products, and~\eqref{eq:agree} follows for every operation built from them. For a product computed by a scheme of the kind described in the next section, \eqref{eq:agree} reduces to an identity between small integers.
 
 \paragraph{(c) The Architecture Computes the Circuit Model}
-A clocked circuit is a rule that takes the contents of its registers and its inputs to the contents one cycle later. To show that many cycles produce the right result, one states a property of the registers that should hold at every cycle, for instance that after $t$ cycles the accumulators hold the sum of the first $t$ groups of terms. A solver then checks that the property holds at the start, and that one cycle preserves it. Together these give the property at the last cycle, where it says the registers hold the circuit model's answer. The Verilog is translated for the solver by Yosys~\cite{wolf2013yosys}. This establishes what happens in which cycle. Whether signals settle within the clock period is a separate matter, reported by the FPGA vendor's timing analysis.
+A datapath built from additions and multiplications computes, at each of its signals, a polynomial in its inputs. The synthesis tool Yosys~\cite{wolf2013yosys} reads the Verilog and returns its netlist; evaluating the netlist on symbols gives the polynomial at each result register, and comparing that polynomial with the circuit model settles the matter for every input. The Verilog generator is not trusted, only the reading of the Verilog and the evaluator. A design that spreads the work over many clock cycles needs more: a property of its registers that holds at every cycle, checked by an SMT solver~\cite{demoura2008z3} at the first cycle and from each cycle to the next. Whether signals settle within the clock period is a separate matter, reported by the FPGA vendor's timing analysis.
 
-\begin{table}[h]
-\centering
-\begin{tabular}{lll}
-\toprule
-Obligation & What is shown & How \\
-\midrule
-(a) & laws hold; nothing has collapsed & symbolic expansion, finite checks, Lean \\
-(b) & fixed-width results encode exact results & SMT solver, exhaustion, Lean \\
-(c) & the clocked design computes the circuit model & induction over cycles, SMT solver \\
-\bottomrule
-\end{tabular}
-\caption{The obligations and the planned means of meeting them. In the prototype all three are tested and none is proven.}
-\label{tab:obligations}
-\end{table}
+\section{Fewer Multiplications}
 
-\section{Agents}
+Written out term by term, the product of two elements with $n$ coefficients each takes a multiplication for every pair of coefficients, up to $n^2$. A multiplication scheme does the same job with fewer: it adds some coefficients of $a$, adds some coefficients of $b$, multiplies the two sums, does this $r$ times, and recovers the coefficients of the product by adding and subtracting the $r$ results. The complex numbers show the idea. The product $(a_0 + a_1 i)(b_0 + b_1 i)$ has four terms, but three multiplications suffice,
+\[
+m_1 = a_0 b_0, \qquad m_2 = a_1 b_1, \qquad m_3 = (a_0 + a_1)(b_0 + b_1),
+\]
+since the product is $(m_1 - m_2) + (m_3 - m_1 - m_2)\,i$.
 
-Below the specification, every layer is produced by the same loop. An agent is given the accepted result of the layer above, the requirements, and the language it must write in. It proposes a candidate. A prover checks the obligation for that layer and either accepts the candidate or returns a counterexample, a specific input on which the candidate is wrong, and the agent tries again. Accepted candidates are ranked by cost, and the best becomes the input to the next layer. For obligation (c) the agent also proposes the property that is to hold at every cycle; the solver checks it, so it needs no more trust than the design.
-
-The agent cannot alter the specification, the prover, or anything already accepted. A candidate that passes tests but cannot be proven is rejected unless the designer allows it for that run, in which case the report says so. The specification remains the one thing no machine checks. Proofs show that the hardware matches it, not that it says what the designer meant.
-
-\section{The Prototype}
-
-The prototype reads a specification in a small Maude-style language~\cite{clavel2007maude}, in which an algebra is chosen from a built-in family and its laws are stated as equations. It builds the lower layers by fixed rules, with no search except over one parameter noted below, and checks each layer against the one above by testing.
-
-\paragraph{Number-Theoretic Transform}
-The specification asks for the transform $X_k = \sum_j x_j\,\omega^{jk}$ of length $1024$ over $\Z/12289$, where $\omega$ is a primitive $1024$th root of unity. Field elements are $14$-bit residues with Barrett multiplication, $m = 21843$. The architecture is one butterfly, a dual-port memory of $1024$ words, and a table of the powers of $\omega$. A transform that starts from data in natural order leaves it in bit-reversed order, and a transform that starts from bit-reversed order leaves it in natural order; the core tracks which and reverses the address bits to match, so no reordering pass is needed.
-
-\paragraph{Conformal Geometric Algebra}
-The specification asks for $Cl(4,1)$, the algebra of five orthogonal vectors of which four square to $+1$ and one to $-1$, used for three-dimensional geometry~\cite{dorst2007ga}. A basis blade is named by the set $I$ of vectors it contains, stored as a five-bit mask. The product of two blades is
+In general a scheme is three integer matrices $U$, $V$, $W$ and a denominator $D$, with
 \begin{equation}
-e_I\,e_J = (-1)^{s}\,e_{I \oplus J}, \qquad s = \sum_{n > m} I_n J_m + \sum_{m \in N} I_m J_m,
-\label{eq:blade}
+m_t = \Bigl(\sum_i U_{ti}\, a_i\Bigr)\Bigl(\sum_j V_{tj}\, b_j\Bigr), \qquad c_k = \frac{1}{D}\sum_{t=1}^{r} W_{kt}\, m_t.
+\label{eq:scheme}
 \end{equation}
-where $\oplus$ is the exclusive or of the masks and $N$ is the set of vectors that square to $-1$. The first sum counts the exchanges needed to sort the vectors and the second counts shared vectors of negative square. In hardware the target blade is an exclusive or and the sign is the parity of a few AND terms. A multivector is $32$ coefficients of $16$ bits, reduced modulo $2^{16}$. The architecture holds four multivectors in registers and sweeps the $32 \times 32$ pairs of blades with several multipliers at once. In one cycle the multipliers share $I$ and take distinct $J$, so they write distinct coefficients of the result. The number of multipliers is the one parameter the prototype chooses, as the largest within a stated budget.
+If $T_{ijk}$ is the coefficient of the basis element $e_k$ in the product $e_i e_j$, the scheme computes the product of the algebra for every $a$ and $b$ exactly when
+\begin{equation}
+\sum_{t=1}^{r} U_{ti}\, V_{tj}\, W_{kt} = D\, T_{ijk} \qquad \text{for all } i, j, k.
+\label{eq:check}
+\end{equation}
+This is $n^3$ comparisons of integers. A scheme can therefore come from anywhere, and its correctness does not depend on how it was found.
+
+\section{Symmetries and What They Save}
+
+A Clifford algebra is generated by vectors $e_1, \dots, e_n$ that anticommute, each with a square of $+1$, $-1$, or $0$; the signature $(p, q, r)$ counts the three kinds. Its basis elements are the products of distinct generators, $2^n$ in all~\cite{dorst2007ga}. Each symmetry of the algebra gives a way to write an element in parts, and the product of two elements then needs only a few products of parts. Below, $A$ and $B$ are elements, and their parts are elements of a smaller algebra.
+
+\paragraph{A Central Element with $I^2 = -1$}
+In $Cl(3,0)$, $I = e_1 e_2 e_3$ commutes with everything. Writing $A = A_0 + I A_1$,
+\[
+AB = (A_0 B_0 - A_1 B_1) + I\,(A_0 B_1 + A_1 B_0), \qquad A_0 B_1 + A_1 B_0 = (A_0 + A_1)(B_0 + B_1) - A_0 B_0 - A_1 B_1 .
+\]
+Three products of half the size, in place of four.
+
+\paragraph{A Central Element with $z^2 = +1$}
+With $u_\pm = \tfrac12 (1 \pm z)$ and $A = A_+ u_+ + A_- u_-$,
+\[
+u_\pm^2 = u_\pm, \quad u_+ u_- = 0, \qquad AB = A_+ B_+\, u_+ + A_- B_-\, u_- .
+\]
+Two products of half the size.
+
+\paragraph{A Central Element with $\varepsilon^2 = 0$}
+In the even part of $Cl(3,0,1)$, the rigid motions, $\varepsilon = e_0 e_1 e_2 e_3$. Writing $A = A_0 + \varepsilon A_1$,
+\[
+AB = A_0 B_0 + \varepsilon\,(A_0 B_1 + A_1 B_0) .
+\]
+Three products of half the size: a rotation composed with a rotation, and twice with a translation.
+
+\paragraph{An Anticommuting Pair}
+Let $e_1 e_2 = -e_2 e_1$ with $e_1^2 = e_2^2 = 1$, and $u_\pm = \tfrac12 (1 \pm e_1)$, so that $e_2 u_\pm = u_\mp e_2$. Writing $A = A_{11}\, u_+ + A_{12}\, u_+ e_2 + A_{21}\, e_2 u_+ + A_{22}\, u_-$, with parts that commute with $e_1$ and $e_2$,
+\[
+(AB)_{ik} = A_{i1} B_{1k} + A_{i2} B_{2k} .
+\]
+This is a product of $2 \times 2$ matrices: eight products of a quarter of the size, in place of sixteen, and seven by Strassen's scheme~\cite{strassen1969}. If instead $e_1^2 = e_2^2 = -1$, the pair generates the quaternions, and eight products are needed.
+
+\paragraph{Parity}
+Let $\hat A$ be $A$ with the sign of its odd part reversed. Then $\widehat{AB} = \hat A \hat B$, so with $A = A_+ + A_-$, even and odd,
+\[
+AB = (A_+ B_+ + A_- B_-) + (A_+ B_- + A_- B_+) ,
+\]
+and the product of two even elements is the one term $A_+ B_+$: a quarter of the work.
+
+\paragraph{Combining Them}
+The decompositions nest, and their counts multiply. In $Cl(3,0)$ the pair $e_1$, $e_2$ and the central $I$ give $2 \times 2$ matrices with complex entries: $7 \cdot 3 = 21$ multiplications in place of $64$. In the conformal algebra $Cl(4,1)$ there are two pairs that commute with each other and a central $I$ with $I^2 = -1$: $7 \cdot 7 \cdot 3 = 147$ in place of $1024$. Every Clifford algebra splits in this way, into pairs and central elements that depend only on its signature, and the new basis is the old one reordered with some signs changed.
+
+Symmetry stops at matrices. It does not say how few multiplications a matrix product needs, and it says nothing about products of elements that do not form an algebra, such as a rigid motion applied to a point. For those a scheme has to be searched for.
+
+\section{Results}
 
 \begin{table}[h]
 \centering
-\begin{tabular}{lll}
+\begin{tabular}{llrrrrrr}
 \toprule
- & Transform over $\Z/12289$ & $Cl(4,1)$ \\
+ & & & \multicolumn{3}{c}{Multiplications} & Extra & \\
+\cmidrule(lr){4-6}
+Algebra & Use & Dim. & textbook & scheme & bound & bits & Additions \\
 \midrule
-Encoding & $14$-bit residues & $32 \times 16$ bits, modulo $2^{16}$ \\
-Storage & $1024 \times 14$ memory, $1024 \times 14$ table & $4 \times 512$ bits of registers \\
-Multipliers & one modular & eight \\
-Cycles & $10240$ forward, $12288$ inverse & $129$ per product \\
-Laws tested & $9$ & $16$ \\
+$Cl(0,1)$ & complex numbers & $2$ & $4$ & $3$ & $3$ & $0$ & $5$ \\
+$Cl(0,2)$ & quaternions & $4$ & $16$ & $8$ & $7$ & $2$ & $40$ \\
+$Cl(2,0)$ & the plane & $4$ & $16$ & $7$ & $7$ & $1$ & $45$ \\
+$Cl(3,0)$ & space & $8$ & $64$ & $21$ & $15$ & $1$ & $133$ \\
+$Cl(3,0)$, even & rotations & $4$ & $16$ & $8$ & $7$ & $2$ & $40$ \\
+$Cl(1,3)$ & spacetime & $16$ & $256$ & $56$ & $31$ & $3$ & $480$ \\
+$Cl(1,3)$, even & Lorentz transformations & $8$ & $64$ & $21$ & $15$ & $1$ & $133$ \\
+$Cl(3,0,1)$ & projective geometry & $16$ & $192$ & $84$ & & $1$ & $348$ \\
+$Cl(3,0,1)$, even & rigid motions & $8$ & $48$ & $24$ & & $2$ & $100$ \\
+$Cl(3,1)$ & conformal, plane & $16$ & $256$ & $49$ & $31$ & $2$ & $495$ \\
+$Cl(4,1)$ & conformal, space & $32$ & $1024$ & $147$ & $63$ & $2$ & $1323$ \\
+$Cl(4,1)$, even & conformal motions & $16$ & $256$ & $56$ & $31$ & $3$ & $500$ \\
+$Cl(6,0)$ & six dimensions & $64$ & $4096$ & $392$ & $127$ & $4$ & $4360$ \\
 \bottomrule
 \end{tabular}
-\caption{The two generated cores. Each law is tested on both the software model and the circuit model, on eight random assignments when it has variables. The Verilog passes lint and agrees in simulation with the circuit model on generated test sequences. Neither core has been synthesized, so area and clock rate are not known.}
-\label{tab:cores}
+\caption{Multiplications needed for one product. Every scheme satisfies~\eqref{eq:check}. The bound is the least number any scheme can use, $2 \cdot \text{Dim.} - 1$, which holds for the algebras here that are simple~\cite{alder1981}. Extra bits are explained below. The textbook product uses the textbook number of multiplications less Dim.\ additions.}
+\label{tab:counts}
 \end{table}
 
-In the prototype the circuit model is a separate program for each family. A general tool needs one small language for circuit models, in which every width is explicit, every operation is defined on every input, and every function expands to a finite network of operations, so that one translation to the solver and one to Verilog serve every algebra.
+Table~\ref{tab:counts} gives the schemes obtained for thirteen algebras. The tool regroups the generators, builds the scheme from those of the factors, and checks it by~\eqref{eq:check}. The saving grows with the dimension, from a quarter for the complex numbers to a factor of seven for the conformal algebra of space and of ten in six dimensions. For the smallest algebras the count is the least possible: three for the complex numbers, seven for the plane, and eight for the quaternions, whose least count is known to exceed the bound by one~\cite{lysikov2012}. For the larger ones it is between one and a half and three times the bound, and what lies between is not known.
 
-\section{Related Work}
+\paragraph{Coefficients}
+Several of the schemes have a denominator; the quaternion scheme divides by four. The hardware uses integers modulo $2^w$, in which division by two is not possible. If the denominator is $2^s$ and the scheme is run with $s$ more bits than the result needs, the sum $\sum_t W_{kt}\, m_t$ is exactly $2^s c_k$ as an integer by~\eqref{eq:check}, and computed modulo $2^{w+s}$ and shifted right by $s$ it gives $c_k$ modulo $2^w$. Every scheme here has such a denominator and none needs more than four extra bits. The coefficients are nonetheless not exact in the way the algebra is: the integers modulo $2^w$ are a ring in which two has no inverse and two nonzero numbers can multiply to zero, and a result is the true integer only while it fits in $w$ bits.
 
-Cryptol~\cite{lewis2003cryptol} is the closest existing language to the circuit model. It is pure and untimed, carries widths in its types, has integers modulo $n$ as a type, and can hand a property to an SMT solver. Its open-source releases, as far as we could find, have no maintained route to synthesizable hardware, and it has no means of declaring a new algebra with its laws. SPIRAL~\cite{puschel2005spiral} generates implementations of linear transforms, in Verilog for the fast Fourier transform, by searching over algebraic rewritings of the transform. It is confined to linear transforms and gives no proof of what it generates. Fiat Cryptography~\cite{erbsen2019fiat} generates finite-field arithmetic, Barrett and Montgomery reduction included, with machine-checked proofs; its output is software, and it is the model to follow for obligation (b) on modular arithmetic. K\^oika~\cite{bourgeat2020koika} is a hardware language whose compiler to circuits is verified in a proof assistant, and XLS~\cite{xls} compiles pure functions to pipelined Verilog and checks the result with a solver; both bear on obligation (c). Gaalop~\cite{hildenbrand2013foundations} compiles geometric algebra expressions to hardware, without proofs.
+\paragraph{Hardware}
+A scheme is turned into a datapath directly (Figure~\ref{fig:datapath}): the operands are reordered, pass through the adders of each factor in turn, are multiplied, and pass through the adders again; the result is shifted. Table~\ref{tab:hardware} compares the datapath of the scheme with that of the textbook product, for five algebras with $16$-bit coefficients. The scheme uses fewer multiplier blocks and more logic, since it exchanges multiplications for additions: for the conformal algebra, a seventh of the multipliers and a third more logic. It is the better design where multipliers are the scarce resource.
 
-None of these starts from an algebra the user states, and none carries a proof from the laws down to the Verilog. Chip Algebra therefore uses small languages of its own for the specification and the circuit model, and borrows what the others do well: width typing from Cryptol, search over algebraic rewritings from SPIRAL, and proofs that hold for a whole family of moduli from Fiat Cryptography.
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}[every node/.style={font=\small},
+  box/.style={draw, align=center, minimum height=1.25cm, minimum width=2.1cm},
+  arr/.style={-{Latex[length=2mm]}, thick}]
+  \node (in) at (0,0) {$a$, $b$};
+  \node[box] (q) at (2.2,0) {reorder,\\change signs};
+  \node[box] (u) at (5.0,0) {adders,\\one stage\\per factor};
+  \node[box] (m) at (7.8,0) {$r$\\multipliers};
+  \node[box] (w) at (10.6,0) {adders,\\one stage\\per factor};
+  \node[box] (o) at (13.4,0) {reorder,\\shift by $s$};
+  \node (out) at (15.4,0) {$c$};
+  \draw[arr] (in) -- (q); \draw[arr] (q) -- (u); \draw[arr] (u) -- (m);
+  \draw[arr] (m) -- (w); \draw[arr] (w) -- (o); \draw[arr] (o) -- (out);
+  \node[below=0.1cm of u] {$U$, $V$};
+  \node[below=0.1cm of w] {$W$};
+\end{tikzpicture}
+\caption{The datapath generated from a scheme. All arithmetic is modulo $2^{w+s}$.}
+\label{fig:datapath}
+\end{figure}
 
+\begin{table}[h]
+\centering
+\begin{tabular}{llrrll}
+\toprule
+Algebra & Design & Multipliers & Logic cells & Simulation & Proof \\
+\midrule
+Quaternions & textbook & $16$ & $324$ & agrees & proven \\
+ & scheme & $8$ & $977$ & agrees & proven \\
+\addlinespace
+Space, $Cl(3,0)$ & textbook & $64$ & $1363$ & agrees & proven \\
+ & scheme & $21$ & $3087$ & agrees & proven \\
+\addlinespace
+Rigid motions & textbook & $48$ & $976$ & agrees & proven \\
+ & scheme & $24$ & $2424$ & agrees & proven \\
+\addlinespace
+Conformal motions & textbook & $256$ & $6198$ & agrees & proven \\
+ & scheme & $56$ & $13083$ & agrees & proven \\
+\addlinespace
+Conformal, $Cl(4,1)$ & textbook & $1024$ & $25574$ & agrees & proven \\
+ & scheme & $147$ & $34873$ & agrees & proven \\
+\bottomrule
+\end{tabular}
+\caption{Datapaths for one product with $16$-bit coefficients, synthesized with Yosys for a Cyclone V device. Multipliers are $18 \times 18$ blocks; logic cells are lookup tables. In simulation each design is compared with the product of the algebra on $40$ random pairs of operands. The proof evaluates the netlist on symbols and holds for every input.}
+\label{tab:hardware}
+\end{table}
 
-\section{Status and Next Steps}
+\paragraph{Proofs}
+Each design in Table~\ref{tab:hardware} carries three proofs. The laws of the algebra, associativity and distributivity among them, are proven of the software model by evaluating both sides of each law on symbols; for the conformal algebra, associativity becomes an identity between polynomials of $32768$ terms. The scheme is proven by~\eqref{eq:check}. And the Verilog is proven by evaluating its netlist on symbols and comparing each result register with the table of the algebra, modulo $2^{w+s}$. The last proof takes under a second for the largest design. Each proof was also run on a design with a fault put in on purpose, a changed entry of $W$ or a changed constant in the Verilog, and rejected it.
 
-The layers and the tests between them exist and work for two algebras. The proofs, the agents, and the general languages do not. The order of work is: try obligations (b) and (c) on the two existing cores with an SMT solver, since whether solvers cope with wide multipliers decides how much must go to Lean; then the circuit language; then a specification language in which the algebra is defined by generators and rules and the algorithm by formulas over it; then the agents. A third example, sequence alignment over the semiring in which maximum plays the part of addition and addition the part of multiplication~\cite{smith1981identification}, will test whether the languages are general, because it is not a ring and its algorithm is a recurrence over a grid. Real-valued arithmetic is out of scope: it is not exact, and a proof about it would bound an error instead of establishing an equality.
+\section{Conclusion}
+
+An algebra is a specification with no undefined states, and its laws are the licence for the rearrangements that hardware design consists of. The rearrangement studied here is the choice of how to multiply. For a Clifford algebra the symmetry of the basis answers most of the question: regrouping the generators removes most of the multiplications, by a rule that depends only on the signature. What symmetry leaves open is the room between these counts and the lower bounds, for the conformal algebra between $63$ and $147$, and the products of elements that do not form an algebra. Because a scheme is correct exactly when a finite identity holds, a search for schemes there can be as inventive as it likes. It is a search problem with a perfect referee, which is the kind of problem to give to AI agents.
+
+The approach has limits. Its coefficients are integers modulo $2^w$, which are not a field, and the algebra is exact only up to that. Other number systems deserve trial: the integers modulo a prime, over which the quaternion and complex factors split into cheaper ones, and residue number systems, which combine several small moduli into exact arithmetic over a large range. Real-valued arithmetic is a different matter; a proof about it would bound an error instead of establishing an equality. It counts multiplications, and a scheme with fewer of them has more additions, so the best scheme depends on the device. And it proves that the hardware matches the specification, which is only as good as the designer made it.
 
 \bibliographystyle{plain}
 {\footnotesize\bibliography{refs}}

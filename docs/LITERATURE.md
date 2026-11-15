@@ -7,7 +7,7 @@ project pages, not full papers, so "not found" means *not found in a short searc
 
 | Idea | Status |
 |---|---|
-| Proof chain from a functional spec to clocked Verilog | done (Gordon et al. 2007; Vericert; Kami; Cryptol/SAW) |
+| Proof chain from a functional spec to clocked Verilog | done (Slind et al. 2007; Vericert; Kami; Cryptol/SAW) |
 | Rewrite-driven datapath optimisation with formal checks | done for fixed bit-vector rules (ROVER) |
 | AI agents building hardware gated by SMT and Lean | done for floating point (Zhao 2026); crowded area |
 | Search for cheaper multiplication schemes | done for matrices, structured matrices, polynomials (AlphaTensor, AlphaEvolve, flip graphs) |
@@ -18,16 +18,16 @@ project pages, not full papers, so "not found" means *not found in a short searc
 | Formally verified geometric-algebra hardware | not found; no GA hardware paper mentions formal verification |
 | Search over a user-stated algebra, proof-gated, emitting verified hardware | not found |
 
-The framework alone is not novel. A reviewer would call it "Gordon et al. + ROVER + Cryptol with
+The framework alone is not novel. A reviewer would call it "Slind et al. + ROVER + Cryptol with
 a nicer front end" unless the algebra layer produces results the existing tools cannot.
 
 ## Closest work
 
 **Spec to proven hardware**
-- Gordon, Iyoda, Owens, Slind, "Proof producing synthesis of arithmetic and cryptographic
-  hardware", Formal Aspects of Computing 2007. HOL functions to clocked Verilog on FPGAs.
+- Slind, Owens, Iyoda, Gordon, "Proof producing synthesis of arithmetic and cryptographic
+  hardware", Formal Aspects of Computing 19(3), 2007. HOL functions to clocked Verilog on FPGAs.
 - Coward, Drane, Constantinides: "Automatic Datapath Optimization using E-Graphs" (ARITH 2022,
-  arXiv:2204.11478); ROVER (arXiv:2406.12421).
+  arXiv:2204.11478); ROVER (IEEE TCAD 43(12), 2024; arXiv:2406.12421).
 - Zhao, "Machine-Checked Trust for Agent-Built Hardware", NeurIPS 2026 AI-for-Chip-Design
   workshop. Agents, one bit-vector IR rendered to SystemVerilog, SMT-LIB and Lean 4.
 - Li et al., FormalRTL (arXiv:2603.08738). Singh, Ruby in Lean 4 (talk, Feb 2026).
@@ -47,11 +47,11 @@ a nicer front end" unless the algebra layer produces results the existing tools 
 - Budinich, "On Computational Complexity of Clifford Algebra" (J. Math. Phys. 2009): discusses
   the matrix isomorphism, gives no counts.
 - CoqEAL: verified Strassen–Winograd and Karatsuba.
-- Alder–Strassen bound applied to Cl(4,1) ≅ M4(C) gives a lower bound of 63 (reviewer agent's
-  own calculation, over fields).
+- Alder–Strassen bound applied to Cl(4,1) ≅ M4(C) gives a lower bound of 63. The bound holds over any field, and the
+  algebras it is applied to in the paper are simple (checked November 2026).
 
 **Geometric-algebra hardware** (all unverified)
-- Franchini, Gentile, Vassallo, Vitabile, "An Optimized Architecture for CGA Operations…",
+- Vitabile, Franchini, Vassallo, "An Optimized Architecture for CGA Operations…",
   Electronics 11(21):3508, 2022. Float, single-grade operands, Virtex-5, 132 DSPs. Geometric
   product: 856 cycles vector×vector, 4,612 bivector×bivector (including bus overhead).
 - Franchini, Hildenbrand et al., GAPPCO FPGA coprocessor (AGACSE 2024): 288 DSPs, one 5D
