@@ -1,0 +1,32 @@
+--- Conformal geometric algebra Cl(4,1): basis e1 e2 e3 ep em with ep*ep = 1, em*em = -1.
+--- Null basis used below: ni = em + ep (infinity) and 2*no = em - ep (origin, doubled so
+--- that everything stays integral).
+fmod CGA is
+  including CLIFFORD{p: 4, q: 1} .
+
+  vars A B C : MV .
+
+  --- metric
+  eq [e1-square]   : gp(e1, e1) = one .
+  eq [ep-square]   : gp(ep, ep) = one .
+  eq [em-square]   : gp(em, em) = neg(one) .
+  eq [anticommute] : gp(e1, e2) = neg(gp(e2, e1)) .
+
+  --- null vectors
+  eq [ni-null]     : gp(add(em, ep), add(em, ep)) = zero .
+  eq [no-null]     : gp(sub(em, ep), sub(em, ep)) = zero .
+  eq [no-dot-ni]   : lcont(sub(em, ep), add(em, ep)) = neg(2) .
+
+  --- ring structure
+  eq [gp-assoc]    : gp(gp(A, B), C) = gp(A, gp(B, C)) .
+  eq [gp-distrib]  : gp(A, add(B, C)) = add(gp(A, B), gp(A, C)) .
+  eq [gp-unit]     : gp(one, A) = A .
+  eq [sub-inverse] : add(sub(A, B), B) = A .
+
+  --- derived products
+  eq [wedge-assoc] : wedge(wedge(A, B), C) = wedge(A, wedge(B, C)) .
+  eq [wedge-square]: wedge(e1, e1) = zero .
+  eq [lcont-adjoint] : lcont(wedge(A, B), C) = lcont(A, lcont(B, C)) .
+  eq [rev-anti]    : rev(gp(A, B)) = gp(rev(B), rev(A)) .
+  eq [rev-invol]   : rev(rev(A)) = A .
+endfm

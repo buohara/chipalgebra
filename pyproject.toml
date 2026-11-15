@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "chipalgebra"
+version = "0.1.0"
+description = "From an algebra specification to verified, synthesizable hardware"
+requires-python = ">=3.10"
+
+[project.scripts]
+chipalgebra = "chipalgebra.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+chipalgebra = ["rtl/*.v"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]

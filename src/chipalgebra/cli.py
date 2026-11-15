@@ -1,0 +1,83 @@
+"""Command line: `python -m chipalgebra build specs/cga.calg`."""
+from __future__ import annotations
+
+import argparse
+import sys
+
+from .pipeline import build
+from .spec import SpecError
+from .target import TARGETS
+
+
+def _mark(ok: bool) -> str:
+    return "ok  " if ok else "FAIL"
+
+
+def _print_report(r: dict) -> None:
+    print(f"module {r['module']}  (family {r['family']}, target {r['target']})")
+    print("\nequations                      reference  bit-level")
+    for a, b in zip(r["reference_equations"], r["encoding"]["equations"]):
+        print(f"  {a['label']:<28} {_mark(a['ok'])}       {_mark(b['ok'])}   x{a['trials']}")
+        for side, res in (("reference", a), ("bit-level", b)):
+            if not res["ok"]:
+                print(f"      {side} counterexample: {res['counterexample']}")
+    enc = r["encoding"]
+    print("\nencoding")
+    for k, v in enc["representation"].items():
+        print(f"  {k}: {v}")
+    sc = enc["self_check"]
+    print(f"  {_mark(sc['ok'])} {sc['check']} ({sc['mode']}, {sc['cases']} cases)")
+    bad = [h["op"] for h in enc["homomorphism"] if not h["ok"]]
+    print(f"  {_mark(not bad)} bit-level operators agree with the reference"
+          + (f" -- failing: {', '.join(bad)}" if bad else f" ({len(enc['homomorphism'])} operators)"))
+    arch = r["architecture"]
+    print(f"\narchitecture: {arch['architecture']}")
+    if "selection" in arch:
+        print(f"  selection: {arch['selection']}")
+    for k, v in arch["storage"].items():
+        print(f"  {k}: {v}")
+    print(f"  cycles: {arch['cycles']}")
+    print(f"  estimate: {arch['estimate']}")
+    print("\nrtl")
+    for name, res in r["rtl_checks"].items():
+        if "skipped" in res:
+            print(f"  skip {name}: {res['skipped']}")
+        else:
+            print(f"  {_mark(res['ok'])} {name} ({res['tool']})")
+            if not res["ok"]:
+                print("      " + res["output"].replace("\n", "\n      "))
+    print(f"  output: {r['outdir']}/  (top module {r['files']['top']})")
+    print("\nRESULT: " + ("all checks passed" if r["ok"] else "CHECKS FAILED"))
+
+
+def main(argv=None) -> int:
+    ap = argparse.ArgumentParser(prog="chipalgebra")
+    sub = ap.add_subparsers(dest="cmd", required=True)
+    b = sub.add_parser("build", help="run the full pipeline on a .calg spec")
+    b.add_argument("spec")
+    b.add_argument("-o", "--outdir", help="output directory (default build/<module>)")
+    b.add_argument("--target", default="stratix10", choices=sorted(TARGETS))
+    b.add_argument("--trials", type=int, default=8, help="random trials per equation/operator")
+    b.add_argument("--seed", type=int, default=0)
+    b.add_argument("--no-sim", action="store_true", help="skip RTL simulation")
+    b.add_argument("--no-lint", action="store_true", help="skip RTL lint")
+    g = b.add_argument_group("clifford options")
+    g.add_argument("--width", type=int, help="coefficient width in bits (default 16)")
+    g.add_argument("--regs", type=int, help="multivector registers (default 4)")
+    g.add_argument("--mult-budget", type=int, help="max parallel multipliers (default 8)")
+    g.add_argument("--lanes", type=int, help="force the number of multiply lanes")
+    args = ap.parse_args(argv)
+
+    opts = {k: getattr(args, k) for k in ("width", "regs", "mult_budget", "lanes")}
+    try:
+        report = build(args.spec, args.outdir, args.target, args.trials, args.seed, opts,
+                       run_sim=not args.no_sim, run_lint=not args.no_lint)
+    except (SpecError, OSError) as e:
+        print(f"error: {e}", file=sys.stderr)
+        return 2
+    _print_report(report)
+    return 0 if report["ok"] else 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())

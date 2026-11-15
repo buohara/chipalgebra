@@ -1,0 +1,22 @@
+--- Length-1024 number-theoretic transform over the prime field Z/12289
+--- (the Falcon / NewHope parameter set).
+fmod NTT-12289 is
+  including ZMOD{q: 12289} .
+  including NTT{n: 1024} .
+
+  vars A B C : Elt .
+  vars U V : Vec .
+
+  --- field arithmetic
+  eq [add-assoc]   : add(add(A, B), C) = add(A, add(B, C)) .
+  eq [mul-assoc]   : mul(mul(A, B), C) = mul(A, mul(B, C)) .
+  eq [mul-comm]    : mul(A, B) = mul(B, A) .
+  eq [distrib]     : mul(A, add(B, C)) = add(mul(A, B), mul(A, C)) .
+  eq [sub-inverse] : add(sub(A, B), B) = A .
+  eq [neg]         : add(A, neg(A)) = zero .
+
+  --- the transform
+  eq [roundtrip]   : intt(ntt(V)) = V .
+  eq [linear]      : ntt(vadd(U, V)) = vadd(ntt(U), ntt(V)) .
+  eq [convolution] : ntt(conv(U, V)) = vmul(ntt(U), ntt(V)) .
+endfm
