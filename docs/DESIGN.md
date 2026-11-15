@@ -37,15 +37,22 @@ Each arrow is an obligation:
   exactness the spec asks for (e.g. "modulo 2^W" or "whenever results fit in W bits").
 - **(c)** the clocked machine, run to completion, computes the circuit model's function.
 
-**Today each obligation is discharged by testing** (random values, exhaustive for small
-carriers), and "has not collapsed" in (a) is not checked at all. The target is proof:
+Every build tests each obligation on random values. `--prove` attempts proofs that hold for
+every input and records each as proved, refuted, timed out or skipped:
 
-- (a), (b): evaluate both sides on symbolic inputs and compare the resulting polynomials —
-  a complete proof for all inputs. For (b) this rests on wrap-around arithmetic preserving
-  +, −, ×.
-- (c): formal equivalence checking (Yosys / SymbiYosys + SMT), split so that multipliers are
-  treated as identical black boxes on both sides, sign logic is checked exhaustively, and the
-  data-independent control is model-checked.
+| Obligation | Method in the code | Proven so far |
+|---|---|---|
+| (a) | Clifford: run the model on symbols (`symbolic.py`) and compare polynomials. GF(2^m): every assignment (numpy) | Cl(4,1): 16 laws. GF(2^8): 11 laws. NTT: none |
+| (b) | Clifford: symbolic, modulo 2^W. GF(2^m): every input | Cl(4,1), GF(2^8). NTT: Barrett multiply only, as part of the Verilog proof |
+| (c) | SymbiYosys + Bitwuzla. Combinational parts against their definition; the Clifford core by unrolling against untimed sums it carries under `ifdef FORMAL` | GF(2^8) core; Barrett multiplier; Clifford sign logic; Clifford core on a reduced instance. Not: NTT core; Clifford core at full size |
+
+Known gaps: "has not collapsed" in (a) is argued by construction, not checked. The Clifford
+core proof covers one operation started in the cycle after reset (any register contents, any
+op and registers); generalising it to any start time needs induction with an invariant. At full
+size (Cl(4,1), 16-bit, 134 cycles) the solver unrolls every cycle but does not settle the final
+comparison within 40 minutes; the next things to try are induction with a per-cycle invariant,
+proving one coefficient at a time, and treating the multipliers as uninterpreted. Each
+solver proof has been run against deliberately broken designs and refutes them.
 
 Two structural changes this requires: operators defined *in the spec* by generators and rules
 (so the software model is proven against the spec rather than being the definition), and the
@@ -53,6 +60,31 @@ boolean circuit model expressed in one shared expression language rather than pe
 (so one prover and one Verilog emitter serve every algebra).
 
 Every build writes `report.json`, recording each decision and each check result.
+
+## Multiplication schemes
+
+The product of an n-dimensional algebra is a table T[i][j][k]. A scheme (U, V, W, D) computes
+it with `rank` multiplications of sums, and is correct exactly when
+`sum_t U[t][i] V[t][j] W[k][t] = D * T[i][j][k]`, a finite integer check
+([bilinear.py](../src/chipalgebra/bilinear.py)). Three things follow from that:
+
+- **Search is safe.** A scheme from any source is accepted or rejected by the check.
+- **Wrap-around integers.** With D = 2^s, running the scheme modulo 2^(w+s) and shifting by s
+  gives the exact product modulo 2^w, so schemes that "need division by 2" are usable.
+- **Clifford algebras in general.** Basis elements commute or anticommute, so the generators can
+  be regrouped into anticommuting pairs (4-dimensional factors: 2×2 matrices, rank 7, or
+  quaternions, rank 8) and central elements (2-dimensional factors, rank 2 or 3). The algebra is
+  the tensor product of the factors, the basis change is a signed permutation, and the rank is
+  the product of the factor ranks. `clifford_scheme` searches over groupings.
+
+Obligation (c) for a scheme datapath is discharged by `netlist.py`: Yosys reads the Verilog,
+and the netlist is evaluated on symbols, giving a polynomial per result register to compare
+with T. This proves the full Cl(4,1) product datapath (1024 or 147 multipliers) in under a
+second, where the SMT route did not finish. SMT is the wrong tool for this step: it cannot
+prove even the 3-multiplication complex product equal to the 4-multiplication one at 16 bits.
+
+Open: the gap between found ranks and lower bounds (63 vs 147 for Cl(4,1)); search by agents;
+sharing the scheme machinery with `chipalgebra build`; sequential (folded) scheme datapaths.
 
 ## Specification language
 
@@ -82,6 +114,14 @@ A *family* (`src/chipalgebra/families/`) packages everything known about a class
 signature, algebraic model, encoding and circuit model, architecture generator, RTL generator, testbench
 generator. A spec selects a family through the theories it includes.
 
+### Binary field — `GF2M{m, poly}`
+
+- **Algebra**: GF(2^m) as polynomials over GF(2) modulo an irreducible polynomial; add, mul,
+  inv. Used for AES (poly 283) and Reed–Solomon codes (poly 285).
+- **Encoding**: m bits, polynomial basis. Each product bit is an XOR of AND terms derived from
+  x^(j+k) mod poly; the multiplier is generated as exactly those terms. Inverse is a^(2^m − 2).
+- **Architecture**: combinational datapath, registered result, one cycle.
+
 ### NTT — `ZMOD{q}` + `NTT{n}`
 
 - **Algebra**: the prime field Z/q, vectors of length n (power of two dividing q−1), the
@@ -110,26 +150,19 @@ generator. A spec selects a family through the theories it includes.
   the 2²ⁿ blade pairs. In each cycle i is fixed and the lanes take distinct j, so they write
   distinct accumulators. P is the explored parameter: more lanes, fewer cycles, more DSP blocks.
 
-**On "exact"**: both prototypes are exact because their coefficient rings are finite or are
+**On "exact"**: all three prototypes are exact because their coefficient rings are finite or are
 quotient rings. Real-valued geometric algebra (fixed or floating point) is not exact; supporting
 it means carrying error bounds instead of equalities, which this design does not yet do.
 
 ## Where the AI goes
 
-Encoding and architecture selection are both *propose → verify → cost* loops. Today the
-proposers are deterministic and tiny (one encoding per family; lane count for Clifford). The
-intended extension is to let a model propose:
-
-- encodings — e.g. Montgomery or redundant residues, special-form reduction for sparse primes,
-  sparse or grade-restricted multivector layouts (CGA points, rotors and motors use a fraction
-  of the 32 blades);
-- architectures — pipelining, multiple butterflies, RAM-backed register files, operator
-  scheduling;
-- new families from a spec that matches no built-in theory.
-
-A proposal is accepted only if it passes the stage's checks, and ranked by measured cost. That
-requires the checks to be strong (proofs, not samples) and the cost to be real (synthesis
-results, not estimates) before the search is opened up.
+Every step below the specification is a *propose → verify → cost* loop, and nothing proposed is
+trusted. Today the proposers are fixed rules. The place where a search has most to find is the
+multiplication scheme: for full Clifford algebras the structure of the algebra already gives a
+good scheme, but not for the gap down to the lower bounds (63 against 147 for Cl(4,1)), and not
+for products of elements that do not form an algebra, such as a rigid motion applied to a
+point. A scheme is a small table of integers and is checked in milliseconds, so this is the
+first target for agents. Cost must come from synthesis, since fewer multipliers mean more adders.
 
 ## Target
 
@@ -164,9 +197,12 @@ stated rank-2ⁿ theorem for `CliffordAlgebra` was not found. `bv_decide` (Lean 
 
 ## Roadmap
 
-1. Quartus in the loop: real area/Fmax per candidate, fed back to the explorer.
-2. Proofs for obligations (a), (b), (c) in place of testing (see Layers).
-3. Wider design spaces: pipelined and multi-butterfly NTT, negacyclic NTT, sparse multivector
-   types, RAM-backed register files.
-4. AI proposers for encodings and architectures behind the existing checks.
-5. A richer spec language: user-defined sorts and operators, definitional equations.
+1. Compute the best regrouping of generators directly from the signature, replacing the random
+   search in `clifford_scheme`.
+2. Schemes for products that are not algebra products: vector × vector, a motion applied to a
+   point, products with only some output coefficients.
+3. Search over schemes (classical first, then agents), scored by synthesized cost.
+4. Connect schemes to `chipalgebra build`, with pipelined and folded datapaths.
+5. Other coefficient systems: prime fields, residue number systems.
+6. Vendor synthesis (Quartus) for area and clock rate.
+7. A specification language in which the user defines the algebra by generators and rules.

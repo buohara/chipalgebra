@@ -7,6 +7,11 @@ name = "chipalgebra"
 version = "0.1.0"
 description = "From an algebra specification to verified, synthesizable hardware"
 requires-python = ">=3.10"
+license = {text = "MIT"}
+authors = [{name = "Ben O'Hara"}]
+readme = "README.md"
+
+dependencies = ["numpy"]
 
 [project.optional-dependencies]
 dev = ["pytest"]

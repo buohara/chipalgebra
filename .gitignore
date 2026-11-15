@@ -9,3 +9,6 @@ docs/paper/*.bbl
 docs/paper/*.blg
 docs/paper/*.log
 docs/paper/*.out
+
+# Fonts for the paper are not redistributed here; see "Building the paper" in the README
+docs/paper/fonts/
