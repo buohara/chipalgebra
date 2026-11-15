@@ -2,3 +2,10 @@ build/
 __pycache__/
 *.egg-info/
 .pytest_cache/
+
+# LaTeX build products (the PDF is kept)
+docs/paper/*.aux
+docs/paper/*.bbl
+docs/paper/*.blg
+docs/paper/*.log
+docs/paper/*.out

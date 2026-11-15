@@ -1,0 +1,173 @@
+% Build with: lualatex (see makefile)
+\documentclass[11pt]{article}
+\usepackage[margin=0.95in]{geometry}
+\usepackage{amsmath, amsthm}
+\usepackage{unicode-math}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{titlesec}
+\usepackage{caption}
+\usepackage{needspace}
+\usepackage{placeins}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, positioning}
+\usepackage[hidelinks]{hyperref}
+
+\setmainfont{EBGaramond.ttf}[
+  Path=./fonts/, ItalicFont=EBGaramond-Italic.ttf,
+  BoldFont=EBGaramond.ttf, BoldItalicFont=EBGaramond-Italic.ttf,
+  Numbers={Lining,Proportional}, Ligatures=TeX]
+\setmathfont{Garamond-Math.otf}[Path=./fonts/, StylisticSet={7,9}]
+\newfontfamily\headfont{CormorantGaramond.ttf}[Path=./fonts/, Numbers=Lining, LetterSpace=2, Ligatures=TeX]
+
+\linespread{0.97}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.55em}
+\renewcommand{\textbf}[1]{#1}
+\titleformat{\section}{\headfont\fontsize{22}{26}\selectfont}{\thesection}{0.7em}{}
+\titleformat{\paragraph}[hang]{\headfont\fontsize{14}{17}\selectfont}{}{0pt}{}
+\titlespacing{\section}{0pt}{1.5em}{0.6em}
+\titlespacing{\paragraph}{0pt}{1.1em}{0.2em}
+\captionsetup{labelfont=it, font=small}
+\renewenvironment{abstract}{\begin{center}\headfont\large Abstract\end{center}\small}{\par\vspace{0.5em}}
+
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\enc}{\operatorname{enc}}
+
+\title{\headfont\fontsize{26}{30}\selectfont Chip Algebra: Hardware from Algebraic Specifications}
+\author{Ben O'Hara}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+A designer writes down an algebra: its values, its operations, and the laws they obey. Chip Algebra is a tool, at the prototype stage, that turns such a specification into FPGA hardware through four layers: the specification, an exact software model, a fixed-width circuit model, and a clocked architecture in Verilog. Each layer must be shown equivalent to the one above it. Candidates for each layer are to be proposed by AI agents and accepted only when a prover confirms them, so the agents never need to be trusted. The prototype generates working cores for two algebras: a length-1024 number-theoretic transform over $\Z/12289$, and the conformal geometric algebra $Cl(4,1)$. Today the equivalences between layers are tested, by random sampling and by simulation; they are not yet proven, and no agents are in the loop. This note describes the layers, the three proof obligations and how each is to be met, and what the prototype does now.
+\end{abstract}
+
+\section{Introduction}
+
+Hardware design usually begins with an algorithm in software. Number formats, overflow, and rounding are decided by hand on the way down to a circuit, and the circuit is then tested against the software. Each of those decisions is a place where the two can come apart.
+
+For a class of problems there is a better starting point. A finite field, the integers modulo $2^w$, a Clifford algebra, or a semiring is a set of values with operations that are defined on every input. There are no exceptions and no rounding, and so no states the specification fails to cover. The laws of the algebra are also the facts that make hardware optimization legal. Associativity allows a chain of additions to become a tree. Commutativity allows work to be reordered across clock cycles. A tool that knows the laws hold can make these moves and show that they are safe.
+
+The division of labor is this. The designer owns the specification and the requirements: what is computed, how exact it must be, and how fast and how large the hardware may be. Everything below the specification is searched by machine and checked by machine.
+
+\section{Four Layers}
+
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}[every node/.style={font=\small},
+  box/.style={draw, minimum height=1.05cm, minimum width=2.7cm, align=center},
+  arr/.style={-{Latex[length=2mm]}, thick}]
+  \node[box] (s) {specification};
+  \node[box, right=1.25cm of s] (a) {algebraic\\software model};
+  \node[box, right=1.25cm of a] (c) {circuit model};
+  \node[box, right=1.25cm of c] (v) {architecture,\\Verilog};
+  \draw[arr] (s) -- node[above] {(a)} (a);
+  \draw[arr] (a) -- node[above] {(b)} (c);
+  \draw[arr] (c) -- node[above] {(c)} (v);
+  \node[below=0.15cm of s] {laws};
+  \node[below=0.15cm of a] {exact values};
+  \node[below=0.15cm of c] {fixed widths};
+  \node[below=0.15cm of v] {clock cycles};
+\end{tikzpicture}
+\caption{The four layers, what each one adds, and the three obligations between them.}
+\label{fig:layers}
+\end{figure}
+
+The specification states the algebra and the algorithm over it. The algebraic software model is a program that computes the same thing with exact, unbounded values. The circuit model fixes a width for every value and writes each operation as a function on bit patterns; it has no notion of time. The architecture adds registers, memory, and a schedule over clock cycles, and is written in Verilog.
+
+Time enters only at the last step, for two reasons. The first is that it separates two kinds of mistake. A wrong width or a bad reduction is an error in arithmetic, and belongs to obligation (b). A skipped term or a register overwritten too early is an error in scheduling, and belongs to obligation (c). The second is that one circuit model serves many architectures: a product computed with one multiplier over many cycles and the same product computed with many multipliers over few cycles share a circuit model, and (b) is shown once for both.
+
+\section{Three Obligations}
+
+\paragraph{(a) The Software Model Obeys the Specification}
+Each law is an equation between two expressions. Evaluated on symbolic inputs, each side of the equation becomes a polynomial in the inputs, and the law holds for all values exactly when the two polynomials agree. For a law that is linear in each argument, it is enough to check the basis elements, which is a finite computation. Obeying the laws is not sufficient on its own: a model in which every value is zero obeys every equation. The model must also be shown not to have collapsed, which for a Clifford algebra on $n$ vectors means that its $2^n$ basis blades are independent.
+
+\paragraph{(b) The Circuit Model Agrees with the Software Model}
+Let $\enc$ take an exact value to its bit pattern. For every operation $f$ and every valid input $x$, the circuit's version $f_c$ must satisfy
+\begin{equation}
+f_c(\enc x) = \enc f(x).
+\label{eq:agree}
+\end{equation}
+Two examples show the range. When the encoding reduces integers modulo $2^w$, the map $\Z \to \Z/2^w$ preserves sums and products, and~\eqref{eq:agree} follows for every operation built from them; the result equals the integer result whenever that fits in $w$ bits. When the encoding stores residues modulo a prime $q$ in $w = \lceil \log_2 q \rceil$ bits, multiplication needs a reduction. Barrett's method~\cite{barrett1986} takes $m = \lfloor 2^{2w}/q \rfloor$ and, for a product $p = ab < q^2$, the estimate $t = \lfloor pm/2^{2w} \rfloor$. Then
+\begin{equation}
+0 \le p - tq < 2q,
+\label{eq:barrett}
+\end{equation}
+so one conditional subtraction of $q$ completes the reduction. Statement~\eqref{eq:agree} is about fixed-width arithmetic and is the kind of question an SMT solver~\cite{demoura2008z3} answers directly, or that can be settled by trying every input when the width is small. Statement~\eqref{eq:barrett} holds for every $q$ and is better proven once, in a proof assistant such as Lean~\cite{demoura2021lean}.
+
+\paragraph{(c) The Architecture Computes the Circuit Model}
+A clocked circuit is a rule that takes the contents of its registers and its inputs to the contents one cycle later. To show that many cycles produce the right result, one states a property of the registers that should hold at every cycle, for instance that after $t$ cycles the accumulators hold the sum of the first $t$ groups of terms. A solver then checks that the property holds at the start, and that one cycle preserves it. Together these give the property at the last cycle, where it says the registers hold the circuit model's answer. The Verilog is translated for the solver by Yosys~\cite{wolf2013yosys}. This establishes what happens in which cycle. Whether signals settle within the clock period is a separate matter, reported by the FPGA vendor's timing analysis.
+
+\begin{table}[h]
+\centering
+\begin{tabular}{lll}
+\toprule
+Obligation & What is shown & How \\
+\midrule
+(a) & laws hold; nothing has collapsed & symbolic expansion, finite checks, Lean \\
+(b) & fixed-width results encode exact results & SMT solver, exhaustion, Lean \\
+(c) & the clocked design computes the circuit model & induction over cycles, SMT solver \\
+\bottomrule
+\end{tabular}
+\caption{The obligations and the planned means of meeting them. In the prototype all three are tested and none is proven.}
+\label{tab:obligations}
+\end{table}
+
+\section{Agents}
+
+Below the specification, every layer is produced by the same loop. An agent is given the accepted result of the layer above, the requirements, and the language it must write in. It proposes a candidate. A prover checks the obligation for that layer and either accepts the candidate or returns a counterexample, a specific input on which the candidate is wrong, and the agent tries again. Accepted candidates are ranked by cost, and the best becomes the input to the next layer. For obligation (c) the agent also proposes the property that is to hold at every cycle; the solver checks it, so it needs no more trust than the design.
+
+The agent cannot alter the specification, the prover, or anything already accepted. A candidate that passes tests but cannot be proven is rejected unless the designer allows it for that run, in which case the report says so. The specification remains the one thing no machine checks. Proofs show that the hardware matches it, not that it says what the designer meant.
+
+\section{The Prototype}
+
+The prototype reads a specification in a small Maude-style language~\cite{clavel2007maude}, in which an algebra is chosen from a built-in family and its laws are stated as equations. It builds the lower layers by fixed rules, with no search except over one parameter noted below, and checks each layer against the one above by testing.
+
+\paragraph{Number-Theoretic Transform}
+The specification asks for the transform $X_k = \sum_j x_j\,\omega^{jk}$ of length $1024$ over $\Z/12289$, where $\omega$ is a primitive $1024$th root of unity. Field elements are $14$-bit residues with Barrett multiplication, $m = 21843$. The architecture is one butterfly, a dual-port memory of $1024$ words, and a table of the powers of $\omega$. A transform that starts from data in natural order leaves it in bit-reversed order, and a transform that starts from bit-reversed order leaves it in natural order; the core tracks which and reverses the address bits to match, so no reordering pass is needed.
+
+\paragraph{Conformal Geometric Algebra}
+The specification asks for $Cl(4,1)$, the algebra of five orthogonal vectors of which four square to $+1$ and one to $-1$, used for three-dimensional geometry~\cite{dorst2007ga}. A basis blade is named by the set $I$ of vectors it contains, stored as a five-bit mask. The product of two blades is
+\begin{equation}
+e_I\,e_J = (-1)^{s}\,e_{I \oplus J}, \qquad s = \sum_{n > m} I_n J_m + \sum_{m \in N} I_m J_m,
+\label{eq:blade}
+\end{equation}
+where $\oplus$ is the exclusive or of the masks and $N$ is the set of vectors that square to $-1$. The first sum counts the exchanges needed to sort the vectors and the second counts shared vectors of negative square. In hardware the target blade is an exclusive or and the sign is the parity of a few AND terms. A multivector is $32$ coefficients of $16$ bits, reduced modulo $2^{16}$. The architecture holds four multivectors in registers and sweeps the $32 \times 32$ pairs of blades with several multipliers at once. In one cycle the multipliers share $I$ and take distinct $J$, so they write distinct coefficients of the result. The number of multipliers is the one parameter the prototype chooses, as the largest within a stated budget.
+
+\begin{table}[h]
+\centering
+\begin{tabular}{lll}
+\toprule
+ & Transform over $\Z/12289$ & $Cl(4,1)$ \\
+\midrule
+Encoding & $14$-bit residues & $32 \times 16$ bits, modulo $2^{16}$ \\
+Storage & $1024 \times 14$ memory, $1024 \times 14$ table & $4 \times 512$ bits of registers \\
+Multipliers & one modular & eight \\
+Cycles & $10240$ forward, $12288$ inverse & $129$ per product \\
+Laws tested & $9$ & $16$ \\
+\bottomrule
+\end{tabular}
+\caption{The two generated cores. Each law is tested on both the software model and the circuit model, on eight random assignments when it has variables. The Verilog passes lint and agrees in simulation with the circuit model on generated test sequences. Neither core has been synthesized, so area and clock rate are not known.}
+\label{tab:cores}
+\end{table}
+
+In the prototype the circuit model is a separate program for each family. A general tool needs one small language for circuit models, in which every width is explicit, every operation is defined on every input, and every function expands to a finite network of operations, so that one translation to the solver and one to Verilog serve every algebra.
+
+\section{Related Work}
+
+Cryptol~\cite{lewis2003cryptol} is the closest existing language to the circuit model. It is pure and untimed, carries widths in its types, has integers modulo $n$ as a type, and can hand a property to an SMT solver. Its open-source releases, as far as we could find, have no maintained route to synthesizable hardware, and it has no means of declaring a new algebra with its laws. SPIRAL~\cite{puschel2005spiral} generates implementations of linear transforms, in Verilog for the fast Fourier transform, by searching over algebraic rewritings of the transform. It is confined to linear transforms and gives no proof of what it generates. Fiat Cryptography~\cite{erbsen2019fiat} generates finite-field arithmetic, Barrett and Montgomery reduction included, with machine-checked proofs; its output is software, and it is the model to follow for obligation (b) on modular arithmetic. K\^oika~\cite{bourgeat2020koika} is a hardware language whose compiler to circuits is verified in a proof assistant, and XLS~\cite{xls} compiles pure functions to pipelined Verilog and checks the result with a solver; both bear on obligation (c). Gaalop~\cite{hildenbrand2013foundations} compiles geometric algebra expressions to hardware, without proofs.
+
+None of these starts from an algebra the user states, and none carries a proof from the laws down to the Verilog. Chip Algebra therefore uses small languages of its own for the specification and the circuit model, and borrows what the others do well: width typing from Cryptol, search over algebraic rewritings from SPIRAL, and proofs that hold for a whole family of moduli from Fiat Cryptography.
+
+
+\section{Status and Next Steps}
+
+The layers and the tests between them exist and work for two algebras. The proofs, the agents, and the general languages do not. The order of work is: try obligations (b) and (c) on the two existing cores with an SMT solver, since whether solvers cope with wide multipliers decides how much must go to Lean; then the circuit language; then a specification language in which the algebra is defined by generators and rules and the algorithm by formulas over it; then the agents. A third example, sequence alignment over the semiring in which maximum plays the part of addition and addition the part of multiplication~\cite{smith1981identification}, will test whether the languages are general, because it is not a ring and its algorithm is a recurrence over a grid. Real-valued arithmetic is out of scope: it is not exact, and a proof about it would bound an error instead of establishing an equality.
+
+\bibliographystyle{plain}
+{\footnotesize\bibliography{refs}}
+
+\end{document}

@@ -139,6 +139,29 @@ pins so a core can be compiled stand-alone. **Nothing has been run through Quart
 RTL is linted and simulated, but area and timing are unmeasured, and the combinational Barrett
 multiplier will need pipelining to reach a competitive clock rate.
 
+## Related tools
+
+Surveyed November 2026 before committing to our own languages. Links are to primary sources.
+
+| Tool | What it offers | Why it is not adopted as-is |
+|---|---|---|
+| [Cryptol](https://github.com/GaloisInc/cryptol) + [SAW](https://galoisinc.github.io/saw-script/master/saw-user-manual/index.html) | pure, untimed, width-typed language with `Z n` and SMT-backed `:prove`; actively released | no user-defined algebras with laws; no maintained synthesis route found (SAW's `write_verilog` looks like a solver-format dump — unconfirmed); no Lean link; Haskell toolchain |
+| [SPIRAL](https://www.spiral.net/hardware.html) | search over algebraic rewritings of linear transforms; Verilog generator for FFT | linear transforms only; no proofs; hardware generator appears to be web-only |
+| [Fiat Cryptography](https://github.com/mit-plv/fiat-crypto) | machine-checked field arithmetic, including Barrett and Montgomery | software output only; the model for obligation (b) on modular arithmetic |
+| [Kôika](https://github.com/mit-plv/koika) | rule-based hardware language with a compiler verified in Coq | research prototype; relevant to obligation (c) |
+| [XLS](https://github.com/google/xls) | pure functions to pipelined Verilog, with Z3 equivalence checks | no algebraic specs; closest existing circuit-model-to-architecture tool |
+| [Gaalop](https://www.esa.informatik.tu-darmstadt.de/assets/publications/materials/2013/gaalop_edgedetection_paper.pdf) | geometric algebra expressions to Verilog | no proofs; maintenance of the Verilog backend unchecked |
+
+Conclusion: nothing starts from a user-stated algebra, and nothing carries a proof from the
+laws down to Verilog, so the spec language and the circuit language are our own. Borrowed
+ideas: Cryptol's width typing and `Z n`; SPIRAL's rewrite search; Fiat's family-wide proofs;
+SAW's re-import of synthesised netlists through Yosys to close the loop.
+
+Lean 4 facts relevant to the proofs: Mathlib has `CliffordAlgebra` and its module isomorphism
+with the exterior algebra (where 2 is invertible), and a basis for the exterior algebra; a
+stated rank-2ⁿ theorem for `CliffordAlgebra` was not found. `bv_decide` (Lean ≥ 4.12) proves
+`BitVec` goals by SAT with a checked certificate.
+
 ## Roadmap
 
 1. Quartus in the loop: real area/Fmax per candidate, fed back to the explorer.

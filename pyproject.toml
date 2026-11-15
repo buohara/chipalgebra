@@ -8,6 +8,9 @@ version = "0.1.0"
 description = "From an algebra specification to verified, synthesizable hardware"
 requires-python = ">=3.10"
 
+[project.optional-dependencies]
+dev = ["pytest"]
+
 [project.scripts]
 chipalgebra = "chipalgebra.cli:main"
 

@@ -15,17 +15,56 @@ Status: prototype. Two algebra families work end to end:
 
 The design, including what is and is not verified, is in [docs/DESIGN.md](docs/DESIGN.md).
 
-## Use
-
-Requires Python 3.10+. Icarus Verilog and Verilator are optional but needed for the RTL checks.
+## Setup
 
 ```sh
-PYTHONPATH=src python3 -m chipalgebra build specs/cga.calg
-PYTHONPATH=src python3 -m chipalgebra build specs/ntt_12289.calg
+git clone <repository-url> chipalgebra
+cd chipalgebra
+python3 -m venv .venv && . .venv/bin/activate
+pip install -e ".[dev]"
 ```
 
-(or `pip install -e .` and run `chipalgebra build ...`). Each build prints the result of every
-check and writes:
+Python 3.10 or newer is required; the package itself has no Python dependencies, and `dev`
+adds pytest.
+
+The hardware checks need external tools. The simplest way to get all of them is the
+[OSS CAD Suite](https://github.com/YosysHQ/oss-cad-suite-build/releases), a single
+self-contained download (about 0.7 GB, 2.5 GB unpacked) that needs no root access:
+
+```sh
+mkdir -p ~/.local/opt && cd ~/.local/opt
+curl -LO https://github.com/YosysHQ/oss-cad-suite-build/releases/download/2026-11-15/oss-cad-suite-linux-x64-20261115.tgz
+tar -xzf oss-cad-suite-linux-x64-20261115.tgz
+export PATH="$HOME/.local/opt/oss-cad-suite/bin:$PATH"    # add to your shell profile
+```
+
+| Tool | Used for | Needed |
+|---|---|---|
+| Icarus Verilog (`iverilog`, `vvp`) | simulating generated RTL against the circuit model | for RTL simulation; skipped if absent |
+| Verilator | linting generated RTL | for RTL lint; skipped if absent |
+| Yosys, SymbiYosys (`sby`), Z3 | proofs between layers | not used by the code yet (planned) |
+| Quartus Prime Pro | synthesis for Stratix 10 | optional; project files are generated but untested |
+| LuaLaTeX | building `docs/paper` | optional |
+
+Icarus Verilog and Verilator from a distribution's packages also work
+(`sudo apt install iverilog verilator` on Debian/Ubuntu; tested with Icarus 11 and 14,
+Verilator 5.002 and 5.055).
+
+Check the setup:
+
+```sh
+python3 -m pytest          # 33 tests; the end-to-end ones are skipped without the simulators
+```
+
+## Use
+
+```sh
+chipalgebra build specs/cga.calg
+chipalgebra build specs/ntt_12289.calg
+```
+
+Without installing, `PYTHONPATH=src python3 -m chipalgebra build ...` does the same. Each build
+prints the result of every check and writes:
 
 ```
 build/<module>/
@@ -37,12 +76,6 @@ build/<module>/
 
 Clifford options: `--width` (coefficient bits, default 16), `--regs` (multivector registers,
 default 4), `--mult-budget` (max parallel multipliers, default 8), `--lanes` (force it).
-
-## Test
-
-```sh
-python3 -m pytest
-```
 
 ## Layout
 
@@ -56,5 +89,6 @@ src/chipalgebra/
   target.py               FPGA target descriptors and cost estimates
   pipeline.py, cli.py     the build driver
 tests/
-docs/DESIGN.md
+docs/DESIGN.md             design: layers, proof obligations, roadmap
+docs/paper/               short writeup (LuaLaTeX; `make` in that directory)
 ```
