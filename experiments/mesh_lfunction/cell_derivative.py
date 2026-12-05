@@ -1,6 +1,6 @@
 """Free field on all the cells of a square mesh (vertices, edges, faces).
-up   d0: vertex -> edge (difference of the two ends), d1: edge -> face (sum around the boundary)
-down = minus the transpose of up.   nabla = up + down,  K = m + nabla.
+coboundary  d0: vertex -> edge (difference of the two ends), d1: edge -> face (sum around the boundary)
+boundary    = minus the transpose of the coboundary.   nabla = coboundary + boundary,  K = m + nabla.
 Check: d1 d0 = 0;  K K^T = m^2 - nabla^2 = (M - neighbour sum) on every kind of cell, M = 4 + m^2;
        log det K = 2 * sum over waves of log(M - 2cos a - 2cos b)."""
 import numpy as np

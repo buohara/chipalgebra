@@ -6,7 +6,7 @@
 %     Feynman-diagram section and the two appendices on actions were cut on 2026-12-05; the last
 %     version with them is earlier/lfunction-with-loops.tex.
 %   - The mesh and its derivative follows ~/Documents/resuem/dsta (github.com/buohara/dsta).
-%     cell_derivative.py checks on a 6 x 6 mesh that up-up = 0 and that (m + nabla)(m - nabla)
+%     cell_derivative.py checks on a 6 x 6 mesh that the coboundary taken twice is 0 and that (m + nabla)(m - nabla)
 %     is M - (sum over neighbours) on every kind of cell.
 %   - The L-function section: the table of counts is computed (mesh_lvalue.py). The factors of the
 %     L-function at the primes 2, 3 and 5 are taken from the known curve, not computed.
@@ -148,17 +148,17 @@ Take a square mesh in two dimensions. It has three kinds of cell: vertices, edge
 
 Values can sit on any kind of cell: a number on each vertex, on each edge, or on each face. The derivative carries values from one kind of cell to another, by sums over neighbouring cells. It has two halves.
 
-\emph{Up.} An edge takes the difference of the values at its two ends. A face adds up the values on the edges around it, with a minus sign for an edge that runs against its circulation.
+\emph{Coboundary.} A cell collects the values on its own boundary. An edge takes the difference of the values at its two ends. A face adds up the values on the edges around it, with a minus sign for an edge that runs against its circulation.
 
-\emph{Down.} The same rule on the dual mesh. A vertex adds up the edges that meet it, with a minus sign for an edge that points in; these are the edges that cross the boundary of its dual face. An edge takes the difference of the two faces beside it.
+\emph{Boundary.} A cell collects the values on the cells that have it on their boundary. A vertex adds up the edges that meet it, with a minus sign for an edge that points in. An edge takes the difference of the two faces beside it. This is the coboundary of the dual mesh: the edges that meet a vertex are the ones that cross the boundary of its dual face.
 
 The derivative is the two together,
 \[
-\nabla = \text{up} + \text{down} .
+\nabla = \text{coboundary} + \text{boundary} .
 \]
 This is the derivative of geometric algebra, which holds curl and divergence in one operator, here written out on a mesh~\cite{ohara2026dsta}.\footnote{On a mesh of irregular shape the down sums carry weights, the size of each dual cell divided by the size of its cell. On the square mesh every weight is 1.}
 
-Going up twice gives nothing. Around a face each vertex is the head of one edge and the tail of the next, so its value cancels. Going down twice gives nothing for the same reason on the dual mesh. So when the derivative is applied twice, what survives is one step up and one step down. Start with values $\phi$ on the vertices, which we shall also call the sites of the mesh. Up gives the four differences between a site and its neighbours. Down adds them:
+The coboundary taken twice gives nothing. Around a face each vertex is the head of one edge and the tail of the next, so its value cancels. The boundary taken twice gives nothing, for the same reason on the dual mesh. So when the derivative is applied twice, what survives is one coboundary and one boundary. Start with values $\phi$ on the vertices, which we shall also call the sites of the mesh. The coboundary gives the four differences between a site and its neighbours. The boundary adds them:
 \begin{equation}
 (\nabla^2\phi)(x) = \sum_{y \sim x} \phi(y) \;-\; 4\,\phi(x) ,
 \label{eq:stencil}
@@ -175,8 +175,8 @@ where the sum runs over the four neighbours of $x$.
 \node[fill=white, inner sep=1pt] at (1.25,0.22) {\small $+1$}; \node[fill=white, inner sep=1pt] at (-1.25,0.22) {\small $+1$};
 \node[fill=white, inner sep=1pt] at (0.28,1.2) {\small $+1$}; \node[fill=white, inner sep=1pt] at (0.28,-1.2) {\small $+1$};
 \node[fill=white, inner sep=1pt] at (0.27,0.24) {\small $-4$};
-\node[right, align=left] at (2.2,0.35) {\small up: the difference along each of the four edges};
-\node[right, align=left] at (2.2,-0.35) {\small down: their sum, around the dual face};
+\node[right, align=left] at (2.2,0.35) {\small coboundary: the difference along each of the four edges};
+\node[right, align=left] at (2.2,-0.35) {\small boundary: their sum, around the dual face};
 \end{tikzpicture}
 \fig{The derivative applied twice: the sum of the neighbours, minus four times the value here.}
 \end{center}
@@ -215,7 +215,7 @@ X + \frac1X + Y + \frac1Y = M .
 \end{equation}
 This is the constraint of the mesh theory. It does the job that $E^2 - p^2 = m^2$ does in the continuum, and everything about the free field follows from it.
 
-Both meshes are in it. On a wave, the step up along the first direction multiplies by $X - 1$ and the step down by $1 - 1/X$. Their product is $X + 1/X - 2$: one factor from the mesh and one from its dual, and the same for $Y$.
+Both meshes are in it. On a wave, the coboundary along the first direction multiplies by $X - 1$ and the boundary by $1 - 1/X$. Their product is $X + 1/X - 2$: one factor from the mesh and one from its dual, and the same for $Y$.
 
 \section{The L-Function of the Constraint}
 \label{sec:L}
@@ -691,7 +691,7 @@ Away from $M = \pm2$ the electron's free energy is not a simple multiple of $L_e
 Everything here used waves, and waves need a field that is the same at every site. A gauge field that varies from place to place has no $K(X, Y)$ and no constraint to count. And the mesh was two-dimensional. In three and four dimensions it gains volumes, the field gains parts to sit on them, and the derivative gains steps between them. Neither case has been worked out.
 
 \paragraph{Codes on the Cells}
-The codes of Section~\ref{sec:codes} use only the count of solutions. The mesh offers more. Put the symbols on the cells of one kind, say the edges, and let every vertex and every face check that its sum over those edges is zero: the down and up sums of Section~\ref{sec:derivative}, used as checks. Swapping the mesh for its dual swaps the two families of checks. Codes of this kind whose symbols are turns, for which the order of multiplication matters, have not been built here.
+The codes of Section~\ref{sec:codes} use only the count of solutions. The mesh offers more. Put the symbols on the cells of one kind, say the edges, and let every vertex and every face check that its sum over those edges is zero: the boundary and coboundary sums of Section~\ref{sec:derivative}, used as checks. Swapping the mesh for its dual swaps the two families of checks. Codes of this kind whose symbols are turns, for which the order of multiplication matters, have not been built here.
 
 \appendix
 
