@@ -12,3 +12,11 @@ docs/paper/*.out
 
 # Fonts for the paper are not redistributed here; see "Building the paper" in the README
 docs/paper/fonts/
+
+# The mesh and L-function note: same rules as the paper
+docs/lfunction/*.aux
+docs/lfunction/*.bbl
+docs/lfunction/*.blg
+docs/lfunction/*.log
+docs/lfunction/*.out
+docs/lfunction/fonts/
