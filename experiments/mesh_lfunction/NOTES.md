@@ -1,6 +1,7 @@
 # Constraints beyond the free field
 
-Working notes for `docs/lfunction/lfunction.tex`. Nothing here is in the article yet.
+Working notes for `docs/lfunction/lfunction.tex`. The electron and turning-field results are in the
+article (section "Fields with a Direction" and Appendix C); the general rotor formula is not.
 
 ## The rule
 
@@ -93,4 +94,5 @@ truly do not commute: quarter turns (after scaling), and the 24 unit quaternions
    error-correcting code, so N_p is the block length and -a_p is the gain over the line
    (Reed-Solomon). Free scalar mod 11: 12 solutions plus 4 at infinity = 16, against 12.
    Solutions come in groups under X -> 1/X, Y -> 1/Y, which gives a symbol lost from a group a
-   local repair from the rest of its group. None of this is built or measured yet.
+   local repair from the rest of its group. Built and measured in `experiments/mesh_codes`
+   (results.txt, results_grouped.txt): same strength as the standard codes, 9 to 12% longer.
