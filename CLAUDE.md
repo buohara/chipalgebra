@@ -27,8 +27,8 @@ python3 experiments/learning_cell/run.py --plot                # learning-cell s
 ## Mesh and L-function article
 
 `docs/lfunction/lfunction.tex` is a formal article: constraints on a mesh, their L-functions,
-gauge fields and the loop product. Build with `make` in that folder. Its scripts are in
-`~/lfunction/scripts`. Write it as a straightforward article, one idea at a time, each term
+gauge fields and the loop product. Build with `make` in that folder. Its scripts and working
+notes are in `experiments/mesh_lfunction`; earlier drafts are in `docs/lfunction/earlier`. Write it as a straightforward article, one idea at a time, each term
 defined where it first appears; state only verified results and say what is open.
 
 ## Droid chip

@@ -1,0 +1,352 @@
+% Build with: lualatex (see makefile). Fonts and style follow ../chipalgebra/docs/paper.
+%
+% Status of the statements in this draft (keep this list current):
+%   - Every identity marked "checked" in the text is tested numerically by scripts/check.py
+%     (run `make check`). A numerical test over a range of primes is not a proof.
+%   - Statements attributed to a reference were written from memory of that reference and
+%     have not been compared with the source. The entries of refs.bib likewise.
+%   - Sections 9 and 10 are observations and questions. Nothing in them is a result.
+\documentclass[11pt]{article}
+\usepackage[margin=0.95in]{geometry}
+\usepackage{amsmath, amsthm}
+\usepackage{unicode-math}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{titlesec}
+\usepackage{caption}
+\usepackage{needspace}
+\usepackage{placeins}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, positioning}
+\usepackage[hidelinks]{hyperref}
+\usepackage{fancyvrb}
+
+\setmainfont{EBGaramond.ttf}[
+  Path=../fonts/, ItalicFont=EBGaramond-Italic.ttf,
+  BoldFont=EBGaramond.ttf, BoldItalicFont=EBGaramond-Italic.ttf,
+  Numbers={Lining,Proportional}, Ligatures=TeX]
+\setmathfont{Garamond-Math.otf}[Path=../fonts/, StylisticSet={7,9}]
+\newfontfamily\headfont{CormorantGaramond.ttf}[Path=../fonts/, Numbers=Lining, LetterSpace=2, Ligatures=TeX]
+
+\linespread{0.97}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.55em}
+\renewcommand{\textbf}[1]{#1}
+\titleformat{\section}{\headfont\fontsize{22}{26}\selectfont}{\thesection}{0.7em}{}
+\titleformat{\paragraph}[hang]{\headfont\fontsize{14}{17}\selectfont}{}{0pt}{}
+\titlespacing{\section}{0pt}{1.5em}{0.6em}
+\titlespacing{\paragraph}{0pt}{1.1em}{0.2em}
+\captionsetup{labelfont=it, font=small}
+\renewenvironment{abstract}{\begin{center}\headfont\large Abstract\end{center}\small}{\par\vspace{0.5em}}
+
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\e}{\mathrm{e}}
+\newcommand{\ee}[1]{\mathbf{e}_p\!\left(#1\right)}
+\newcommand{\leg}[1]{\left(\tfrac{#1}{p}\right)}
+\newcommand{\rev}[1]{\widetilde{#1}}
+\newcommand{\Kl}{\operatorname{Kl}}
+
+\title{\headfont\fontsize{26}{30}\selectfont Time Slicing over Finite Fields: Path Integrals as Exponential Sums}
+\author{Ben O'Hara}
+\date{\headfont\fontsize{16}{20}\selectfont DRAFT}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+The path integral of quantum mechanics is derived by cutting an interval of time into short steps and composing the amplitude for each step. Over the real numbers the argument needs a limit, an integral that does not converge absolutely, and a normalization with a square root whose branch must be chosen. This note carries out the same argument with position, momentum, and time taken in the integers modulo a prime $p$. Every integral becomes a finite sum and the argument is exact. For a free particle the composition law holds without a limit, and the place of the square root is taken by the question of whether a number has a square root modulo $p$. The finite model is not a separate toy: the amplitude of a particle on a circle, at a rational time, is the finite amplitude. Comparing two ways of slicing the same motion gives the law of quadratic reciprocity and the functional equation of the zeta function. With an interaction, the amplitude is a sum of roots of unity over the solutions of a polynomial, and such sums are the objects to which L-functions are attached. The propagator of a massive particle becomes a Kloosterman sum, and the sums that correspond to a Feynman diagram with six propagators are governed by the same modular form whose L-function gives the value of the diagram over the real numbers. The second half of the note states electrodynamics in the geometric algebra of spacetime, shows where the quadratic form that defines that algebra enters the sums, and records what the algebra suggests about the electroweak group. The last section separates what is checked from what is open.
+\end{abstract}
+
+\section{Introduction}
+
+A perturbative calculation in quantum field theory has three stages. The amplitude is written as a sum over histories, each weighted by a phase $\e^{iS}$, where $S$ is the action of the history. The part of the action that is not quadratic is expanded in a series. Each term of the series is a finite collection of integrals, one for each Feynman diagram.
+
+The integrals often have simple values. The first correction to the magnetic moment of the electron is $\alpha/2\pi$. The second contains $\pi^2$, $\pi^2 \ln 2$, and $\zeta(3) = \sum n^{-3}$. Higher orders contain further values of the zeta function and of its relatives. These are the numbers of arithmetic, and nothing in the three stages says why they should appear.
+
+In number theory there is a pattern of the following kind. A function such as $\zeta(s)$ can be built in two ways. One uses the primes, one factor for each, and each factor is found by counting the solutions of an equation modulo that prime. The other uses a single function with a large group of symmetries, of which the function $\zeta$ is a transform. That the two constructions give the same function is a theorem in the simplest cases and a conjecture, due to Langlands, in general. This note asks whether the path integral has two such descriptions, and it approaches the question from the first stage, the slicing of time, since that is where the integral is defined.
+
+The approach is to change the numbers. Position, momentum, and time are taken in the field $\F_p$ of integers modulo a prime $p$. The phase $\e^{iS}$ becomes a $p$-th root of unity. Section~\ref{sec:finite} shows that the slicing argument then holds exactly. Sections~\ref{sec:circle} and~\ref{sec:zeta} connect the finite model to the real one and find reciprocity and the zeta function. Sections~\ref{sec:interact} and~\ref{sec:kloost} treat interactions and the propagator. Sections~\ref{sec:ga} and~\ref{sec:ew} turn to the geometric algebra of spacetime. The argument uses only finite sums, Gaussian integrals, and the multiplication rule of the algebra.
+
+\section{Time Slicing over the Real Numbers}
+\label{sec:real}
+
+A particle on a line has the Hamiltonian $H = \tfrac12 P^2 + V(X)$, in units where the mass and Planck's constant are one. The amplitude to go from $y$ to $x$ in time $t$ is the kernel $K_t(x,y)$ of the operator $\e^{-itH}$. For the free particle, $V = 0$, the kernel is
+\begin{equation}
+K_t(x,y) = \frac{1}{\sqrt{2\pi i t}}\,\exp\!\left(\frac{i(x-y)^2}{2t}\right).
+\label{eq:realkernel}
+\end{equation}
+Because $\e^{-itH}\e^{-isH} = \e^{-i(t+s)H}$, the kernels compose:
+\begin{equation}
+\int_{\R} K_t(x,y)\,K_s(y,z)\,dy = K_{t+s}(x,z).
+\label{eq:realcomp}
+\end{equation}
+For~\eqref{eq:realkernel} this is the statement that a Gaussian integral of a product of two Gaussians is a Gaussian. The exponents add as $\tfrac1t$ and $\tfrac1s$ combine to $\tfrac{1}{t+s}$, and the prefactors agree because $\int \exp(i\pi a y^2)\,dy = |a|^{-1/2}\,\e^{\pm i\pi/4}$, with the sign of $a$.
+
+With a potential, the step of length $\varepsilon$ is approximated by $\e^{-i\varepsilon P^2/2}\,\e^{-i\varepsilon V}$, whose kernel is $K_\varepsilon(x,y)\,\e^{-i\varepsilon V(y)}$. Composing $N$ steps, with $N\varepsilon = t$, gives
+\begin{equation}
+K_t(x_N, x_0) = \lim_{N\to\infty} \frac{1}{(2\pi i\varepsilon)^{N/2}} \int \exp\!\left(i\sum_{j=0}^{N-1}\left[\frac{(x_{j+1}-x_j)^2}{2\varepsilon} - \varepsilon V(x_j)\right]\right) dx_1\cdots dx_{N-1}.
+\label{eq:slice}
+\end{equation}
+The sum in the exponent is the action of the path through $x_0, x_1, \dots, x_N$, and~\eqref{eq:slice} is the path integral~\cite{feynman1948}.
+
+Three things in this argument need care. The integrals do not converge absolutely, since the integrand has modulus one. The normalization $(2\pi i\varepsilon)^{-N/2}$ has no limit of its own, and it contains a square root of $i$ whose branch was fixed by~\eqref{eq:realcomp}. And the limit exists as a limit of operators, not of the integrand. None of this is an obstacle to calculation, but each is a place where structure can hide. The phase $\e^{i\pi/4}$ is an eighth root of unity, and it will reappear.
+
+\section{Time Slicing over a Finite Field}
+\label{sec:finite}
+
+Let $p$ be an odd prime. The position of the particle is an element of $\F_p$, so a state is a function on $p$ points. The phase is a $p$-th root of unity: for $n$ in $\F_p$ write
+\[
+\ee{n} = \exp(2\pi i n/p).
+\]
+This is well defined, and $\ee{m+n} = \ee{m}\ee{n}$. Division by a number other than zero is possible in $\F_p$, so an expression such as $(x-y)^2/2t$ has a meaning for $t \neq 0$, and its value is again in $\F_p$.
+
+Two facts about $\F_p$ are needed. Half of the nonzero elements are squares. The Legendre symbol $\leg{a}$ is $+1$ if $a$ is a nonzero square and $-1$ if it is not. And the sum of the quadratic phases is known exactly (Gauss):
+\begin{equation}
+\sum_{x\in\F_p} \ee{a x^2} = \leg{a}\,\epsilon_p\,\sqrt{p}, \qquad
+\epsilon_p = \begin{cases} 1 & p \equiv 1 \pmod 4,\\ i & p \equiv 3 \pmod 4. \end{cases}
+\label{eq:gauss}
+\end{equation}
+This is the finite form of the integral $\int \exp(i\pi a y^2)\,dy$. The modulus $\sqrt p$ stands for $|a|^{-1/2}$, and the phase is a fourth root of unity that depends on whether $a$ is a square.
+
+Define, for $t \neq 0$ in $\F_p$, the operator $U_t$ on functions on $\F_p$ with kernel
+\begin{equation}
+U_t(x,y) = \leg{2t}\,\frac{\overline{\epsilon_p}}{\sqrt p}\;\ee{\frac{(x-y)^2}{2t}},
+\label{eq:finitekernel}
+\end{equation}
+and let $U_0$ be the identity. Completing the square and using~\eqref{eq:gauss} gives, for all $t$ and $s$ in $\F_p$,
+\begin{equation}
+\sum_{y\in\F_p} U_t(x,y)\,U_s(y,z) = U_{t+s}(x,z).
+\label{eq:finitecomp}
+\end{equation}
+Each $U_t$ is unitary, and the functions $\ee{kx}$ are its eigenvectors:
+\begin{equation}
+U_t\,\ee{kx} = \ee{-\tfrac12 t k^2}\,\ee{kx}.
+\label{eq:spectrum}
+\end{equation}
+These statements are checked numerically for $p \le 23$ and follow in general from~\eqref{eq:gauss}.
+
+Equations~\eqref{eq:finitekernel} to~\eqref{eq:spectrum} are the free particle. The momentum $k$ is in $\F_p$, the energy is $\tfrac12 k^2$, and time is an element of $\F_p$ as well. Only the product of time and energy modulo $p$ enters. Comparing~\eqref{eq:finitekernel} with~\eqref{eq:realkernel}, the exponent is the same expression, and the normalization $(2\pi i t)^{-1/2}$ has become $\leg{2t}\,\overline{\epsilon_p}\,p^{-1/2}$. Over the real numbers one must choose a square root of $t$, and the choice is made consistently by following the sign of $t$. Over $\F_p$ the corresponding datum is whether $2t$ has a square root at all. The three difficulties of Section~\ref{sec:real} are absent: the sums are finite, the normalization is a definite number, and~\eqref{eq:finitecomp} holds without a limit.
+
+\paragraph{The Path Sum}
+A potential is a function $V$ on $\F_p$. In $\F_p$ there is no notion of a small number, so a step cannot be made short, and the limit in~\eqref{eq:slice} has no counterpart. What can be done is to take one step as the definition of the dynamics: $W = U_1\,\ee{-V(X)}$. Then the amplitude for $N$ steps is exactly
+\begin{equation}
+W^N(x_N, x_0) = \left(\leg{2}\frac{\overline{\epsilon_p}}{\sqrt p}\right)^{\!N} \sum_{x_1,\dots,x_{N-1}\in\F_p} \ee{S(x_0,\dots,x_N)},
+\qquad S = \sum_{j=0}^{N-1}\left[\tfrac12 (x_{j+1}-x_j)^2 - V(x_j)\right].
+\label{eq:pathsum}
+\end{equation}
+This is a sum over all $p^{N-1}$ paths, each weighted by a root of unity whose exponent is the action of the path, computed in $\F_p$. When $V$ is a polynomial, $S$ is a polynomial in $N-1$ variables. A sum of the form $\sum \ee{S(x)}$ over the points of $\F_p^{\,n}$ is called an exponential sum. The path integral over a finite field is an exponential sum, with nothing to be regularized.
+
+How to recover a limit of short steps is taken up in Section~\ref{sec:open}.
+
+\section{Reciprocity from a Particle on a Circle}
+\label{sec:circle}
+
+The finite model appears inside an ordinary quantum system. Take a free particle on a circle of circumference one. Its energy eigenfunctions are $\e^{2\pi i n x}$ for integer $n$, with energies $2\pi^2 n^2$, so the amplitude to move a distance $x$ in time $t$ is
+\begin{equation}
+K_t(x) = \sum_{n\in\Z} \exp\!\left(2\pi i n x - 2\pi^2 i n^2 t\right).
+\label{eq:circle}
+\end{equation}
+Let $t = s/2\pi p$ with $s$ an even integer not divisible by $p$. The phase $\exp(-\pi i n^2 s/p)$ then depends only on $n$ modulo $p$. Grouping the terms of~\eqref{eq:circle} by this residue, the sum over the remaining integer is a row of delta functions at the points $j/p$, and
+\begin{equation}
+K_{s/2\pi p}(x) = \sum_{j=0}^{p-1} U_s(j,0)\;\delta\!\left(x - \tfrac{j}{p}\right).
+\label{eq:revival}
+\end{equation}
+At these times a particle that started at a point is found on $p$ equally spaced points, each with probability $1/p$, and the amplitudes are those of the finite particle~\eqref{eq:finitekernel} at time $s$. The coefficients are checked numerically. Time in $\F_p$ is therefore real time, sampled at rational multiples of the period of the circle.
+
+The same amplitude can be sliced in another way. A path on the circle is a path on the line that ends at $x + w$ for some integer $w$, the number of times it winds. Summing the kernel~\eqref{eq:realkernel} of the line over the windings gives
+\begin{equation}
+K_t(x) = \frac{1}{\sqrt{2\pi i t}} \sum_{w\in\Z} \exp\!\left(\frac{i(x-w)^2}{2t}\right).
+\label{eq:winding}
+\end{equation}
+Expressions~\eqref{eq:circle} and~\eqref{eq:winding} are equal. One is a sum over energies and the other a sum over classes of paths. Letting $t$ approach a rational time in each, the sum over energies becomes a Gauss sum with denominator $p$ and the sum over windings becomes a Gauss sum with the numerator of $t$ as its denominator. The result is an identity between two finite sums, valid for all positive integers $p$ and $q$:
+\begin{equation}
+\frac{1}{\sqrt p}\sum_{n=0}^{p-1} \exp\!\left(\frac{2\pi i n^2 q}{p}\right)
+= \frac{\e^{\pi i/4}}{\sqrt{2q}} \sum_{n=0}^{2q-1} \exp\!\left(-\frac{\pi i n^2 p}{2q}\right).
+\label{eq:ls}
+\end{equation}
+This is checked numerically for $p, q < 30$. The factor $\e^{\pi i/4}$ is the phase of the normalization in~\eqref{eq:realkernel}. When $p$ and $q$ are distinct odd primes, evaluating both sides with~\eqref{eq:gauss} gives the law of quadratic reciprocity,
+\[
+\left(\tfrac{p}{q}\right)\left(\tfrac{q}{p}\right) = (-1)^{\frac{p-1}{2}\frac{q-1}{2}},
+\]
+which says how the question of whether $p$ is a square modulo $q$ is related to the question of whether $q$ is a square modulo $p$.
+
+Reciprocity is thus the agreement of two slicings of one motion. The phase $\e^{i\pi/4}$ that the real slicing needed, and the fourth roots of unity $\epsilon_p$ that the finite slicings produced, are tied together by~\eqref{eq:ls}: the real phase is fixed by the finite ones. This is the simplest instance of the pattern described in the introduction, and it is the starting case of the general conjectures.
+
+\section{From the Partition Function to the Zeta Function}
+\label{sec:zeta}
+
+Replace $it$ by a positive number $\beta$. The trace of $\e^{-\beta H}$ for the particle on the circle is its partition function, and the two slicings give
+\begin{equation}
+Z(\beta) = \sum_{n\in\Z} \e^{-2\pi^2 n^2 \beta} = \frac{1}{\sqrt{2\pi\beta}} \sum_{w\in\Z} \e^{-w^2/2\beta}.
+\label{eq:theta}
+\end{equation}
+With $u = 2\pi\beta$ and $\theta(u) = \sum_n \e^{-\pi n^2 u}$, this reads $\theta(u) = u^{-1/2}\,\theta(1/u)$. Integrating against a power of $u$ turns the sum over energies into a sum of powers of $n$:
+\begin{equation}
+\int_0^\infty \left(\theta(u) - 1\right) u^{s/2}\,\frac{du}{u} = 2\,\pi^{-s/2}\,\Gamma(s/2)\,\zeta(s).
+\label{eq:mellin}
+\end{equation}
+The symmetry $u \to 1/u$ of $\theta$ becomes the symmetry $s \to 1-s$ of the right side, which is the functional equation of the zeta function. So $\zeta$ is a transform of the partition function of a free particle on a circle, and its functional equation states that summing over energies and summing over windings give the same answer.
+
+The same mechanism accounts for the zeta values of thermal physics. A field at temperature $1/\beta$ is a field on a circle of circumference $\beta$ in imaginary time. The energy density of radiation contains $\int_0^\infty x^3\,dx/(\e^x - 1) = \Gamma(4)\,\zeta(4)$, and the $n$-th term of $1/(\e^x - 1) = \sum_n \e^{-nx}$ is the contribution of paths that wind $n$ times around that circle.
+
+What this section does not explain is the other construction of $\zeta$, the product $\prod_p (1 - p^{-s})^{-1}$ over primes. The product expresses unique factorization of the integer $n$ that labels the energy, or of the integer $w$ that counts the windings. The slicing argument uses addition of windings and never their multiplication. A path that winds $mw$ times is a path that winds $w$ times on a circle $m$ times shorter, and it is likely that the product over primes is a statement about these coverings. That is not worked out here.
+
+\section{Interactions: Exponential Sums in Place of Series}
+\label{sec:interact}
+
+The simplest model of an interacting theory is an integral in one variable,
+\begin{equation}
+Z(g) = \int_{\R} \exp\!\left(i\left(\tfrac12 x^2 + g x^4\right)\right) dx.
+\label{eq:toy}
+\end{equation}
+Expanding in $g$ gives a series whose $k$-th coefficient is, up to the factor $1/k!$, the number $(4k-1)!!$ of ways to join $4k$ points in pairs. These pairings are the Feynman diagrams of the model. The coefficients grow factorially and the series diverges for every $g \neq 0$. The integral itself is finite. The series is a description of it near $g = 0$ and is not equal to it.
+
+Over $\F_p$ the corresponding quantity is the sum
+\begin{equation}
+Z_p(g) = \sum_{x\in\F_p} \ee{\tfrac12 x^2 + g x^4},
+\label{eq:toyp}
+\end{equation}
+which needs no expansion. There is more structure than one number. The field $\F_p$ is contained in a field $\F_{p^n}$ with $p^n$ elements for each $n$, the phase extends to it, and the sum can be taken over each of these fields. Call the results $Z_{p^n}(g)$. Weil proved~\cite{weil1948} that for a polynomial action of degree $d$ in one variable, with $p$ not dividing $d$, there are $d-1$ complex numbers $\alpha_1, \dots, \alpha_{d-1}$, each of absolute value $\sqrt p$, such that
+\begin{equation}
+Z_{p^n} = -\left(\alpha_1^n + \cdots + \alpha_{d-1}^n\right) \quad\text{for every } n.
+\label{eq:weil}
+\end{equation}
+The infinite list of sums is determined by $d-1$ numbers. For the quadratic action $d - 1 = 1$, the single number is minus the Gauss sum~\eqref{eq:gauss}, and~\eqref{eq:weil} with $n = 2$ is checked numerically. For the quartic action~\eqref{eq:toyp} there are three, so that $|Z_p(g)| \le 3\sqrt p$, which is also checked.
+
+The polynomial $\prod_j (1 - \alpha_j T)$ is the L-function of the sum at the prime $p$. An L-function is, in this setting, a compact record of the sums over all the fields $\F_{p^n}$. Taking one such factor for each prime, with $T = p^{-s}$, and multiplying them gives a function of $s$ of the same kind as $\zeta$.
+
+The count $d - 1$ has a meaning on the real side too. The action has $d - 1$ critical points, the solutions of $S'(x) = 0$, and the integral~\eqref{eq:toy} has $d-1$ independent versions, one for each way of routing the contour of integration through the complex plane so that it converges. The perturbation series describes one of them near one critical point. The finite field keeps all $d-1$ at once. This suggests the comparison that the rest of the note pursues: on the real side, a divergent series around one critical point; on the finite side, a polynomial of degree $d-1$ for each prime.
+
+\section{The Propagator as a Kloosterman Sum}
+\label{sec:kloost}
+
+The propagator of a free field of mass $m$ in $D$ Euclidean dimensions is the integral over all durations $T$ of the amplitude~\eqref{eq:realkernel} for a particle to cover the separation $x$ in that duration, weighted by $\e^{-m^2 T}$:
+\begin{equation}
+G(x) = \int_0^\infty \frac{1}{(4\pi T)^{D/2}}\,\exp\!\left(-m^2 T - \frac{x^2}{4T}\right) dT.
+\label{eq:proper}
+\end{equation}
+In two dimensions the measure is $dT/T$, which is unchanged when $T$ is multiplied by a constant, and the integral is a Bessel function: $G(x) = \tfrac{1}{2\pi} K_0(m|x|)$.
+
+The finite counterpart replaces the integral over positive $T$ with the measure $dT/T$ by a sum over the nonzero elements of $\F_p$, and the exponential by the phase. After rescaling $T$, the result depends on $a = m^2 x^2/4$ alone:
+\begin{equation}
+\Kl(a) = \sum_{T \in \F_p,\; T\neq 0} \ee{T + \frac{a}{T}}.
+\label{eq:kl}
+\end{equation}
+This is the Kloosterman sum. It is a real number. It is known that $\Kl(a) = -(\alpha + \beta)$ with $\alpha\beta = p$ and $|\alpha| = |\beta| = \sqrt p$, so that $|\Kl(a)| \le 2\sqrt p$, and that the sum over $\F_{p^n}$ is $-(\alpha^n + \beta^n)$. The Bessel function satisfies a differential equation of second order, and its finite counterpart has two numbers $\alpha$, $\beta$.
+
+\paragraph{A Diagram with Six Bessel Functions}
+In two dimensions, the diagram in which two points are joined by $k$ propagators has the value $\int G(x)^k\,d^2x$, which is a multiple of $\int_0^\infty K_0(r)^k\,r\,dr$. Giving the diagram an external momentum on the mass shell inserts a factor $I_0(r)$, the other solution of the Bessel equation. The finite counterpart of an integral of a product of $k$ Bessel functions over the separation is the moment
+\[
+M_k(p) = \sum_{a \in \F_p,\; a \neq 0} \Kl(a)^k.
+\]
+For small $k$ the moments are polynomials in $p$, apart from a Legendre symbol: $M_1 = 1$, $M_2 = p^2 - p - 1$, $M_3 = \left(\tfrac{p}{3}\right)p^2 + 2p + 1$, and $M_4 = 2p^3 - 3p^2 - 3p - 1$. At $k = 6$ this stops. Let $a_n$ be the coefficients of
+\begin{equation}
+f = q\prod_{n\ge 1} (1-q^n)^2 (1-q^{2n})^2 (1-q^{3n})^2 (1-q^{6n})^2 = \sum_{n\ge1} a_n q^n = q - 2q^2 - 3q^3 + 4q^4 + 6q^5 + \cdots .
+\label{eq:f}
+\end{equation}
+Then, for every prime $p$ from $5$ to $53$,
+\begin{equation}
+M_6(p) = 5p^4 - 10p^3 - 9p^2 - 5p - 1 - p^2 a_p .
+\label{eq:m6}
+\end{equation}
+The function $f$, with $q = \e^{2\pi i\tau}$, is a modular form: it transforms simply under a group of substitutions $\tau \to (a\tau+b)/(c\tau+d)$, in the way that $\theta$ transforms under $u \to 1/u$. Its L-function is $L(f,s) = \sum a_n n^{-s}$.
+
+On the real side, with five propagators and the external momentum on the mass shell, and with one propagator fewer and two such factors,
+\begin{equation}
+\int_0^\infty I_0(r)\,K_0(r)^5\,r\,dr = \frac{\pi^2}{2}\,L(f,2),
+\qquad
+\int_0^\infty I_0(r)^2\,K_0(r)^4\,r\,dr = \frac{\pi^2}{2}\,L(f,1) = \frac{3}{2}\,L(f,3).
+\label{eq:bessel}
+\end{equation}
+These are checked numerically to twelve digits. Relations of this kind were found by Broadhurst~\cite{broadhurst2016}, and the connection between Bessel moments and Kloosterman moments has since been proven in general~\cite{fresan2022}.
+
+Equations~\eqref{eq:m6} and~\eqref{eq:bessel} together are an example of what the introduction asked for. A Feynman integral over the real numbers is a value of an L-function. The same L-function is assembled, prime by prime, from the sums obtained by evaluating the same diagram over $\F_p$. And that L-function belongs to a function $f$ with a large group of symmetries. The example is a scalar field in two dimensions. Whether quantum electrodynamics in four dimensions has this structure is the question.
+
+\section{Electrodynamics in the Algebra of Spacetime}
+\label{sec:ga}
+
+The geometric algebra of spacetime~\cite{hestenes1966} is generated by four vectors $\gamma_0, \gamma_1, \gamma_2, \gamma_3$ with
+\[
+\gamma_0^2 = 1, \qquad \gamma_k^2 = -1, \qquad \gamma_\mu\gamma_\nu = -\gamma_\nu\gamma_\mu \quad (\mu \neq \nu).
+\]
+For a vector $v = v^\mu\gamma_\mu$ the square $v^2 = (v^0)^2 - (v^1)^2 - (v^2)^2 - (v^3)^2$ is a number. That one rule is the whole definition. The products of the generators span a real algebra of dimension $16$: one scalar, four vectors, six bivectors $\gamma_\mu\gamma_\nu$, four trivectors, and the pseudoscalar $I = \gamma_0\gamma_1\gamma_2\gamma_3$, for which $I^2 = -1$. The elements of even grade form a subalgebra of dimension $8$. The bivectors $\sigma_k = \gamma_k\gamma_0$ square to $+1$ and are the directions of space as seen by the observer $\gamma_0$. The reverse $\rev{M}$ of an element $M$ is $M$ with the order of every product of vectors reversed.
+
+\paragraph{The Field}
+The electromagnetic field is a bivector, $F = E + IB$, with $E = E^k\sigma_k$ and $B = B^k\sigma_k$. With the vector derivative $\nabla = \gamma^\mu\partial_\mu$, the four equations of Maxwell are one:
+\begin{equation}
+\nabla F = J.
+\label{eq:maxwell}
+\end{equation}
+The field comes from a vector potential $A$ by $F = \nabla\wedge A$, and the action is $\int \left(\tfrac12\langle F^2\rangle - A\cdot J\right)$, where $\langle F^2\rangle = E^2 - B^2$ is the scalar part of $F^2$. The action is quadratic in $A$.
+
+\paragraph{The Electron}
+The electron field $\psi$ is an element of the even subalgebra, with eight real components, and it satisfies the Dirac equation in the form
+\begin{equation}
+\nabla\psi\,I\sigma_3 - eA\psi = m\,\psi\gamma_0 .
+\label{eq:dirac}
+\end{equation}
+No complex numbers appear. The place of the imaginary unit is taken by the bivector $I\sigma_3 = \gamma_2\gamma_1$, acting on $\psi$ from the right, which squares to $-1$ and is the plane of the spin. The current is $J = \psi\gamma_0\rev\psi$. Lorentz transformations act on $\psi$ from the left. The change of phase $\psi \to \psi\,\e^{I\sigma_3\theta}$ acts from the right, and when $\theta$ depends on position it is compensated by adding a gradient to $A$. That is the gauge symmetry of electrodynamics.
+
+\paragraph{The Quadratic Form and the Phase}
+The algebra enters the slicing argument through its defining quadratic form. For a free field the action is quadratic, and each amplitude is a Gaussian integral. For a quadratic form $Q$ on $\R^n$ with $r$ positive and $s$ negative squares,
+\begin{equation}
+\int_{\R^n} \e^{i\pi Q(x)}\,dx = \frac{\e^{i\pi(r-s)/4}}{\sqrt{|\det Q|}} .
+\label{eq:signature}
+\end{equation}
+The phase is an eighth root of unity that depends on $r - s$ modulo $8$. The geometric algebra generated by vectors whose squares are given by $Q$ is, as an algebra, a matrix algebra over the real numbers, the complex numbers, or the quaternions, or a sum of two such; and which of these it is depends on $r - s$ modulo $8$ as well. The form of spacetime has $r - s = -2$, the phase in~\eqref{eq:signature} is $-i$, and the algebra is the $2\times2$ matrices over the quaternions.
+
+Over $\F_p$ the same holds with different invariants. For a form $Q = a_1x_1^2 + \cdots + a_nx_n^2$ with no $a_j$ divisible by $p$, equation~\eqref{eq:gauss} gives
+\begin{equation}
+\sum_{x\in\F_p^{\,n}} \ee{Q(x)} = \epsilon_p^{\,n}\,\leg{a_1\cdots a_n}\,p^{n/2},
+\label{eq:formsum}
+\end{equation}
+which depends on the number of variables and on whether the determinant is a square. Those two data determine the form over $\F_p$ up to a change of variables, and so determine its geometric algebra. For the form of spacetime the sum is $\leg{-1}p^2$, which is $+p^2$ or $-p^2$ as $p$ is $1$ or $3$ modulo $4$. This is checked.
+
+So one quadratic form gives two things, an algebra and the phase of a Gaussian sum, and over each kind of number the two depend on the same invariants of the form. For free electrodynamics this means that the normalization of the path integral, the part usually discarded, carries exactly the information that classifies the algebra in which the field equations~\eqref{eq:maxwell} and~\eqref{eq:dirac} are written.
+
+\paragraph{The Mass Shell}
+A momentum $k$ of a particle of mass $m$ satisfies $k^2 = m^2$. Over $\F_p$ this equation has a finite number of solutions, and the number is
+\begin{equation}
+p^3 - \leg{-1}p \quad\text{for } m \neq 0, \qquad\qquad p^3 + \leg{-1}(p^2 - p) \quad\text{for } m = 0 .
+\label{eq:shell}
+\end{equation}
+This is checked for $p \le 13$. The count does not depend on the value of the mass, only on whether it is zero. The Dirac equation~\eqref{eq:dirac} is a square root of the equation $k^2 = m^2$, and over $\F_p$ the existence of square roots is what the Legendre symbol records.
+
+\section{What the Algebra Suggests about the Electroweak Group}
+\label{sec:ew}
+
+Since Lorentz transformations act on $\psi$ from the left, multiplication on the right is free to carry other symmetries. Ask which even elements $R$ leave the current unchanged under $\psi \to \psi R$. The condition is $R\gamma_0\rev R = \gamma_0$. For $R = \e^X$ with $X$ small it reads $X\gamma_0 + \gamma_0\rev X = 0$, and it can be tested on each of the eight basis elements of the even subalgebra. A scalar fails. The three bivectors $\sigma_k$ anticommute with $\gamma_0$ and change sign under the reverse, and they fail. The three bivectors $I\sigma_k$ commute with $\gamma_0$ and change sign under the reverse, and they pass. The pseudoscalar $I$ anticommutes with $\gamma_0$ and is unchanged by the reverse, and it passes. The solutions are therefore
+\begin{equation}
+X = \theta^1 I\sigma_1 + \theta^2 I\sigma_2 + \theta^3 I\sigma_3 + \beta I .
+\label{eq:ewgen}
+\end{equation}
+The three $I\sigma_k$ multiply like the generators of rotations, and $I$ commutes with them. The group they generate is the product of the group of unit quaternions with a circle. That is the gauge group of the electroweak theory, with one generator for each of its four fields. This was observed by Hestenes~\cite{hestenes1982}.
+
+The Dirac equation~\eqref{eq:dirac} then breaks the symmetry in the pattern that is observed. The equation singles out the bivector $I\sigma_3$, and of the three rotations only $\e^{I\sigma_3\theta}$ commutes with it. The mass term contains $\gamma_0$, with which $I$ does not commute, so the rotation $\e^{I\beta}$ is a symmetry only when $m = 0$. One generator of the four survives, and it is the phase of electrodynamics.
+
+This is a suggestion and not a derivation, and the gaps are specific. The weak force acts on the left-handed part of a field only. In this algebra the two handed parts of $\psi$ are $\psi\,\tfrac12(1 \pm \sigma_3)$, and $\sigma_3$ commutes with $I\sigma_3$ but not with $I\sigma_1$ and $I\sigma_2$, so the construction has a place for handedness, but it has not been shown to give the right assignment. The electron and its neutrino together have sixteen real components, which is the dimension of the whole algebra and twice that of the even part. And the surviving generator in the observed theory is a combination of the third rotation and the circle, not the third rotation alone.
+
+\section{What Is Checked and What Is Open}
+\label{sec:open}
+
+\paragraph{Checked}
+The free particle over $\F_p$, equations~\eqref{eq:finitekernel} to~\eqref{eq:spectrum}; its appearance on the circle at rational times,~\eqref{eq:revival}; the identity~\eqref{eq:ls}; the sums~\eqref{eq:formsum} and the counts~\eqref{eq:shell}; the moments of Kloosterman sums including~\eqref{eq:m6}; and the Bessel integrals~\eqref{eq:bessel}. Each is tested by the script that accompanies this note. Equations~\eqref{eq:m6} and~\eqref{eq:bessel} are tested and not proven here. The statements~\eqref{eq:weil} and the properties of $\alpha$, $\beta$ in Section~\ref{sec:kloost} are quoted.
+
+\paragraph{Short Steps}
+The field $\F_p$ has no small elements, and~\eqref{eq:pathsum} is a dynamics with a fixed step. The integers modulo $p^n$ do have small elements, the multiples of high powers of $p$, and Gauss sums modulo $p^n$ are as explicit as~\eqref{eq:gauss}. A slicing argument with steps of length $p^k$, in the limit of large $n$, would be the careful version of~\eqref{eq:slice} at the prime $p$. Equation~\eqref{eq:ls} shows what to expect of it for the free particle: the real slicing and the slicings at all primes are not independent, and their phases multiply to one. Whether a potential can be carried through such a limit is the first open problem.
+
+\paragraph{From Mechanics to Fields}
+Everything exact above is quantum mechanics, or a field theory in two dimensions. A field on a finite lattice of points with values in $\F_p$ has a path sum~\eqref{eq:pathsum} by the same construction, and its diagrams become sums like $M_k$. Electrons need anticommuting variables. Integration over such variables is an algebraic operation, the extraction of a coefficient, and it is defined over any ring, so the determinant of the Dirac operator over $\F_p$ has a meaning. The photon needs a field whose values are phases, and a gauge symmetry acting on it. Section~\ref{sec:ga} suggests using the phase $\e^{I\sigma_3\theta}$ itself, with $\theta$ a multiple of $2\pi/p$, so that the root of unity in~\eqref{eq:pathsum} and the gauge phase of the electron are the same object. This has not been tried.
+
+\paragraph{The Numbers of Electrodynamics}
+The integral for a Feynman diagram can be written as an integral of a rational function, whose denominator is a polynomial built from the diagram. Counting the zeros of that polynomial modulo $p$ is the analogue of~\eqref{eq:m6}. When the count is a polynomial in $p$, the integral is expected to be a combination of zeta values. It is known that the count is not always a polynomial~\cite{belkale2003}, and that at high order in a scalar theory the coefficients of modular forms appear in it~\cite{brown2012}, as $a_p$ appears in~\eqref{eq:m6}. The proposed first experiment is to do for the two-loop magnetic moment of the electron, where $\zeta(3)$ first appears, what Section~\ref{sec:kloost} does for the diagram with six Bessel functions: evaluate the diagram over $\F_p$, find the L-function of the resulting sums, and compare with the real value.
+
+\paragraph{The Product over Primes}
+Section~\ref{sec:zeta} obtains the zeta function and its functional equation from slicing, and does not obtain its factorization over primes. Section~\ref{sec:interact} obtains a factor for each prime, and does not obtain a functional equation. A statement in the sense of Langlands would join the two: the product over primes of the factors computed from the finite path sums would be a transform of a single function with symmetries, as $\zeta$ is of $\theta$, and the real amplitude would be a value of it. Equations~\eqref{eq:m6} and~\eqref{eq:bessel} are one case where this holds. A formulation that begins from the action, and not from a diagram already reduced to Bessel functions, is the goal.
+
+\bibliographystyle{plain}
+{\footnotesize\bibliography{refs}}
+
+\end{document}
