@@ -20,10 +20,10 @@ Write u = X + 1/X, v = Y + 1/Y.
 |---|---|---|---|---|
 | free scalar | M - u - v | u + v = M | degree 2 | (45/2pi^2) L(2) at M = 5, measured, 15 digits |
 | scalar in uniform flux | same, M replaced | u + v = Pi_Q(M) | degree 2 | measured, 9 digits |
-| electron (Wilson-Dirac) | m - u - v + e1(X - 1/X) + e2(Y - 1/Y) | (u - m)(v - m) = (m^2 - 8)/2 | degree 2 | log 2 + 3 L'(E, 0) at m = 2, measured, 25 digits |
-| turning field (quarter turns) | m - u - v - i(X - 1/X) - j(Y - 1/Y) | (m - u - v)^2 + (u^2 - 4) + (v^2 - 4) = 0 | pieces: three of degree 2, one of degree 4 | open |
+| electron (Wilson-Dirac) | m - u - v + e1(X - 1/X) + e2(Y - 1/Y) | (u - m)(v - m) = (m^2 - 8)/2 | degree 2 | log 2 + 3 L'(E, 0) at m = +-2, measured, 25 digits; no such relation at the other masses tried |
+| turning field (quarter turns) | m - u - v - i(X - 1/X) - j(Y - 1/Y) | (m - u - v)^2 + (u^2 - 4) + (v^2 - 4) = 0 | pieces: three of degree 2, one of degree 4 | not a rational multiple of the degree-4 L-value (m = 5, measured) |
 
-## Electron: `electron_lvalue.py` (measured)
+## Electron: `electron_lvalue.py`, `electron_masses.py` (measured)
 
 - e1, e2 are the two unit vectors of the plane: e1^2 = e2^2 = 1, e1 e2 = -e2 e1.
 - log det on a 5 x 5 mesh equals the sum of log(norm) over the 25 waves, 12 digits.
@@ -33,14 +33,21 @@ Write u = X + 1/X, v = Y + 1/Y.
 - Free energy per site = log 2 + 3 L'(E, 0), with L'(E, 0) = 24 L(E, 2) / (4 pi^2).
   Wave integral 1.534272201160511166849823, ratio to L'(E, 0) is 3.0 to 25 digits.
 - m = 2 is bare mass -1, the middle of the phase between the massless points m = 0 and m = 4.
-- Derived, not run: P is positive on every wave unless m is 0 or +-4. A clean L-value is
-  expected only for m = 0, +-1, +-2 (elsewhere the constraint fails the roots-of-unity test on
-  its boundary). At m = 2 a change of variables turns the constraint into the free-scalar one
-  with M^2 = -2.
+- PARI confirms the curve (conductor 24) and L(E, 2) = 0.8412588705023799313.
+- Mass scan (`electron_masses.py`): a whole-number relation among [wave integral, L'(E, 0), log 2]
+  with coefficients up to 10^5 exists at m = 2 and m = -2 and at none of m = 1, -1, 3, 5, 6, 1/2
+  (conductors 210, 210, 42, 510, 840, 1302).
+- Reading: the outer terms of the constraint are X^2 - mX + 1 (and the same in Y). Their roots
+  are roots of unity only for m = 0, +-1, +-2. At m = +-1 they are, but the corner coefficient
+  of the whole-number constraint is 2, and the relation fails there too. m = 0 is a massless
+  point. So m = +-2 is the one clean case in this family. The free scalar passes the same test
+  at every whole M.
+- Derived, not run: P is positive on every wave unless m is 0 or +-4. At m = 2 a change of
+  variables turns the constraint into the free-scalar one with M^2 = -2.
 - Derived, not run: the Dirac field without the Wilson term has norm equal to the free-scalar
   constraint in X^2, Y^2 with M = m^2 + 4. Every solution appears four times (the doublers).
 
-## Turning field: `rotor_constraint.py` (measured)
+## Turning field: `rotor_constraint.py`, `turning_lvalue.py` (measured)
 
 - Hop elements 1 + i and 1 + j: every step in x is a quarter turn about one axis, every step in
   y a quarter turn about another. The two turns do not commute.
@@ -54,6 +61,14 @@ Write u = X + 1/X, v = Y + 1/Y.
   as p grows, so it is a new L-function and not two free-field ones.
 - Derived, not run: this is the piece the free energy can see (the symbol {X, Y} is unchanged
   by the quarter turn (X, Y) -> (Y, 1/X) and odd under X <-> Y).
+- No whole mass from 5 to 60 makes the degree-4 factor split at every prime (PARI, about 70
+  good primes below 400 for each m: it splits at between 14 and 30 of them).
+- The full L-function at m = 5 (`turning_lvalue.py`): factor at 2 is 1 - T, conductor
+  2^5 * 3 * 5 * 41 = 19680, sign +1; the functional equation holds to 141 bits.
+  L(2) = 1.43512759066209953399, L''(0) = 36.2431661722046956644 = N L(2) / (8 pi^4).
+- Free energy at m = 5: wave integral 2.60632709587294150347. No relation
+  a * integral + b * L''(0) + c * log 2 = 0 with whole numbers up to a million. The free energy
+  is not a rational multiple of the L-value.
 
 Derived by hand, checked only for the quarter-turn case: for any two rotors R1 (x steps) and
 R2 (y steps) the norm depends only on four numbers, twice the scalar parts of R1, R2, R1 R2 and
@@ -67,10 +82,11 @@ truly do not commute: quarter turns (after scaling), and the 24 unit quaternions
 
 ## Open
 
-1. Is the free energy of the turning field a value of the degree-4 L-function? For a genus-2
-   piece the expectation is a 2 x 2 determinant of wave integrals rather than one integral.
-   Testing it needs a number-theory package (PARI: conductor and L-values of a genus-2 curve).
-   Not installed; the install was blocked by the permission settings on 2026-12-05.
+1. For the turning field one wave integral is not enough (measured above). The expectation
+   from the mathematics of such curves is that L''(0) is a rational multiple of a 2 x 2
+   determinant of wave-type integrals, the free energy being one entry. Untested: the second
+   row of that determinant needs a second independent function pair on the curve, and none is
+   known here. PARI is available through `cypari` (installed 2026-12-05).
 2. Electron in a turning field (the electroweak-shaped case): norm in the product algebra.
 3. Codes. Idea to develop: the solutions of a constraint mod p are the symbol positions of an
    error-correcting code, so N_p is the block length and -a_p is the gain over the line
