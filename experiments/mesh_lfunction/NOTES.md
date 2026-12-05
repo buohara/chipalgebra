@@ -57,8 +57,9 @@ Write u = X + 1/X, v = Y + 1/Y.
 - The part of S12 odd under u <-> v belongs to the genus-2 curve
   y^2 = (-3s^2 + 4ms - 2m^2 + 16)(2s^2 - 2(m+2)s + m^2)(2s^2 - 2(m-2)s + m^2), s = u + v.
   Its factor at each prime has degree 4 and needs two counts (mod p, and in the field with p^2
-  elements). It splits into two quadratics at 23 of 53 primes up to 257, with the share falling
-  as p grows, so it is a new L-function and not two free-field ones.
+  elements). It splits into two quadratics at a share of primes that falls as p grows (m = 5:
+  14 of 21 below 100, 14 of 53 from 100 to 400, 15 of 90 from 400 to 1000, 20 of 135 from 1000
+  to 2000), so it is a new L-function and not two free-field ones.
 - Derived, not run: this is the piece the free energy can see (the symbol {X, Y} is unchanged
   by the quarter turn (X, Y) -> (Y, 1/X) and odd under X <-> Y).
 - No whole mass from 5 to 60 makes the degree-4 factor split at every prime (PARI, about 70
