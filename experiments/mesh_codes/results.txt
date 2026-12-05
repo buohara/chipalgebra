@@ -1,0 +1,22 @@
+A. Symbols mod 11, mesh constraint with M = 5
+   positions: 15  (waves (X,Y), 'inf' = a solution at infinity)
+   inf inf inf (1,5) (5,1) (4,10) (10,4) (3,10) (10,3) (9,1) (1,9) (6,6) (2,2) (6,2) (2,6)
+     k   mesh code [15, k, d]   standard code [11, k, d]
+     3        d = 12                 d =  9
+     4        d = 11                 d =  8
+     5        d = 10                 d =  7
+     6        d =  9                 d =  6
+   mesh [15,5]: 4 errors -> 500/500 decoded;  5 errors -> 0/500
+   standard [11,5]: 3 errors -> 500/500 decoded;  4 errors -> 0/500
+
+B. Symbols are bytes, mesh constraint with M = 1
+   standard [255, 223]  rate 0.8745:  16 errors -> 40/40 decoded;  17 errors -> 0/40
+   mesh     [287, 251]  rate 0.8746:  17 errors -> 40/40 decoded;  18 errors -> 0/40
+
+C. Computed from the decoding radius in B: a 4096-byte page, each stored byte wrong with chance p
+   (blocks needed: standard 19, mesh 17; page fails if any block has too many wrong bytes)
+        p      standard       mesh
+     0.01       2.66e-8       2.1e-8
+     0.02      0.000367     0.000429
+     0.03        0.0376       0.0487
+     0.04         0.426        0.516
