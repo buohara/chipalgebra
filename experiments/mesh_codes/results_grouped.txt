@@ -1,0 +1,12 @@
+mesh   positions 280 in 70 groups   data symbols 181 (3A+1 = 181)   data fraction 0.646
+       xor-of-partners rule broken in 0 of 20 random blocks
+       241 random survivors fix the message: 100/100;   one set of 240 survivors has rank 180 < 181
+       so any 39 losses are survived, and a single loss is repaired by reading 3 bytes
+
+line   positions 256 in 64 groups   data symbols 166 (3A+1 = 166)   data fraction 0.648
+       xor-of-partners rule broken in 0 of 20 random blocks
+       221 random survivors fix the message: 100/100;   one set of 220 survivors has rank 165 < 166
+       so any 35 losses are survived, and a single loss is repaired by reading 3 bytes
+
+standard code without groups, same data fraction: positions 255, data symbols 165:
+       any 90 losses are survived, and a single loss is repaired by reading 165 bytes
