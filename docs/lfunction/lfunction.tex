@@ -23,13 +23,15 @@
 %   - Fields on a mesh and the loop product: the matter field has no spin structure. The
 %     determinant identity is checked to 1e-14 on a 4 x 4 mesh for sign, phase and SU(2) fields
 %     (loop_product.py). The tetrahedron example and its two tables: loop_counting.py (the two
-%     half turns are entered there as 2 x 2 arrays).
+%     quarter turns are entered there as 2 x 2 arrays).
 %   - Codes: experiments/mesh_codes/mesh_code.py and grouped_code.py, outputs in results.txt and
 %     results_grouped.txt.
 %   - Appendix B: the finite-dimensional statements are standard; their extension to fields is
 %     formal (no regularization, anticommuting variables not treated).
 %   - Open questions: gauge_sum.py (one 4 x 4 mesh, sign-valued field); interaction_refinement.py,
 %     interaction_levels.py, interaction_level4.py for the multi-loop tests.
+%   - The text states results without digit counts; the precision reached is recorded here and in
+%     experiments/mesh_lfunction/NOTES.md.
 %   - refs.bib entries were written from memory.
 \documentclass[11pt]{article}
 \usepackage[margin=0.95in]{geometry}
@@ -79,7 +81,7 @@
 \maketitle
 
 \begin{quote}
-A free field on a regular mesh obeys a polynomial constraint, the mesh's version of $E^2 - p^2 = m^2$. Counting the solutions of that constraint modulo each prime defines an L-function, and the free energy of the field turns out to be a value of it. A field that carries an internal direction has a constraint too: the norm of its wave operator, set to zero. For the electron the free energy is again a value of the L-function of the constraint, at a particular mass. For a uniform gauge field whose turns do not commute, the count gives an L-function of a new kind, and the free energy is no longer a simple multiple of its value. A general gauge field leaves no constraint, and a second structure of the same shape takes over: the free energy of matter in a fixed gauge field is a sum built from counting the closed loops of the mesh, whatever the gauge group. The terms of the perturbative expansion with one matter loop are the terms of this product. What happens when the gauge field also fluctuates is open.
+A free field on a regular mesh obeys a polynomial constraint, the mesh's version of $E^2 - p^2 = m^2$. Counting the solutions of that constraint modulo each prime defines an L-function, and the free energy of the field is a value of it. The recipe extends to fields that carry a direction, where the constraint is the norm of the wave operator. For the electron the free energy is again a value of the L-function, at a special value of the mass. For a uniform gauge field whose turns do not commute the count gives an L-function of a new kind, and the free energy is no longer a simple multiple of its value. For a general gauge field the count of solutions gives way to a count of the closed loops of the mesh, and the Feynman diagrams with one matter loop are its terms. What happens when the gauge field also fluctuates is open.
 \end{quote}
 
 \section{Introduction}
@@ -94,7 +96,22 @@ Now put the same physics on a mesh, a regular grid of points. The constraint sur
 
 So here is the question. Can that function be used to compute physical quantities on the mesh exactly?
 
-For a free field the answer is yes, and Sections~\ref{sec:constraint} to~\ref{sec:free} show how. Section~\ref{sec:fields} explains, from scratch, what fields and potentials are and which particles go with them, and Section~\ref{sec:mesh} puts them on the mesh. Section~\ref{sec:direction} finds the constraint for the electron and for the simplest field of the weak-force kind, and counts again. Section~\ref{sec:loops} finds what replaces the constraint when the field varies from place to place. Section~\ref{sec:feynman} connects this to Feynman diagrams, Section~\ref{sec:codes} puts the counts to work in a code that corrects errors, and Section~\ref{sec:open} says what is still open. The heavier formulas are kept in three appendices.
+For a free field the answer is yes. The plan:
+\begin{center}
+\begin{tabular}{lll}
+\toprule
+sections & subject & what is counted \\
+\midrule
+\ref{sec:constraint} to \ref{sec:free} & the free field & solutions of its constraint \\
+\ref{sec:fields}, \ref{sec:mesh} & fields and potentials, from scratch & \\
+\ref{sec:direction} & the electron; a uniform gauge field & solutions again \\
+\ref{sec:loops}, \ref{sec:feynman} & any gauge field; Feynman diagrams & closed loops of the mesh \\
+\ref{sec:codes} & an application: codes that correct errors & \\
+\ref{sec:open} & what is open & \\
+\bottomrule
+\end{tabular}
+\end{center}
+The heavier formulas are kept in three appendices.
 
 \section{The Constraint on a Mesh}
 \label{sec:constraint}
@@ -182,7 +199,7 @@ f(5) = \frac{45}{2\pi^2}\,L(2) = 1.507982602\ldots
 \label{eq:free}
 \end{equation}
 \punch{An integral over waves equals a value of a function built from counting solutions modulo primes.}
-The two sides agree to fifteen digits. Number theorists know relations of this kind~\cite{boyd1998}; what matters here is that the equation involved is the physical constraint.
+Number theorists know relations of this kind~\cite{boyd1998}; what matters here is that the equation involved is the physical constraint.
 
 \paragraph{Refinement of the Mesh}
 The $a_p$ were defined by counting. Do they mean anything on the mesh itself? They do. Take a periodic mesh with $p$ sites on a side and make it $p$ times finer.
@@ -205,7 +222,7 @@ Let $G_N$ be the propagator from a site back to itself on a mesh with $N$ sites 
 \[
 \frac{G_{p^2}}{G_p} \equiv \alpha_p \pmod{p^2},
 \]
-where $\alpha_p$ is a root of $T^2 - a_pT + p$, the very polynomial that sits in the factor of~\eqref{eq:L} at $p$. This held in all twenty cases tried.\footnote{For $p = 5, 11, 13$ and masses with $M^p \equiv M$ modulo $p^2$. At the first level, $G_p \equiv a_p/(M - 4)$ modulo $p$ in all ten cases tried.} So the L-function is not just bookkeeping: what it records at the prime $p$ is what happens to the field when the mesh is refined by $p$.
+where $\alpha_p$ is a root of $T^2 - a_pT + p$, the very polynomial that sits in the factor of~\eqref{eq:L} at $p$.\footnote{Observed for $p = 5$, 11 and 13, at masses with $M^p \equiv M$ modulo $p^2$. Not proved.} So the L-function is not just bookkeeping: what it records at the prime $p$ is what happens to the field when the mesh is refined by $p$.
 
 \paragraph{A Fixed Background Field}
 What if the particle is charged and sits in a uniform background field, like an electron in a crystal placed in a magnet? The constraint keeps its shape, but $M$ is replaced by a polynomial in $M$ that depends on the flux through each cell: $M^2 - 4$ for half a unit of flux, $M^3 - 6M$ for a third.
@@ -214,7 +231,7 @@ Try half a unit of flux at $M = 3$. The new constraint is
 \[
 X + \frac1X + Y + \frac1Y = 3^2 - 4 = 5 ,
 \]
-the equation of Section~\ref{sec:L}, whose solutions we have already counted. So the L-function is the same one. The free energy, computed directly, is $0.753991301$: half of~\eqref{eq:free}. The half is there because with half a unit of flux the pattern repeats only every second site. A third of a unit at $M = -1$ gives $(-1)^3 - 6(-1) = 5$ again, and a free energy of $0.502660867$, a third of~\eqref{eq:free}. The free energy follows the new constraint in this way to nine digits in all five cases tried. Turning on a background field changes the constraint, and the L-function changes with it.
+the equation of Section~\ref{sec:L}, whose solutions we have already counted. So the L-function is the same one, and the free energy is half of~\eqref{eq:free}. The half is there because with half a unit of flux the pattern repeats only every second site. A background field changes the constraint, and the L-function changes with it.
 
 \section{Fields, Particles and Potentials}
 \label{sec:fields}
@@ -337,38 +354,48 @@ The loops carry the physics. Before following them, take the case where the cons
 \section{Fields with a Direction}
 \label{sec:direction}
 
-Suppose the factor on an edge depends only on which way the edge points: one factor for every step to the right, another for every step up. The mesh then looks the same from every site, so waves still exist, and the question of Section~\ref{sec:constraint} can be asked again. Which waves does the operator send to zero?
+Suppose the factor on an edge depends only on which way the edge points: one factor for every step to the right, another for every step up. The mesh looks the same from every site, so waves still exist. Feed one to $K_U$. Each neighbour contributes its step factor, $X$, $1/X$, $Y$ or $1/Y$, times the factor on its edge, and the operator again multiplies the wave by a single expression $K(X, Y)$.
 
-Feed the wave of Section~\ref{sec:constraint} to $K_U$. Each neighbour contributes its step factor, $X$, $1/X$, $Y$ or $1/Y$, now multiplied by the factor on its edge. As before, the operator multiplies the wave by a single expression $K(X, Y)$. If the edge factors are ordinary numbers, $K$ is a number and nothing is new. But for the electron and for the weak force the edge factors act on an internal direction that the field carries. Then $K$ is not a number. What can it mean for $K$ to send a wave to zero?
+For the electron and for the weak force the edge factors are not numbers. They act on a direction that the field carries. Then $K$ is not a number either, and to ask when it sends a wave to zero we need a way to multiply directions.
 
-\paragraph{The Norm}
-An example from school settles it. A complex number $z = a + bi$ has an ordinary part $a$ and a second part $bi$. It has a partner, $\bar z = a - bi$, with the sign of the second part changed, and the product of the two is an ordinary number, $z\bar z = a^2 + b^2$. You can divide by $z$ unless that number is zero.
+\paragraph{Multiplying Directions}
+Geometric algebra~\cite{doran2003} supplies one. Take unit vectors $e_1$, $e_2$, $e_3$ at right angles, and multiply them by two rules:
+\[
+e_1^2 = e_2^2 = e_3^2 = 1, \qquad e_je_k = -e_ke_j \quad (j \ne k) .
+\]
+A vector times itself is a number. The product of two different vectors, such as $e_1e_2$, is something new, and the rules say what it does:
+\[
+e_1\,(e_1e_2) = e_2, \qquad e_2\,(e_1e_2) = -e_1 .
+\]
+It carries $e_1$ to $e_2$ and $e_2$ to $-e_1$: a quarter turn in their plane.
 
 \begin{center}
-\begin{tikzpicture}[scale=0.95]
-\draw[arr, thin, gray] (-0.4,0) -- (3.9,0) node[right, black] {\small ordinary numbers};
-\draw[arr, thin, gray] (0,-1.3) -- (0,1.3);
-\draw[arr] (0,0) -- (1.3,1.0) node[right] {\small $z = a + bi$};
-\draw[arr] (0,0) -- (1.3,-1.0) node[right] {\small $\bar z = a - bi$};
-\draw[dashed, gray] (1.3,1.0) -- (1.3,-1.0);
-\node[site, inner sep=2pt] at (2.69,0) {};
-\node[above] at (3.0,0.05) {\small $z\bar z$};
+\begin{tikzpicture}[scale=1.25]
+\draw[arr] (0,0) -- (1.5,0) node[right] {$e_1$};
+\draw[arr] (0,0) -- (0,1.5) node[above] {$e_2$};
+\draw[arr, gray] (0,0) -- (-1.5,0) node[left, black] {$-e_1$};
+\draw[arr, thin] (0.9,0) arc (0:86:0.9);
+\draw[arr, thin, gray] (0,0.9) arc (90:176:0.9);
+\node at (1.25,0.85) {\small $\times\,e_1e_2$};
+\node at (-1.25,0.85) {\small $\times\,e_1e_2$};
 \end{tikzpicture}
-\fig{A number with two parts, its partner, and their product.}
+\fig{Multiplying by $e_1e_2$ is a quarter turn.}
 \end{center}
 
-The $K$ of this section works the same way. It has an ordinary-number part and a part that carries direction. Its partner $\bar K$ has the sign of the direction part changed, and the product $K\bar K$ is an ordinary number, the \emph{norm} of $K$. If the norm is not zero you can divide by $K$, and then $K\phi = 0$ forces $\phi = 0$: no wave.
+Two quarter turns reverse every vector in the plane, and the rules agree: $(e_1e_2)^2 = e_1e_2e_1e_2 = -e_1e_1e_2e_2 = -1$. So $e_1e_2$ plays the part of the imaginary unit, and a turn through any angle $\theta$ is
+\[
+\cos\theta + e_1e_2\,\sin\theta ,
+\]
+which carries $e_1$ to $e_1\cos\theta + e_2\sin\theta$. This is the dial of Section~\ref{sec:fields}.
+
+The algebra now holds three kinds of thing: ordinary numbers; vectors, which square to $+1$; and quarter turns, which square to $-1$. Every $K$ in this section is an ordinary number plus a part of the second or third kind. Its partner $\bar K$ has the sign of that part changed, as $a - bi$ is the partner of $a + bi$, and the product $K\bar K$ is an ordinary number, the \emph{norm} of $K$. If the norm is not zero you can divide by $K$, and then $K\phi = 0$ forces $\phi = 0$: no wave.
 
 \punch{A wave is allowed exactly when the norm of $K(X, Y)$ is zero. That is the constraint.}
 
-For the free field $K$ is already a number, and this is equation~\eqref{eq:constraint}. It is also where $E^2 - p^2 = m^2$ comes from in the first place. Dirac's equation for the electron reads $(P - m)\psi = 0$, where $P$ is built from the energy and momentum and satisfies $P^2 = E^2 - p^2$. Multiply by the partner:
-\[
-(P + m)(P - m) = E^2 - p^2 - m^2 .
-\]
-The constraint of the Introduction is a norm.
+For the free field $K$ is already a number, and this is equation~\eqref{eq:constraint}. It is also where $E^2 - p^2 = m^2$ comes from. Dirac's equation for the electron reads $(P - m)\psi = 0$ with $P^2 = E^2 - p^2$, and $(P + m)(P - m) = E^2 - p^2 - m^2$.
 
 \paragraph{The Electron}
-The electron's internal direction is its spin. Its equation on the mesh has the form~\eqref{eq:KU}, with these factors on the four steps:
+The direction the electron carries is its spin. Let $e_1$ and $e_2$ point along the two directions of the mesh. On the mesh the electron's equation~\cite{wilson1977} has the form~\eqref{eq:KU}, with these factors on the four steps:
 
 \begin{center}
 \begin{tikzpicture}[scale=1.5]
@@ -383,32 +410,22 @@ The electron's internal direction is its spin. Its equation on the mesh has the 
 \fig{The electron's step factors.}
 \end{center}
 
-Here $e_1$ and $e_2$ are the unit vectors along the two directions of the mesh. They multiply by the rules
-\[
-e_1^2 = e_2^2 = 1, \qquad e_1e_2 = -e_2e_1 .
-\]
-These factors are not a gauge field. They are what Dirac's equation becomes on a mesh: the two-dimensional form of the operator that puts electrons and quarks on a computer in simulations of particle physics~\cite{wilson1977}.
-
 On a wave, with the shorthand $u = X + 1/X$ and $v = Y + 1/Y$, the four steps add up to
 \[
 K = (M - u - v) + e_1\left(X - \frac1X\right) + e_2\left(Y - \frac1Y\right) .
 \]
-The partner $\bar K$ has minus signs in front of $e_1$ and $e_2$. In the product $K\bar K$ the cross terms cancel, because $e_1e_2 = -e_2e_1$, and what is left is an ordinary number:
+The partner $\bar K$ has minus signs in front of $e_1$ and $e_2$. In the product the cross terms cancel, because $e_1e_2 = -e_2e_1$, and the squares $e_1^2 = e_2^2 = 1$ leave
 \[
 K\bar K = (M - u - v)^2 - \left(X - \frac1X\right)^2 - \left(Y - \frac1Y\right)^2 .
 \]
-Since $(X - 1/X)^2 = u^2 - 4$, a few lines of algebra turn the constraint $K\bar K = 0$ into
+Since $(X - 1/X)^2 = u^2 - 4$, setting the norm to zero gives
 \begin{equation}
 (u - M)(v - M) = \frac{M^2 - 8}{2} .
 \label{eq:electron}
 \end{equation}
 The free field had the sum $u + v = M$. The electron has a product.
 
-Take $M = 2$. The constraint is $(u - 2)(v - 2) = -2$, or in terms of $X$ and $Y$,
-\[
-(X - 1)^2\,(Y - 1)^2 + 2XY = 0 .
-\]
-Now count, exactly as in Section~\ref{sec:L}. Modulo 11 there are four solutions.
+Take $M = 2$. In terms of $X$ and $Y$ the constraint is $(X - 1)^2\,(Y - 1)^2 + 2XY = 0$. Count as in Section~\ref{sec:L}. Modulo 11 there are four solutions.
 
 \begin{center}
 \begin{tikzpicture}[scale=0.36]
@@ -422,66 +439,61 @@ Now count, exactly as in Section~\ref{sec:L}. Modulo 11 there are four solutions
 \fig{The four solutions of the electron's constraint modulo 11, at $M = 2$.}
 \end{center}
 
-Set $a_p = p - 3 - N_p$ as before.
 \begin{center}
 \begin{tabular}{rrrrrrrrrr}
 \toprule
 $p$ & 5 & 7 & 11 & 13 & 17 & 19 & 23 & 29 & 31 \\
 \midrule
 $N_p$ & 4 & 4 & 4 & 12 & 12 & 20 & 28 & 20 & 20 \\
-$a_p$ & $-2$ & 0 & 4 & $-2$ & 2 & $-4$ & $-8$ & 6 & 8 \\
+$a_p = p - 3 - N_p$ & $-2$ & 0 & 4 & $-2$ & 2 & $-4$ & $-8$ & 6 & 8 \\
 \bottomrule
 \end{tabular}
 \end{center}
-These are not the numbers of Section~\ref{sec:L}, but they obey the same bound $|a_p| \le 2\sqrt p$, and they go into the same formula~\eqref{eq:L}. The result is a second L-function, the electron's own. Call it $L_e$.
-
-Does it know the electron's free energy? That free energy is the average of the logarithm of the norm over all waves,
-\[
-f_e(M) = \int_0^{2\pi}\!\!\int_0^{2\pi} \log\left[(M - 2\cos a - 2\cos b)^2 + 4\sin^2 a + 4\sin^2 b\right]\frac{da\,db}{(2\pi)^2} ,
-\]
-and at $M = 2$
+These are new numbers, but they obey the same bound $|a_p| \le 2\sqrt p$ and go into the same formula~\eqref{eq:L}. The result is the electron's own L-function, $L_e$. And the electron's free energy, the average of $\log K\bar K$ over all waves, is
 \begin{equation}
-f_e(2) = \log 2 + \frac{18}{\pi^2}\,L_e(2) = 2.227419381\ldots
+f_e = \log 2 + \frac{18}{\pi^2}\,L_e(2) = 2.227419381\ldots
 \label{eq:efree}
 \end{equation}
 \punch{The electron has its own constraint, its own count and its own L-function, and its free energy is again a value of it.}
-The two sides agree to twenty-five digits. One caution. The count and the L-function exist at every mass, but among the masses tried the tie to the free energy holds only at $M = 2$ and $M = -2$.\footnote{No relation was found at $M = \pm1$, 3, 5, 6 or $\tfrac12$. Relations of this kind are expected only when the terms of the constraint that dominate for very large or very small $X$ and $Y$, here $X^2 - MX + 1$, have roots of unity as their roots~\cite{boyd1998}. That allows only $M = 0, \pm1, \pm2$. The case $M = 0$, where the electron is massless, was not tried.}
+The count and the L-function exist for every $M$. The tie to the free energy is special to $M = \pm2$.\footnote{At $M = \pm1$, 3, 5, 6 and $\tfrac12$ the free energy is not a simple multiple of $L_e(2)$. Relations of this kind are expected only when the terms of the constraint that dominate for very large or very small $X$ and $Y$, here $X^2 - MX + 1$, have roots of unity as their roots~\cite{boyd1998}.}
 
 \paragraph{A Field of the Weak-Force Kind}
-Now for a true gauge field, one whose turns do not commute. Section~\ref{sec:fields} described the weak force as rotating two components of the matter field into one another. Each such rotation can be pictured as a turn about some axis in an internal space of three dimensions, and that picture is easier to draw. So let every step to the right be a quarter turn about one axis, and every step up a quarter turn about a second axis, at right angles to the first.
+Now a true gauge field, one whose turns do not commute. Three directions give three planes, and a quarter turn in each: $e_2e_3$, $e_3e_1$ and $e_1e_2$. By the two rules, turns in different planes do not commute:
+\[
+(e_2e_3)(e_3e_1) = e_2e_1, \qquad (e_3e_1)(e_2e_3) = e_1e_2 = -e_2e_1 .
+\]
+So let every step to the right be a turn in the first plane, and every step up the same turn in the second:
+\[
+R_1 = \frac{1 + e_2e_3}{\sqrt2}, \qquad R_2 = \frac{1 + e_3e_1}{\sqrt2} .
+\]
+Each is half of a quarter turn: $R_1^2 = e_2e_3$. A step back applies the partner, which undoes the turn. Call this the turning field.
 
 \begin{center}
-\begin{tikzpicture}[scale=1.7]
+\begin{tikzpicture}[scale=1.5]
 \node[site] (a) at (0,0) {}; \node[site] (b) at (1,0) {}; \node[site] (c) at (1,1) {}; \node[site] (d) at (0,1) {};
-\draw[arr] (a) -- (b) node[midway, below] {\small quarter turn about axis 1};
-\draw[arr] (b) -- (c) node[midway, right] {\small quarter turn about axis 2};
-\draw[arr] (c) -- (d) node[midway, above] {\small quarter turn back about axis 1};
-\draw[arr] (d) -- (a) node[midway, left] {\small quarter turn back about axis 2};
+\draw[arr] (a) -- (b) node[midway, below] {$R_1$};
+\draw[arr] (b) -- (c) node[midway, right] {$R_2$};
+\draw[arr] (c) -- (d) node[midway, above] {$\bar R_1$};
+\draw[arr] (d) -- (a) node[midway, left] {$\bar R_2$};
 \draw[arr, gray] (0.68,0.5) arc (0:300:0.18);
+\node[right] at (1.9,0.5) {\small once around: a sixth of a turn};
 \end{tikzpicture}
-\fig{A uniform field of the weak-force kind. Once around a cell is a third of a full turn.}
+\fig{The turning field: the same two turns at every site.}
 \end{center}
 
-Is this a real field, or only a relabelling of the dials? Section~\ref{sec:mesh} gave the test: go around a closed loop. Carry the internal direction once around a single cell and it does not come back as it was. The four quarter turns combine into a third of a full turn, because the order of turns about different axes matters. So there is flux through every cell, the same everywhere. Fields like this are not only the weak force. An electron moving through certain crystals has its spin turned a little at every hop, and experiments that hold cold atoms in a mesh of laser light build uniform turning fields on purpose.
+Is this a real field, or only a relabelling of the dials? Section~\ref{sec:mesh} gave the test: go around a closed loop. The four turns around a cell do not cancel. Their product has ordinary-number part $\tfrac12 = \cos 60^\circ$, a sixth of a turn, the same through every cell. Nature has such fields besides the weak force: an electron moving through certain crystals has its spin turned a little at every hop, and experiments with cold atoms held in a mesh of laser light build them on purpose.
 
-To write the turns we need two symbols, $i_1$ for a half turn about the first axis and $i_2$ for a half turn about the second. Each behaves like the imaginary unit, but there are two of them and their order matters:
+On a wave, with the $\sqrt2$ absorbed into $M$,
 \[
-i_1^2 = i_2^2 = -1, \qquad i_1i_2 = -i_2i_1 .
-\]
-A quarter turn about the first axis is $(1 + i_1)/\sqrt2$: do it twice and you get $i_1$. So the step factors are $1 + i_1$ to the right, $1 - i_1$ to the left, $1 + i_2$ up and $1 - i_2$ down, with the $\sqrt2$ absorbed into $M$. On a wave,
-\[
-K = (M - u - v) - i_1\left(X - \frac1X\right) - i_2\left(Y - \frac1Y\right) ,
-\]
-and the norm, computed as for the electron, is
-\[
+K = (M - u - v) - e_2e_3\left(X - \frac1X\right) - e_3e_1\left(Y - \frac1Y\right) ,
+\qquad
 K\bar K = (M - u - v)^2 + \left(X - \frac1X\right)^2 + \left(Y - \frac1Y\right)^2 .
 \]
-This is the electron's norm with two signs changed, because $i_1$ and $i_2$ square to $-1$ where $e_1$ and $e_2$ square to $+1$. The constraint is
+This is the electron's norm with two signs changed, because quarter turns square to $-1$ where vectors square to $+1$. The constraint is
 \begin{equation}
 (M - u - v)^2 + (u^2 - 4) + (v^2 - 4) = 0 .
 \label{eq:turning}
 \end{equation}
-
 Count again. At $M = 5$ there are sixteen solutions modulo 11.
 
 \begin{center}
@@ -496,22 +508,13 @@ Count again. At $M = 5$ there are sixteen solutions modulo 11.
 \fig{The sixteen solutions of the turning field's constraint modulo 11, at $M = 5$.}
 \end{center}
 
+So far everything is as before. The next step is not. Sorted by the symmetries of the picture, the count splits into pieces (Appendix~\ref{app:pieces}), and one piece is of a new kind. It needs two numbers for each prime.
 \begin{center}
 \begin{tabular}{rrrrrrrrr}
 \toprule
 $p$ & 7 & 11 & 13 & 17 & 19 & 23 & 29 & 31 \\
 \midrule
 $N_p$ & 0 & 16 & 16 & 32 & 24 & 16 & 32 & 40 \\
-\bottomrule
-\end{tabular}
-\end{center}
-
-So far everything is as before. The next step is not. The picture is symmetric: the constraint is unchanged when $X$ is replaced by $1/X$, or $Y$ by $1/Y$, or $X$ and $Y$ are swapped. The count can be sorted by these symmetries, and it splits into pieces (Appendix~\ref{app:pieces}). Most of the pieces are of kinds already met: one number $a_p$ for each prime, as in Section~\ref{sec:L}, or something simpler. One piece is new. It needs two numbers for each prime. The second, $b_p$, comes from counting once more in a larger number system with $p^2$ elements, built from the whole numbers modulo $p$ the way the complex numbers are built from the real numbers.
-\begin{center}
-\begin{tabular}{rrrrrrrrr}
-\toprule
-$p$ & 7 & 11 & 13 & 17 & 19 & 23 & 29 & 31 \\
-\midrule
 $a_p$ & 0 & 2 & 2 & $-4$ & 2 & 0 & 2 & 0 \\
 $b_p$ & 14 & 14 & 18 & 22 & 14 & $-18$ & 18 & 30 \\
 \bottomrule
@@ -522,17 +525,17 @@ Its L-function has a longer factor at each prime,
 L_t(s) = \prod_p \frac{1}{1 - a_p\,p^{-s} + b_p\,p^{-2s} - a_p\,p^{1-3s} + p^{2-4s}} ,
 \label{eq:Lt}
 \end{equation}
-again with modified factors at a few exceptional primes. It is not two L-functions of the earlier kind multiplied together: at most primes the long factor cannot be split into two short ones. An L-function has a symmetry between its values at $s$ and at $2 - s$, and that is the standard test that one has been built correctly. This one passes to forty digits.
+and it is one new function, not two of the earlier kind multiplied together.
 
-Now the free energy. At $M = 5$ the average of $\log K\bar K$ over all waves, and the value of the L-function, are
+Now the free energy. At $M = 5$,
 \[
 f_t = 2.606327095\ldots, \qquad L_t(2) = 1.435127590\ldots
 \]
-For the free field and the electron the free energy was a simple fraction times $L(2)/\pi^2$, apart from a $\log 2$. The natural guess here is a simple fraction times $L_t(2)/\pi^4$. A computer search for such a relation found none.\footnote{The search was for whole numbers $a$, $b$, $c$ up to a million with $a f_t + b\,\Lambda + c\log 2 = 0$, where $\Lambda = 2460\,L_t(2)/\pi^4 = 36.24316617\ldots$ is the form in which the value enters relations of this kind.}
+For the free field and the electron the free energy was a simple fraction times $L(2)/\pi^2$, apart from a $\log 2$. The natural guess here is a simple fraction times $L_t(2)/\pi^4$. It fails.\footnote{There are no whole numbers $a$, $b$, $c$ below a million, apart from all zero, with $a f_t + b\,\Lambda + c\log 2 = 0$, where $\Lambda = 2460\,L_t(2)/\pi^4$ is the form in which the value enters relations of this kind.}
 
 \punch{When the turns do not commute, counting still gives an L-function, of a new kind. But the free energy is no longer a simple multiple of its value.}
 
-What number theory leads one to expect in its place is taken up in Section~\ref{sec:open}.
+What number theory expects in its place is taken up in Section~\ref{sec:open}.
 
 \paragraph{The Recipe So Far}
 \begin{center}
@@ -568,7 +571,7 @@ The loops do. Start with the smallest example there is: four sites in a ring, wi
 \fig{A ring of four sites. The product of the four phases is the flux $\theta$ through the ring.}
 \end{center}
 
-Each site has two neighbours. Trade $M$ for a new variable $T$ through $M = T + 1/T$, and work out the determinant of the operator $K_U$ of the last section. The answer is
+Each site has two neighbours. Trade $M$ for a new variable $T$ through $M = T + 1/T$, and work out the determinant of the operator $K_U$ of Section~\ref{sec:mesh}. The answer is
 \begin{equation}
 \det K_U = T^4 + T^{-4} - 2\cos\theta .
 \label{eq:ring}
@@ -611,11 +614,11 @@ For a prime loop $\ell$ of length $|\ell|$, let $U_\ell$ be the product of the g
 \det K_U \;=\; c(T) \prod_{\ell\ \mathrm{prime}} \left(1 - U_\ell\, T^{-|\ell|}\right) ,
 \label{eq:loops}
 \end{equation}
-where $c(T)$ is a simple factor that does not involve the gauge field.\footnote{$c(T) = T^{Vd}(1 - T^{-2})^{-(E-V)d}$ for a mesh with $V$ sites and $E$ edges and a matter field of $d$ components. For phases $d = 1$; for the turns of the weak force $d = 2$. Each loop is counted once in each direction. For the ring, $c(T) = T^4$.} This is the ring formula again, with one factor per prime loop. It holds for phases. It holds equally for the turns of the weak force, with the one change that Section~\ref{sec:direction} prepared: each factor is replaced by its norm. A turn $U_\ell$ has an ordinary-number part $s_\ell$, and the norm of its factor is
+where $c(T)$ is a simple factor that does not involve the gauge field.\footnote{$c(T) = T^{Vd}(1 - T^{-2})^{-(E-V)d}$ for a mesh with $V$ sites and $E$ edges and a matter field of $d$ components. For phases $d = 1$; for the turns of the weak force $d = 2$. Each loop is counted once in each direction. For the ring, $c(T) = T^4$.} This is the ring formula again, with one factor per prime loop. It holds for phases. It holds equally for the turns of Section~\ref{sec:direction}, with each factor replaced by its norm. If the turns around the loop combine into a turn through the angle $\theta_\ell$, that norm is
 \[
-1 - 2s_\ell\,T^{-|\ell|} + T^{-2|\ell|} .
+1 - 2\cos\theta_\ell\,T^{-|\ell|} + T^{-2|\ell|} ,
 \]
-Set this beside the factor $1 - a_p\,p^{-s} + p^{1-2s}$ of the L-function~\eqref{eq:L}. It has the same three terms, with twice the ordinary part of the turn standing where $a_p$ stood.
+which is also what the two factors of the ring give when multiplied out. Set this beside the factor $1 - a_p\,p^{-s} + p^{1-2s}$ of the L-function~\eqref{eq:L}: the same three terms, with $2\cos\theta_\ell$ standing where $a_p$ stood.
 
 \paragraph{Counting Loops}
 In Section~\ref{sec:L} we counted solutions and built a function from the counts. The same can be done here, and it is just as concrete.
@@ -624,7 +627,7 @@ Take the logarithm of~\eqref{eq:loops}. The product becomes a sum, and the whole
 \[
 W_n = \text{the number of closed loops of length } n .
 \]
-The rules of the count are simple. A loop may not double straight back. Each starting point and each direction counts separately. If there is a field, each loop is counted with a weight: the product of the $U$ around it (for turns that do not commute, twice the ordinary-number part of that product). Then
+The rules of the count are simple. A loop may not double straight back. Each starting point and each direction counts separately. If there is a field, each loop is counted with a weight: the product of the $U$ around it (for turns, $2\cos\theta_\ell$). Then
 \begin{equation}
 \log\det K_U \;=\; \log c(T) \;-\; \sum_{n} \frac{W_n}{n\,T^{\,n}} .
 \label{eq:count}
@@ -650,10 +653,10 @@ Take four sites, each joined to the other three: a tetrahedron. Every site has t
 \begin{scope}[shift={(8,0)}]
 \coordinate (a) at (90:1.3); \coordinate (b) at (210:1.3); \coordinate (c) at (330:1.3); \coordinate (o) at (0,0);
 \draw[thick] (a) -- (b) -- (c) -- cycle; \draw[thick] (o) -- (a); \draw[thick] (o) -- (b); \draw[thick] (o) -- (c);
-\draw[line width=2.2pt] (b) -- (c) node[midway, below] {\small $i_1$};
-\draw[line width=2.2pt] (b) -- (a) node[midway, left] {\small $i_2$};
+\draw[line width=2.2pt] (b) -- (c) node[midway, below] {\small $e_2e_3$};
+\draw[line width=2.2pt] (b) -- (a) node[midway, left] {\small $e_3e_1$};
 \foreach \p in {a,b,c,o} \node[site, inner sep=1.8pt] at (\p) {};
-\node[below] at (0,-1.45) {\small two half turns, $i_1i_2 \ne i_2i_1$};
+\node[below] at (0,-1.45) {\small two quarter turns};
 \end{scope}
 \end{tikzpicture}
 \fig{The tetrahedron, drawn flat, with three choices of field. Unmarked edges carry 1.}
@@ -663,7 +666,7 @@ Take four sites, each joined to the other three: a tetrahedron. Every site has t
 
 \emph{One edge with $-1$.} A loop now counts as $-1$ if it crosses the marked edge. Two triangles contain that edge and two do not, so they cancel: $W_3 = 0$. Of the three loops of length four, two contain the edge: $W_4 = (1 - 2)\times2\times4 = -8$.
 
-\emph{Two half turns.} This is the weak-force case in miniature. Put the half turns $i_1$ and $i_2$ of Section~\ref{sec:direction} on two edges that meet. They do not commute, since $i_1i_2 = -i_2i_1$. A loop's weight is twice the ordinary-number part of the product of the turns around it. The one triangle that avoids both marked edges has product 1 and weight 2. The other three have products $i_1$, $i_2$ and $i_1i_2$, up to sign, and none of these has an ordinary-number part: weight zero. So $W_3 = 2\times2\times3 = 12$.
+\emph{Two quarter turns.} This is the weak-force case in miniature. Put the quarter turns $e_2e_3$ and $e_3e_1$ on two edges that meet. A loop's weight is $2\cos\theta$, with $\theta$ the angle of the net turn around it. The triangle that avoids both marked edges is not turned at all: weight 2. Each of the other three makes a quarter turn, in one plane or another, and $2\cos 90^\circ = 0$. So $W_3 = 2\times2\times3 = 12$.
 
 \begin{center}
 \begin{tabular}{lrrrr}
@@ -672,7 +675,7 @@ loop length $n$ & 3 & 4 & 5 & 6 \\
 \midrule
 $W_n$, no field & 24 & 24 & 0 & 96 \\
 $W_n$, one edge with $-1$ & 0 & $-8$ & 0 & 0 \\
-$W_n$, two half turns & 12 & 0 & 0 & $-24$ \\
+$W_n$, two quarter turns & 12 & 0 & 0 & $-24$ \\
 \bottomrule
 \end{tabular}
 \end{center}
@@ -685,17 +688,17 @@ Now put the counts into~\eqref{eq:count}, at $T = 3$, and compare with the free 
 \midrule
 no field & 4.2158700147 & 4.2158700147 \\
 one edge with $-1$ & 4.6547830569 & 4.6547830569 \\
-two half turns & 9.1235457234 & 9.1235457234 \\
+two quarter turns & 9.1235457234 & 9.1235457234 \\
 \bottomrule
 \end{tabular}
 \end{center}
-They agree to every digit shown, once enough loop lengths are included.
+The two columns agree, once enough loop lengths are included.
 
 \punch{The free energy of matter in a gauge field equals a sum built from counting closed loops, each weighted by the field around it.}
 
-This is the statement of Section~\ref{sec:free} over again, with loops in place of solutions. And nothing in the method changed between the second row and the third. Going from electromagnetism to the weak force only changed the weights, from phases to the ordinary-number parts of turns.
+This is the statement of Section~\ref{sec:free} over again, with loops in place of solutions. And nothing in the method changed between the second row and the third. Going from electromagnetism to the weak force only changed the weights.
 
-Without a gauge field this identity is a known result of graph theory~\cite{bass1992}. With a gauge field it was verified here to fourteen digits on a $4\times4$ periodic mesh, for fields with values $\pm1$, for phases, and for rotations.
+Without a gauge field this identity is a known result of graph theory~\cite{bass1992}.
 
 Now put~\eqref{eq:loops} beside the L-function~\eqref{eq:L} of Section~\ref{sec:L}. They have the same shape.
 \begin{center}
@@ -707,7 +710,7 @@ built by counting solutions & built by counting closed loops \\
 gives the free energy of the free field & gives the free energy of matter in a gauge field \\
 a product over prime numbers $p$ & a product over prime loops $\ell$ \\
 each prime enters through $a_p$ & each loop enters through $U_\ell$ \\
-$|a_p| \le 2\sqrt p$ & $|2s_\ell| \le 2$ \\
+$|a_p| \le 2\sqrt p$ & $|2\cos\theta_\ell| \le 2$ \\
 the size of the prime, $p^{-s}$ & the length of the loop, $T^{-|\ell|}$ \\
 \bottomrule
 \end{tabular}
@@ -764,7 +767,7 @@ The loop product is the better form of the two: it is exact, and it needs no ser
 
 The counts $N_p$ have a use that has nothing to do with physics.
 
-A flash drive stores symbols, and now and then one comes back wrong. So the drive stores extra symbols, computed from the data in such a way that errors can be found and corrected. The standard recipe~\cite{reed1960} is short. Read the message as the coefficients of a polynomial $f$, and store the values of $f$ at every number of the arithmetic in use: $f(0), f(1), f(2)$ and so on. Two different polynomials of low degree agree at only a few places, so two different messages are stored as blocks that differ almost everywhere, and a few wrong symbols cannot turn one into the other.
+A flash drive stores symbols, and now and then one comes back wrong. So the drive stores extra symbols, computed from the data so that errors can be found and corrected. The standard recipe~\cite{reed1960} is short. Read the message as the coefficients of a polynomial $f$, and store the values $f(0), f(1), f(2), \ldots$ at every number of the arithmetic in use. Two different polynomials of low degree agree at only a few places, so a few wrong symbols cannot turn one message into another.
 
 \begin{center}
 \begin{tikzpicture}[every node/.style={font=\small}]
@@ -779,13 +782,11 @@ A flash drive stores symbols, and now and then one comes back wrong. So the driv
 \fig{A code: store more values than the message has symbols.}
 \end{center}
 
-The recipe has one limit. There are only as many places as there are numbers: eleven modulo 11, and 256 if the symbols are bytes.
-
-This is where the count comes in. Store instead the values of a function of $X$ and $Y$ at the solutions of the constraint~\cite{goppa1981}. Now the number of places is the number of solutions.
+The recipe has one limit. There are only as many places as there are numbers: eleven modulo 11, and 256 if the symbols are bytes. This is where the count comes in. Store instead the values of a function of $X$ and $Y$ at the solutions of the constraint~\cite{goppa1981}. The number of places is now the number of solutions.
 
 \punch{The count $N_p$ is the length of a code. Where $a_p$ is negative, the constraint has more solutions than there are numbers, and the code is longer than the standard one.}
 
-Modulo 11 at $M = 5$ we found twelve solutions, with $a_{11} = -4$. The constraint has four more solutions where $X$ or $Y$ is zero or infinite. One of them is set aside, which leaves fifteen places against the standard eleven. For bytes, the constraint with $M = 1$ gives 287 places against 255.
+Modulo 11 at $M = 5$ we found twelve solutions. Three more, where $X$ or $Y$ is zero or infinite, also serve as places: fifteen against the standard eleven.
 \begin{center}
 \begin{tabular}{llrrr}
 \toprule
@@ -798,12 +799,10 @@ bytes & mesh, $M = 1$ & 287 & 251 & 17 \\
 \bottomrule
 \end{tabular}
 \end{center}
-Each row was tested by storing random messages, spoiling symbols at random and decoding. Every block with the stated number of wrong symbols was recovered, and none with one more. With bytes the two codes spend the same fraction of the block on the message, and correct about the same fraction of errors. The mesh code's block is an eighth longer.
+With bytes the two codes spend the same fraction of the block on the message and correct about the same fraction of errors. The mesh code's block is an eighth longer.
 
 \paragraph{Repair from Three Neighbours}
-The constraint offers a second thing. It does not change when $X$ is replaced by $1/X$, or $Y$ by $1/Y$. So its solutions come in groups of four.
-
-Modulo 11 the inverse of 2 is 6, so $(2, 2)$, $(6, 2)$, $(2, 6)$ and $(6, 6)$ form a group. Store the values of $f = 1 + X + Y$ there: 5, 9, 9 and 2. Opposite corners have the same sum, $5 + 2 = 9 + 9 = 7$ modulo 11. The reason is the constraint itself: either pair of opposite corners adds up to $2 + X + 1/X + Y + 1/Y = 2 + M$. The same holds for a whole family of functions, so a lost symbol can be recomputed from the other three in its group.
+The constraint does not change when $X$ is replaced by $1/X$, or $Y$ by $1/Y$. So its solutions come in groups of four. Modulo 11 the inverse of 2 is 6, and $(2, 2)$, $(6, 2)$, $(2, 6)$, $(6, 6)$ form a group. Store the values of $f = 1 + X + Y$ there: 5, 9, 9 and 2.
 
 \begin{center}
 \begin{tikzpicture}[scale=0.42]
@@ -822,10 +821,9 @@ Modulo 11 the inverse of 2 is 6, so $(2, 2)$, $(6, 2)$, $(2, 6)$ and $(6, 6)$ fo
 \fig{One group of four among the solutions modulo 11, with the values of $1 + X + Y$.}
 \end{center}
 
+Opposite corners have the same sum, $5 + 2 = 9 + 9 = 7$ modulo 11, because either pair adds up to $2 + X + 1/X + Y + 1/Y = 2 + M$. The same is true of a whole family of functions, so a lost symbol can be recomputed from the other three in its group. A data centre wants exactly this: when one disk fails, rebuild it from a few other disks, not hundreds. With bytes the mesh gives 280 places in groups of four, against 256 for the standard construction with the same property~\cite{tamo2014}.
 
-A data centre wants exactly this. When one disk fails, its contents should be rebuilt by reading a few other disks, not hundreds. With bytes and $M = 1$ the mesh gives 70 groups of four: 280 places holding 181 bytes of data, where any 39 places can be lost at once and a single lost place is repaired from three others. The standard construction with the same properties~\cite{tamo2014} has 256 places. Both are as good as a code with groups of four can be.
-
-So the mesh codes match the standard ones symbol for symbol, and are about a tenth longer. The gain is modest. What matters for this article is where it came from: the same count that built the L-function.
+So the mesh codes match the standard ones and are about a tenth longer. The gain is modest. What matters here is where it came from: the same count that built the L-function.
 
 \section{Open Questions}
 \label{sec:open}
@@ -834,27 +832,25 @@ Where does this leave us?
 \begin{center}
 \begin{tabular}{lll}
 \toprule
-situation & exact structure & state \\
+situation & exact structure & status \\
 \midrule
-free field & L-function of the constraint & verified \\
-charged field in uniform flux & the same, with $M$ changed & verified \\
-electron & L-function of its constraint & verified at $M = \pm2$ \\
+free field & L-function of the constraint & checked at $M = 5$ \\
+charged field in uniform flux & the same, with $M$ changed & checked \\
+electron & L-function of its constraint & checked at $M = \pm2$ \\
 uniform turning field & L-function with two numbers per prime & free energy does not match \\
-matter in a fixed gauge field & product over prime loops & verified \\
-terms with one matter loop & terms of that product & follows \\
+matter in a fixed gauge field & count of closed loops & checked \\
+terms with one matter loop & terms of that count & follows \\
 gauge field fluctuating & average of loop products & open \\
 \bottomrule
 \end{tabular}
 \end{center}
+Checked means that both sides were computed to many digits and agree. Proofs are not attempted here.
 
 \paragraph{The Free Energy of the Turning Field}
-The L-function $L_t$ needs two numbers at each prime. For functions of this kind number theory expects the value to match not one integral over waves but a combination of four, of the form $f_1g_2 - f_2g_1$, with the free energy as $f_1$. The integrals $g_1$ and $g_2$ need a second pair of functions on the constraint, playing the part that $X$ and $Y$ play in $f_1$ and $f_2$, and none is known here. The expectation is untested.
+The L-function $L_t$ needs two numbers at each prime. For functions of this kind number theory expects the value to match not one integral over waves but a combination of four, of the form $f_1g_2 - f_2g_1$, with the free energy as $f_1$. The integrals $g_1$ and $g_2$ need a second pair of functions on the constraint, playing the part that $X$ and $Y$ play in $f_1$ and $f_2$, and none is known here.
 
-\paragraph{The Electron at Other Masses}
-At $M = \pm2$ the electron's free energy is a value of its L-function. At the other masses tried it is not a simple multiple of that value. Whether some other quantity of the electron takes over there is not known.
-
-\paragraph{The Electron in a Turning Field}
-The real electron feels the weak force. On the mesh that means both kinds of factor at once on every step: the electron's $1 \mp e_1$ and a turn. The norm rule of Section~\ref{sec:direction} still gives a constraint. It has not been worked out or counted.
+\paragraph{The Electron}
+Away from $M = \pm2$ the electron's free energy is not a simple multiple of $L_e(2)$, and what takes over is not known. The real electron also feels the weak force. On the mesh that puts both kinds of factor on every step, a vector and a turn. The norm still gives a constraint; it has not been counted.
 
 \paragraph{The Fluctuating Gauge Field}
 In the full theory the gauge field is not fixed. It is integrated over too, so the partition function is an average of the loop product over all gauge fields. Diagrams with two or more loops come from this average, and this is where the hard part begins.
