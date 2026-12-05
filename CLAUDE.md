@@ -26,10 +26,15 @@ python3 experiments/learning_cell/run.py --plot                # learning-cell s
 
 ## Mesh and L-function article
 
-`docs/lfunction/lfunction.tex` is a formal article: constraints on a mesh, their L-functions,
-gauge fields and the loop product. Build with `make` in that folder. Its scripts and working
-notes are in `experiments/mesh_lfunction`; earlier drafts are in `docs/lfunction/earlier`. Write it as a straightforward article, one idea at a time, each term
-defined where it first appears; state only verified results and say what is open.
+`docs/lfunction/lfunction.tex` is an article with one story: a mesh and its dual, the
+geometric-algebra derivative written on them (after `~/Documents/resuem/dsta`), the constraint that
+derivative gives, the L-function from counting the constraint's solutions modulo primes, and codes
+as the application. Keep material off that story out of it; the loop product and Feynman-diagram
+sections were cut, and `docs/lfunction/earlier/lfunction-with-loops.tex` has them. Build with
+`make` in that folder. Scripts and working notes are in `experiments/mesh_lfunction`. Write it as
+a straightforward article, one idea at a time, each term defined where it first appears; state
+results plainly without test-reporting ("agrees to 25 digits"), state only verified results, and
+say what is open.
 
 ## Droid chip
 
