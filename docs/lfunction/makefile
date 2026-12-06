@@ -18,6 +18,14 @@ check2:
 	python3 ../../experiments/mesh_lfunction/prime_steps.py
 	python3 ../../experiments/mesh_lfunction/turning_all_cells.py
 	python3 ../../experiments/mesh_lfunction/worked_examples.py
+	python3 ../../experiments/mesh_lfunction/ising.py
+	python3 ../../experiments/mesh_lfunction/clock.py
+	python3 ../../experiments/mesh_lfunction/ga.py
+	python3 ../../experiments/mesh_lfunction/mesh4d.py
+	cd ../../experiments/mesh_lfunction && python3 su2_mesh.py
+	cd ../../experiments/mesh_lfunction && python3 electroweak.py
+	cd ../../experiments/mesh_lfunction && python3 w_self.py
+	cd ../../experiments/mesh_lfunction && python3 wzh_lfunction.py
 
 clean:
 	rm -f lfunction.aux lfunction.bbl lfunction.blg lfunction.log lfunction.out

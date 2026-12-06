@@ -208,3 +208,143 @@ from the (k-1)- and (k+1)-cells: protected = 1 2 1 (two dimensions), 1 3 3 1 (th
 - a_p is the coefficient of q^p in q prod (1-q^n)(1-q^3n)(1-q^5n)(1-q^15n) for u + v = 5, and in
   q prod (1-q^2n)(1-q^4n)(1-q^6n)(1-q^12n) for u + v = 8 (checked p = 7..37).
 - On a wave, boundary(X, Y) = I^-1 coboundary(1/X, 1/Y) I with I = left multiplication by e1e2.
+
+### Ising model on the chain (measured, 2026-12-05, `ising.py`)
+
+Spins on vertices, s = sinh 2K, t = tanh K. Loops with a half-angle turn at each corner (Kac-Ward):
+det(1 - t Lambda) = (1+t^2)^2 - t(1-t^2)(X + 1/X + Y + 1/Y) (symbolic). So the Ising equation is the
+free one, u + v = k, k = 2(s + 1/s), and log Z per site = log 2 + (1/2) log(s/2) + (1/2) f(k).
+Mesh <-> dual is s <-> 1/s (Kramers-Wannier); k is unchanged. Critical point s = 1 is k = 4 (Catalan).
+
+Transfer matrix on cylinders, circumference 14: 1.447138 (s = 2), 0.753991 (s = 1/2); formula the same.
+
+| k | s | tanh K | conductor | f(k) / L'(E,0) | log Z per site |
+|---|---|---|---|---|---|
+| 5 | 2 | 0.618033989 (1/golden ratio) | 15 | 6 | 1.447138482 = log 2 + (45/4 pi^2) L(2) |
+| 6 | 2.618033989 | 0.688500258 | 120 | 1/2 | 1.691441292 |
+| 7 | 3.186140662 | 0.734237835 | 231 | 1/2 | 1.876300368 |
+| 8 | 3.732050808 (2 + sqrt 3) | 0.767326988 | 24 | 4 | 2.027900673 |
+| 9 | 4.265564437 | 0.792676911 | 195 | 1/2 | 2.157370691 |
+| 10 | 4.791287847 | 0.812836066 | 840 | 1/8 | 2.270779002 |
+| 12 | 5.828427125 (3 + 2 sqrt 2) | 0.843038997 | 48 | 2 | 2.463227113 |
+| 16 | 7.872983346 | 0.881017686 | 15 | 11 | 2.760609510 |
+
+Curve y^2 = x^3 + (k^2 - 8) x^2 + 16 x; its a_p equal the counts of u + v = k (p up to 41).
+L'(E,0) = N L(E,2) / (4 pi^2). Ratios are numerical (8 digits), not proved here.
+Open: a model whose sum over configurations is not already a determinant (three-state clock, Z_p flows).
+
+### Three-state clock (Potts) model (measured, 2026-12-05, `clock.py`)
+
+- Step of size p for any model: Z_{pL x N}(y) = Z_{L x N}(y^p) modulo p, coefficient by coefficient
+  (orbits of a shift by L). Checked for 2, 3, 4, 5 states, p = 2, 3, 5, 7.
+  Example, 3 states, 2 sites round: Z_1 = 6y^2 + 3y^4, Z_2 = 18 + 24y^2 + 36y^4 + 3y^8.
+- Critical point y = 1 + sqrt 3: Baxter's integral = 2.0701871625766974315 (cylinders with the
+  c = 4/5 correction: 2.07043, 2.07026, 2.07022 at 6, 8, 10 sites round). PSLQ at 50 digits:
+  log Z per site = log 2 + (1/2) log 3 + (1/3) log(2 + sqrt 3) + (1/3)(4G/pi). Numerical, not derived;
+  not checked against the literature.
+- Open: off-critical three-state model (no equation known). Next idea: its series modulo primes.
+
+### Four-dimensional mesh (measured, 2026-12-05, `ga.py`, `mesh4d.py`)
+
+- `ga.py`: basis k-vectors as bitmasks, wedge and contraction arrays, mesh derivative on a wave in any
+  dimension, optional gauge turns. For n = 1..4: nabla^2 = sum(X + 1/X - 2) on every kind of cell;
+  boundary = +-I^-1 coboundary(1/X) I; I nabla(X) I^-1 = +-nabla(1/X) (the pseudoscalar, which in
+  four dimensions is the handedness operator, is the exchange of mesh and dual with steps reversed).
+- Massless field in 4D, u1 + u2 + u3 + u4 = 8. For p = 5..97:
+  N_p = p^3 - 4p^2 + 3p - 7 - a_p(f) - 3p a_p(E), with
+  f = q prod (1-q^n)^2 (1-q^2n)^2 (1-q^3n)^2 (1-q^6n)^2 (weight 4, level 6) and E the conductor-24
+  curve of u + v = 8 in two dimensions. Closed 4D walks shorter than p, weighted 1/8^k, give a_p(f) mod p
+  (w_k = 1, 8, 168, 5120 for k = 0, 2, 4, 6).
+- 4D massless free energy (spanning-tree growth rate of the 4D mesh):
+  1.999707644517312559687899304023408156922419 (two cutoffs agree to 50 digits).
+- No whole-number relation found (coefficients up to 20000) between it and L(f,4)/pi^4, L(E,3)/pi^4,
+  zeta(3)/pi^2, with or without log 2, log 3, L(E,2)/pi^2, G/pi, L(f,3)/pi^3. Open.
+- Not done: gauge turns in 4D (the helper supports them); a field of one handedness.
+
+### SU(2) field on the 4D mesh; the rotation at each prime (measured, 2026-12-05, `su2_mesh.py`)
+
+- Turns (1+i)/sqrt 2, (1+j)/sqrt 2, (1+k)/sqrt 2 on directions 1, 2, 3, none on 4. Vertex to face by two
+  coboundary steps = commutator of the turns (k, j, i in planes 12, 13, 23; zero in planes with 4).
+- Vertex field (weight 1/sqrt 2 on direction 4): (M - u1 - u2 - u3 - u4)^2 + u1^2 + u2^2 + u3^2 = 12; M = 8 massless.
+- Counts N_p, 4D, M = 8, p = 5..31: 49, 119, 1143, 1249, 3505, 5403, 9855, 21841, 27599.
+  3D (no fourth direction), M = 6: 7, 9, 133, 123, 139, 261, 673, 643, 897. Not yet split into L-functions.
+- Each solution with s != 0 carries a direction n = (i d1 + j d2 + k d3)/s, n^2 = 1, on the sphere
+  n1^2 + n2^2 + n3^2 = -1 mod p (p^2 + p points). The count per direction is far from uniform
+  (4D, p = 31: 896 of 992 directions occur, 13 to 119 solutions each).
+- Curve u + v = 5: a_p = 2 sqrt p cos(theta_p); over 5130 primes mean cos^2 = 0.2470, mean cos^4 = 0.1215
+  (SU(2) values 1/4, 1/8). L(Sym^2, 2) N / (pi w1 |w2|) = 1 (u + v = 5), 4 (u + v = 8).
+- User's idea (2026-12-05): the L-function may be rotation-valued (bivector, su2, so3), not scalar.
+
+### Electroweak fields on the 4D mesh, second order about the Higgs vacuum (measured, 2026-12-05, `electroweak.py`)
+
+- Cells: Higgs phi on vertices (even multivector of an internal 3D algebra); W (bivector, acts on phi
+  from the left) and B (one number, acts from the right in the e1e2 plane) on edges; F = dW, dB on faces;
+  dF = 0 on volumes (primal); delta F = J on edges (dual), J the Higgs current.
+- At phi = v the edge term (g/2) W phi - (g'/2) phi B e1e2 gives mass-squared eigenvalues
+  g^2 v^2/4 (twice), (g^2 + g'^2) v^2/4, 0; the photon is (0, 0, g', g). Symbolic.
+- Whole second-order action on a wave (20 parts per site): eigenvalues 0 (x4), k^2 (x3), k^2 + M_W^2 (x8),
+  k^2 + M_Z^2 (x4), k^2 + m_H^2 (x1), k^2 = 8 - u1 - u2 - u3 - u4. Numerical, at a random wave.
+- Whole-number choice g^2 : g'^2 = 10 : 3 (sin^2 theta = 3/13 = 0.2308): equations sum u = 8 (photon),
+  18 (W), 21 (Z), 32 (Higgs, m_H^2 = 24). For each, -(T_p + 3) = closed 4D walks shorter than p, mod p (p = 5..61).
+  Photon fully split (weight-4 level-6 form plus 3 p times the curve u + v = 8). W, Z, Higgs: the 4D piece
+  is known modulo p only; expected to be a degree-4 L-function; not pinned down.
+- f4(18) = 2.8775984900127218532, f4(21) = 3.0352255536129814917, f4(32) = 3.4617887814036441751.
+  One-loop vacuum energy per site: photon 1.999708 + W 8.632795 + Z 4.552838 + Higgs 1.730894 = 16.916236.
+- With one direction as physical time the equations are sum u = 4 + M^2 instead of 8 + M^2 (not counted yet).
+
+### W self-interaction: a W in a W background (measured, 2026-12-05, `w_self.py`)
+
+- The W is turned by a background rotor R as a vector, w -> R w R~ (so(3)); for the quarter-turn field
+  these are quarter turns about the axes, arrays of 0 and +-1 (no sqrt 2).
+- Blocks of nabla^2 on the 4D mesh (turns on directions 1, 2, 3): vertex block = hopping - 8,
+  hopping = diag(u1, u2, u3) + u4 + cross-product array of d = X - 1/X; fourth-direction edges obey
+  the vertex equation; space edges (9 x 9) carry an extra term from the background flux.
+- Vector equation (s = M - u4): prod (s - u_a) + sum (s - u_a)(u_a^2 - 4) = 0.
+  Doublet in the same background: (s - sum u)^2 + sum u^2 = 12.
+- Two directions, counts N_p (p = 7..47): s = 4: 12, 12, 20, 16, 12, 20, 16, 20, 68, 8, 52, 20;
+  s = 5: 7, 8, 0, 20, 8, 20, 20, 32, 52, 28, 68, 84; s = 6: 16, 8, 0, 20, 0, 28, 24, 60, 20, 36, 56, 28.
+  N_p = four sums over the cubic in (u1, u2): the cubic itself is an elliptic curve (conductor 2520,
+  23310, 4230 for s = 4, 5, 6, from PARI), plus sums twisted by chi(u1^2-4), chi(u2^2-4) and both. The
+  twisted sums are not identified. At s = 3 the cubic has about 2p points (it breaks into pieces).
+- One loop at M_W^2 = 10, 14^4 waves: vertex (ghost) 8.632997 (no background 8.632795); space edges
+  25.841133 (25.898386); W total 8.604068 against 8.632795. The flux term lowers the energy by 0.0287.
+- Largest hopping eigenvalue in three space directions is about 4.09 (grid estimate), not 6.
+
+### L-functions of the W, Z and Higgs (measured, 2026-12-05, `wzh_lfunction.py`)
+
+- Correction. The first version of this section used N_q = q^3 - 4q^2 + 3q - 7 - t_q - 3q a_q(E_M).
+  That was tested only with q = p, p^2 and fails at q = p^3. The right split has 4q:
+  N_q = q^3 - 4q^2 + 4q - 7 - t_q - 3 q a_q(E_M), E_M the 2D curve u + v = M, good primes = those not
+  dividing 2M(M^2 - 16)(M^2 - 64). The factor 1 - t_p T + e_p T^2 - p^3 t_p T^3 + p^6 T^4 is fixed by
+  q = p, p^2; counts at p^3, p^4 (p <= 19) then match it, and all roots have absolute value p^(-3/2),
+  for M = 18, 21, 32. (The old t_p values listed here were off by p.)
+- Higgs (M = 32), t_p for p = 11..43: 24, -92, 4, 32, -96, 12, 96, 204, -76, -456.
+  Other primes: 2: 1 - 2T (by search); 3: 1 - 9T^2; 5: (1 - 5T)(1 - 6T + 125T^2);
+  7: (1 + 7T)(1 - 8T + 343T^2). Conductor 5040 = 2^4 3^2 5 7, sign +1, gamma shifts (-1, 0, 0, 1):
+  the functional equation s <-> 4 - s holds to 139 bits (30000 coefficients).
+- Values: L(2) = 2.2084857662325186660, L(3) = 1.4345149627891528453, L(4) = 1.1631519291316477538,
+  L(0) = L'(0) = 0, L''(0) = -291.92400797791771837. Curve u + v = 32: conductor 42,
+  L(E,3) = 1.0810897578962317082.
+- Comparison with f4(32) = 3.4617887814036441751: no whole-number relation (coefficients up to 1000,
+  22 digits) among f4(32), L''(0)/2, L'(E,-1), zeta(3)/pi^2, log 2, log 3.
+- Open: what number the L-value does equal. The double zero at s = 0 suggests (my reading of
+  Beilinson's conjecture, not computed) that L''(0) is a product-type combination of two integrals
+  over the mesh waves, f4 being one of them. W and Z: conductor and bad factors not done.
+
+### The massless tadpole in 4D is an L-value (measured, 2026-12-05, `mesh4d.py` D)
+
+- G(8) = average of 1/(8 - u1 - u2 - u3 - u4) over waves (the propagator back to its starting
+  vertex; the 4D Watson integral) = 0.15493339023106021408483720810737509 = (3/pi^2) L(f, 2),
+  f = eta(t)^2 eta(2t)^2 eta(3t)^2 eta(6t)^2, the form whose a_p count u1+u2+u3+u4 = 8. 32 digits.
+- Same test for the Higgs, G(32) = 0.03149930206082870658 against L(2) pi^j of its degree-4
+  L-function (also with the first three derivatives of G): no relation.
+- Not checked: whether G(8) = (3/pi^2) L(f,2) is in the literature.
+
+### The massless vacuum energy in 4D is an L-value (measured, 2026-12-05, `mesh4d.py` C)
+
+- f4(8) = average of log(8 - u1 - u2 - u3 - u4) = 1.99970764451731255968789930402
+  = 162 L(f,4)/pi^4 + (14/3) zeta(3)/pi^2, same f. PSLQ at 40 digits returns [-3, 486, 0, 14]
+  on (f4, L(f,4)/pi^4, L(E,3)/pi^4, zeta(3)/pi^2); L(E,3) does not enter.
+- The earlier "no relation" entries for f4(8) in these notes were wrong: the L-values had been
+  read out of PARI at 19 digits. They are now evaluated inside PARI at 45.
+- Still unmatched: the massive cases (W, Z, Higgs), where the L-function has degree 4.

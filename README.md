@@ -81,6 +81,7 @@ and other quantities of lattice field theory.
 | half a unit of magnetic flux, all cells | X + 1/X + Y + 1/Y = M^2 - 8 | free energy = (24 / pi^2) L(2) = 2.045696268 at M = 4 |
 | Wilson electron, M = 2 | (u - M)(v - M) = (M^2 - 8)/2 | free energy = log 2 + (18 / pi^2) L(2) = 2.227419381 |
 | non-commuting rotations | (M - u - v)^2 + u^2 + v^2 = 8 | a degree-4 L-function; its value is not yet matched |
+| Ising model, sinh 2K = 2 | X + 1/X + Y + 1/Y = 2(s + 1/s) = 5 | log Z per site = log 2 + (45 / 4 pi^2) L(2) = 1.447138482 |
 | any of these, modulo p | | a_p = closed paths shorter than p, modulo p (Feynman paths) |
 | stacked quantum code | free-field equation, Z = 1 | protects 2 N_p systems |
 

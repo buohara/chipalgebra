@@ -114,7 +114,7 @@ The two constraints together are strong. They reduce to a single polynomial equa
 \end{tikzpicture}
 \end{center}
 
-That chain is the whole article. We go along it first on the simplest mesh there is, a line, where every link can be done by hand. Then we go along it again in the plane, where the quantities are ones physics cares about and the usual routes to them are hard. Then with forces, then with rotations that do not commute, and last for codes that protect quantum information. Each time the links are the same, and each stage ends with a table of them.
+That chain is the whole article. We go along it first on the simplest mesh there is, a line, where every link can be done by hand. Then we go along it again in the plane, where the quantities are ones physics cares about and the usual routes to them are hard. Then with forces, with rotations that do not commute, for a magnet whose parts all act on one another, and last for codes that protect quantum information. Each time the links are the same, and each stage ends with a table of them.
 
 \section{A Line}
 
@@ -687,7 +687,7 @@ At $M = 5$, modulo 7, the inverse of 5 is 3. The closed paths shorter than 7 giv
 
 That is the reason. Counting solutions modulo $p$ is counting closed paths: $a_p$ is what the prime $p$ sees of the closed paths shorter than itself. The free energy~\eqref{eq:closed} is the sum over all the closed paths, and the L-function puts the primes' separate counts back together.
 
-Larger powers of $p$ see longer paths. Let $A_s$ be the sum~\eqref{eq:pathsap} over the closed paths shorter than $p^s$, kept as a fraction. Then $A_2/A_1 \equiv \alpha_p$ modulo $p^2$ and $A_3/A_2 \equiv \alpha_p$ modulo $p^3$, where $\alpha_p$ is a root of $T^2 - a_pT + p$, the polynomial in the factor of~\eqref{eq:L} at $p$.\footnote{Found at $M = 5$ for $p = 11$, 13, 17, 19 and 29, with $M$ changed by a multiple of $p$ so that $M^p \equiv M$ modulo $p^3$. Not proved.}
+Larger powers of $p$ see longer paths. Let $A_s$ be the sum~\eqref{eq:pathsap} over the closed paths shorter than $p^s$, kept as a fraction. Then $A_2/A_1 \equiv \alpha_p$ modulo $p^2$ and $A_3/A_2 \equiv \alpha_p$ modulo $p^3$, where $\alpha_p$ is a root of $T^2 - a_pT + p$, the polynomial in the factor of~\eqref{eq:L} at $p$. This is Dwork's formula for the unit root~\cite{dwork1969}, read on the mesh: each power of $p$ admits paths $p$ times longer and fixes one more digit of $\alpha_p$ in base $p$.
 
 \paragraph{Any direction can be time}
 Paths are usually thought of as histories, with time running along them. The mesh has no time, and needs none. On the line, equation~\eqref{eq:K1} gave each vertex from the two before it, and that was a step of evolution along the line. In the plane, slice the mesh into layers across any direction.
@@ -864,7 +864,7 @@ A fixed flux is the simplest potential. In general the turn on an edge is $U = \
 \fig{A diagram on the mesh.}
 \end{center}
 
-These are Feynman's diagrams, drawn on the mesh, with every kind of cell in them. Half a turn of flux is the one case here where they have been summed: the whole series went into $M^2 - 8$. For a potential free to vary they have not. The expectation is that they go as the paths went: cancel in pairs, then be counted by each prime up to a size set by $p$. That is untested, and the diagram in the figure is the first case to try.
+These are Feynman's diagrams, drawn on the mesh, with every kind of cell in them. Half a turn of flux is the one case here where they have been summed: the whole series went into $M^2 - 8$. For a potential free to vary they have not, though a later section sums a simpler fluctuating system exactly. The expectation is that they go as the paths went: cancel in pairs, then be counted by each prime up to a size set by $p$. That is untested, and the diagram in the figure is the first case to try.
 
 \section{Turns That Do Not Commute}
 
@@ -986,6 +986,119 @@ For both fields the paths go in pairs, one step from $K$ and one from its partne
 \fig{The electron's steps, taken in pairs: a walk with ordinary numbers.}
 \end{center}
 
+\section{A Model That Interacts}
+
+So far a field has moved through a background that was fixed in advance. In the hard problems of physics every part acts on every other, and the quantity wanted is a sum over all the arrangements of the whole. The simplest such problem is a model of a magnet, the Ising model, and the chain runs through it link by link.
+
+Put a spin on every vertex of the mesh: a number $\sigma$ that is $+1$ or $-1$, a small magnet pointing up or down. Neighbours prefer to agree. An arrangement of all the spins gets a weight, the product over the edges of $\e^{K}$ where the two ends agree and $\e^{-K}$ where they differ; $K$ is large when the magnet is cold. The quantity to compute is the sum $Z$ of the weights of all the arrangements, and its logarithm per site, the free energy. A mesh of a hundred vertices has $2^{100}$ arrangements. Onsager found the answer in 1944, by a calculation famous for its length~\cite{onsager1944}.
+
+\paragraph{The first constraint: flux conserved modulo 2}
+The weight on an edge is $\e^{K\sigma\sigma'} = \cosh K\,(1 + t\,\sigma\sigma')$, with $t = \tanh K$. Multiply these out over all the edges: every term chooses, edge by edge, either the 1 or the $t\,\sigma\sigma'$. Call the edges where it chose the second \emph{marked}. Now sum over a spin $\sigma$. If an odd number of marked edges meet at its vertex, the term contains $\sigma$ to an odd power, and $+1$ and $-1$ cancel. The terms that survive have an even number of marked edges at every vertex.
+
+That is the second sum of the article, set to zero: the flux through the boundary of every dual face vanishes, counted modulo 2. The sum over $2^N$ arrangements of spins has become a sum over the sets of edges that conserve flux, each edge weighing $t$. Such a set is a collection of closed loops.
+
+\begin{center}
+\begin{tikzpicture}[scale=0.8]
+\draw[gray!45, thin] (-0.4,-0.4) grid (3.4,3.4);
+\draw[very thick] (0,0) -- (2,0) -- (2,1) -- (3,1) -- (3,2) -- (1,2) -- (1,1) -- (0,1) -- cycle;
+\node[anchor=north] at (1.5,-0.6) {\small marked edges, even at every vertex};
+\begin{scope}[xshift=7.5cm]
+\draw[gray!45, thin] (-0.4,-0.4) grid (3.4,3.4);
+\foreach \x in {0,1,2,3} \foreach \y in {0,1,2,3} \node[fill=white, inner sep=0.5pt] at (\x,\y) {\small $+$};
+\foreach \x/\y in {1/1, 2/1, 2/2} \node[fill=white, inner sep=0.5pt] at (\x,\y) {\small $-$};
+\draw[very thick, dashed] (0.5,0.5) -- (2.5,0.5) -- (2.5,2.5) (1.5,2.5) -- (1.5,1.5) -- (0.5,1.5) -- (0.5,0.5);
+\draw[very thick, dashed] (1.5,2.5) -- (2.5,2.5);
+\node[anchor=north] at (1.5,-0.6) {\small walls: loops on the dual mesh};
+\end{scope}
+\end{tikzpicture}
+
+\fig{The Ising model as conserved flux: on the mesh when the magnet is hot, on the dual mesh when it is cold.}
+\end{center}
+
+\paragraph{The dual mesh and the second constraint}
+Start instead from the cold magnet, with every spin up. Any other arrangement is described by its walls, the dual edges that separate a $+$ from a $-$. Walls cannot end, so they too form closed loops: flux conserved modulo 2 on the dual mesh. Each piece of wall costs a factor $\e^{-2K}$.
+
+So the same sum over loops describes the magnet twice, once on the mesh with $t$ on each edge, and once on the dual mesh with $\e^{-2K}$. A hot magnet and a cold one are the same problem. In terms of $s = \sinh 2K$, exchanging the mesh with its dual replaces $s$ by $1/s$. This was found by Kramers and Wannier~\cite{kramers1941}, and it is the exchange the pseudoscalar makes.
+
+\paragraph{Together: one equation}
+The loops are hard to count because they may touch and cross. Kac and Ward found the bookkeeping that tames them~\cite{kacward1952}, and in the language of the last section it is this: walk along a loop, and at every corner apply half of the turn just made. A quarter turn to the left contributes $(1 + e_1e_2)/\sqrt2$, which is the rotation $R$ of the last section in the plane of the mesh, and a quarter turn to the right contributes its reverse. Round a simple loop the halves add up to half a full turn, which is $-1$. With these factors the arrangements of loops that would be counted wrongly cancel in pairs, and what is left is a sum over free closed paths. On a wave it gives
+\begin{equation}
+X + \frac1X + Y + \frac1Y = k, \qquad k = \frac{(1 + t^2)^2}{t\,(1 - t^2)} = 2\left(s + \frac1s\right) .
+\label{eq:ising}
+\end{equation}
+The interacting model has the equation of the free field. All the interaction has gone into the one number $k$, as the magnetic field went into $M^2 - 8$. And $k$ is unchanged when $s$ is replaced by $1/s$: the equation cannot tell the mesh from its dual. The sum over all arrangements is
+\begin{equation}
+\frac{\log Z}{\text{sites}} = \log 2 + \frac12\log\frac s2 + \frac12\,f(k) ,
+\label{eq:isingZ}
+\end{equation}
+where $f(k)$ is the free energy of the free field, the quantity the chain has been computing since the plane.
+
+\paragraph{Count, L-function, and what it computes}
+The smallest value $k$ can take is 4, at $s = 1$, where the hot and cold descriptions coincide. That is the temperature at which the magnet loses its magnetization. It is also the equation of the spanning trees, so
+\[
+\frac{\log Z}{\text{sites}} = \frac12\log 2 + \frac2\pi\left(1 - \frac19 + \frac1{25} - \frac1{49} + \cdots\right) = 0.9297\ldots ,
+\]
+which is Onsager's value at the transition.
+
+\begin{example}{the golden temperature}
+Take $s = 2$. Then $t = \tanh K$ solves $t^2 + t - 1 = 0$, so $t = 0.618$, the golden ratio's inverse, and $k = 2(2 + \frac12) = 5$. This is the equation of our first example in the plane, with its twelve solutions modulo 11 and its product formula for the counts. So
+\[
+\frac{\log Z}{\text{sites}} = \log 2 + \frac{45}{4\pi^2}\,L(2) = 1.447138482\ldots
+\]
+with the L-function of~\eqref{eq:L}. To check it against the magnet itself, roll the mesh into a tube 14 sites round and add up the arrangements of spins directly: the result is 1.447138 per site. At the dual temperature, $s = \frac12$, the same L-function gives $(45/4\pi^2)\,L(2) = 0.753991$, and the tube gives 0.753991.
+\end{example}
+
+Other whole numbers $k$ give other temperatures and other L-functions.
+\begin{center}
+\begin{tabular}{cccc}
+\toprule
+$k$ & $s = \sinh 2K$ & $f(k)$ & $\log Z$ per site \\
+\midrule
+4 & 1 & $(4/\pi)\,L(2)$, the series above & 0.929695 \\
+5 & 2 & $(45/2\pi^2)\,L(2)$ & 1.447138 \\
+8 & $2 + \sqrt3$ & $(24/\pi^2)\,L(2)$, the magnetic field's & 2.027901 \\
+12 & $3 + 2\sqrt2$ & $(24/\pi^2)\,L(2)$, with a third L-function & 2.463227 \\
+\bottomrule
+\end{tabular}
+\end{center}
+The magnet at $s = 2 + \sqrt3$, the massless field in the magnetic field, and the electron at $M = 2$ are three different systems with one L-function.
+
+The paths modulo $p$ come along unchanged, since after the cancellation they are free paths: $a_p$ is the sum over the closed paths shorter than $p$, a path of $j$ steps counting $1/k^j$.
+
+\begin{center}
+\begin{tabular}{ll}
+\toprule
+\multicolumn{2}{c}{\emph{the chain for the Ising model}} \\
+\midrule
+first constraint & flux conserved modulo 2 on the mesh (hot) \\
+second constraint & the same on the dual mesh (cold) \\
+mesh and dual exchanged & $s \to 1/s$ \\
+together & $X + 1/X + Y + 1/Y = 2(s + 1/s)$ \\
+it computes & the sum over all arrangements: $\log 2 + (45/4\pi^2)\,L(2)$ at $s = 2$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{Three values}
+The Ising model is the friendly case: its loops cancel down to free paths. Let each vertex take three values in place of two, with an edge weighing $y$ when its ends agree and 1 when they differ. The hot description now puts 0, 1 or 2 on every edge with flux conserved modulo 3, the cold one does the same on the dual mesh, and exchanging the mesh with its dual again trades hot for cold. But the loops no longer cancel, no equation like~\eqref{eq:ising} is known, and away from its transition the model is unsolved. Two links of the chain hold all the same.
+
+The first is the step of size $p$, which needs no equation. Take a periodic mesh $pL$ sites long and shift an arrangement by $L$ sites. The arrangements come in sets of $p$, except those that repeat every $L$ sites. So modulo $p$,
+\begin{equation}
+Z_{pL}(y) \equiv Z_L(y^p) \pmod p ,
+\label{eq:Zp}
+\end{equation}
+and for a whole number $y$, where $y^p$ and $y$ leave the same remainder, the sum over all arrangements is unchanged when the mesh is made $p$ times coarser. This holds for any number of values and any interaction. The rule that $p$ steps are one step of $p$ sites was the free field's case of it.
+
+\begin{example}{three values, two sites round}
+On a mesh two sites round and one site long, $Z = 6y^2 + 3y^4$. Two sites long, $Z = 18 + 24y^2 + 36y^4 + 3y^8$, and the coefficients add up to $81 = 3^4$, the number of arrangements. Modulo 2 only $y^8$ is left. The shorter mesh with $y^2$ for $y$ gives $6y^4 + 3y^8$, and modulo 2 that is $y^8$ as well.
+\end{example}
+
+The second is the transition itself, the one temperature at which the model has been solved, by Baxter~\cite{baxter1973}. His answer is an integral, and its value is
+\[
+\frac{\log Z}{\text{sites}} = \log 2 + \frac12\log 3 + \frac13\log\left(2 + \sqrt3\right) + \frac13\cdot\frac4\pi\left(1 - \frac19 + \frac1{25} - \frac1{49} + \cdots\right) = 2.070187\ldots
+\]
+The series is the L-function of the spanning trees once more, entering with $\frac13$ where the Ising model at its transition has $\frac12$. This relation was found by computing the integral and has not been derived here. Whether the three-valued model away from its transition has an equation, and with it counts and an L-function, is open.
+
 \section{Codes}
 
 The last run along the chain computes something that is not a property of a field. It is the size of a code for quantum information, and it comes from the same two constraints and the same count.
@@ -1084,6 +1197,7 @@ the plane & $u + v = 5$ & free energy $= (45/2\pi^2)\,L(2)$ \\
 magnetic field, all cells & $u + v = M^2 - 8$ & free energy $= (24/\pi^2)\,L(2)$ at $M = 4$ \\
 electron & $(u - M)(v - M) = (M^2 - 8)/2$ & free energy $= \log 2 + (18/\pi^2)\,L(2)$ at $M = 2$ \\
 rotations & $(M - u - v)^2 + u^2 + v^2 = 8$ & a larger L-function; its value not yet matched \\
+Ising magnet & $u + v = 2(s + 1/s)$ & $\log Z = \log 2 + (45/4\pi^2)\,L(2)$ at $s = 2$ \\
 any of these, modulo $p$ & & $a_p$ from closed paths shorter than $p$ \\
 stacked code & $u + v = M$, $Z = 1$ & protects $2N_p$ systems \\
 \bottomrule
