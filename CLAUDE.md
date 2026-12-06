@@ -86,7 +86,12 @@ computation, with actual numbers, attached to real physics or applied mathematic
 
 The second and third principles are the user's guesses, to be worked out; they are not yet
 results. State only verified results, state them plainly without test-reporting ("agrees to 25
-digits"), and say what is open. Say "boundary" and "coboundary", never "up" and "down".
+digits"), and say what is open.
+
+**Wording** (the user's, 2026-12-06). Plain and subdued: concise, no jargon, no slogans or
+marketing tone, no long formulas written out where a short one makes the point. In the article say
+"volume element" for the pseudoscalar, and "interior" and "boundary" for the two sums (not
+"coboundary", "up" or "down").
 
 ## Droid chip
 

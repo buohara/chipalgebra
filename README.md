@@ -60,14 +60,14 @@ this repository: an article on computing physical quantities by counting. Source
 The idea in one chain:
 
 ```
-numbers on a mesh:    the pseudoscalar gives     one polynomial      count its solutions     the counts make     its values are the
+numbers on a mesh:    the volume element gives    one polynomial      count its solutions     the counts make     its values are the
 flux is conserved  -> a dual mesh; flux is    -> equation in      -> modulo each prime    -> an L-function    -> quantities wanted
 on every cell         conserved there too        whole numbers
 ```
 
 Quantities on the cells of a mesh (vertices, edges, faces, written with geometric algebra) obey
 generalized flux conservation: the signed sum over the boundary of a cell is balanced by the
-value on the cell. The pseudoscalar of the surrounding space exchanges each cell with its dual,
+value on the cell. The volume element (pseudoscalar) of the surrounding space exchanges each cell with its dual,
 so the same law holds on the dual mesh. The two constraints reduce to one equation with
 whole-number coefficients, whose solutions can be counted modulo primes. Reciprocity laws (the
 Langlands programme) organise the counts into an L-function, and its values are free energies
@@ -75,18 +75,18 @@ and other quantities of lattice field theory.
 
 | Mesh | Equation | Computed |
 |------|----------|----------|
-| a line (leaky resistor chain) | X + 1/X = 3 | free energy = sqrt(5) L(1) = 0.9624 (Dirichlet) |
-| the plane, massless | X + 1/X + Y + 1/Y = 4 | spanning-tree growth = (4/pi) L(2) = 1.1662 |
-| the plane, free field | X + 1/X + Y + 1/Y = 5 | free energy = (45 / 2 pi^2) L(2) = 1.507982602 |
+| a line (leaky resistor chain) | x + 1/x = 3 | free energy = sqrt(5) L(1) = 0.9624 (Dirichlet) |
+| the plane, massless | x + 1/x + y + 1/y = 4 | spanning-tree growth = (4/pi) L(2) = 1.1662 |
+| the plane, free field | x + 1/x + y + 1/y = 5 | free energy = (45 / 2 pi^2) L(2) = 1.507982602 |
 | four dimensions, massless | u1 + u2 + u3 + u4 = 8 | spanning-tree growth = (162 / pi^4) L(4) + (14 / 3 pi^2) zeta(3) = 1.9997076445; closed-path sum (4D Watson integral) = (3 / pi^2) L(2) = 0.1549333902; L of eta(t)^2 eta(2t)^2 eta(3t)^2 eta(6t)^2 |
-| half a unit of magnetic flux, all cells | X + 1/X + Y + 1/Y = M^2 - 8 | free energy = (24 / pi^2) L(2) = 2.045696268 at M = 4 |
-| Wilson electron, M = 2 | (u - M)(v - M) = (M^2 - 8)/2 | free energy = log 2 + (18 / pi^2) L(2) = 2.227419381 |
-| non-commuting rotations | (M - u - v)^2 + u^2 + v^2 = 8 | a degree-4 L-function; its value is not yet matched |
-| Ising model, sinh 2K = 2 | X + 1/X + Y + 1/Y = 2(s + 1/s) = 5 | log Z per site = log 2 + (45 / 4 pi^2) L(2) = 1.447138482 |
+| half a unit of magnetic flux, all cells | x + 1/x + y + 1/y = c^2 - 8 | free energy = (24 / pi^2) L(2) = 2.045696268 at c = 4 |
+| Wilson electron, c = 2 | (u - c)(v - c) = (c^2 - 8)/2 | free energy = log 2 + (18 / pi^2) L(2) = 2.227419381 |
+| non-commuting rotations | (c - u - v)^2 + u^2 + v^2 = 8 | a degree-4 L-function; its value is not yet matched |
+| Ising model, sinh 2K = 2 | x + 1/x + y + 1/y = 2(s + 1/s) = 5 | log Z per site = log 2 + (45 / 4 pi^2) L(2) = 1.447138482 |
 | any of these, modulo p | | a_p = closed paths shorter than p, modulo p (Feynman paths) |
-| stacked quantum code | free-field equation, Z = 1 | protects 2 N_p systems |
+| stacked quantum code | free-field equation, z = 1 | protects 2 N_p systems |
 
-Here u = X + 1/X and v = Y + 1/Y. The first three rows are classical (Dirichlet, Kirchhoff, Boyd's
+Here u = x + 1/x and v = y + 1/y. The first three rows are classical (Dirichlet, Kirchhoff, Boyd's
 Mahler-measure relations); the rest were worked out for the article and have not been checked
 against the literature. Every number is recomputed by the scripts in
 [experiments/mesh_lfunction](experiments/mesh_lfunction/) (`make check2` in `docs/lfunction`);
