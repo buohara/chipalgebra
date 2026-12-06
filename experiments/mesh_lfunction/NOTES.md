@@ -348,3 +348,19 @@ Open: a model whose sum over configurations is not already a determinant (three-
 - The earlier "no relation" entries for f4(8) in these notes were wrong: the L-values had been
   read out of PARI at 19 digits. They are now evaluated inside PARI at 45.
 - Still unmatched: the massive cases (W, Z, Higgs), where the L-function has degree 4.
+
+### W and Z L-functions completed (measured, 2026-12-05, `wzh_lfunction.py --all`, about 5 minutes)
+
+- Primes dividing M are bad (the first pass treated them as good; the functional equation failed).
+  Their factors come from the exact recurrence of the raw counts over p^k elements (k up to 12 at 3):
+  3 | M: (1 - 3T)(1 + 4T + 27T^2); 7 | 21: (1 - 7T)(1 - 24T + 343T^2).
+- At 2 with M odd the counts over 2^k elements (k <= 17) give a full degree-4 factor
+  1 + T - 2T^2 + 8T^3 + 64T^4: 2 is a good prime for the Z. With M even the counts have no part of
+  the right size; the factor is 1 for the W and 1 - 2T for the Higgs (found by search).
+- W (M = 18): conductor 480480 = 2^5 3 5 7 11 13, sign -1; functional equation to 135 bits.
+  L(2) = 0, L'(2) = 6.5628008531116472538, L(3) = 1.0575820537063389478, L(4) = 1.0065927773443896219.
+- Z (M = 21): conductor 672945 = 3 5 7 13 17 29, sign -1; functional equation to 137 bits.
+  L(2) = 0, L'(2) = 4.7842039598944947433, L(3) = 0.86040053103403224456, L(4) = 0.92775921308435808595.
+- Higgs for comparison: sign +1, L(2) = 2.2084857662325186660.
+- Comparison with f4(18), f4(21) and the tadpoles G(18), G(21): same searches as for the Higgs,
+  no relation.
