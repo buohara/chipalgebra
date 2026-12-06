@@ -121,7 +121,7 @@ The mesh is a row of vertices joined by edges. Put a number $a$ on every vertex 
 \fig{A mesh on a line: a number on every vertex and on every edge.}
 \end{center}
 
-For something real, let the row be a wire made of resistors, one on each edge. Then $a$ is the voltage at a vertex and $b$ is the current through an edge, and Ohm's law ties them:
+For something real, let the row be an electrical wire. Then $a$ is the voltage at a vertex, the pressure that pushes electricity along, and $b$ is the current through an edge, the amount that flows. Each edge resists the flow, and the current through it is the drop in voltage from one end to the other. This is Ohm's law:
 \begin{equation}
 b(j) = a(j) - a(j+1) .
 \label{eq:ohm}
@@ -148,7 +148,7 @@ The mesh that goes with the exchange is drawn by putting a new vertex in the mid
 \fig{The dual mesh. Each of its vertices is an edge of the mesh, and each of its edges is a vertex.}
 \end{center}
 
-Write the same constraint on the dual mesh. A dual edge is an old vertex, and its two ends are the old edges on either side, so the flux through its boundary is $b(j) - b(j-1)$: the current leaving the vertex minus the current arriving. It must be balanced by the value on the vertex. In the wire, let each vertex leak to ground through a resistor of conductance $m^2$. Then the current arriving minus the current leaving is the current that leaks:
+Write the same constraint on the dual mesh. A dual edge is an old vertex, and its two ends are the old edges on either side, so the flux through its boundary is $b(j) - b(j-1)$: the current leaving the vertex minus the current arriving. It must be balanced by the value on the vertex. In the wire, let a little current leak away at each vertex, as it does through imperfect insulation, in proportion to the voltage there. The number $m^2$ says how easily it leaks. Then the current arriving minus the current leaving is the current that leaks:
 \begin{equation}
 m^2\,a(j) = b(j-1) - b(j) .
 \label{eq:kirchhoff}
@@ -202,7 +202,7 @@ L(s) = \prod_p \frac{1}{1 - a_p\,p^{-s}} = 1 - \frac1{2^s} - \frac1{3^s} + \frac
 \end{equation}
 Multiplying out the product gives the sum, where the sign of $1/n^s$ depends on the last digit of $n$ in the same way.
 
-What does it compute? Write the combined equation~\eqref{eq:K1} as an array $K$ acting on the voltages of a ring of $n$ vertices: 3 on the diagonal, $-1$ for each neighbour. For rings of 1 to 6 vertices its determinant is
+What does it compute? Join the ends of the wire into a ring of $n$ vertices, and write the combined equation~\eqref{eq:K1} as an array of numbers $K$ with a row for each vertex: 3 for the vertex itself and $-1$ for each neighbour. The determinant of an array is a single number that measures how much it stretches things. Here it measures how firmly the two constraints hold the voltages in place. For rings of 1 to 6 vertices it is
 \[
 1,\quad 5,\quad 16,\quad 45,\quad 121,\quad 320,
 \]
@@ -232,7 +232,7 @@ it computes & the free energy, $\sqrt5\,L(1)$ \\
 \section{The Plane}
 
 \paragraph{The mesh and the first constraint}
-A square mesh in the plane has three kinds of piece, vertices, edges and faces, which we call \emph{cells}. Each has an orientation: an edge points along itself, and a face has a sense of circulation. Each site of the mesh owns four cells, its vertex, the two edges that leave it and the face between them, so there are four numbers at every site.
+A square mesh in the plane has three kinds of piece, vertices, edges and faces, which we call \emph{cells}. Each has an orientation: an edge points along itself, and a face has a sense of circulation. Call each position of the mesh a \emph{site}. A site owns four cells, its vertex, the two edges that leave it and the face between them, so there are four numbers at every site.
 
 \begin{center}
 \begin{tikzpicture}[scale=1.25]
@@ -384,12 +384,12 @@ Add the two sums and call the result $\nabla$:
 \[
 \nabla = \text{interior} + \text{boundary} .
 \]
-This is the derivative of geometric algebra on a mesh; in the continuum it is $e_1\partial_1 + e_2\partial_2$, the curl and the divergence in one. The simplest equation that uses both constraints balances the two fluxes of every cell against $m$ times its value:
+This is the derivative of geometric algebra on a mesh; on a mesh so fine that it looks smooth it becomes $e_1\partial_1 + e_2\partial_2$, which holds both the curl and the divergence of vector calculus. The simplest equation that uses both constraints balances the two fluxes of every cell against $m$ times its value:
 \begin{equation}
 (m + \nabla)\,\psi = 0 .
 \label{eq:free}
 \end{equation}
-Physicists call numbers spread over a space a \emph{field}. This is the equation of a \emph{free} field, one whose waves pass through each other with no force acting, in the form Dirac gave it for the electron, and $m$ is the mass of the field's particle.\footnote{A field with a part on every cell, obeying this equation, is the Dirac--K\"ahler field of lattice field theory~\cite{becher1982}.} In the leaky wire it was the leak. With $m = 0$ both fluxes are conserved outright; for a field on the faces in four dimensions those two statements are Maxwell's equations.
+Physicists call numbers spread over a space a \emph{field}. This is the equation of a \emph{free} field, one whose waves pass through each other with no force acting, in the form Dirac gave it for the electron, and $m$ is the mass of the field's particle.\footnote{In the literature a field with a part on every cell, obeying this equation, is called a Dirac--K\"ahler field~\cite{becher1982}.} In the leaky wire it was the leak. With $m = 0$ both fluxes are conserved outright; for a field on the faces in four dimensions those two statements are Maxwell's equations.
 
 To combine the constraints as on the line, apply $m - \nabla$ to~\eqref{eq:free}, which leaves $m^2 - \nabla^2$. In $\nabla^2$, two interior sums in a row give zero and so do two boundary sums. What survives is one of each: out to a neighbouring kind of cell and back. For a vertex that is the sum over its four neighbours minus four times itself, and for an edge or a face it is the same.
 
@@ -445,10 +445,10 @@ It satisfies~\eqref{eq:K} when
 x + \frac1x + y + \frac1y = c .
 \label{eq:constraint}
 \end{equation}
-Each constraint has again left a factor: along the first direction the interior sum multiplies a wave by $x - 1$ and the boundary sum by $1 - 1/x$. We write $u = x + 1/x$ and $v = y + 1/y$, so the equation is $u + v = c$. In the continuum the same statement is $E^2 - p^2 = m^2$, the relation between the energy, momentum and mass of a free particle.
+Each constraint has again left a factor: along the first direction the interior sum multiplies a wave by $x - 1$ and the boundary sum by $1 - 1/x$. We write $u = x + 1/x$ and $v = y + 1/y$, so the equation is $u + v = c$. On a smooth space the same statement is $E^2 - p^2 = m^2$, the relation between the energy, momentum and mass of a free particle.
 
 \begin{example}{a leaky network}
-A unit resistor on every edge and a leak of conductance $m^2$ from every vertex to ground: the voltages obey~\eqref{eq:K}. Take $m = 1$, $c = 5$, and hold one whole row at a fixed voltage. Nothing varies along the rows, so $x = 1$ and the equation leaves $y + 1/y = 3$. That is the wire of the last section. The voltage falls by $0.382$ with every row. In particle physics the same decay is the short range of a force carried by a particle with mass.
+Make the mesh a network of wires, with the same resistance on every edge and the same leak $m^2$ at every vertex as on the line. The voltages obey~\eqref{eq:K}. Take $m = 1$, $c = 5$, and hold one whole row at a fixed voltage. Nothing varies along the rows, so $x = 1$ and the equation leaves $y + 1/y = 3$. That is the wire of the last section. The voltage falls by $0.382$ with every row. In particle physics the same decay is the short range of a force carried by a particle with mass.
 \end{example}
 
 \paragraph{Count modulo a prime}
@@ -505,7 +505,7 @@ f = \frac{45}{2\pi^2}\,L(2) = 1.507982602\ldots
 Here $L(2) = 0.6615$. Number theorists know relations of this kind~\cite{boyd1998}. For us the point is that the equation came from the two constraints of the mesh.
 
 \begin{example}{counting spanning trees}
-A \emph{spanning tree} of a network is a choice of its edges that connects every vertex and closes no loop: a way to wire all the sites together with no wire to spare. The periodic mesh with three sites on a side has 11664 of them, and with four sites, 42467328. Kirchhoff showed that the number is a determinant, that of the combined equation with no leak, $c = 4$. So the growth of the number of trees is the free energy at $c = 4$, and the chain computes it. Count the solutions of $x + 1/x + y + 1/y = 4$:
+A \emph{spanning tree} of a network is a choice of its edges that connects every vertex and closes no loop: a way to wire all the sites together with no wire to spare. Take a mesh whose opposite sides are joined, so that it has no rim: a \emph{periodic} mesh. With three sites on a side it has 11664 spanning trees, and with four sites, 42467328. Kirchhoff showed that the number is a determinant, that of the combined equation with no leak, $c = 4$. So the growth of the number of trees is the free energy at $c = 4$, and the chain computes it. Count the solutions of $x + 1/x + y + 1/y = 4$:
 \begin{center}
 \begin{tabular}{c|rrrrrrrr}
 $p$ & 3 & 5 & 7 & 11 & 13 & 17 & 19 & 23 \\
@@ -599,7 +599,7 @@ Two steps return only by going out and back: $w_2 = 4$. Four steps return in 36 
 \[
 \frac15 + \frac{4}{5^3} + \frac{36}{5^5} + \frac{400}{5^7} + \cdots = 0.2541 ,
 \]
-each term being the current that wanders $k$ steps and comes home. An engineer would call 0.2541 the resistance of the network to ground.
+each term being the current that wanders $k$ steps and comes home. So 0.2541 measures how hard it is to push current into the network: its resistance.
 \end{example}
 
 \paragraph{A step of size $p$}
@@ -676,7 +676,7 @@ At $c = 5$, modulo 7, the inverse of 5 is 3. The closed paths shorter than 7 giv
 
 So counting solutions modulo $p$ is counting closed paths: $a_p$ is what the prime $p$ sees of the closed paths shorter than itself. The free energy~\eqref{eq:closed} is the sum over all the closed paths, and the L-function puts the primes' separate counts back together.
 
-Larger powers of $p$ see longer paths. Let $A_s$ be the sum~\eqref{eq:pathsap} over the closed paths shorter than $p^s$, kept as a fraction. Then $A_2/A_1 \equiv \alpha_p$ modulo $p^2$ and $A_3/A_2 \equiv \alpha_p$ modulo $p^3$, where $\alpha_p$ is a root of $T^2 - a_pT + p$, the polynomial in the factor of~\eqref{eq:L} at $p$. This is Dwork's formula for the unit root~\cite{dwork1969}, read on the mesh: each power of $p$ admits paths $p$ times longer and fixes one more digit of $\alpha_p$ in base $p$.
+Larger powers of $p$ see longer paths. Let $A_s$ be the sum~\eqref{eq:pathsap} over the closed paths shorter than $p^s$, kept as a fraction. Then $A_2/A_1 \equiv \alpha_p$ modulo $p^2$ and $A_3/A_2 \equiv \alpha_p$ modulo $p^3$, where $\alpha_p$ is a root of $T^2 - a_pT + p$, the polynomial in the factor of~\eqref{eq:L} at $p$. This is a formula of Dwork~\cite{dwork1969}, read on the mesh: each power of $p$ admits paths $p$ times longer and fixes one more digit of $\alpha_p$ in base $p$.
 
 \paragraph{Any direction can be time}
 Paths are usually thought of as histories, with time running along them. The mesh has no time, and needs none. On the line, equation~\eqref{eq:K1} gave each vertex from the two before it, and that was a step of evolution along the line. In the plane, slice the mesh into layers across any direction.
@@ -695,9 +695,9 @@ Paths are usually thought of as histories, with time running along them. The mes
 \fig{The mesh sliced into layers. The field crosses from one layer to the next in two half steps.}
 \end{center}
 
-The cells within a layer are fixed by the first constraint from one side, and the cells that reach between layers by the second, so the field is carried across in two half steps. Each has the form $1 + N$: keep every value, and add sums of neighbours. Because $N$ used twice gives zero, $1 + N$ is exactly $\e^N$. In the usual account a state moves forward in time by $\e^{iHt}$, defined as a limit of many small steps $1 + iH\,dt$. Here the steps are whole and exact, and the direction is any one we choose. On a wave, crossing a layer must multiply by $x$, and the condition that it does is equation~\eqref{eq:constraint} again.
+The cells within a layer are fixed by the first constraint from one side, and the cells that reach between layers by the second, so the field is carried across in two half steps. Each has the form $1 + N$: keep every value, and add sums of neighbours. Because $N$ used twice gives zero, $1 + N$ is exactly $\e^N$. In quantum mechanics a state is moved forward in time by $\e^{iHt}$, where $H$ is the operator that measures energy, and this is defined as the limit of many small steps $1 + iH\,dt$. Here the steps are whole and exact, and the direction is any one we choose. On a wave, crossing a layer must multiply by $x$, and the condition that it does is equation~\eqref{eq:constraint} again.
 
-Physical time differs by one sign: its unit vector squares to $-1$. The equation becomes $(v - 2) - (u - 2) = m^2$, which for long waves is $E^2 = m^2 + k^2$. For counting, the sign changes nothing: replacing $x$ by $-x$ turns it back into $u + v = m^2$.
+Physical time differs by one sign: its unit vector squares to $-1$. The equation becomes $(v - 2) - (u - 2) = m^2$, which for long waves is $E^2 = m^2 + k^2$, the energy $E$ of a particle with mass $m$ and momentum $k$. For counting, the sign changes nothing: replacing $x$ by $-x$ turns it back into $u + v = m^2$.
 
 \section{Four Dimensions}
 
@@ -727,7 +727,7 @@ Write $x_1, \ldots, x_4$ for the step factors of a wave and $u_i = x_i + 1/x_i$.
 u_1 + u_2 + u_3 + u_4 = c , \qquad c = m^2 + 8 .
 \label{eq:four}
 \end{equation}
-Take no leak, $c = 8$. This is the field with no mass, and also Kirchhoff's network with no path to ground, in four dimensions.
+Take no leak, $c = 8$. This is the field with no mass, and also the network of wires with no leak, in four dimensions.
 
 \paragraph{Count modulo a prime}
 Count the sets of four nonzero numbers $(x_1, x_2, x_3, x_4)$ that solve~\eqref{eq:four} modulo $p$. There are about $p^3$ of them.
@@ -766,7 +766,7 @@ L(s) = \prod_p \frac{1}{1 - a_p\,p^{-s} + p^{3-2s}} ,
 \]
 with a shorter factor at 2 and 3. It computes two quantities.
 
-The first is the free energy, the average of $\log(8 - u_1 - u_2 - u_3 - u_4)$ over all the waves. By Kirchhoff's theorem it is the rate at which the number of spanning trees of the four-dimensional mesh grows:
+The first is the free energy, the average of $\log(8 - u_1 - u_2 - u_3 - u_4)$ over all the waves. As in the plane, it is the rate at which the number of spanning trees of the four-dimensional mesh grows:
 \begin{equation}
 f = \frac{162}{\pi^4}\,L(4) + \frac{14}{3\pi^2}\,\zeta(3) = 1.9997076445\ldots
 \label{eq:f4}
@@ -857,7 +857,7 @@ Recall that the first constraint used twice gives zero, because the two routes f
 So on a mesh a force means that the flux of a flux is no longer zero: it gives the flux of the potential. The second constraint, on the dual mesh, changes in the same way.
 
 \paragraph{Together: one equation}
-Take the simplest case, half a turn of flux through every face, $W = -1$: a uniform magnetic field. Every $U$ can be taken as $+1$ or $-1$, and the two routes to a face add up to 2. In the continuum, finding the levels of the waves in a magnetic field is a calculation. On the mesh one looks at which pairs of steps cancel.
+Take the simplest case, half a turn of flux through every face, $W = -1$: a uniform magnetic field. Every $U$ can be taken as $+1$ or $-1$, and the two routes to a face add up to 2. On a smooth space, working out how a magnetic field changes the waves is a long calculation. On the mesh one looks at which pairs of steps cancel.
 
 The signs repeat every second site, so let $x$ and $y$ be the factors a wave picks up over two steps. A pair of steps goes out and back, or straight on, or round a corner. The two ways round a corner enclose one face, so they carry opposite signs and cancel.
 
@@ -900,11 +900,11 @@ An electron in a crystal hops from atom to atom, and its field sits on the verti
 \[
 E^2 = 4 + 2\cos 2a + 2\cos 2b .
 \]
-The energies now run only from $-2\sqrt2$ to $2\sqrt2$, in two bands that touch at $E = 0$.
+The energies now run only from $-2\sqrt2$ to $2\sqrt2$, in two ranges, one above zero and one below, that touch at $E = 0$.
 \end{example}
 
 \paragraph{Count, L-function, and what it computes}
-The equation has the old form, so the rest of the chain runs as in the plane. Take the massless field, $c = 4$, whose equation is $u + v = 8$.
+The equation has the old form, so the rest of the chain runs as in the plane. Take the field with no mass (the \emph{massless} field), $c = 4$, whose equation is $u + v = 8$.
 \begin{center}
 \begin{tabular}{rrrrrrrrr}
 \toprule
@@ -943,7 +943,7 @@ it computes & the free energy, $(24/\pi^2)\,L(2)$ \\
 \end{center}
 
 \paragraph{Diagrams}
-A fixed flux is the simplest potential. In general the turn on an edge is $U = \e^{iA}$ with $A$ free to vary, and $U = 1 + iA - \frac12A^2 + \cdots$ Put this into a walk: the first term is the bare move, the second a move on which the field meets the potential once, the third twice. The potential is itself a field on the edges, with walks of its own, and the photon is a wave in it. So every term is a picture: a walk of the matter field, and a walk of the potential that begins and ends on it.
+A fixed flux is the simplest potential. In general the turn on an edge is $U = \e^{iA}$ with $A$ free to vary, and $U = 1 + iA - \frac12A^2 + \cdots$ Put this into a walk: the first term is the bare move, the second a move on which the field meets the potential once, the third twice. The potential is itself a field on the edges, with walks of its own, and a wave in it is light, whose particle is the photon. So every term is a picture: a walk of the charged field, and a walk of the potential that begins and ends on it.
 
 \begin{center}
 \begin{tikzpicture}[scale=0.95]
@@ -955,7 +955,7 @@ A fixed flux is the simplest potential. In general the turn on an edge is $U = \
 \draw[line width=2.4pt] (1,0) -- (2,0); \draw[line width=2.4pt] (1,2) -- (2,2);
 \draw[line width=2.4pt, gray!70] (1,1) -- (2,1);
 \draw[photon, thick] (1.5,0) -- (1.5,2);
-\node[right, align=left] at (3.8,1.5) {\small solid: a closed walk of the matter field};
+\node[right, align=left] at (3.8,1.5) {\small solid: a closed walk of the charged field};
 \node[right, align=left] at (3.8,0.9) {\small wavy: the potential, from one edge of that walk};
 \node[right, align=left] at (3.8,0.5) {\small to another, sideways across two faces};
 \end{tikzpicture}
@@ -966,7 +966,7 @@ These are Feynman's diagrams, drawn on the mesh, with every kind of cell in them
 
 \section{Turns That Do Not Commute}
 
-The weak force, which is behind radioactive decay, changes the first link once more. Its field has two components, the electron and the neutrino, and the turn on an edge rotates one into the other. Rotations in space, unlike turns of a dial, give different results in different orders.
+The weak force, which is behind radioactive decay, changes the first link once more. Its field has two components, the electron and its uncharged partner the neutrino, and the turn on an edge rotates one into the other. Rotations in space, unlike turns of a dial, give different results in different orders.
 
 \paragraph{The first constraint, with rotations}
 Geometric algebra handles rotations with the rules we have. In the plane, $e_1e_2$ carries $e_1$ to $e_2$ and $e_2$ to $-e_1$: it is a quarter turn, and $(e_1e_2)^2 = -1$.
@@ -1055,7 +1055,7 @@ f_t = 2.606327095\ldots, \qquad L_t(2) = 1.435127590\ldots
 In the earlier cases the free energy was a simple fraction times $L(2)/\pi^2$. The natural guess, a simple fraction times $L_t(2)/\pi^4$, is wrong.\footnote{No whole numbers $n_1$, $n_2$, $n_3$ below a million, not all zero, give $n_1 f_t + n_2\,\Lambda + n_3\log 2 = 0$, where $\Lambda = 2460\,L_t(2)/\pi^4$.} For L-functions of this larger kind number theory expects the value to match a combination of four integrals over the waves, with the free energy as one of them. The other three have not been found, and the last link of the chain is open here.
 
 \paragraph{The electron}
-One more thing can ride on a step: a vector, which squares to $+1$ where a rotation squares to $-1$. Wilson's electron~\cite{wilson1977} sits on the vertices with the factors $1 \mp e_1$ and $1 \mp e_2$ on its four steps. The same argument gives its equation,
+One more thing can ride on a step: a vector, which squares to $+1$ where a rotation squares to $-1$. In Wilson's way of putting the electron on a mesh~\cite{wilson1977}, it sits on the vertices with the factors $1 \mp e_1$ and $1 \mp e_2$ on its four steps. The same argument gives its equation,
 \begin{equation}
 (u - c)(v - c) = \frac{c^2 - 8}{2} .
 \label{eq:electron}
@@ -1132,7 +1132,7 @@ The interacting model has the equation of the free field. The interaction has go
 where $f(k)$ is the free energy of the free field, the quantity the chain has been computing since the plane.
 
 \paragraph{Count, L-function, and what it computes}
-The smallest value $k$ can take is 4, at $s = 1$, where the hot and cold descriptions coincide. That is the temperature at which the magnet loses its magnetization. It is also the equation of the spanning trees, so
+The smallest value $k$ can take is 4, at $s = 1$, where the hot and cold descriptions coincide. Above that temperature the spins no longer line up and the magnet stops being magnetic. It is called the \emph{transition}. At $k = 4$ the equation is that of the spanning trees, so
 \[
 \frac{\log Z}{\text{sites}} = \frac12\log 2 + \frac12\,f(4) = 0.9297\ldots ,
 \]
@@ -1202,7 +1202,7 @@ The spanning trees' $f(4)$ enters again, with $\frac13$ where the Ising model at
 The last run along the chain computes something that is not a property of a field: the size of a code for quantum information. It comes from the same two constraints and the same count.
 
 \paragraph{The two constraints are the two families of checks}
-Data stored so as to pass a set of tests is an error-correcting code: an error shows as a failed test. Put a small quantum system on every edge of the mesh, a qubit with two levels or more generally a system with $p$ levels. A quantum system can go wrong in two ways: its level can shift, or the phase between its levels can. So a quantum code needs two families of checks, and they must be compatible: measuring one must not disturb the other.
+Data stored so as to pass a set of tests is an error-correcting code: an error shows as a failed test. Put a small quantum system on every edge of the mesh, one with two levels (a qubit) or more generally with $p$ levels. A quantum system can be in several levels at once, with a relative timing between them called the \emph{phase}. So it can go wrong in two ways: its level can shift, or the phase can. So a quantum code needs two families of checks, and they must be compatible: measuring one must not disturb the other.
 
 The mesh provides them~\cite{kitaev2003}. Every face checks that the flux round its four edges is zero: the first constraint. Every vertex checks the same on the dual mesh, the sum of its four edges: the second. An error is a place where flux is not conserved. The volume element exchanges the two families, as it exchanges faces and vertices. And they are compatible because the constraint used twice gives zero.
 
@@ -1241,7 +1241,7 @@ four dimensions & 1 & 4 & 6 & 4 & 1 \\
 There is one protected system for each kind of cell at a site. The 6 in the last row is the layout of Maxwell's equations on a mesh.
 
 \paragraph{The count is the size of the code}
-These numbers can be found without computing the ranks of arrays. A wave gets past every check only if both constraints send it to zero. They multiply it by $x - 1$ and $y - 1$, which both vanish only for the constant wave. So the protected systems are the solutions of an equation, counted.
+These numbers can be found without any large computation. A wave gets past every check only if both constraints send it to zero. They multiply it by $x - 1$ and $y - 1$, which both vanish only for the constant wave. So the protected systems are the solutions of an equation, counted.
 
 Nothing in that used the form of the constraints. Replace $x - 1$ and $y - 1$ by any two operators $A$ and $B$ built from steps. Steps commute, so the two families are still compatible, and the code protects two systems for every common solution of $A = 0$ and $B = 0$.\footnote{Two sets of systems, $\phi_1$ and $\phi_2$, sit on two copies of the sites. One family of checks is $A\phi_1 + B\phi_2$ and the other is $\bar B\phi_1 - \bar A\phi_2$, where the bar reverses every step. Codes of this form are known~\cite{bravyi2024}.}
 

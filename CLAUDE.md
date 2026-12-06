@@ -91,7 +91,9 @@ digits"), and say what is open.
 **Wording** (the user's, 2026-12-06). Plain and subdued: concise, no jargon, no slogans or
 marketing tone, no long formulas written out where a short one makes the point. In the article say
 "volume element" for the pseudoscalar, and "interior" and "boundary" for the two sums (not
-"coboundary", "up" or "down").
+"coboundary", "up" or "down"). Every term from a specialist field (electrical, physics, number
+theory, quantum) gets a common-sense explanation where it first appears ("how easily it leaks",
+not "conductance"), or is left out. No academic pretense.
 
 ## Droid chip
 
