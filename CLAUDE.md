@@ -5,6 +5,8 @@ for what works today and [docs/paper](docs/paper/) for the design the code is wo
 
 ## How to respond
 
+- Short replies in plain language: a few sentences or one small table, main point first. Long,
+  dense replies kill the flow of a session (user, 2026-12-06).
 - Be concise. Show, don't tell: prefer a diagram, table or short example to paragraphs.
 - Plain, educated explanations. Assume graduate-level mathematical physics; do not assume
   specialist hardware or ML jargon without a one-line definition.
@@ -83,6 +85,14 @@ computation, with actual numbers, attached to real physics or applied mathematic
 - *Steps of prime size go with solutions modulo p.* A step of size p is tied to the solutions of
   the constraint modulo p, and arithmetic modulo p runs through every part: waves, paths,
   diagrams, codes.
+
+**Guesses to keep in mind and verify** (the user's, 2026-12-06):
+
+1. The L-function generates even multivectors compatible with the mesh; probably needed to match
+   electroweak Feynman diagram calculations (not reached yet).
+2. Given a mesh constraint, "mod p" generalizes to "mod a prime multivector".
+3. Mass lives on the dual mesh: as ds^2 = dt^2 - dx^2 on the mesh, E^2 = m^2 + p^2 on the dual (like
+   mass-energy curving spacetime in GR). Mass changes the primal/dual constraint from the free one.
 
 The second and third principles are the user's guesses, to be worked out; they are not yet
 results. State only verified results, state them plainly without test-reporting ("agrees to 25

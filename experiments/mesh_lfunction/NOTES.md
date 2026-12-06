@@ -364,3 +364,78 @@ Open: a model whose sum over configurations is not already a determinant (three-
 - Higgs for comparison: sign +1, L(2) = 2.2084857662325186660.
 - Comparison with f4(18), f4(21) and the tadpoles G(18), G(21): same searches as for the Higgs,
   no relation.
+
+### Prime refinement with interactions (measured, 2026-12-06, `refinement_tests.py`)
+
+- Digits: Z(p^k L) = Z(p^(k-1) L) with y -> y^p, modulo p^k, coefficient by coefficient, for the
+  three-value model (strips 2 and 3 round) and the 3D Ising model (slabs 2x2, 2x3); p = 2, 3, 5,
+  k up to 3. All 32 cases hold.
+- Ising, own variable t = tanh K: S(t)/S(t^p) mod p is rational ((1+t^2)^(2p-2) times it is a
+  polynomial of degree <= 4(p-1)), p = 3, 5, 7, 11, and its value at t0 is a_p of u + v = k(t0)
+  (p = 7: 4 points, p = 11: 8 points). Cutting S at order p in t does not give a_p; nor does
+  (cut at p^2)/(cut at p) for p = 11, 13.
+- The loop series E(t) = 4t^4 + 12t^6 + 36t^8 + 120t^10 + 448t^12 + ... (no solution needed):
+  E(t)/E(t^p) mod p has no recurrence of length < 84 in 167 terms, p = 3, 5, 7, 11.
+- Reading: the refinement rule itself holds for unsolved models, but it fixes low digits only. Getting
+  a_p needs the right series, and so far the right series comes from the solution. Not an exact
+  result out of reach of other methods. Related published work: series of unsolved lattice models
+  reduced modulo primes (Guttmann, Maillard and others, Ising susceptibility); not checked in detail.
+
+## The plane cell by cell (`plane_grades.py`)
+
+Multivector per site (vertex number, edge vector, face bivector), field equation (1 + nabla) psi = source,
+(1 - nabla)(1 + nabla) = 5 - u - v. E = curve of the plane free field, conductor 15.
+
+- nabla^2 = u + v - 4 on every grade, so the free energy is the same on vertices, edges, faces: (45/2 pi^2) L(E,2).
+- Every response (source on one cell, value on another) is a whole-number sum of lattice Green values G(a,b).
+- Same cell, same site (vertex->vertex, face->face): G(0,0) = L(E_-4, 1)/(2 pi), E_-4 the twist of E by -4
+  (conductor 240), 40 digits. Not a rational multiple of L(E,1)/pi (that is the other, real period).
+- Vertex->edge at the same site: (1 - G(0,0))/4.
+- Across a face, G(1,1) = (17 G(0,0) - 6 eta/pi)/24, eta the second-kind period of E: a third number, not an L-value.
+- So s = 1 and s = 2 do not split by grade. s = 2 (top) goes with the free energy; s = 1 (centre) with responses,
+  as in 4D (free energy at L(f,4), tadpole at the centre L(f,2)).
+
+## Tilted grids: refinements that scale and turn (`tilted_grids.py`)
+
+Idea under test (user's question, 2026-12-06): the refinements in the L-function are even multivectors
+(scale and turn), a + b e12 on the plane, quaternions in 4D. Z(L) = product over patterns repeating on L.
+
+- Plane, c = 5, tilted grids of p = 5, 13, 17, 29 cells: Z = 6^4, 131^4, 596^4, 55681^4 (a fourth power: the
+  quarter turn maps the grid to itself). Mirror image gives the same Z. Z(tilted) Z(mirror) divides Z(p x p).
+- One step of p cells leaves Z unchanged mod p: holds for tilted steps, and equally for sheared and stretched
+  steps at any prime (36 of 36). So Fermat's trick does not single out the tilted grids.
+- Solutions mod p on the grid of p + 1 sites (x^(p+1) = 1) = those on p - 1, plus 4: same a_p, no sign flip.
+- The vertex response G(0,0) matches the twist by -3 as well as by -4 (plane_grades run), so the sign pattern
+  of the twist is not tied to the quarter turn. That link is withdrawn.
+- Massless plane (classical): (1/4) sum over all a + b e12 of (cells)^-s = zeta(s) L(chi_-4, s); spanning-tree
+  growth = (4/pi) L(chi_-4, 2). Here the L-function is literally the list of tilted grids.
+- 4D massless, quaternion grids of p^2 cells, p = 5, 7, 11, 13: p + 1 right and p + 1 left grids; every pattern on
+  them has squared length 0 mod p; Z (trivial pattern left out) = p^24 * 2^16 (p = 5), 7^40 * 13^8 (p = 7).
+  No relation to a_p(f) found (cofactor is 1 mod p on every grid).
+
+## Two readings of mass (`mass_tests.py`)
+
+- Hidden direction (2b): conductors of x + 1/x + y + 1/y = 4 + m^2 for m^2 = 1..12: 15, 120, 231, 24, 195, 840,
+  1155, 48, 663, 840, 3135, 15. The loop masses 1-4 are not simpler as a group (m^2 = 3 gives 231; 8 and 12 give
+  48 and 15). m^2 = 1 and m^2 = 12 share conductor 15. Reading not supported by this test.
+- Tie to the dual (3c), triangular mesh / honeycomb: with plain mass, det(D + m) = (m^2 + 6 - T)(m^4 + 6m^2 + 6 - T),
+  T = sum of the six neighbour steps (vertex part and triangle part). With equal cell weights the swap J
+  anticommutes with D, so the tied mass gives exactly the same equations. With true cell sizes it does not, and
+  the tied mass adds factors 6 + 9m^2/4 - T and 6 + 3m^2/8 + m^4/256 - T: the same kind of equation, only the
+  constant moves. No new equation from this reading.
+
+## The library (`meshga.py`, checks in `meshga_check.py`)
+
+Mesh(n, time) for n = 1..5 with optional time directions; multivectors with whole-number parts; Constraint
+K = interior + boundary + mass (mass as a number, or as the volume element I); count(con, p) and
+count(con, p, q) (modulo a multivector q of norm p: fields counted up to (anything) q); grids and Z.
+
+- Recovers: line c = 3, plane c = 5 (two independent fields per pattern), 4D massless count law (p = 5..13).
+- In every dimension 1..5, with or without a time direction: I nabla(X) = +- nabla(1/X) I. The volume element
+  carries the mesh constraint to the dual's, with every step reversed.
+- Correction: (nabla + m I)^2 is NOT nabla^2 - m^2 on the mesh (true only when steps and reversed steps agree).
+  Mass as the volume element gives a new equation; plane: (u + v - 4)^2 - m^2 (u(u-2) + v(v-2)) + m^4 = 0.
+- With a time direction and plain mass the plane's equation is u_space - u_time = m^2.
+- Modulo q = a + b e12 on the plane (mass 1): the field has 2 parts instead of 4; patterns with a solution:
+  3, 3, 11 for p = 5, 13, 17 (modulo p: 6, 12, 12 plain mass; 4, 8, 16 volume mass). Same for q and its mirror.
+  What these counts are is not yet worked out.
