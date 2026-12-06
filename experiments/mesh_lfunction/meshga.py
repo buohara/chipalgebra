@@ -316,3 +316,141 @@ def bessel_average(con, what="log", dps=30):
     if what == "inv":
         return mp.quad(h, [0, 1, 10, 100, mp.inf])
     return mp.quad(lambda t: (mp.exp(-t) - h(t)) / t, [0, 1, 10, 100, mp.inf])        # avg log D
+
+
+# ---- gauge fields: a rotor on every edge -------------------------------------------------------------
+# A gauge field puts a turn on each edge: a rotor of an internal algebra, stored as its four even parts
+# (1, e23, e31, e12) of Cl(3). U(1) uses rotors in the e12 plane only, SU(2) all unit rotors.
+# The flux through a face is the product of the rotors around it (the "plaquette"); the Wilson action is
+#     S = beta * sum over faces of (scalar part of the face rotor),   weight e^S.
+
+_EVEN = [0b000, 0b110, 0b101, 0b011]                    # 1, e23, e31, e12 as bitmasks of Cl(3)
+_TAB = np.zeros((4, 4, 4))
+for _i, _a in enumerate(_EVEN):
+    for _j, _b in enumerate(_EVEN):
+        _s, _c = sign_mul(_a, _b, [1, 1, 1])
+        _TAB[_i, _j, _EVEN.index(_c)] = _s
+
+
+def rmul(a, b):
+    """geometric product of arrays of rotors (..., 4)"""
+    return np.einsum("...i,...j,ijk->...k", a, b, _TAB)
+
+
+def rrev(a):
+    return a * np.array([1, -1, -1, -1])
+
+
+def random_rotor(shape, group, rng, size=None):
+    """random rotors; with size, rotors within angle about `size` of 1 (for small steps)"""
+    if group == "U1":
+        th = rng.uniform(-np.pi, np.pi, shape) if size is None else rng.uniform(-size, size, shape)
+        out = np.zeros(shape + (4,))
+        out[..., 0], out[..., 3] = np.cos(th), np.sin(th)
+        return out
+    if size is None:
+        v = rng.normal(size=shape + (4,))
+    else:
+        v = np.concatenate([np.ones(shape + (1,)), rng.normal(scale=size / 2, size=shape + (3,))], -1)
+    return v / np.linalg.norm(v, axis=-1, keepdims=True)
+
+
+class GaugeField:
+    def __init__(self, mesh, L, group, rng=None):
+        self.mesh, self.L, self.group = mesh, L, group
+        self.rng = rng or np.random.default_rng(0)
+        self.U = np.zeros((mesh.n,) + (L,) * mesh.n + (4,))
+        self.U[..., 0] = 1                                         # start with no flux
+
+    def shift(self, a, mu, k=1):
+        return np.roll(a, -k, axis=mu)
+
+    def face(self, mu, nu):
+        """rotor around the face spanned by e_mu, e_nu at every site"""
+        U = self.U
+        return rmul(rmul(U[mu], self.shift(U[nu], mu)), rmul(rrev(self.shift(U[mu], nu)), rrev(U[nu])))
+
+    def plaquette(self):
+        n = self.mesh.n
+        vals = [self.face(mu, nu)[..., 0].mean() for mu in range(n) for nu in range(mu + 1, n)]
+        return float(np.mean(vals))
+
+    def staples(self, mu):
+        U, S = self.U, np.zeros_like(self.U[0])
+        for nu in range(self.mesh.n):
+            if nu == mu:
+                continue
+            S += rmul(rmul(self.shift(U[nu], mu), rrev(self.shift(U[mu], nu))), rrev(U[nu]))
+            b = lambda a: self.shift(a, nu, -1)
+            S += rmul(rmul(rrev(b(self.shift(U[nu], mu))), rrev(b(U[mu]))), b(U[nu]))
+        return S
+
+    def sweep(self, beta, step=0.8, hits=3):
+        """Metropolis on every edge; edges of one direction and one checkerboard colour at a time"""
+        n, L = self.mesh.n, self.L
+        colour = np.indices((L,) * n).sum(0) % 2
+        acc = 0
+        for mu in range(n):
+            for c in (0, 1):
+                mask = colour == c
+                for _ in range(hits):
+                    S = self.staples(mu)
+                    old = self.U[mu]
+                    new = rmul(random_rotor(old.shape[:-1], self.group, self.rng, step), old)
+                    dS = beta * (rmul(new, S)[..., 0] - rmul(old, S)[..., 0])
+                    ok = mask & (self.rng.random(mask.shape) < np.exp(np.minimum(dS, 0)))
+                    self.U[mu][ok] = new[ok]
+                    acc += ok.sum()
+        self.U /= np.linalg.norm(self.U, axis=-1, keepdims=True)
+        return acc
+
+
+def plaquette_average(n, L, group, beta, sweeps=1500, burn=300, seed=0):
+    """(mean, error) of the scalar part of the face rotor, Monte Carlo on an L^n periodic mesh"""
+    g = GaugeField(Mesh(n), L, group, np.random.default_rng(seed))
+    vals = []
+    for s in range(sweeps):
+        g.sweep(beta)
+        if s >= burn:
+            vals.append(g.plaquette())
+    v = np.array(vals)
+    nb = 20
+    blocks = v[: len(v) // nb * nb].reshape(nb, -1).mean(1)
+    return float(v.mean()), float(blocks.std(ddof=1) / np.sqrt(nb))
+
+
+# ---- the constraint in a gauge background (for counting) ---------------------------------------------
+class GaugeConstraint(Constraint):
+    """K = sum_i interior_i (x) (X_i U_i - 1) + boundary_i (x) (1 - (X_i U_i)^-1) + mass, with U_i fixed
+    whole-number turns (d x d) on the edges of direction i, the same at every site (a background field)."""
+
+    def __init__(self, mesh, turns, mass=0):
+        self.mesh, self.mass, self.kind = mesh, mass, "scalar"
+        self.turns = [np.array(t, dtype=np.int64) for t in turns]
+        d = self.turns[0].shape[0]
+        self.d = d
+        self.Ti = [np.rint(np.linalg.inv(t)).astype(np.int64) for t in self.turns]
+        assert all((t @ ti == np.eye(d, dtype=np.int64)).all() for t, ti in zip(self.turns, self.Ti))
+        self.W = [mesh.interior(i) for i in range(mesh.n)]
+        self.C = [mesh.boundary(i) for i in range(mesh.n)]
+        self.M = mass * np.eye(mesh.size * d, dtype=np.int64)
+
+    def K(self, X, Xinv, p=None):
+        b, d, size = len(X), self.d, self.mesh.size
+        out = np.broadcast_to(self.M, (b, size * d, size * d)).astype(np.int64).copy()
+        I = np.eye(d, dtype=np.int64)
+        for i in range(self.mesh.n):
+            fw = X[:, i, None, None] * self.turns[i][None] - I[None]
+            bw = I[None] - Xinv[:, i, None, None] * self.Ti[i][None]
+            out += np.einsum("ab,zcd->zacbd", self.W[i], fw).reshape(b, size * d, size * d)
+            out += np.einsum("ab,zcd->zacbd", self.C[i], bw).reshape(b, size * d, size * d)
+            if p:
+                out %= p
+        return out
+
+
+def count_gauge(con, p):
+    X, Xi = all_patterns(con.mesh.n, p)
+    K = con.K(X, Xi, p)
+    null = K.shape[1] - rank_mod(K, p)
+    return {"patterns": int((null > 0).sum()), "fields": int(null.sum())}

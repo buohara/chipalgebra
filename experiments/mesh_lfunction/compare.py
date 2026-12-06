@@ -97,9 +97,30 @@ for s, fc in ((2, 45 * LE2 / (2 * mp.pi ** 2)), (1, 4 * Lchi4 / mp.pi)):
     report(f"sinh 2K = {s}", abs(mesh_side - ons) < mp.mpf(10) ** -20, f"mesh/L-value {mp.nstr(mesh_side, 18)}  Onsager {mp.nstr(ons, 18)}")
 print(f"        (at the transition the published closed form is ln2/2 + 2G/pi = {mp.nstr(ref.onsager_critical(), 18)})")
 
-print("T4. 2D gauge fields (reference only; gauge fields not yet in meshga)")
-for b in (1, 2, 4):
-    print(f"        b = {b}: U(1) plaquette {mp.nstr(ref.plaquette_u1(b), 12)}   SU(2) plaquette {mp.nstr(ref.plaquette_su2(b), 12)}")
+print("T4. 2D gauge fields: rotors on the edges, Monte Carlo on a 16 x 16 periodic mesh, against the exact plaquette")
+from meshga import GaugeConstraint, count_gauge, plaquette_average
+for group, exact in (("U1", ref.plaquette_u1), ("SU2", ref.plaquette_su2)):
+    for b in (1, 2, 4):
+        mean, err = plaquette_average(2, 16, group, b, sweeps=800 if quick else 1500, burn=200, seed=b)
+        ex = float(exact(b))
+        report(f"{group} plaquette, beta = {b}", abs(mean - ex) < 3 * err + 1e-4, f"mesh {mean:.4f} +- {err:.4f}   exact {ex:.4f}")
+print("T4b. the constraint in a background of turns on the edges (for counting): same array as ga.nabla")
+import numpy as np
+import sympy as sp
+import ga
+rot = lambda a: np.array(sp.Matrix(3, 3, lambda r, c: (1 if r == c == a else 0) + (1 if (r, c) == ((a + 2) % 3, (a + 1) % 3) else 0) - (1 if (r, c) == ((a + 1) % 3, (a + 2) % 3) else 0)).tolist(), dtype=np.int64)
+gc = GaugeConstraint(Mesh(2), [rot(0), rot(1)], mass=1)
+X1, X2 = sp.symbols("X1 X2")
+ref_arr = ga.nabla(2, [X1, X2], turns=[sp.Matrix(rot(0)), sp.Matrix(rot(1))]) + sp.eye(12)
+pt = (3, 5, 7)
+Xn = np.array([[pt[0], pt[1]]]); Xin = np.array([[pow(pt[0], -1, 11), pow(pt[1], -1, 11)]])
+mine = gc.K(Xn, Xin, 11)[0]
+theirs = np.array(ref_arr.subs({X1: sp.Integer(pt[0]), X2: sp.Integer(pt[1])}).applyfunc(lambda e: sp.Rational(e).p * pow(int(sp.Rational(e).q), -1, 11) % 11).tolist(), dtype=np.int64)
+report("K with turns = ga.nabla with turns + mass (mod 11, one pattern)", (mine % 11 == theirs % 11).all())
+flat = GaugeConstraint(Mesh(2), [np.eye(3, dtype=np.int64)] * 2, mass=1)
+report("no turns: counts = 3 x the plain counts", all(count_gauge(flat, p)["fields"] == 3 * count(Constraint(Mesh(2), 1), p)["fields"] for p in (5, 7, 11)))
+print("        quarter turns about two different axes (flux through every face), mass 1:",
+      {p: count_gauge(gc, p) for p in (5, 7, 11, 13)})
 print("T5. 3D Ising transition (reference only): K_c = %.9f(5)" % ref.KC_3D_ISING[0])
 
 print("T6. one-loop two-point function")

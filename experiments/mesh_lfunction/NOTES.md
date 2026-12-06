@@ -480,3 +480,13 @@ before claiming it (Laporta 2008 reduces Z0 to a triple elliptic integral).
 - B0: our formula agrees with published LoopTools output. The bubble on the 4D mesh tends to the continuum
   B0(0; W, H) - B0(0; Z, Z) as the spacing shrinks: difference 4e-5 at spacing^2 = 4^-9, falling about 3.5x per step.
 - Not built yet: gauge fields (T4), 3D Ising (T5), electroweak diagrams beyond the bubble.
+
+## Gauge fields in meshga (T4 in compare.py; 32 of 32 checks pass, 90 s)
+
+- A rotor on every edge (U(1): rotors in one plane; SU(2): unit rotors of Cl(3)); face flux = product of the
+  rotors around the face; Wilson action beta * (scalar part of face rotor); Metropolis by checkerboard.
+- 2D plaquette on a 16 x 16 periodic mesh agrees with the exact I1/I0 (U(1)) and I2/I1 (SU(2)) at beta = 1, 2, 4,
+  within 3 standard errors (errors about 0.001).
+- GaugeConstraint: the constraint in a fixed background of turns, for counting; equals ga.nabla with turns.
+  Quarter turns about two axes (flux through every face), mass 1: patterns 6, 4, 8, 4 at p = 5, 7, 11, 13.
+- Open: how the prime-counting method applies to the interacting gauge field (the Monte Carlo is only the check).
