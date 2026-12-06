@@ -26,11 +26,13 @@ python3 experiments/learning_cell/run.py --plot                # learning-cell s
 
 ## Mesh and L-function article
 
-`docs/lfunction/lfunction.tex` is an article with one story: a mesh and its dual, the
-geometric-algebra derivative written on them (after `~/Documents/resuem/dsta`), the constraint that
-derivative gives, the L-function from counting the constraint's solutions modulo primes, and codes
-as the application. Keep material off that story out of it; the loop product and Feynman-diagram
-sections were cut, and `docs/lfunction/earlier/lfunction-with-loops.tex` has them. Build with
+`docs/lfunction/lfunction.tex` is an article with one story: a mesh and its dual, and the
+geometric-algebra derivative written on them (after `~/Documents/resuem/dsta`), read three ways.
+Waves: the constraint, and the L-function from counting its solutions modulo primes. Paths: sums
+over mesh paths, which is where Feynman diagrams come from. Checks: codes for quantum information,
+not codes for storage. Arithmetic modulo p runs through all three. Keep material off that story
+out of it; the loop-product section was cut, and `docs/lfunction/earlier/lfunction-with-loops.tex`
+has it. Build with
 `make` in that folder. Scripts and working notes are in `experiments/mesh_lfunction`. Write it as
 a straightforward article, one idea at a time, each term defined where it first appears; state
 results plainly without test-reporting ("agrees to 25 digits"), state only verified results, and

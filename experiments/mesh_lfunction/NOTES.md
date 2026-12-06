@@ -90,9 +90,38 @@ truly do not commute: quarter turns (after scaling), and the 24 unit quaternions
    row of that determinant needs a second independent function pair on the curve, and none is
    known here. PARI is available through `cypari` (installed 2026-12-05).
 2. Electron in a turning field (the electroweak-shaped case): norm in the product algebra.
-3. Codes. Idea to develop: the solutions of a constraint mod p are the symbol positions of an
-   error-correcting code, so N_p is the block length and -a_p is the gain over the line
-   (Reed-Solomon). Free scalar mod 11: 12 solutions plus 4 at infinity = 16, against 12.
-   Solutions come in groups under X -> 1/X, Y -> 1/Y, which gives a symbol lost from a group a
-   local repair from the rest of its group. Built and measured in `experiments/mesh_codes`
-   (results.txt, results_grouped.txt): same strength as the standard codes, 9 to 12% longer.
+3. Storage codes (dropped from the article 2026-12-05; the target is quantum codes). The
+   solutions of a constraint mod p as symbol positions: built and measured in
+   `experiments/mesh_codes` (results.txt, results_grouped.txt): same strength as the standard
+   codes, 9 to 12% longer.
+
+## Paths and checks, modulo p: `paths_mod_p.py`, `projector_mod_p.py` (measured)
+
+Write a constraint as N = M' - S, S a sum of steps with whole-number weights. On the periodic
+mesh with p - 1 sites per side, mod p:
+
+    P = 1 - N^(p-1) = 1 - sum_{j<p} S^j / M'^j      projector onto the fields with N phi = 0
+
+- Waves: rank P = N_p (p = 7, 11, 13 as explicit arrays). Paths: P at one site = N_p mod p, i.e.
+  N_p = 1 - (closed paths of fewer than p steps on the periodic mesh), every prime 7 to 31, for
+  the free field (M = 3, 5), the electron (M = 2, 3, 5) and the turning field (M = 5, 6).
+- Paths that do not wrap round the mesh give a_p for the free field and the electron. For the
+  free field the wrapped ones are the 4 straight paths, which is the 3 in a_p = p - 3 - N_p.
+- N^(p-2) = sum_j (j+1) S^j / M'^(j+1) is the inverse of N off the solutions (p = 7).
+- Refinement: A_s = closed paths shorter than p^s. A_2/A_1 = alpha_p mod p^2 and A_3/A_2 =
+  alpha_p mod p^3 for p = 11, 13, 17, 19, 29 (M = 5 lifted so that M^p = M). Free fields mod 7
+  on the 48 x 48 mesh: 60 = p^2 - 3 - (a_p^2 - 2p).
+- Grouping. One step at a time, with the ordinary-number part of the step factors as weight,
+  the sum does NOT give a_p for flux 1/2, the electron or the turning field. In pairs it does:
+    flux 1/2:  S^2 = 4 + (double steps); corner turns cancel; mass M^2 - 4.
+    electron:  K Kbar = (M^2 + 8) - 2M S + 2 D; straight-on pairs cancel; D = diagonal steps.
+    turning:   K Kbar = M^2 - 2M S + 2 (double steps) + 2 D.
+- Turning field: the constraint has 5 inner points, so the non-wrapping sum is one entry of a
+  5 x 5 array, not a_p or b_p. Which paths give which piece of the count is open.
+- Codes. Checks [A | B] and [B^T | -A^T] for any two operators built from steps. Protected
+  systems = 2 x (common solutions of A = B = 0). Mesh code A = X - 1, B = Y - 1: 2 (p = 2, 3,
+  5, 7). Stack, A = constraint in a layer, B = Z - 1: 2 N_p (p = 7, 11, 13; free and electron).
+  Four dimensions, A = K(X, Y), B = K(Z, W): 2 N_p^2 = 32 of 2592 at p = 7.
+- Fewest nonzero sites of a free field mod 7 on the 6 x 6 mesh: 16 of 36 (all 7^4 listed).
+  Estimate, not measured: by the usual rule for product codes the four-dimensional code at
+  p = 7 would have distance 16, and the stack distance at most p - 1.

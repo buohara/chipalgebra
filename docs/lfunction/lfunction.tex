@@ -1,10 +1,11 @@
 % Build with: lualatex (see makefile). Fonts and style follow ../paper.
 %
 % Status (keep current). Scripts are in experiments/mesh_lfunction unless another folder is named.
-%   - The story: mesh and dual mesh -> derivative -> constraint -> count modulo primes ->
-%     L-function -> free energy; then fields with a direction; then codes. The loop product, the
-%     Feynman-diagram section and the two appendices on actions were cut on 2026-12-05; the last
-%     version with them is earlier/lfunction-with-loops.tex.
+%   - The story: one operator, the derivative on a mesh and its dual, read three ways. Waves:
+%     constraint -> count modulo primes -> L-function -> free energy, then fields with a direction.
+%     Paths: sums over mesh paths, read modulo p. Checks: codes for quantum information. The loop
+%     product, the old Feynman-diagram section and the two appendices on actions were cut on
+%     2026-12-05; the last version with them is earlier/lfunction-with-loops.tex.
 %   - The mesh and its derivative follows ~/Documents/resuem/dsta (github.com/buohara/dsta).
 %     cell_derivative.py checks on a 6 x 6 mesh that the coboundary taken twice is 0 and that (m + nabla)(m - nabla)
 %     is M - (sum over neighbours) on every kind of cell.
@@ -22,8 +23,21 @@
 %     at 2, conductor 19680, functional equation to 141 bits, L(2), no relation with the free
 %     energy). All of this at M = 5 for the turning field. The crystal and cold-atom remarks are
 %     context, not results.
-%   - Codes: experiments/mesh_codes/mesh_code.py and grouped_code.py, outputs in results.txt and
-%     results_grouped.txt.
+%   - Paths (2026-12-05): paths_mod_p.py and projector_mod_p.py. Free field: closed paths shorter
+%     than p against a_p at M = 5 and 3, primes 7 to 31; ratios A_2/A_1, A_3/A_2 against alpha_p
+%     for p = 11, 13, 17, 19, 29 with the lift of M = 5 that has M^p = M; P = 1 - K^(p-1) as an
+%     explicit array for p = 7, 11, 13; free fields modulo 7 on the 48 x 48 mesh: 60; counts in the
+%     field with p^2 elements for p = 7, 11, 13. Half flux: path sums counted on a 20 x 20 mesh up
+%     to 16 steps. Electron: paired walk against a_p at M = 2, 3, 5, primes 7 to 31; the unpaired
+%     sum does not match. Turning field: paired walk on the periodic mesh against N_p at M = 5, 6.
+%     The diagram paragraph is description; nothing with a fluctuating potential was computed.
+%   - Codes (2026-12-05): projector_mod_p.py part D and three_readings.py part C. Mesh code:
+%     2 protected for p = 2, 3, 5, 7 on a 6 x 6 mesh; 6 in four dimensions on a 3^4 mesh, mod 2.
+%     Stacked code: ranks for p = 7, 11, 13 (free at M = 5, electron at M = 2); four-dimensional
+%     product at p = 7. Fewest nonzero sites of a free field mod 7 on the 6 x 6 mesh: 16, by
+%     listing all of them. The distance of the quantum codes was not computed. The earlier section
+%     on codes for storage (Reed-Solomon comparison) was replaced; it is in commit 0e66a70 and its
+%     scripts are in experiments/mesh_codes.
 %   - Open questions: the statement that swapping mesh and dual acts as X -> 1/X, Y -> 1/Y is
 %     read off the step factors X - 1 and 1 - 1/X; no computation tests the duality question.
 %   - The text states results without digit counts; the precision reached is recorded here and in
@@ -58,7 +72,7 @@
 \titlespacing{\paragraph}{0pt}{1.1em}{0.2em}
 \captionsetup{labelfont=it, font=small}
 
-\newcommand{\fig}[1]{\par\smallskip{\centering\small\itshape #1\par}\medskip}
+\newcommand{\fig}[1]{\par\nopagebreak\smallskip{\centering\small\itshape #1\par}\medskip}
 \tikzset{site/.style={circle, fill, inner sep=1.3pt}, arr/.style={-{Stealth[length=5pt]}, thick},
   photon/.style={decorate, decoration={snake, amplitude=1.3pt, segment length=5pt}}}
 \newcommand{\punch}[1]{\par\medskip\begin{center}\begin{minipage}{0.84\textwidth}\centering
@@ -77,7 +91,7 @@
 \maketitle
 
 \begin{quote}
-A mesh has vertices, edges and faces, and a dual mesh in which they trade places. The derivative of geometric algebra, written on a mesh, is a sum over neighbouring cells with one half on the mesh and one half on its dual. A free field then obeys a polynomial constraint, the mesh's version of $E^2 - p^2 = m^2$. Counting the solutions of that constraint modulo each prime defines an L-function, and the free energy of the field is a value of it. The recipe extends to fields that carry a direction, where the constraint is the norm of the wave operator. For the electron the free energy is again a value of the L-function, at a special value of the mass. For a uniform gauge field whose turns do not commute the count gives an L-function of a new kind, and the free energy is no longer a simple multiple of its value. The same counts give the lengths of codes that correct errors.
+A mesh has vertices, edges and faces, and a dual mesh in which they trade places. The derivative of geometric algebra, written on a mesh, is a sum over neighbouring cells, half on the mesh and half on its dual. This article reads that one operator in three ways. On waves it gives a polynomial constraint, the mesh's version of $E^2 - p^2 = m^2$. Counting the solutions of the constraint modulo each prime defines an L-function, and the free energy of the free field, and of the electron at a special mass, is a value of it. For a uniform gauge field whose turns do not commute the count gives an L-function of a new kind, and the free energy is no longer a simple multiple of its value. As a sum over paths, the operator shows what a single prime sees: the closed paths shorter than the prime, once grouped, sum to that prime's number in the L-function. As a set of checks it gives codes for quantum information, and the solutions of the constraint count what a code protects.
 \end{quote}
 
 \section{Introduction}
@@ -92,7 +106,7 @@ Now put the same physics on a mesh, a regular grid of points. The constraint sur
 
 So here is the question. Can that function be used to compute physical quantities on the mesh exactly?
 
-For a free field the answer is yes. The plan:
+For a free field the answer is yes. And the operator behind the constraint can be read in three ways: by its waves, by its paths and by its checks. The primes turn up in all three.
 \begin{center}
 \begin{tabular}{ll}
 \toprule
@@ -102,7 +116,8 @@ sections & subject \\
 \ref{sec:L}, \ref{sec:free} & the L-function of the constraint, and the free energy \\
 \ref{sec:fields}, \ref{sec:mesh} & gauge fields, from scratch, and where they sit on the mesh \\
 \ref{sec:direction} & the electron, and a uniform gauge field \\
-\ref{sec:codes} & an application: codes that correct errors \\
+\ref{sec:paths} & the operator as a sum over paths, and what each prime reads \\
+\ref{sec:codes} & the operator as a set of checks: codes for quantum information \\
 \ref{sec:open} & what is open \\
 \bottomrule
 \end{tabular}
@@ -597,101 +612,328 @@ turning field & $(M - u - v)^2 + u^2 + v^2 = 8$ & $a_p$ and $b_p$ & not a simple
 \end{tabular}
 \end{center}
 
-\section{An Application: Codes That Correct Errors}
-\label{sec:codes}
+\section{Sums over Paths}
+\label{sec:paths}
 
-The counts $N_p$ have a use that has nothing to do with physics.
+Waves are one way to read the operator $K$. Feynman's way~\cite{feynman1948} is another: a particle goes from one place to another by every route at once, and the routes add. On a mesh a route is a path along the edges, and the statement is a line of algebra.
 
-A flash drive stores symbols, and now and then one comes back wrong. So the drive stores extra symbols, computed from the data so that errors can be found and corrected. The standard recipe~\cite{reed1960} is short. Read the message as the coefficients of a polynomial $f$, and store the values $f(0), f(1), f(2), \ldots$ at every number of the arithmetic in use. Two different polynomials of low degree agree at only a few places, so a few wrong symbols cannot turn one message into another.
+\paragraph{Every Route at Once}
+Write $K = M - S$, where $S$ replaces the value at each site by the sum over its four neighbours. Then
+\[
+\frac1K = \frac1M + \frac{S}{M^2} + \frac{S^2}{M^3} + \cdots
+\]
+Apply $S$ to a field $k$ times, and the value at a site $x_i$ arrives at a site $x_f$ once for every path of $k$ steps between them. So the response at $x_f$ to a source at $x_i$ is a sum over all paths, a path of $k$ steps counting $1/M^{k+1}$.
 
 \begin{center}
-\begin{tikzpicture}[every node/.style={font=\small}]
-\node[draw, rounded corners=2pt, inner sep=5pt] (m) at (0,0) {message};
-\node[draw, rounded corners=2pt, inner sep=5pt] (f) at (3.0,0) {function $f$};
-\node[draw, rounded corners=2pt, inner sep=5pt] (s) at (7.4,0) {values of $f$ at the places};
-\node[draw, rounded corners=2pt, inner sep=5pt] (r) at (12.4,0) {message};
-\draw[arr] (m) -- (f);
-\draw[arr] (f) -- (s) node[midway, above] {store};
-\draw[arr] (s) -- (r) node[midway, above] {read, correct};
+\begin{tikzpicture}[scale=0.8]
+\draw[gray!40] (-0.4,-0.4) grid (4.4,3.4);
+\draw[line width=1.6pt] (0,1) -- (4,1) -- (4,2);
+\draw[line width=1.6pt, dashed] (0,1) -- (0,3) -- (4,3) -- (4,2);
+\draw[line width=1.6pt, gray] (0,1) -- (0,0) -- (2,0) -- (2,2) -- (4,2);
+\node[site, inner sep=2.2pt] at (0,1) {}; \node[site, inner sep=2.2pt] at (4,2) {};
+\node[left] at (-0.1,1) {$x_i$}; \node[right] at (4.1,2) {$x_f$};
 \end{tikzpicture}
-\fig{A code: store more values than the message has symbols.}
+\fig{Three of the paths from $x_i$ to $x_f$. The response is a sum over all of them.}
 \end{center}
 
-The recipe has one limit. There are only as many places as there are numbers: eleven modulo 11, and 256 if the symbols are bytes. This is where the count comes in. Store instead the values of a function of $X$ and $Y$ at the solutions of the constraint~\cite{goppa1981}. The number of places is now the number of solutions.
+The quantum amplitude to go from $x_i$ to $x_f$ in a time $t$ is the same sum with other weights. With $S$ as the energy operator $H$,
+\[
+\langle x_f |\, \e^{iHt}\, | x_i \rangle = \sum_k \frac{(it)^k}{k!}\,\bigl(\text{number of paths of $k$ steps from $x_i$ to $x_f$}\bigr) .
+\]
+With a potential on the edges, as in~\eqref{eq:KU}, each path is also multiplied by the factors $U$ along it. A closed path collects the product of the $U$ around a loop, the one thing Section~\ref{sec:mesh} found to be physical.
 
-\punch{The count $N_p$ is the length of a code. Where $a_p$ is negative, the constraint has more solutions than there are numbers, and the code is longer than the standard one.}
-
-Modulo 11 at $M = 5$ we found twelve solutions. Three more, where $X$ or $Y$ is zero or infinite, also serve as places: fifteen against the standard eleven.
+\paragraph{Closed Paths}
+Let $w_k$ be the number of paths of $k$ steps that start at a site and end there. An odd number of steps cannot close, and
 \begin{center}
-\begin{tabular}{llrrr}
+\begin{tabular}{rrrrrr}
 \toprule
-symbols & code & places & message symbols & wrong symbols corrected \\
+$k$ & 0 & 2 & 4 & 6 & 8 \\
 \midrule
-modulo 11 & standard & 11 & 5 & 3 \\
-modulo 11 & mesh, $M = 5$ & 15 & 5 & 4 \\
-bytes & standard & 255 & 223 & 16 \\
-bytes & mesh, $M = 1$ & 287 & 251 & 17 \\
+$w_k$ & 1 & 4 & 36 & 400 & 4900 \\
 \bottomrule
 \end{tabular}
 \end{center}
-With bytes the two codes spend the same fraction of the block on the message and correct about the same fraction of errors. The mesh code's block is an eighth longer.
+The free energy of Section~\ref{sec:free} is a sum over them,
+\[
+f(M) = \log M - \sum_{k \ge 1} \frac{w_k}{k\,M^k} ,
+\]
+so equation~\eqref{eq:free} says that a sum over all closed paths is a value of the L-function.
 
-\paragraph{Repair from Three Neighbours}
-The constraint does not change when $X$ is replaced by $1/X$, or $Y$ by $1/Y$. So its solutions come in groups of four. Modulo 11 the inverse of 2 is 6, and $(2, 2)$, $(6, 2)$, $(2, 6)$, $(6, 6)$ form a group. Store the values of $f = 1 + X + Y$ there: 5, 9, 9 and 2.
+\paragraph{Paths Shorter than $p$}
+The L-function was built one prime at a time. What does a single prime see of the paths? Do the arithmetic modulo $p$, where $1/M$ means the number that gives 1 when multiplied by $M$. Then
+\begin{equation}
+a_p \equiv \sum_{k < p} \frac{w_k}{M^k} \pmod p .
+\label{eq:pathsap}
+\end{equation}
+Try $p = 7$ at $M = 5$. Modulo 7 the inverse of 5 is 3, and
+\[
+1 + 4\cdot3^2 + 36\cdot3^4 + 400\cdot3^6 = 294553 = 7 \times 42079 .
+\]
+So $a_7 = 0$, as in the table of Section~\ref{sec:L}.
+
+\punch{Each prime reads the closed paths shorter than itself. What it reads is its own number $a_p$.}
+
+Here is why. Take a periodic mesh with $p - 1$ sites on a side, and do all arithmetic modulo $p$. A theorem of Fermat says that $c^{\,p-1} = 1$ for every nonzero $c$. So every nonzero $X$ and $Y$ is a wave that fits this mesh, and the waves the field allows on it are exactly the $N_p$ solutions of Section~\ref{sec:L}. On a wave $K$ multiplies by the number $c = M - X - 1/X - Y - 1/Y$, so $K^{p-1}$ multiplies by $c^{\,p-1}$: by 0 if the wave is allowed, by 1 if it is not. Therefore
+\begin{equation}
+P = 1 - K^{p-1} = 1 - \sum_{k < p} \frac{S^k}{M^k}
+\label{eq:P}
+\end{equation}
+keeps the allowed waves and removes all the others. The second form is $(M - S)^{p-1}$ multiplied out modulo $p$.
+
+Now read $P$ from a site to itself. Every allowed wave contributes equally at every site, so the answer is $N_p$ divided by the number of sites, and $(p - 1)^2$ is 1 modulo $p$: the answer is $N_p$. By the second form it is also 1 minus the closed paths shorter than $p$. On a periodic mesh a path can close by going once around as well. Shorter than $p$, only the four straight paths of $p - 1$ steps do, and each counts $1/M^{p-1} = 1$. So
+\[
+N_p \equiv 1 - \sum_{k < p} \frac{w_k}{M^k} - 4 \pmod p ,
+\]
+which is $a_p = p - 3 - N_p$ once more. One object, $P$, has now been read in three ways:
+\begin{center}
+\begin{tabular}{ll}
+\toprule
+reading & what $P$ does \\
+\midrule
+waves & keeps the $N_p$ solutions of the constraint \\
+paths & sums the paths shorter than $p$ \\
+checks & keeps the fields that pass the test $K\phi = 0$ at every site \\
+\bottomrule
+\end{tabular}
+\end{center}
+The third is the subject of Section~\ref{sec:codes}.
+
+\paragraph{Longer Paths}
+Section~\ref{sec:free} refined the mesh by $p$ and found the response multiplied by $\alpha_p$. The paths say the same. Let $A_s$ be the sum~\eqref{eq:pathsap} over the closed paths shorter than $p^s$, kept as a fraction. Then
+\[
+\frac{A_2}{A_1} \equiv \alpha_p \pmod{p^2}, \qquad \frac{A_3}{A_2} \equiv \alpha_p \pmod{p^3} .\footnotemark
+\]
+\footnotetext{Observed at $M = 5$ for $p = 11$, 13, 17, 19 and 29, with $M$ changed by a multiple of $p$ so that $M^p \equiv M$. Not proved here. At $p = 7$, 23 and 31, where $a_p = 0$, there is no ratio to take.}
+Each refinement admits paths $p$ times longer and fixes one more digit of $\alpha_p$ in base $p$. The count refines with them.
+\begin{center}
+\begin{tabular}{lll}
+\toprule
+sites on a side & closed paths & independent free fields modulo $p$ \\
+\midrule
+$p - 1$ & shorter than $p$: $a_p$ modulo $p$ & $p - 3 - a_p$ \\
+$p^2 - 1$ & shorter than $p^2$: $\alpha_p$ modulo $p^2$ & $p^2 - 3 - (a_p^2 - 2p)$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+At $M = 5$ the last entry is 60, 124 and 188 for $p = 7$, 11 and 13.
+
+\paragraph{Grouping}
+Put half a unit of flux through every face, as in Section~\ref{sec:free}. A closed path now counts $+1$ or $-1$ according to whether it goes around an even or an odd number of faces. Does~\eqref{eq:pathsap} still hold? Not as it stands. The paths must first be grouped.
+
+Take the steps two at a time. A pair of steps goes there and back, or straight on, or around a corner. The two ways around a corner have one face between them, so they carry opposite signs and cancel.
 
 \begin{center}
-\begin{tikzpicture}[scale=0.42]
-\foreach \x in {1,...,10} \foreach \y in {1,...,10} \fill[gray!45] (\x,\y) circle (2.2pt);
-\draw[thick, gray] (2,2) rectangle (6,6);
-\foreach \x/\y in {1/5, 1/9, 2/2, 2/6, 3/10, 4/10, 5/1, 6/2, 6/6, 9/1, 10/3, 10/4} \fill (\x,\y) circle (5.5pt);
-\node[font=\scriptsize, fill=white, inner sep=1pt] at (2.55,2.55) {5};
-\node[font=\scriptsize, fill=white, inner sep=1pt] at (2.55,5.45) {9};
-\node[font=\scriptsize, fill=white, inner sep=1pt] at (5.45,2.55) {9};
-\node[font=\scriptsize, fill=white, inner sep=1pt] at (5.45,5.45) {2};
-\draw[arr, thin] (0.2,0.2) -- (11,0.2) node[right] {$X$};
-\draw[arr, thin] (0.2,0.2) -- (0.2,11) node[above] {$Y$};
-\foreach \x in {1,5,10} \node[below, font=\scriptsize] at (\x,0.1) {\x};
-\foreach \y in {1,5,10} \node[left, font=\scriptsize] at (0.1,\y) {\y};
+\begin{tikzpicture}[scale=1.15]
+\draw[gray!45] (-0.3,0) -- (1.3,0);
+\node[site] at (0,0) {}; \node[site] at (1,0) {};
+\draw[arr] (0.08,0.07) to[bend left=28] (0.92,0.07);
+\draw[arr] (0.92,-0.07) to[bend left=28] (0.08,-0.07);
+\node[below] at (0.5,-0.45) {\small there and back: 4 ways};
+\begin{scope}[shift={(3.4,0)}]
+\draw[gray!45] (-0.3,0) -- (2.3,0);
+\node[site] at (0,0) {}; \node[site] at (1,0) {}; \node[site] at (2,0) {};
+\draw[arr] (0.08,0) -- (0.92,0); \draw[arr] (1.08,0) -- (1.92,0);
+\node[below] at (1,-0.45) {\small straight on};
+\end{scope}
+\begin{scope}[shift={(7.8,-0.35)}]
+\fill[gray!15] (0,0) rectangle (1,1);
+\draw[gray!45] (-0.3,0) -- (1.3,0); \draw[gray!45] (-0.3,1) -- (1.3,1);
+\draw[gray!45] (0,-0.3) -- (0,1.3); \draw[gray!45] (1,-0.3) -- (1,1.3);
+\node[site] at (0,0) {}; \node[site] at (1,1) {};
+\draw[arr] (0.08,0) -- (1,0) -- (1,0.92);
+\draw[arr, dashed] (0,0.08) -- (0,1) -- (0.92,1);
+\node at (1.25,0.4) {\small $+$}; \node at (-0.25,0.6) {\small $-$};
+\node[below] at (0.5,-0.1) {\small around a corner: they cancel};
+\end{scope}
 \end{tikzpicture}
-\fig{One group of four among the solutions modulo 11, with the values of $1 + X + Y$.}
+\fig{Pairs of steps, with half a unit of flux through the shaded face.}
 \end{center}
 
-Opposite corners have the same sum, $5 + 2 = 9 + 9 = 7$ modulo 11, because either pair adds up to $2 + X + 1/X + Y + 1/Y = 2 + M$. The same is true of a whole family of functions, so a lost symbol can be recomputed from the other three in its group. A data centre wants exactly this: when one disk fails, rebuild it from a few other disks, not hundreds. With bytes the mesh gives 280 places in groups of four, against 256 for the standard construction with the same property~\cite{tamo2014}.
+What is left is $S^2 = 4 + S_2$, where $S_2$ steps two sites straight on. So
+\[
+M^2 - S^2 = (M^2 - 4) - S_2 ,
+\]
+the free field on a mesh twice as coarse, with $M^2 - 4$ in place of $M$. This is the $M^2 - 4$ of Section~\ref{sec:free}, and now its meaning is plain: the there-and-back pairs have been summed into the mass. Field theory calls that a renormalization. The grouped paths shorter than $p$ give the $a_p$ of the new constraint.
 
-So the mesh codes match the standard ones and are about a tenth longer. The gain is modest. What matters here is where it came from: the same count that built the L-function.
+The electron needs the same treatment. Its step factors $1 \mp e_1$ and $1 \mp e_2$ are not numbers, so the weight of a path is not a number either. Write $K = M - H$, where $H$ takes one step with its factor, and $\bar K = M - \bar H$. Then
+\[
+K\bar K = M^2 - M\,(H + \bar H) + H\bar H .
+\]
+In $H + \bar H$ the directions cancel at once and leave $2S$. In $H\bar H$ the steps come in pairs:
+\begin{center}
+\begin{tabular}{lll}
+\toprule
+pair of steps & factors & sum \\
+\midrule
+there and back & $(1 - e_1)^2 + (1 + e_1)^2 + (1 - e_2)^2 + (1 + e_2)^2$ & 8 \\
+straight on & $(1 - e_1)(1 + e_1)$ & 0 \\
+around a corner & $(1 - e_1)(1 + e_2) + (1 - e_2)(1 + e_1)$ & 2 \\
+\bottomrule
+\end{tabular}
+\end{center}
+The directions are gone. What remains is a walk with ordinary numbers as weights,
+\[
+K\bar K = (M^2 + 8) - 2M\,S + 2D ,
+\]
+where $D$ steps to the four diagonal neighbours.
+
+\begin{center}
+\begin{tikzpicture}[scale=1.2]
+\draw[gray!45] (-1.3,-1.3) grid (1.3,1.3);
+\foreach \x in {-1,0,1} \foreach \y in {-1,0,1} \node[site] at (\x,\y) {};
+\node[site, inner sep=2.2pt] at (0,0) {};
+\foreach \a in {0,90,180,270} \draw[arr] (\a:0.12) -- (\a:0.9);
+\foreach \a in {45,135,225,315} \draw[arr, gray] (\a:0.16) -- (\a:1.3);
+\node[fill=white, inner sep=1.5pt] at (0.55,0) {\small $2M$};
+\node[fill=white, inner sep=1.5pt] at (0.6,0.6) {\small $-2$};
+\node[right] at (1.8,0.3) {\small mass $M^2 + 8$};
+\node[right] at (1.8,-0.3) {\small no step straight on};
+\end{tikzpicture}
+\fig{The electron's steps, taken in pairs: a walk with ordinary numbers.}
+\end{center}
+
+For this walk the rule holds. Weight each step as in the figure, and count $1/(M^2 + 8)$ for every step besides. Then the closed paths shorter than $p$ sum to the electron's $a_p$ modulo $p$. Taken one step at a time, the electron's paths do not.
+
+\punch{Paths must be grouped before a prime can read them. In pairs the directions cancel, the there-and-back pairs join the mass, and the closed paths shorter than $p$ again sum to $a_p$.}
+
+The turning field pairs up in the same way, and the projector~\eqref{eq:P} gives its count $N_p$. But its count has several pieces, and which paths belong to which piece is open.
+
+\paragraph{Diagrams}
+A fixed background is the simplest potential. In general the factor on an edge is a phase, $U = \e^{iA}$, and
+\[
+U = 1 + iA - \tfrac12 A^2 + \cdots
+\]
+Put this into a path. The first term is the bare step. The second is a step on which the matter field meets the potential once; the third, twice. The photon is a wave in $A$, and its response from one edge to another is a sum over paths too. So every term of the expansion is a picture: paths of the matter field, with paths of the photon attached to their edges.
+
+\begin{center}
+\begin{tikzpicture}[scale=0.95]
+\draw[gray!40] (-0.4,-0.4) grid (3.4,2.4);
+\draw[line width=1.6pt] (0,1) -- (2,1) -- (2,2) -- (3,2);
+\draw[arr, line width=1.2pt] (0.3,1) -- (0.75,1);
+\draw[photon, thick] (1.5,1) -- (1.5,0) -- (2.5,0);
+\node[site, inner sep=2.2pt] at (0,1) {}; \node[site, inner sep=2.2pt] at (3,2) {};
+\begin{scope}[shift={(6,0)}]
+\draw[gray!40] (-0.4,-0.4) grid (3.4,2.4);
+\draw[line width=1.6pt] (0,0) rectangle (3,2);
+\draw[arr, line width=1.2pt] (1.0,0) -- (1.25,0);
+\draw[arr, line width=1.2pt] (2.0,2) -- (1.75,2);
+\draw[photon, thick] (0.5,0) -- (0.5,1) -- (2.5,1) -- (2.5,2);
+\end{scope}
+\end{tikzpicture}
+\fig{Diagrams on the mesh. Left: a matter path meets the potential once. Right: a closed matter path, with a photon path joining two of its edges.}
+\end{center}
+
+These are Feynman's diagrams, drawn on the mesh. Half a unit of flux is the one case in this article where they have been summed: there every $U$ is $\pm1$, and the whole series went into $M^2 - 4$. For a potential that is free to fluctuate, the diagrams with photon paths have not been grouped or counted (Section~\ref{sec:open}).
+
+\section{Checks: Codes for Quantum Information}
+\label{sec:codes}
+
+There is a third way to read a mesh operator. Each of its equations is a test, which a field passes or fails. Data stored so as to pass a set of tests is an error-correcting code: an error shows itself as a failed test, and the pattern of failures says how to repair it. Quantum computers need such codes, because their parts are fragile. The best-known quantum code is the mesh of Section~\ref{sec:derivative}.
+
+\paragraph{The Mesh as a Code}
+Put a small quantum system on every edge: a qubit, which has two levels, or more generally a system with $p$ levels. A quantum system can go wrong in two ways. Its level can shift, or the phase between its levels can. So a quantum code needs two families of checks, one for each kind of error, and the two must be compatible: measuring one family must not disturb the other. In arithmetic that means one family applied after the other gives zero.
+
+The mesh supplies both~\cite{kitaev2003}. Every vertex checks the boundary sum of its four edges. Every face checks the coboundary sum around it. They are compatible because the coboundary taken twice is zero (Section~\ref{sec:derivative}).
+
+\begin{center}
+\begin{tikzpicture}[scale=1.1]
+\draw[gray!45] (-0.4,-0.4) grid (3.4,2.4);
+\draw[line width=4.5pt, gray!45] (1,1) rectangle (2,2);
+\draw[line width=1.6pt] (0,1) -- (2,1); \draw[line width=1.6pt] (1,0) -- (1,2);
+\node[site, inner sep=2.4pt] at (1,1) {};
+\draw[arr, gray] (1.68,1.5) arc (0:300:0.18);
+\node[left] at (-0.5,1) {\small vertex check: its four edges};
+\node[right] at (3.5,1) {\small face check: the four edges around it};
+\end{tikzpicture}
+\fig{The two kinds of check. A vertex and a face share two edges or none.}
+\end{center}
+
+How much does the code protect? Count the systems and subtract the independent checks. On a periodic mesh the answer is 2, whatever the size of the mesh and whatever $p$. In four dimensions, with the systems on the faces and the checks on the edges and the volumes, it is 6. That is the layout of Maxwell's equations on a mesh~\cite{ohara2026dsta}: the field on the faces, one equation on every edge and one on every volume.
+
+\paragraph{Checks as Waves}
+Where does the 2 come from? On a wave the differences along the two directions multiply by $A = X - 1$ and $B = Y - 1$. A wave gets past every check only where both vanish, and that happens once, at $X = Y = 1$: the constant wave. It counts twice, once on the horizontal edges and once on the vertical ones.
+
+This is the free field at zero mass. With one factor from the mesh and one from its dual, as in Section~\ref{sec:constraint}, $A$ and $B$ combine into $u + v - 4$, the constraint at $M = 4$.
+
+Nothing in the argument used the form of $A$ and $B$. Take any two operators built from steps. Steps commute, so $AB = BA$, and that is all compatibility asks.\footnote{Two sets of systems, $\phi_1$ and $\phi_2$, sit on two copies of the sites. One family of checks is $A\phi_1 + B\phi_2$ and the other is $\bar B\phi_1 - \bar A\phi_2$, where the bar reverses every step. Codes of this form are known~\cite{bravyi2024}.}
+
+\punch{The protected systems are counted by the waves on which both checks vanish: two for every common solution of $A = 0$ and $B = 0$.}
+
+\paragraph{A Code from the Constraint}
+Now use the constraint itself. Stack copies of the mesh along a third direction, with step factor $Z$. Let $A$ be the operator $K$ of the free field, acting within each layer, and let $B = Z - 1$ be the difference between one layer and the next.
+
+\begin{center}
+\begin{tikzpicture}[x={(1.25cm,0cm)}, y={(0.6cm,0.42cm)}, z={(0cm,1.7cm)}]
+\foreach \h in {0,1} {
+  \foreach \i in {0,1,2} { \draw[gray!55] (0,\i,\h) -- (2,\i,\h); \draw[gray!55] (\i,0,\h) -- (\i,2,\h); }
+  \foreach \i in {0,1,2} \foreach \j in {0,1,2} \node[site, inner sep=1pt] at (\i,\j,\h) {};
+}
+\draw[line width=1.5pt] (0,1,1) -- (2,1,1); \draw[line width=1.5pt] (1,0,1) -- (1,2,1);
+\draw[line width=1.5pt, dashed] (1,1,0) -- (1,1,1);
+\node[site, inner sep=2.2pt] at (1,1,1) {};
+\node[right] at (2.6,1,1) {\small $K$ within a layer};
+\node[right] at (2.6,1,0.45) {\small $Z - 1$ between layers};
+\end{tikzpicture}
+\fig{One check of the stacked code: a site, its four neighbours, and the edge to the next layer.}
+\end{center}
+
+A wave passes both checks when $K(X, Y) = 0$ and $Z = 1$. Those are the solutions of the constraint. So with systems of $p$ levels, on the mesh with $p - 1$ sites on a side, the code protects $2N_p$ systems.
+\begin{center}
+\begin{tabular}{lrrr}
+\toprule
+$p$ & 7 & 11 & 13 \\
+\midrule
+systems & 432 & 2000 & 3456 \\
+protected, free field at $M = 5$ & 8 & 24 & 24 \\
+protected, electron at $M = 2$ & 8 & 8 & 24 \\
+\bottomrule
+\end{tabular}
+\end{center}
+The last row uses the electron's constraint in its paired form. In four dimensions, with the free constraint along one pair of directions as $A$ and along the other pair as $B$, the code protects $2N_p^2$ systems: 32 out of 2592 at $p = 7$.
+
+\punch{The number $a_p$ that a prime contributes to the L-function sets how much a quantum code on the mesh protects: $2\,(p - 3 - a_p)$ systems.}
+
+The projector~\eqref{eq:P} is the same statement for a single layer. It keeps exactly the fields that pass the check $K\phi = 0$ at every site, and it is a sum over paths shorter than $p$.
+
+A code is judged by a second number as well: the fewest systems an error must touch to pass unnoticed. For these codes it is not known (Section~\ref{sec:open}).
 
 \section{Open Questions}
 \label{sec:open}
 
-Where does this leave us?
+Where does this leave us? One operator, the derivative on a mesh and its dual, has been read three ways.
 \begin{center}
 \begin{tabular}{lll}
 \toprule
-field & exact structure & status \\
+reading & found & open \\
 \midrule
-free & L-function of the constraint & checked at $M = 5$ \\
-charged, in uniform flux & the same, with $M$ changed & checked \\
-electron & L-function of its constraint & checked at $M = \pm2$ \\
-turning field & L-function with two numbers per prime & free energy does not match \\
+waves & the constraint, its count and its L-function; & the turning field's free energy \\
+ & the free energy of the free field and the electron & \\
+paths & each prime reads the grouped closed paths & diagrams with photon paths \\
+ & shorter than itself & \\
+checks & the solutions of the constraint count what a & how many errors the codes survive \\
+ & code protects & \\
 \bottomrule
 \end{tabular}
 \end{center}
-Checked means that both sides were computed to many digits and agree. Proofs are not attempted here.
+The free-energy relations are numerical: both sides were computed to many digits, at $M = 5$ for the free field and at $M = \pm2$ for the electron.
 
 \paragraph{The Mesh and Its Dual}
-Every constraint in this article contains the mesh and its dual together: each direction enters as one step on the mesh and one on the dual. Swapping the two replaces $X$ and $Y$ by $1/X$ and $1/Y$, and leaves every one of the constraints unchanged. An L-function has a symmetry of its own, between its values at $s$ and at $2 - s$. Whether the first symmetry is the source of the second is the question behind this work.
+Every constraint in this article contains the mesh and its dual together: each direction enters as one step on the mesh and one on the dual. Swapping the two replaces $X$ and $Y$ by $1/X$ and $1/Y$, and leaves every one of the constraints unchanged. In the codes of Section~\ref{sec:codes} the same swap exchanges the two families of checks. An L-function has a symmetry of its own, between its values at $s$ and at $2 - s$. Whether the first symmetry is the source of the second is the question behind this work.
+
+\paragraph{Diagrams and Primes}
+Each prime reads the closed paths shorter than itself, once they are grouped, and each refinement by $p$ brings in longer paths and one more digit. The guess behind Section~\ref{sec:paths} is that this survives interaction. For a potential that is free to fluctuate, the diagrams up to a size set by $p$, grouped as the pairs of steps were, would sum to that prime's term of an L-function, and all the diagrams together to a value of it. Nothing here tests the guess. The first case to try is the smallest diagram, a closed matter path with one photon path attached at both ends.
 
 \paragraph{The Free Energy of the Turning Field}
-The L-function $L_t$ needs two numbers at each prime. For functions of this kind number theory expects the value to match not one integral over waves but a combination of four, of the form $f_1g_2 - f_2g_1$, with the free energy as $f_1$. The integrals $g_1$ and $g_2$ need a second pair of functions on the constraint, playing the part that $X$ and $Y$ play in $f_1$ and $f_2$, and none is known here.
+The L-function $L_t$ needs two numbers at each prime. For functions of this kind number theory expects the value to match not one integral over waves but a combination of four, of the form $f_1g_2 - f_2g_1$, with the free energy as $f_1$. The integrals $g_1$ and $g_2$ need a second pair of functions on the constraint, playing the part that $X$ and $Y$ play in $f_1$ and $f_2$, and none is known here. The paths raise a matching question. Grouped in pairs they give the count $N_p$, but not yet $a_p$ and $b_p$ separately.
 
 \paragraph{The Electron}
 Away from $M = \pm2$ the electron's free energy is not a simple multiple of $L_e(2)$, and what takes over is not known. The real electron also feels the weak force. On the mesh that puts both kinds of factor on every step, a vector and a turn. The norm still gives a constraint; it has not been counted.
 
 \paragraph{Beyond Uniform Fields and Two Dimensions}
-Everything here used waves, and waves need a field that is the same at every site. A gauge field that varies from place to place has no $K(X, Y)$ and no constraint to count. And the mesh was two-dimensional. In three and four dimensions it gains volumes, the field gains parts to sit on them, and the derivative gains steps between them. Neither case has been worked out.
+Everything here used waves, and waves need a field that is the same at every site. A gauge field that varies from place to place has no $K(X, Y)$ and no constraint to count. And the constraints were two-dimensional; the codes reached three and four dimensions only by combining copies of them. On a true mesh in three or four dimensions the field gains parts on the volumes, and the derivative gains steps between them. Neither case has been worked out.
 
-\paragraph{Codes on the Cells}
-The codes of Section~\ref{sec:codes} use only the count of solutions. The mesh offers more. Put the symbols on the cells of one kind, say the edges, and let every vertex and every face check that its sum over those edges is zero: the boundary and coboundary sums of Section~\ref{sec:derivative}, used as checks. Swapping the mesh for its dual swaps the two families of checks. Codes of this kind whose symbols are turns, for which the order of multiplication matters, have not been built here.
+\paragraph{The Strength of the Codes}
+The count of protected systems is half of what a code needs. The other half is the fewest systems an error must touch to pass unnoticed. One small case is known: modulo 7, on the mesh with six sites on a side, every free field is nonzero on at least 16 of the 36 sites. The stacked code can be no stronger than its stack is tall. And every code here has checks that commute. A code whose systems carry turns, for which the order of multiplication matters, has not been built.
 
 \appendix
 
