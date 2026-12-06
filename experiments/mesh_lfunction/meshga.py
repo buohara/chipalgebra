@@ -454,3 +454,72 @@ def count_gauge(con, p):
     K = con.K(X, Xi, p)
     null = K.shape[1] - rank_mod(K, p)
     return {"patterns": int((null > 0).sum()), "fields": int(null.sum())}
+
+
+# ---- mesh and dual as two fields, mass as the coupling between them (plane) -----------------------------
+# Mesh points at whole positions n, dual points at the cell centres n + (1/2, 1/2). Each carries a multivector
+# (4 parts). Flux conservation acts on each separately (the library operator N on both). The mass couples them:
+#   "neighbour": each mesh cell to the four dual cells of the same kind half a diagonal away;
+#                dual -> mesh factor g (1 + 1/x)(1 + 1/y), mesh -> dual g (1 + x)(1 + y)
+#   "partner":   each mesh cell to its dual partner (cell times the volume element) at the same place;
+#                factors 1/(xy) (point <-> dual face round it), 1/y and 1/x (edges), 1 (face <-> dual point)
+# Field order: 4 mesh parts, then 4 dual parts (dual parts labelled by their own cell type).
+
+class DualPair:
+    def __init__(self, g, coupling):
+        self.mesh, self.g, self.coupling = Mesh(2), g, coupling
+        self.base = Constraint(self.mesh, 0)
+
+    def blocks(self, x, y, xi, yi, num):
+        """N (mesh), C (dual -> mesh), D (mesh -> dual) as functions of a pattern; num = number type helpers"""
+        one, zero = num
+        N = [[zero] * 4 for _ in range(4)]
+        for i, (X, Xi) in enumerate(((x, xi), (y, yi))):
+            for r in range(4):
+                for c in range(4):
+                    w, b = int(self.base.W[i][r, c]), int(self.base.C[i][r, c])
+                    if w:
+                        N[r][c] = N[r][c] + w * (X - one)
+                    if b:
+                        N[r][c] = N[r][c] + b * (one - Xi)
+        C = [[zero] * 4 for _ in range(4)]
+        D = [[zero] * 4 for _ in range(4)]
+        if self.coupling == "neighbour":
+            for a in range(4):
+                C[a][a] = (one + xi) * (one + yi)
+                D[a][a] = (one + x) * (one + y)
+        else:
+            fac = {0: (xi * yi, x * y), 1: (yi, y), 2: (xi, x), 3: (one, one)}   # mesh cell -> where its partner sits
+            for a in range(4):
+                s, b = self.mesh.dual(a)
+                to_mesh, to_dual = fac[a]
+                C[a][b] = s * to_mesh                                  # dual cell b feeds mesh cell a
+                D[b][a] = s * to_dual                                  # mesh cell a feeds dual cell b
+        return N, C, D
+
+    def matrix_sym(self):
+        import sympy as sp
+        x, y = sp.symbols("x y")
+        N, C, D = self.blocks(x, y, 1 / x, 1 / y, (sp.Integer(1), sp.Integer(0)))
+        g = sp.nsimplify(self.g)
+        top = [N[r] + [g * C[r][c] for c in range(4)] for r in range(4)]
+        bot = [[g * D[r][c] for c in range(4)] + N[r] for r in range(4)]
+        return sp.Matrix(top + bot), x, y
+
+    def count(self, p):
+        from fractions import Fraction
+        gf = Fraction(self.g).limit_denominator(1000)
+        g = gf.numerator * pow(gf.denominator, -1, p) % p
+        X, Xi = all_patterns(2, p)
+        x, y, xi, yi = X[:, 0], X[:, 1], Xi[:, 0], Xi[:, 1]
+        one, zero = np.ones(len(X), dtype=np.int64), np.zeros(len(X), dtype=np.int64)
+        N, C, D = self.blocks(x, y, xi, yi, (one, zero))
+        K = np.zeros((len(X), 8, 8), dtype=np.int64)
+        for r in range(4):
+            for c in range(4):
+                K[:, r, c] = N[r][c] % p
+                K[:, 4 + r, 4 + c] = N[r][c] % p
+                K[:, r, 4 + c] = g * (C[r][c] % p) % p
+                K[:, 4 + r, c] = g * (D[r][c] % p) % p
+        null = 8 - rank_mod(K, p)
+        return {"patterns": int((null > 0).sum()), "fields": int(null.sum())}

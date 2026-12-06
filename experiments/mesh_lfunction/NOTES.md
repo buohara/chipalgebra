@@ -525,3 +525,36 @@ form a prime multivector cannot act as a refinement of the counts. It can enter 
   E64: y^2 = x^3 - 44x - 112 (conductor 64, the quarter-turn curve twisted by 8). Its L-function is a sum over
   prime multivectors a + b e12. Probably known: the quarter-turn (CM) cases of this family were treated by
   Rodriguez-Villegas (1999); this entry not yet found.
+
+## 4D: no mass with simple counts (`scan4d_masses.py`)
+
+- u1 + u2 + u3 + u4 = M for whole M = 9..80 (primes < 48): the degree-4 count t_p never vanishes, and splits into two
+  plane turns at 0 to 4 of 7 to 12 primes (no mass where it always splits).
+- M^2 = 1..1599, not a square (primes < 140 with sqrt(M^2) mod p): t_p never vanishes on a class of primes.
+- So the 2D phenomenon (a mass where the counts are prime multivectors) does not occur for the 4D scalar equation.
+  At M^2 = 32 only the 2D piece E_M of the 4D count is built from prime multivectors; the degree-4 piece is not.
+  The scalar equation only sees the four axes, not the 4D mesh's turns; a field with turns in its equation
+  (GaugeConstraint) is the place to look next.
+
+## Mass written with the volume element (`volume_mass.py`)
+
+- Plane: (u + v - 4)^2 - m^2 (u(u-2) + v(v-2)) + m^4 = 0 (from meshga, symbolic). At long wavelengths the same as
+  plain mass; differs at the mesh scale. At m = 1: (u - 3)(v - 3) = 1/2, the same form as the Wilson-electron row
+  (which had c = 2).
+- Counts (meshga field count), p = 7..157: patterns = p - a_p(E) - 3 - 4 (5/p), E of conductor 42
+  ([1,1,1,-104,101]); (5/p) is the line's character.
+- Free energy 1/2 avg log det K = 1.25339511058608726436612443851 (direct sum agrees). No relation with L(E,2)/pi^2,
+  log 2, log 3, log of the golden ratio, the line's L(2), or twists of E by -3, -4, 5, -7, +-8, 12, -24, 21, -20.
+
+## Mesh and dual as two fields, mass as the coupling (`dual_mass.py`, meshga DualPair)
+
+- Partner coupling (each cell to its dual partner at the same place, strength g): det K = (u + v - 4 - g^2)^4.
+  Exactly the plain massive field with m = g; counts equal the plain plane (p = 5..59). Mass = the tie between
+  each cell and its dual partner.
+- Neighbour coupling (each cell to the four dual cells of its kind half a diagonal away, strength g):
+  16(u + v - 4) = 16 g^2 (2 + u)(2 + v). At g = 1/4 (plain average of the four neighbours): (u - 14)(v - 14) = 128,
+  long-distance mass^2 = 4/3, and the curve is y^2 = x^3 - 4x (conductor 64, quarter-turn symmetry): a_p = 0 at
+  p = 3 mod 4, counts built from prime multivectors. Same L-function as the plain plane at c = 4 sqrt 2.
+  Other strengths (1/3, 3/5, 1, 2, 1/8) give curves without the symmetry; g = 1/2 has it but no long-distance mass.
+- Free energy at g = 1/4: avg log((u-14)(v-14) - 128) = 4.11880737038855050155407487986; no relation with the
+  conductor-32/64 quarter-turn L(2)/pi^2, log 2, log 3, log(1 + sqrt 2), Catalan/pi.
