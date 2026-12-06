@@ -78,6 +78,7 @@ and other quantities of lattice field theory.
 | a line (leaky resistor chain) | X + 1/X = 3 | free energy = sqrt(5) L(1) = 0.9624 (Dirichlet) |
 | the plane, massless | X + 1/X + Y + 1/Y = 4 | spanning-tree growth = (4/pi) L(2) = 1.1662 |
 | the plane, free field | X + 1/X + Y + 1/Y = 5 | free energy = (45 / 2 pi^2) L(2) = 1.507982602 |
+| four dimensions, massless | u1 + u2 + u3 + u4 = 8 | spanning-tree growth = (162 / pi^4) L(4) + (14 / 3 pi^2) zeta(3) = 1.9997076445; closed-path sum (4D Watson integral) = (3 / pi^2) L(2) = 0.1549333902; L of eta(t)^2 eta(2t)^2 eta(3t)^2 eta(6t)^2 |
 | half a unit of magnetic flux, all cells | X + 1/X + Y + 1/Y = M^2 - 8 | free energy = (24 / pi^2) L(2) = 2.045696268 at M = 4 |
 | Wilson electron, M = 2 | (u - M)(v - M) = (M^2 - 8)/2 | free energy = log 2 + (18 / pi^2) L(2) = 2.227419381 |
 | non-commuting rotations | (M - u - v)^2 + u^2 + v^2 = 8 | a degree-4 L-function; its value is not yet matched |

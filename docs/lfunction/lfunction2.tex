@@ -710,6 +710,115 @@ The cells within a layer are fixed by the first constraint from one side, and th
 
 Physical time differs by one sign: its unit vector squares to $-1$. The equation becomes $(v - 2) - (u - 2) = m^2$, which for long waves is $E^2 = m^2 + k^2$. For counting, the sign changes nothing: replacing $X$ by $-X$ turns it back into $u + v = m^2$.
 
+\section{Four Dimensions}
+
+Space and time together have four directions, and the fields of physics live there. The chain does not change. Only the list of cells is longer.
+
+\paragraph{The mesh and the two constraints}
+At each site of the four-dimensional mesh there are sixteen cells: one vertex, four edges, six faces, four volumes, and one cell of four dimensions.
+
+\begin{center}
+\begin{tikzpicture}[xscale=2.3]
+\foreach \x/\n/\l in {0/1/vertex, 1/4/edges, 2/6/faces, 3/4/volumes, 4/1/four-cell} {
+  \node[font=\Large] (c\x) at (\x,0) {\n};
+  \node[below, font=\small] at (\x,-0.35) {\l};
+}
+\draw[arr, {Stealth[length=5pt]}-{Stealth[length=5pt]}] (c0.north) to[bend left=38] (c4.north);
+\draw[arr, {Stealth[length=5pt]}-{Stealth[length=5pt]}] (c1.north) to[bend left=38] (c3.north);
+\draw[arr] (c2.north west) to[out=120, in=60, looseness=7] (c2.north east);
+\end{tikzpicture}
+\fig{The cells at one site, and the exchange made by the pseudoscalar $e_1e_2e_3e_4$.}
+\end{center}
+
+The first constraint is the one we know: the flux through the boundary of each cell, balanced against the cell's own value. The pseudoscalar is now $e_1e_2e_3e_4$. It exchanges vertices with four-cells and edges with volumes, and it sends each face to the face that spans the other two directions. So the faces are their own partners, which happens only in four dimensions. A field on the faces with no leak obeys Maxwell's equations, and exchanging a face with its partner exchanges the electric field with the magnetic.
+
+\paragraph{Together: one equation}
+Write $X_1, \ldots, X_4$ for the step factors of a wave and $u_i = X_i + 1/X_i$. The two constraints, used one after the other, give the same equation on every one of the sixteen cells:
+\begin{equation}
+u_1 + u_2 + u_3 + u_4 = M , \qquad M = m^2 + 8 .
+\label{eq:four}
+\end{equation}
+Take no leak, $M = 8$. This is the field with no mass, and it is also Kirchhoff's network with no path to ground, now in four dimensions.
+
+\paragraph{Count modulo a prime}
+Count the sets of four nonzero numbers $(X_1, X_2, X_3, X_4)$ that solve~\eqref{eq:four} modulo $p$. There are about $p^3$ of them.
+
+\begin{center}
+\begin{tabular}{rrrrrrr}
+\toprule
+$p$ & 5 & 7 & 11 & 13 & 17 & 19 \\
+\midrule
+$N_p$ & 57 & 177 & 729 & 1593 & 3825 & 5673 \\
+$a_p$ & 6 & $-16$ & 12 & 38 & $-126$ & 20 \\
+$b_p$ & $-2$ & 0 & 4 & $-2$ & 2 & $-4$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The law has two parts:
+\begin{equation}
+N_p = p^3 - 4p^2 + 3p - 7 - a_p - 3p\,b_p .
+\label{eq:count4}
+\end{equation}
+The numbers $b_p$ come from the plane. They are the $a_p$ of the plane's equation $u + v = 8$, and they enter three times because there are three ways to split four directions into two pairs. The numbers $a_p$ are new, and belong to four dimensions alone. Like those of the plane they are read off one product:
+\[
+q\prod_{n \ge 1}(1 - q^n)^2(1 - q^{2n})^2(1 - q^{3n})^2(1 - q^{6n})^2 = q - 2q^2 - 3q^3 + 4q^4 + 6q^5 + 6q^6 - 16q^7 - \cdots + 12q^{11} - \cdots + 38q^{13} - \cdots
+\]
+Equation~\eqref{eq:count4} holds for every prime from 5 to 97.
+
+\begin{example}{modulo 5, and the closed paths}
+At $p = 5$ the law gives $125 - 100 + 15 - 7 - 6 + 30 = 57$. The paths give $a_5$ as they did in the plane. In four dimensions the closed paths number $w_0 = 1$, $w_2 = 8$, $w_4 = 168$: eight ways out and back, and for four steps, 6 on each of the four lines and 24 on each of the six pairs of directions. Modulo 5 the inverse of 8 is 2, and the closed paths shorter than 5 give $1 + 8\cdot2^2 + 168\cdot2^4 = 2721$, which leaves remainder 1. So does $a_5 = 6$. The part with $b_p$ carries a factor $p$ and is invisible modulo $p$.
+\end{example}
+
+\paragraph{The L-function, and what it computes}
+The L-function takes its coefficients from the product,
+\[
+L(s) = 1 - \frac{2}{2^s} - \frac{3}{3^s} + \frac{4}{4^s} + \frac{6}{5^s} + \cdots = \prod_p \frac{1}{1 - a_p\,p^{-s} + p^{3-2s}} ,
+\]
+with a shorter factor at 2 and 3. It computes two quantities.
+
+The first is the free energy, the average of $\log(8 - u_1 - u_2 - u_3 - u_4)$ over all the waves. By Kirchhoff's theorem it is the rate at which the number of spanning trees of the four-dimensional mesh grows:
+\begin{equation}
+f = \frac{162}{\pi^4}\,L(4) + \frac{14}{3\pi^2}\,\zeta(3) = 1.9997076445\ldots
+\label{eq:f4}
+\end{equation}
+Here $L(4) = 0.8606492727$ and $\zeta(3) = 1 + \frac18 + \frac1{27} + \cdots = 1.2020569$. The second term has no partner in the plane. A formula of the same shape is known for a different equation in four variables~\cite{papanikolas2014}.
+
+The second is the sum over the closed paths themselves, a path of $k$ steps counting $1/8^{k+1}$:
+\begin{equation}
+G = \frac18 + \frac{8}{8^3} + \frac{168}{8^5} + \frac{5120}{8^7} + \cdots = \frac{3}{\pi^2}\,L(2) = 0.1549333902\ldots
+\label{eq:G4}
+\end{equation}
+with $L(2) = 0.5097104234$. In the plane this sum has no value when there is no leak: the closed paths are too many. In four dimensions it converges. In field theory $G$ is the simplest loop, a path that leaves a vertex and comes back, and it is the first diagram one meets for a field with no mass.
+
+\begin{example}{a walker who does not come back}
+A walker on the four-dimensional mesh steps to one of the eight neighbours at random. The expected number of times the walker stands on the starting vertex is $8G = 1.2395$, counting the start. So the chance of ever coming back is
+\[
+1 - \frac{1}{8G} = 1 - \frac{\pi^2}{24\,L(2)} = 0.1932 .
+\]
+P\'olya showed that in the plane the walker is certain to return, and in three or more dimensions is not. In four dimensions the chance is a value of the L-function of the mesh.
+\end{example}
+
+Formulas~\eqref{eq:f4} and~\eqref{eq:G4} were found by computing both sides to many digits. They are not proved here, and a search of the literature did not turn them up.
+
+With a leak, $M > 8$, the counts obey a law of the same form, but the part that was $a_p$ needs a larger L-function, whose factor at each prime has four terms in place of two. These L-functions have been built for three masses. Their values have not been matched to the free energy or to the sum over closed paths.
+
+\begin{center}
+\begin{tabular}{ll}
+\toprule
+\multicolumn{2}{c}{\emph{the chain in four dimensions}} \\
+\midrule
+first constraint & flux through the boundary of each of the sixteen cells $=$ its own value \\
+pseudoscalar & $e_1e_2e_3e_4$: vertices with four-cells, edges with volumes, faces with faces \\
+second constraint & the same, on the dual mesh \\
+together & $u_1 + u_2 + u_3 + u_4 = 8$ \\
+count modulo $p$ & $N_p = p^3 - 4p^2 + 3p - 7 - a_p - 3p\,b_p$ \\
+L-function & $\prod_p 1/(1 - a_p p^{-s} + p^{3-2s})$ \\
+it computes & spanning trees, $(162/\pi^4)L(4) + (14/3\pi^2)\zeta(3)$; closed paths, $(3/\pi^2)L(2)$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
 \section{Forces}
 
 The field so far is free. Physics becomes interesting, and hard, when forces act. On the mesh a force is a change to the first link of the chain, and the rest of the chain follows as before.
@@ -1194,6 +1303,8 @@ mesh & the one equation & what was computed \\
 a line & $X + 1/X = 3$ & free energy $= \sqrt5\,L(1)$ \\
 the plane, no leak & $u + v = 4$ & spanning trees: $(4/\pi)\,L(2)$ \\
 the plane & $u + v = 5$ & free energy $= (45/2\pi^2)\,L(2)$ \\
+four dimensions, no leak & $u_1 + u_2 + u_3 + u_4 = 8$ & spanning trees: $(162/\pi^4)\,L(4) + (14/3\pi^2)\,\zeta(3)$ \\
+ & & closed paths: $(3/\pi^2)\,L(2)$ \\
 magnetic field, all cells & $u + v = M^2 - 8$ & free energy $= (24/\pi^2)\,L(2)$ at $M = 4$ \\
 electron & $(u - M)(v - M) = (M^2 - 8)/2$ & free energy $= \log 2 + (18/\pi^2)\,L(2)$ at $M = 2$ \\
 rotations & $(M - u - v)^2 + u^2 + v^2 = 8$ & a larger L-function; its value not yet matched \\
@@ -1206,7 +1317,7 @@ stacked code & $u + v = M$, $Z = 1$ & protects $2N_p$ systems \\
 
 The first three rows are classical, the work of Dirichlet, Kirchhoff and Boyd, put in one frame. The rest were worked out for this article.
 
-One question stands behind all of it. Every equation in the table is unchanged when the mesh and its dual are exchanged, which replaces $X$ and $Y$ by $1/X$ and $1/Y$. An L-function has a symmetry of its own, between its values at $s$ and at $2 - s$. Is the first symmetry, which the pseudoscalar provides, the source of the second? If it is, the dual mesh is the reason the chain works. Nothing here answers that yet.
+One question stands behind all of it. Every equation in the table is unchanged when the mesh and its dual are exchanged, which replaces $X$ and $Y$ by $1/X$ and $1/Y$. An L-function has a symmetry of its own, between its values at $s$ and at $2 - s$ (at $4 - s$ in four dimensions). Is the first symmetry, which the pseudoscalar provides, the source of the second? If it is, the dual mesh is the reason the chain works. Nothing here answers that yet.
 
 \bibliographystyle{plain}
 {\footnotesize\bibliography{refs}}
