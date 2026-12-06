@@ -490,3 +490,38 @@ before claiming it (Laporta 2008 reduces Z0 to a triple elliptic integral).
 - GaugeConstraint: the constraint in a fixed background of turns, for counting; equals ga.nabla with turns.
   Quarter turns about two axes (flux through every face), mass 1: patterns 6, 4, 8, 4 at p = 5, 7, 11, 13.
 - Open: how the prime-counting method applies to the interacting gauge field (the Monte Carlo is only the check).
+
+## Loop with two propagators from prime counts (T7 in compare.py)
+
+- At zero outside momentum the loop is a difference of tadpoles: B(A, B) = (G(A) - G(B))/(B - A).
+- Plane: for every mass tried (c = 5..10) the tadpole is G(c) = q L(E_c twisted by -4, 1)/pi, E_c the curve whose a_p
+  are the mesh counts, q = 1/2, 1/2, 1/4, 1/2, 1/4, 1/8 (found by matching, not yet predicted). So the loop with two
+  masses comes from prime counts; agrees with the direct sum to 15 digits (c = 5,7; 6,9; 8,10).
+- 4D with mass (Higgs, M = 32, L-function of degree 4 with functional equation to 193 bits): the tadpole is not a
+  rational combination of L(2)/pi^k (k = 1, 2, 3), L(E_M, 1)/pi, L(E_M twisted by -4, 1)/pi, L(E_M, 2)/pi^2, 1/pi^2.
+  Expected reading (not verified): for a degree-4 L-function the s = 2 value is a 2 x 2 determinant of periods, so
+  it should match a pair of loops (e.g. the tadpole and the equal-mass loop -dG/dm^2, over two cycles), not one.
+
+## Tilted refinement as a map on solutions (`tilted_refinement.py`) -- negative
+
+lambda = a + b e12 acting on patterns modulo p, (x, y) -> (x^a y^-b, x^b y^a) (a permutation of patterns, since
+a^2 + b^2 = p is prime to p - 1). Plane c = 5, both kinds of mass, p = 5..41: the map keeps 0, 4 or 12 solutions,
+no pattern, same for lambda and its mirror. Reason: straight refinement works because raising to the power p
+respects addition modulo p, (x + 1/x)^p = x^p + x^-p; the tilted map mixes directions and does not. So in this
+form a prime multivector cannot act as a refinement of the counts. It can enter only through the number system
+(Z[e12] modulo lambda, i.e. whether p splits), or through a constraint that uses the volume element as a number.
+
+## A mass where the counts are prime multivectors (`rotation_mass.py`)
+
+- Tilted refinement as a map on solutions fails at generic mass (above). Looking instead for masses where the plane's
+  curve has a quarter-turn symmetry: j(c) = (c^4 - 16c^2 + 16)^3 / (c^2 (c^2 - 16)) equals the quarter-turn value
+  only at c^2 = 8 (inside the band) and c^2 = 32, i.e. c = 4 sqrt 2, m^2 = 4 sqrt 2 - 4. No rational mass works.
+- At c = 4 sqrt 2, p < 200 with sqrt 2 mod p: a_p = 0 for p = 7 mod 8 (primes that stay prime as multivectors);
+  for p = 1 mod 8, a_p = +-2a where p = a^2 + b^2, a odd: a_p = lambda + lambda-bar for the prime multivector
+  lambda = a + b e12 (one sign choice). E.g. 41 = 5^2 + 4^2, a_p = 10; 97 = 9^2 + 4^2, a_p = 18.
+- So at this mass each prime acts on the solutions as its own prime multivector. Open: the sign rule, primes where
+  sqrt 2 does not exist, where sqrt 2 comes from geometrically, and the free energy at this mass.
+- Free energy at c = 4 sqrt 2: f = 16 L(E64, 2)/pi^2 = 1.6586644983819140890494961931594832 (agrees to 40 digits),
+  E64: y^2 = x^3 - 44x - 112 (conductor 64, the quarter-turn curve twisted by 8). Its L-function is a sum over
+  prime multivectors a + b e12. Probably known: the quarter-turn (CM) cases of this family were treated by
+  Rodriguez-Villegas (1999); this entry not yet found.

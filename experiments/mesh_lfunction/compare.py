@@ -145,7 +145,33 @@ for k in range(0, 10 if not quick else 4):
     lat = bubble(mW2 * a2, mH2 * a2) - bubble(mZ2 * a2, mZ2 * a2 * (1 + mp.mpf(10) ** -8))
     print(f"        spacing^2 = 4^-{k}: mesh {mp.nstr(lat, 10)}   difference from continuum {mp.nstr(lat - cont, 4)}")
     prev = lat
-report("mesh bubble -> continuum B0 as the spacing shrinks", abs(prev - cont) < 1e-3)
+report("mesh bubble -> continuum B0 as the spacing shrinks", abs(prev - cont) < (1e-1 if quick else 1e-3))
+
+print("T7. the loop with two propagators from prime counts (plane, zero outside momentum)")
+mp.mp.dps = 30
+FRAC = {5: mp.mpf(1) / 2, 6: mp.mpf(1) / 2, 7: mp.mpf(1) / 4, 8: mp.mpf(1) / 2, 9: mp.mpf(1) / 4, 10: mp.mpf(1) / 8}
+
+
+def tadpole_from_counts(c):
+    """single-propagator loop at c = 4 + m^2: (fraction) L(E_c twisted by -4, 1)/pi, E_c the curve whose a_p are the counts"""
+    pari(f"Ec=ellinit(ellfromeqn(x^2*y + y + x*y^2 + x - {c}*x*y))")
+    N = int(pari("ellglobalred(Ec)[1]"))
+    m2 = c - 4
+    assert all(p - 3 - count_fast(Constraint(Mesh(2), m2 ** 0.5), p) == int(pari(f"ellap(Ec,{p})")) for p in primes(5, 100) if N % p)
+    return FRAC[c] * mp.mpf(str(pari("lfun(ellinit(elltwist(Ec,-4)),1)"))) / mp.pi
+
+
+for c in FRAC:
+    G = bessel_average(Constraint(Mesh(2), mp.sqrt(c - 4)), "inv", dps=30)
+    report(f"tadpole at c = {c}", abs(tadpole_from_counts(c) - G) < mp.mpf(10) ** -25, f"{mp.nstr(G, 15)}")
+for c1, c2 in ((5, 7), (6, 9), (8, 10)):
+    lval = (tadpole_from_counts(c1) - tadpole_from_counts(c2)) / (c2 - c1)
+    Lm = 1024
+    import numpy as np
+    t_ = (np.arange(Lm) + 0.5) * 2 * np.pi / Lm
+    uv = (2 * np.cos(t_)[:, None] + 2 * np.cos(t_)[None, :]).reshape(-1)
+    direct = float(np.mean(1 / ((c1 - uv) * (c2 - uv))))
+    report(f"loop with masses c = {c1}, {c2}", abs(float(lval) - direct) < 1e-10, f"from L-values {mp.nstr(lval, 15)}   direct sum on 1024^2 mesh {direct:.15f}")
 
 print()
 print(f"{sum(ok for _, ok in results)} of {len(results)} checks pass")
