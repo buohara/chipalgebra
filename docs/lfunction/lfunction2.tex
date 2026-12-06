@@ -1,0 +1,1100 @@
+% Build with: make (lualatex). This is the second draft. The first draft, lfunction.tex, is left as it is.
+%
+% Brief (see CLAUDE.md): an article about ideas, not a journal paper. One idea at a time, pictures
+% first, each term defined where it first appears. No abstract, plan table, status table or
+% open-questions section: what is open is said where it comes up. One theme is kept at all times
+% (user, 2026-12-05): quantities on a mesh obey an algebraic constraint; the space gives a
+% pseudoscalar, hence a dual mesh and a second constraint; the two give one whole-number equation;
+% primes, reciprocity/Langlands and L-functions then compute things. The article runs that chain on
+% a line, the plane, with forces, with non-commuting rotations, and for codes, simplest first, and
+% each stage ends with a table of the chain's links. Worked examples follow each idea. Three principles run through it:
+% every kind of cell is treated alike; no direction is time; steps of prime size go with solutions
+% modulo p. Say "boundary" and "coboundary", never "up" and "down".
+%
+% Where each statement comes from. Scripts are in experiments/mesh_lfunction; the precision reached
+% is kept here and in NOTES.md there, not in the text.
+%   - Cells, the two sums, nabla^2 on every kind of cell, the edge turning a corner, the walk
+%     series: cell_walks.py part A (8 x 8 mesh), and cell_derivative.py.
+%   - No direction is time: prime_steps.py part A (symbolic). Half steps 1 + N with N N = 0, the
+%     characteristic polynomial of the layer map along x and along y, and the constraint with one
+%     unit vector squaring to -1. The long-wave form E^2 = m^2 + k^2 is read off the formula.
+%   - Counting, the L-function, the free energy at M = 5 (15 digits): first draft, mesh_lvalue.py.
+%     The factors of the L-function at 2, 3, 5 are taken from the known curve. The footnote on the
+%     time direction: cell_walks.py part C (primes 7 to 47).
+%   - A step of size p: prime_steps.py parts B to E. S^p = S(p) for p = 3 to 13 as arrays; the
+%     count of shifted paths at p = 5; K^p = K, the rank of 1 - K^(p-1), for p = 7, 11, 13;
+%     (m + nabla)^p = m + Q nabla for p = 7, 11, 13 at m = 1. Closed paths against a_p, the ratios
+%     A_2/A_1 and A_3/A_2 (p = 11, 13, 17, 19, 29), the 60 free fields modulo 7 on the 48 x 48
+%     mesh and the counts 124, 188 in the field with p^2 elements: first draft, paths_mod_p.py
+%     and projector_mod_p.py. Neither ratio statement is proved.
+%   - Half a unit of flux: cell_walks.py parts B and C. Vertex-to-face hop of size 2;
+%     (nabla^2 + 4)^2 = 8 + S2 as arrays on an 8 x 8 mesh; log det against the waves at m^2 = 0, 1;
+%     counts of u + v = 8 for primes to 199; the free energy against (24/pi^2) L(2) to 19 digits,
+%     L(2) from PARI for the curve [0, 14, 0, 1, 0], conductor 24. prime_steps.py part F: with
+%     signs S^p is not S(p), and (S S)^p = S(p) S(p), p = 3 to 11. The diagram paragraph is
+%     description; nothing with a fluctuating potential was computed.
+%   - Turning field: the vertex field's constraint, counts, a_p, b_p, L_t(2), free energy and the
+%     failed relation are the first draft's (rotor_constraint.py, turning_lvalue.py; M = 5).
+%     worked_examples.py: every number in the Example blocks.
+%     New: turning_all_cells.py (symbolic): the vertex-to-face hop R1 R2 - R2 R1, and the
+%     constraint on all cells with 10 in place of 8. Its count is listed there, not analysed.
+%   - Electron: first draft (electron_lvalue.py, electron_masses.py; 25 digits at M = 2). That its
+%     count equals that of u + v = 8 at every prime: cell_walks.py part C (primes to 199 by direct
+%     count, and PARI finds the two curves joined by an isogeny). Paired walk: projector_mod_p.py.
+%   - Codes: cell_walks.py part D (the table 1 2 1, 1 3 3 1, 1 4 6 4 1; p = 2, 3, 5 in two and
+%     three dimensions, p = 2, 3 in four). The stacked code, the four-dimensional product and the
+%     16 of 36: first draft, projector_mod_p.py part D. The distance of the codes was not computed.
+%   - The closing question (mesh and dual against s and 2 - s): no computation tests it.
+%   - refs.bib entries were written from memory.
+\documentclass[11pt]{article}
+\usepackage[margin=0.95in]{geometry}
+\usepackage{amsmath, amsthm}
+\usepackage{unicode-math}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{titlesec}
+\usepackage{caption}
+\usepackage{tikz}
+\usetikzlibrary{decorations.pathmorphing, arrows.meta}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={The Mesh, Its Dual, and the Primes},
+  pdfsubject={Flux conservation on a mesh and its dual, counted modulo primes: L-functions, free energies, Feynman paths and quantum codes},
+  pdfkeywords={mesh, dual mesh, geometric algebra, pseudoscalar, flux conservation, boundary, coboundary, L-function, Langlands, quadratic reciprocity, modular form, Mahler measure, free energy, lattice field theory, Dirac-Kahler, gauge field, Feynman path, quantum error-correcting code, toric code}}
+
+\setmainfont{EBGaramond.ttf}[
+  Path=./fonts/, ItalicFont=EBGaramond-Italic.ttf,
+  BoldFont=EBGaramond.ttf, BoldItalicFont=EBGaramond-Italic.ttf,
+  Numbers={Lining,Proportional}, Ligatures=TeX]
+\setmathfont{Garamond-Math.otf}[Path=./fonts/, StylisticSet={7,9}]
+\newfontfamily\headfont{CormorantGaramond.ttf}[Path=./fonts/, Numbers=Lining, LetterSpace=2, Ligatures=TeX]
+
+\linespread{0.97}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.55em}
+\renewcommand{\textbf}[1]{#1}
+\titleformat{\section}{\headfont\fontsize{22}{26}\selectfont}{}{0pt}{}
+\titleformat{\paragraph}[hang]{\headfont\fontsize{14}{17}\selectfont}{}{0pt}{}
+\titlespacing{\section}{0pt}{1.6em}{0.6em}
+\titlespacing{\paragraph}{0pt}{1.1em}{0.2em}
+\setcounter{secnumdepth}{0}
+\captionsetup{labelfont=it, font=small}
+
+\newcommand{\fig}[1]{\par\nopagebreak\smallskip{\centering\small\itshape #1\par}\medskip}
+\tikzset{site/.style={circle, fill, inner sep=1.3pt}, arr/.style={-{Stealth[length=5pt]}, thick},
+  photon/.style={decorate, decoration={snake, amplitude=1.3pt, segment length=5pt}}}
+\newcommand{\punch}[1]{\par\medskip\begin{center}\begin{minipage}{0.84\textwidth}\centering
+  \rule{\linewidth}{0.4pt}\\[0.55em]{\large\itshape #1}\\[0.25em]\rule{\linewidth}{0.4pt}\end{minipage}\end{center}\medskip}
+\newcommand{\e}{\mathrm{e}}
+\newenvironment{example}[1]{\begin{list}{}{\leftmargin=1.6em\rightmargin=0pt\topsep=9pt\parsep=5pt}\item[]\textit{Example: #1.}\enspace}{\end{list}}
+
+\title{\headfont\fontsize{26}{30}\selectfont The Mesh, Its Dual, and the Primes}
+\author{Ben O'Hara}
+\date{}
+
+\begin{document}
+\maketitle
+
+Put a mesh in a space, and put a number on each of its pieces: its points, the lines that join them, the tiles between the lines. This article follows one chain of consequences, and what it lets us compute.
+
+The numbers on a mesh obey a \emph{constraint}, and it is a conservation law. Each piece is bounded by smaller pieces. Add up the values on its boundary, with signs for direction, and the total is the net amount passing through the boundary: the \emph{flux}. The constraint says that flux is conserved. What goes in comes out, and if the piece itself stores or leaks something, the difference is accounted for by the value on the piece. The current at a junction of wires obeys it, and so does the magnetic field through any closed surface. Here it is applied to every kind of piece.
+
+The space the mesh sits in then supplies a second mesh. Every space has a largest piece, its unit of volume, called the \emph{pseudoscalar}. Multiplying by it exchanges points with tiles and lines with the lines that cross them, and so it draws a partner for the mesh: the \emph{dual mesh}. Flux conservation on the dual mesh is a \emph{second constraint} on the same numbers.
+
+The two constraints together are strong. They reduce to a single polynomial equation with whole numbers for coefficients. An equation like that can be studied one prime at a time: keep only remainders after division by a prime $p$, and count the solutions. Number theory says the counts follow a law, and that they assemble into one function, an \emph{L-function}. Its values are the quantities one wanted to compute.
+
+\begin{center}
+\begin{tikzpicture}[box/.style={draw, rounded corners=2pt, align=center, font=\small, text width=2.75cm, minimum height=1.25cm, inner sep=3pt}]
+\node[box] (a) at (0,0) {numbers on a mesh:\\flux is conserved};
+\node[box] (b) at (3.7,0) {the pseudoscalar:\\a dual mesh, flux\\conserved there too};
+\node[box] (c) at (7.4,0) {together:\\one equation in\\whole numbers};
+\node[box] (d) at (11.1,0) {count its solutions modulo each prime};
+\node[box] (e) at (11.1,-2.1) {the counts make\\an L-function};
+\node[box] (f) at (7.4,-2.1) {its values are\\the quantities\\we want};
+\draw[arr] (a) -- (b); \draw[arr] (b) -- (c); \draw[arr] (c) -- (d); \draw[arr] (d) -- (e); \draw[arr] (e) -- (f);
+\end{tikzpicture}
+\end{center}
+
+That chain is the whole article. We go along it first on the simplest mesh there is, a line, where every link can be done by hand. Then we go along it again in the plane, where the quantities are ones physics cares about and the usual routes to them are hard. Then with forces, then with rotations that do not commute, and last for codes that protect quantum information. Each time the links are the same, and each stage ends with a table of them.
+
+\section{A Line}
+
+\paragraph{The mesh and the first constraint}
+The mesh is a row of vertices joined by edges. Put a number $a$ on every vertex and a number $b$ on every edge.
+
+\begin{center}
+\begin{tikzpicture}[scale=1.5]
+\draw[thick] (-0.5,0) -- (4.5,0);
+\foreach \x in {0,1,2,3,4} \node[site] at (\x,0) {};
+\foreach \x/\l in {1/{a(x-1)}, 2/{a(x)}, 3/{a(x+1)}} \node[above=3pt] at (\x,0) {\small $\l$};
+\node[below=2pt] at (1.5,0) {\small $b(x-1)$}; \node[below=2pt] at (2.5,0) {\small $b(x)$};
+\end{tikzpicture}
+
+\fig{A mesh on a line: a number on every vertex and on every edge.}
+\end{center}
+
+For something real, let the row be a wire made of resistors, one on each edge. Then $a$ is the voltage at a vertex and $b$ is the current through an edge, and Ohm's law ties them:
+\begin{equation}
+b(x) = a(x) - a(x+1) .
+\label{eq:ohm}
+\end{equation}
+The boundary of an edge is its two ends. So the signed sum over the boundary of the edge, $a(x+1) - a(x)$, is accounted for by the value on the edge itself. That is the first constraint, and it has the pattern of every constraint in this article: the flux through the boundary of a cell, balanced against the value on the cell.
+
+\paragraph{The pseudoscalar and the second constraint}
+The line has one direction. Give it a unit vector $e_1$, with $e_1e_1 = 1$. A number on a vertex has no direction, and a number on an edge has the direction of the line, so the two together are one object, $\psi = a + b\,e_1$. Now multiply by $e_1$: the plain part becomes the $e_1$ part, and the $e_1$ part becomes plain. Vertices and edges change places. On a line $e_1$ is the largest piece of the space, so it is the pseudoscalar.
+
+The mesh that goes with the exchange is drawn by putting a new vertex in the middle of every edge. The new edges, between new vertices, each contain one old vertex.
+
+\begin{center}
+\begin{tikzpicture}[scale=1.5]
+\draw[thick] (-0.5,0) -- (4.5,0);
+\foreach \x in {0,1,2,3,4} \node[site] at (\x,0) {};
+\draw[thick, dashed] (-0.5,-0.55) -- (4.5,-0.55);
+\foreach \x in {0.5,1.5,2.5,3.5} \node[circle, draw, fill=white, inner sep=1.3pt] at (\x,-0.55) {};
+\foreach \x in {0.5,1.5,2.5,3.5} \draw[gray, thin, dotted] (\x,0) -- (\x,-0.55);
+\foreach \x in {1,2,3} \draw[gray, thin, dotted] (\x,0) -- (\x,-0.55);
+\node[anchor=west] at (4.8,0) {\small the mesh};
+\node[anchor=west] at (4.8,-0.55) {\small the dual mesh};
+\end{tikzpicture}
+
+\fig{The dual mesh. Each of its vertices is an edge of the mesh, and each of its edges is a vertex.}
+\end{center}
+
+Write the same constraint on the dual mesh. A dual edge is an old vertex, and its two ends are the old edges on either side, so the flux through its boundary is $b(x) - b(x-1)$: the current leaving the vertex minus the current arriving. It must be balanced by the value on the vertex. In the wire, let each vertex leak to ground through a resistor of conductance $m^2$. Then the current arriving minus the current leaving is the current that leaks:
+\begin{equation}
+m^2\,a(x) = b(x-1) - b(x) .
+\label{eq:kirchhoff}
+\end{equation}
+This is Kirchhoff's law that current is conserved, the most familiar case of flux conservation, and it is the second constraint. With no leak the right side is zero and what arrives leaves. The two laws of a circuit are one sentence, said on the mesh and on its dual.
+
+\paragraph{Together: one equation}
+Put~\eqref{eq:ohm} into~\eqref{eq:kirchhoff} and the currents drop out:
+\begin{equation}
+M\,a(x) = a(x-1) + a(x+1), \qquad M = 2 + m^2 .
+\label{eq:K1}
+\end{equation}
+Try a wave, $a(x) = X^x$, which is multiplied by $X$ at every step. It satisfies~\eqref{eq:K1} when
+\begin{equation}
+X + \frac1X = M .
+\label{eq:c1}
+\end{equation}
+The two constraints have become one polynomial equation with whole numbers in it. Each has left its mark: on a wave the first multiplies by $1 - X$ and the second by $1/X - 1$, and their product is $X + 1/X - 2$, which must equal $m^2$.
+
+\begin{example}{the wire, vertex by vertex}
+Take $m = 1$, so $M = 3$. Equation~\eqref{eq:K1} gives each voltage from the two before it, $a(x+1) = 3a(x) - a(x-1)$. Start from 0 and 1:
+\[
+0,\quad 1,\quad 3,\quad 8,\quad 21,\quad 55,\quad 144,\ \ldots
+\]
+These are every second Fibonacci number. The ratios $8/3$, $21/8$, $55/21$ close in on $2.618$, which is the larger solution of $X + 1/X = 3$. The smaller is $0.382$: hold one end of the wire at a fixed voltage and the voltage falls by that factor at every vertex.
+\end{example}
+
+\paragraph{Count modulo a prime}
+Now solve $X + 1/X = 3$ in a different arithmetic. Choose a prime $p$ and keep only remainders after division by $p$. There are $p - 1$ nonzero values of $X$ to try, so the solutions can simply be counted. Call their number $N_p$.
+
+\begin{example}{modulo 11 and modulo 7}
+The equation is $X^2 - 3X + 1 = 0$, and the usual formula gives $X = (3 \pm \sqrt5)/2$. Modulo 11 there is a square root of 5: it is 4, since $4^2 = 16 = 11 + 5$. So $X = 7/2$ or $-1/2$. Dividing by 2 modulo 11 is multiplying by 6, which gives $X = 9$ or $X = 5$. Check: $1/9$ is 5, because $9 \times 5 = 45 = 44 + 1$, and $9 + 5 = 14$, which is 3. Two solutions. Modulo 7 the squares are 1, 2 and 4, so 5 has no square root and there are no solutions.
+\end{example}
+
+\begin{center}
+\begin{tabular}{c|rrrrrrrrrr}
+$p$ & 2 & 3 & 7 & 11 & 13 & 17 & 19 & 23 & 29 & 31 \\
+\midrule
+$N_p$ & 0 & 0 & 0 & 2 & 0 & 0 & 2 & 0 & 2 & 2 \\
+$a_p = N_p - 1$ & $-1$ & $-1$ & $-1$ & $1$ & $-1$ & $-1$ & $1$ & $-1$ & $1$ & $1$
+\end{tabular}
+\end{center}
+
+There is a law in the table. A prime that ends in 1 or 9 has two solutions, and a prime that ends in 3 or 7 has none. (The prime 2 has none, and 5 is an exception with one.) Each prime was asked a separate question, and the answers depend only on the last digit. This is the law of quadratic reciprocity, found by Euler and proved by Gauss. The Langlands programme is the search for laws of this kind for every polynomial equation, and we shall meet its next case in the plane.
+
+\paragraph{The L-function, and what it computes}
+Gather the counts into one function by giving each prime a factor:
+\begin{equation}
+L(s) = \prod_p \frac{1}{1 - a_p\,p^{-s}} = 1 - \frac1{2^s} - \frac1{3^s} + \frac1{4^s} + \frac1{6^s} - \frac1{7^s} - \frac1{8^s} + \frac1{9^s} + \cdots
+\label{eq:L1}
+\end{equation}
+Multiplying the product out gives the sum, in which the sign of $1/n^s$ depends only on the last digit of $n$ in the same way.
+
+What does it compute? Write the combined equation~\eqref{eq:K1} as an array $K$ acting on all the voltages of a ring of $n$ vertices: 3 on the diagonal, $-1$ for each neighbour. Its determinant measures how firmly the two constraints hold the numbers on the mesh. For rings of 1, 2, 3, 4, 5 and 6 vertices the determinant is
+\[
+1,\quad 5,\quad 16,\quad 45,\quad 121,\quad 320,
+\]
+and it grows by a factor that settles to 2.618 for each vertex added. The logarithm of that factor, $f = 0.9624$, is the average of $\log(3 - X - 1/X)$ over all the waves that fit on the ring. Physicists call $f$ the \emph{free energy} of the mesh: it governs how the voltages fluctuate when the wire is warm. And
+\begin{equation}
+f = \sqrt5\;L(1) = \sqrt5\left(1 - \frac12 - \frac13 + \frac14 + \frac16 - \cdots\right) = 0.9624\ldots
+\label{eq:f1}
+\end{equation}
+The counts modulo primes, which looked like a game, add up to the physical quantity. This is a formula of Dirichlet from 1839. On a line nobody needs it, since $f$ is just $\log 2.618$. In the plane there is no such shortcut, and the chain is the way through.
+
+\begin{center}
+\begin{tabular}{ll}
+\toprule
+\multicolumn{2}{c}{\emph{the chain on a line}} \\
+\midrule
+first constraint & flux through the ends of an edge $=$ its own value \\
+pseudoscalar & $e_1$, which exchanges vertices and edges \\
+second constraint & the same, on the dual mesh \\
+together & $X + 1/X = 3$ \\
+count modulo $p$ & two solutions or none, by the last digit of $p$ \\
+L-function & $1 - 1/2^s - 1/3^s + 1/4^s + \cdots$ \\
+it computes & the free energy, $\sqrt5\,L(1)$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{The Plane}
+
+\paragraph{The mesh and the first constraint}
+A square mesh in the plane has three kinds of piece: vertices, edges and faces. Call them \emph{cells}. Each has an orientation: an edge points along itself, and a face has a sense of circulation. Put a number on every cell. To each site of the mesh belong four cells, its vertex, the two edges that leave it and the face between them, so there are four numbers at every site.
+
+\begin{center}
+\begin{tikzpicture}[scale=1.25]
+\draw[gray!45] (-0.4,-0.4) grid (3.4,2.4);
+\node[site, inner sep=2.4pt] at (0,2) {};
+\node[above left] at (0,2) {\small vertex};
+\draw[arr, very thick] (1,1) -- (2,1);
+\node[fill=white, inner sep=1.5pt] at (1.5,1.25) {\small edge};
+\fill[gray!22] (2,0) rectangle (3,1);
+\draw[thick] (2,0) rectangle (3,1);
+\draw[arr, gray!60!black] (2.76,0.5) arc (0:300:0.26);
+\node[right] at (3.45,0.5) {\small face};
+\begin{scope}[shift={(6.6,0.3)}]
+\fill[gray!22] (0,0) rectangle (1.5,1.5);
+\draw[gray!55] (1.5,0) -- (1.5,1.5) -- (0,1.5);
+\draw[arr, very thick] (0,0) -- (1.5,0);
+\draw[arr, very thick] (0,0) -- (0,1.5);
+\node[site, inner sep=2.4pt] at (0,0) {};
+\node[below left] at (0,0) {$1$};
+\node[below] at (0.75,-0.05) {$e_1$};
+\node[left] at (-0.05,0.75) {$e_2$};
+\node at (0.75,0.75) {$e_1e_2$};
+\end{scope}
+\end{tikzpicture}
+\fig{Left: the three kinds of cell. Right: the four cells that belong to one site, with their names in geometric algebra.}
+\end{center}
+
+The first constraint reads as it did on the line. For each cell, add the values on its boundary, with signs: that is the flux through the boundary. For an edge it is the value at its head minus the value at its tail. For a face it is the sum of the four edges round it, with a minus sign for an edge that runs against its circulation. This sum over the boundary of a cell is called the \emph{coboundary} sum, and the constraint balances it against the value on the cell.
+
+Take the flux of a flux and the result is zero. The value $a$ at a vertex reaches a face by two routes, through the two edges of the face that meet there. Both edges pick up $-a$, but one runs with the circulation of the face and the other against it.
+
+\begin{center}
+\begin{tikzpicture}[scale=1.5]
+\fill[gray!15] (0,0) rectangle (1.4,1.4);
+\draw[arr, thick] (0,0) -- (1.4,0); \draw[arr, thick] (1.4,0) -- (1.4,1.4);
+\draw[arr, thick] (0,1.4) -- (1.4,1.4); \draw[arr, thick] (0,0) -- (0,1.4);
+\node[site, inner sep=2.4pt] at (0,0) {};
+\node[below left] at (0,0) {$a$};
+\draw[arr, gray!60!black] (0.7,0.07) to[bend right=25] (0.82,0.62);
+\draw[arr, gray!60!black] (0.07,0.7) to[bend left=25] (0.62,0.82);
+\node[below] at (0.7,0) {\small $-a$}; \node[left] at (0,0.7) {\small $-a$};
+\node[right] at (0.85,0.42) {\small $-a$}; \node[above] at (0.42,0.85) {\small $+a$};
+\node[right] at (2.0,0.95) {\small through the lower edge: $-a$};
+\node[right] at (2.0,0.45) {\small through the left edge: $+a$};
+\end{tikzpicture}
+\fig{Two routes from a vertex to a face. They cancel.}
+\end{center}
+
+\begin{example}{a circuit}
+Let the mesh be a network of wires and the numbers on the vertices voltages: 3, 5, 9 and 4 round one face. The coboundary sum gives each edge the voltage across it. The coboundary sum again, round the face, gives zero.
+\begin{center}
+\begin{tikzpicture}[scale=1.5]
+\draw[arr] (0,0) -- (1,0) node[midway, below] {\small 2};
+\draw[arr] (1,0) -- (1,1) node[midway, right] {\small 4};
+\draw[arr] (0,1) -- (1,1) node[midway, above] {\small 5};
+\draw[arr] (0,0) -- (0,1) node[midway, left] {\small 1};
+\node[site, label=below left:{\small 3}] at (0,0) {};
+\node[site, label=below right:{\small 5}] at (1,0) {};
+\node[site, label=above right:{\small 9}] at (1,1) {};
+\node[site, label=above left:{\small 4}] at (0,1) {};
+\draw[-{Stealth[length=4pt]}] (0.62,0.5) arc (0:300:0.12);
+\node[anchor=west] at (1.9,0.5) {\small round the face: $2 + 4 - 5 - 1 = 0$};
+\end{tikzpicture}
+\end{center}
+This is Kirchhoff's voltage law: the voltages round any loop add to zero.
+\end{example}
+
+\paragraph{The pseudoscalar and the second constraint}
+The plane has two directions. Give them unit vectors $e_1$ and $e_2$, multiplied by two rules:
+\[
+e_1e_1 = e_2e_2 = 1, \qquad e_1e_2 = -e_2e_1 .
+\]
+This is geometric algebra~\cite{doran2003}. Four things can be built, $1$, $e_1$, $e_2$ and $e_1e_2$: a plain number, the two directions, and a piece of the plane with a sense of rotation. They are the names of the four cells at a site, and the four numbers there are one object, $\psi = a + b_1e_1 + b_2e_2 + c\,e_1e_2$.
+
+The largest of the four, $I = e_1e_2$, is the pseudoscalar of the plane. Multiply each name by it, using the rules:
+\[
+I \cdot 1 = e_1e_2, \qquad I\,e_1 = -e_2, \qquad I\,e_2 = e_1, \qquad I\,e_1e_2 = -1 .
+\]
+Vertices and faces change places, and each edge is exchanged for the edge at right angles to it. That is exactly what the dual mesh does. Put a new vertex at the centre of each face and join the centres of neighbouring faces: every new edge crosses one old edge, and every new face surrounds one old vertex.
+
+\begin{center}
+\begin{tikzpicture}[scale=1.25]
+\draw[gray!55] (-0.9,0) -- (0.9,0); \draw[gray!55] (0,-0.9) -- (0,0.9);
+\fill[gray!15] (-0.5,-0.5) rectangle (0.5,0.5);
+\draw[dashed] (-0.5,-0.5) rectangle (0.5,0.5);
+\draw[gray!55] (-0.9,0) -- (0.9,0); \draw[gray!55] (0,-0.9) -- (0,0.9);
+\node[site, inner sep=2.2pt] at (0,0) {};
+\node[below] at (0,-1.0) {\small vertex, dual face};
+\begin{scope}[shift={(3.6,0)}]
+\draw[gray!55] (-0.5,-0.9) -- (-0.5,0.9); \draw[gray!55] (0.5,-0.9) -- (0.5,0.9);
+\draw[arr, very thick] (-0.5,0) -- (0.5,0);
+\draw[arr, dashed] (0,-0.5) -- (0,0.5);
+\node[site] at (-0.5,0) {}; \node[site] at (0.5,0) {};
+\draw[fill=white] (0,-0.5) circle (1.6pt); \draw[fill=white] (0,0.5) circle (1.6pt);
+\node[below] at (0,-1.0) {\small edge, dual edge};
+\end{scope}
+\begin{scope}[shift={(7.2,0)}]
+\draw[gray!55] (-0.9,-0.5) -- (0.9,-0.5); \draw[gray!55] (-0.9,0.5) -- (0.9,0.5);
+\draw[gray!55] (-0.5,-0.9) -- (-0.5,0.9); \draw[gray!55] (0.5,-0.9) -- (0.5,0.9);
+\draw[thick] (-0.5,-0.5) rectangle (0.5,0.5);
+\draw[arr, gray] (0.26,0) arc (0:300:0.26);
+\draw[fill=white] (0,0) circle (1.6pt);
+\node[below] at (0,-1.0) {\small face, dual vertex};
+\end{scope}
+\end{tikzpicture}
+\fig{Each cell of the mesh has a partner in the dual mesh (dashed lines, open dots).}
+\end{center}
+
+The second constraint is flux conservation on the dual mesh: apply the coboundary sum there to $I\psi$, then undo the multiplication by $I$. Seen from the original mesh it runs the other way. A cell now collects from the cells that have it on their boundary: a vertex adds the edges that leave it and subtracts the edges that arrive, and an edge takes the difference of the two faces beside it. This is called the \emph{boundary} sum. In the circuit, with currents on the edges, the boundary sum at a vertex is the net current leaving it, and Kirchhoff's current law is the second constraint, as on the line.
+
+\begin{center}
+\begin{tikzpicture}[scale=1.15]
+% coboundary: edge from its ends
+\node[site, inner sep=2pt] (a) at (0,0.55) {}; \node[site, inner sep=2pt] (b) at (1.5,0.55) {};
+\draw[arr, very thick] (a) -- (b);
+\node[below] at (0,0.45) {$a$}; \node[below] at (1.5,0.45) {$b$};
+\node[above] at (0.75,0.6) {$b - a$};
+% coboundary: face from its edges
+\begin{scope}[shift={(3.0,0)}]
+\draw[arr, thick] (0,0) -- (1.1,0); \draw[arr, thick] (1.1,0) -- (1.1,1.1);
+\draw[arr, thick] (0,1.1) -- (1.1,1.1); \draw[arr, thick] (0,0) -- (0,1.1);
+\draw[arr, gray!60!black] (0.75,0.55) arc (0:300:0.2);
+\node[below] at (0.55,0) {\small $+$}; \node[right] at (1.1,0.55) {\small $+$};
+\node[above] at (0.55,1.1) {\small $-$}; \node[left] at (0,0.55) {\small $-$};
+\end{scope}
+\node at (2.05,-0.75) {\small coboundary: collect from your own boundary};
+% boundary: vertex from its edges
+\begin{scope}[shift={(7.2,0.55)}]
+\draw[arr, thick] (0,0) -- (0.8,0); \draw[arr, thick] (0,0) -- (0,0.8);
+\draw[arr, thick] (-0.8,0) -- (-0.08,0); \draw[arr, thick] (0,-0.8) -- (0,-0.08);
+\node[site, inner sep=2.2pt] at (0,0) {};
+\node[above right] at (0.3,0) {\small $+$}; \node[above right] at (0,0.3) {\small $+$};
+\node[below left] at (-0.3,0) {\small $-$}; \node[below left] at (0,-0.3) {\small $-$};
+\end{scope}
+% boundary: edge from its faces
+\begin{scope}[shift={(9.4,0)}]
+\fill[gray!22] (0,0) rectangle (1.8,1.1);
+\draw[gray!55] (0,0) rectangle (1.8,1.1);
+\draw[arr, very thick] (0.9,0) -- (0.9,1.1);
+\node at (0.45,0.55) {$c$}; \node at (1.35,0.55) {$c'$};
+\end{scope}
+\node at (8.6,-0.75) {\small boundary: collect from the cells you bound};
+\end{tikzpicture}
+\fig{The two sums. Left pair: an edge collects its two ends, a face its four edges. Right pair: a vertex collects the edges that meet it, an edge the two faces beside it.}
+\end{center}
+
+\paragraph{Together: one equation}
+Add the two sums and call the result $\nabla$:
+\[
+\nabla = \text{coboundary} + \text{boundary} .
+\]
+This is the derivative of geometric algebra on a mesh; in the continuum it is $e_1\partial_1 + e_2\partial_2$, the curl and the divergence in one. The simplest equation that uses both constraints says, for every cell, that the flux through its boundary and the flux through the boundary of its dual cell are together balanced by $m$ times the value on the cell:
+\begin{equation}
+(m + \nabla)\,\psi = 0 .
+\label{eq:free}
+\end{equation}
+Physicists call numbers spread over a space a \emph{field}, and they know this equation. It is the equation of a \emph{free} field, one whose waves pass through each other with no force acting, written in the form Dirac gave it for the electron. The constant $m$ is the mass of the field's particle.\footnote{A field with a part on every cell, obeying this equation, is the Dirac--K\"ahler field of lattice field theory~\cite{becher1982}.} In the leaky wire it was the leak. With $m = 0$ both fluxes are conserved outright, and for a field on the faces in four dimensions those two statements are Maxwell's equations.
+
+To combine the constraints as we did on the line, apply $m - \nabla$ to~\eqref{eq:free}, which leaves $m^2 - \nabla^2$. In $\nabla^2$, two coboundary sums in a row give zero and so do two boundary sums. What survives is one of each: out to a neighbouring kind of cell and back. For a vertex that is the sum over its four neighbours, minus four times itself. For an edge or a face it is the same.
+
+\begin{center}
+\begin{tikzpicture}[scale=1.15]
+\fill[gray!15] (1,0) rectangle (2,2);
+\draw[gray!45] (-0.3,-0.3) grid (3.3,2.3);
+\draw[line width=2.2pt, gray!70] (0,1) -- (1,1); \draw[line width=2.2pt, gray!70] (2,1) -- (3,1);
+\draw[line width=2.2pt, gray!70] (1,2) -- (2,2); \draw[line width=2.2pt, gray!70] (1,0) -- (2,0);
+\draw[arr, line width=2.2pt] (1,1) -- (2,1);
+\node[site, inner sep=2pt] at (1,1) {}; \node[site, inner sep=2pt] at (2,1) {};
+\node[fill=white, inner sep=1pt] at (1.5,1.25) {\small $-4$};
+\node[fill=white, inner sep=1pt] at (0.5,1.25) {\small $+1$}; \node[fill=white, inner sep=1pt] at (2.5,1.25) {\small $+1$};
+\node[fill=gray!15, inner sep=1pt] at (1.5,1.78) {\small $+1$}; \node[fill=gray!15, inner sep=1pt] at (1.5,0.22) {\small $+1$};
+\node[right] at (3.5,1.45) {\small along its line: through a vertex};
+\node[right] at (3.5,0.95) {\small beside it: through a face};
+\begin{scope}[shift={(9.6,0.3)}]
+\fill[gray!15] (0,0) rectangle (1.5,1.5);
+\draw[gray!55] (1.5,0) -- (1.5,1.5) -- (0,1.5);
+\draw[arr, line width=2.2pt] (0,0) -- (1.5,0);
+\draw[arr, line width=2.2pt, gray!70] (0,0) -- (0,1.5);
+\node[site, inner sep=2.2pt] at (0,0) {};
+\draw[arr, gray!40!black] (-22:0.32) arc (-22:-248:0.32);
+\draw[arr, gray!40!black] (10:0.9) arc (10:80:0.9);
+\node at (225:0.62) {\small $-1$}; \node at (45:1.2) {\small $+1$};
+\end{scope}
+\end{tikzpicture}
+\fig{Left: an edge and its four neighbours of the same kind. Right: the edge round the corner is reached through the vertex and through the face, with opposite signs.}
+\end{center}
+
+So every one of the four numbers at a site obeys the same equation, the one from the line with four neighbours in place of two:
+\begin{equation}
+M\,\phi(x) = \sum_{y \sim x} \phi(y), \qquad M = 4 + m^2 .
+\label{eq:K}
+\end{equation}
+A wave in the plane has two step factors, $X$ along the first direction and $Y$ along the second.
+
+\begin{center}
+\begin{tikzpicture}[scale=1.5]
+\draw[gray!45] (-0.4,-0.4) grid (2.4,2.4);
+\foreach \x in {0,1,2} \foreach \y in {0,1,2} \node[site] at (\x,\y) {};
+\node[site, inner sep=2.2pt] at (1,1) {};
+\draw[arr] (1.1,1) -- (1.9,1) node[midway, above] {\small $\times X$};
+\draw[arr] (1,1.1) -- (1,1.9) node[midway, right] {\small $\times Y$};
+\draw[arr, gray] (0.9,1) -- (0.1,1) node[midway, above] {\small $\times 1/X$};
+\draw[arr, gray] (1,0.9) -- (1,0.1) node[midway, right] {\small $\times 1/Y$};
+\end{tikzpicture}
+\fig{A wave on the mesh: each step multiplies it by a fixed factor.}
+\end{center}
+
+It satisfies~\eqref{eq:K} when
+\begin{equation}
+X + \frac1X + Y + \frac1Y = M .
+\label{eq:constraint}
+\end{equation}
+Again one whole-number equation, and again each constraint has left a factor: along the first direction the coboundary sum multiplies a wave by $X - 1$ and the boundary sum by $1 - 1/X$. We write $u = X + 1/X$ and $v = Y + 1/Y$, so that the equation is $u + v = M$. In the continuum the same statement is $E^2 - p^2 = m^2$, the relation between the energy, momentum and mass of a free particle. The mesh has made it an equation the primes can work on.
+
+\begin{example}{a leaky network}
+A unit resistor on every edge and a leak of conductance $m^2$ from every vertex to ground: the voltages obey~\eqref{eq:K}. Take $m = 1$, $M = 5$, and hold one whole row at a fixed voltage. Nothing varies along the rows, so $X = 1$ and the equation leaves $Y + 1/Y = 3$. That is the wire of the last section. The voltage falls by $0.382$ with every row. In particle physics the same decay is the short range of a force carried by a particle with mass.
+\end{example}
+
+\paragraph{Count modulo a prime}
+Take $M = 5$ and count the pairs $(X, Y)$ that solve~\eqref{eq:constraint} modulo $p$. Modulo 11 there are a hundred pairs to try, and twelve work. Two of them are the solutions $Y = 5$ and $Y = 9$ at $X = 1$ that we found on the line.
+
+\begin{center}
+\begin{tikzpicture}[scale=0.42]
+\foreach \x in {1,...,10} \foreach \y in {1,...,10} \fill[gray!45] (\x,\y) circle (2.2pt);
+\foreach \x/\y in {1/5, 1/9, 2/2, 2/6, 3/10, 4/10, 5/1, 6/2, 6/6, 9/1, 10/3, 10/4} \fill (\x,\y) circle (5.5pt);
+\draw[arr, thin] (0.2,0.2) -- (11,0.2) node[right] {$X$};
+\draw[arr, thin] (0.2,0.2) -- (0.2,11) node[above] {$Y$};
+\foreach \x in {1,5,10} \node[below, font=\scriptsize] at (\x,0.1) {\x};
+\foreach \y in {1,5,10} \node[left, font=\scriptsize] at (0.1,\y) {\y};
+\end{tikzpicture}
+\fig{The twelve solutions of $X + 1/X + Y + 1/Y = 5$ modulo 11.}
+\end{center}
+
+About $p$ pairs work, and the interesting part is the difference. Set $a_p = p - 3 - N_p$.
+
+\begin{center}
+\begin{tabular}{rrrrrrrrr}
+\toprule
+$p$ & 7 & 11 & 13 & 17 & 19 & 23 & 29 & 31 \\
+\midrule
+$N_p$ & 4 & 12 & 12 & 12 & 12 & 20 & 28 & 28 \\
+$a_p$ & 0 & $-4$ & $-2$ & 2 & 4 & 0 & $-2$ & 0 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+No rule of last digits fits these numbers. But there is a law, and it is the next case of the Langlands programme after reciprocity. Multiply out the product
+\[
+q\prod_{n \ge 1}(1 - q^n)(1 - q^{3n})(1 - q^{5n})(1 - q^{15n}) = q - q^2 - q^3 - q^4 + q^5 + q^6 + 3q^8 + q^9 - q^{10} - 4q^{11} + q^{12} - 2q^{13} + \cdots
+\]
+The coefficient of $q^p$ is $a_p$: 0 at $q^7$, $-4$ at $q^{11}$, $-2$ at $q^{13}$, and so on for every prime but 3 and 5. A count of solutions, one prime at a time, is read off a single product. Laws of this kind were conjectured in the 1950s and proved in the 1990s by Wiles and others.
+
+\paragraph{The L-function, and what it computes}
+The L-function takes its coefficients from that same series,
+\begin{equation}
+L(s) = 1 - \frac1{2^s} - \frac1{3^s} - \frac1{4^s} + \frac1{5^s} + \frac1{6^s} + \frac3{8^s} + \cdots = \prod_p \frac{1}{1 - a_p\,p^{-s} + p^{1-2s}} ,
+\label{eq:L}
+\end{equation}
+with a shorter factor at 3 and 5.
+
+The quantity to compute is the free energy again: the logarithm of the determinant of the combined equation, for each site of a large mesh. It is an average over all the waves,
+\[
+f = \int_0^{2\pi}\!\!\int_0^{2\pi} \log\left(5 - 2\cos a - 2\cos b\right)\frac{da\,db}{(2\pi)^2} ,
+\]
+and no method of the calculus course does this integral. The chain does:
+\begin{equation}
+f = \frac{45}{2\pi^2}\,L(2) = 1.507982602\ldots
+\label{eq:f2}
+\end{equation}
+Here $L(2) = 1 - \frac14 - \frac19 - \frac1{16} + \frac1{25} + \frac1{36} + \cdots = 0.6615$. Number theorists know relations of this kind~\cite{boyd1998}. The point for us is where the equation came from: it is the two constraints of the mesh.
+
+\begin{example}{counting spanning trees}
+A \emph{spanning tree} of a network is a choice of its edges that connects every vertex and closes no loop: a way to wire all the sites together with no wire to spare. The periodic mesh with three sites on a side has 11664 of them, and with four sites, 42467328. Kirchhoff showed that the number is a determinant, that of the combined equation with no leak, $M = 4$. So the growth of the number of trees is the free energy at $M = 4$, and the chain computes it. Count the solutions of $X + 1/X + Y + 1/Y = 4$:
+\begin{center}
+\begin{tabular}{c|rrrrrrrr}
+$p$ & 3 & 5 & 7 & 11 & 13 & 17 & 19 & 23 \\
+\midrule
+$N_p$ & 1 & 1 & 5 & 9 & 9 & 13 & 17 & 21 \\
+$a_p$ & $-1$ & $1$ & $-1$ & $-1$ & $1$ & $1$ & $-1$ & $-1$
+\end{tabular}
+\end{center}
+At this one mass the law is as simple as on the line: $a_p$ is $+1$ when $p$ leaves remainder 1 on division by 4, and $-1$ when it leaves 3. The L-function is $1 - 1/3^s + 1/5^s - 1/7^s + \cdots$, and
+\[
+f = \frac4\pi\left(1 - \frac19 + \frac1{25} - \frac1{49} + \cdots\right) = 1.1662\ldots
+\]
+The number of ways to wire up a large mesh grows by a factor $\e^{1.1662} = 3.21$ for every site added.
+\end{example}
+
+\begin{center}
+\begin{tabular}{ll}
+\toprule
+\multicolumn{2}{c}{\emph{the chain in the plane}} \\
+\midrule
+first constraint & flux through the boundary of each cell $=$ its own value (coboundary sum) \\
+pseudoscalar & $e_1e_2$, which exchanges vertices with faces, edges with crossing edges \\
+second constraint & the same, on the dual mesh (boundary sum) \\
+together & $X + 1/X + Y + 1/Y = M$ \\
+count modulo $p$ & $N_p = p - 3 - a_p$, with $a_p$ read off a product \\
+L-function & $\prod_p 1/(1 - a_p p^{-s} + p^{1-2s})$ \\
+it computes & the free energy, $(45/2\pi^2)\,L(2)$ at $M = 5$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{The Constraints as Paths}
+
+Why should counting solutions modulo a prime compute a physical quantity? The chain can be walked in a second way that shows the reason, and it leads to the pictures physicists draw: Feynman's paths and diagrams.
+
+\paragraph{Paths}
+Disturb the field at one cell and ask how the disturbance is felt at another. The answer is $1/(m + \nabla)$ applied to the disturbance, and
+\[
+\frac{1}{m + \nabla} = \frac1m - \frac{\nabla}{m^2} + \frac{\nabla^2}{m^3} - \cdots
+\]
+Each $\nabla$ is one use of a constraint, which moves a number from a cell to a cell that touches it. So the answer is a sum over walks, and since either constraint used twice running gives zero, a walk must use the two alternately: out by one, back by the other.
+
+\begin{center}
+\begin{tikzpicture}[scale=0.92]
+% vertex walk
+\draw[gray!45] (-0.3,-0.3) grid (3.3,2.3);
+\draw[line width=1.8pt] (0,0) -- (1,0) -- (1,1) -- (3,1) -- (3,2);
+\foreach \p in {(0,0),(1,0),(1,1),(2,1),(3,1),(3,2)} \node[site, inner sep=2pt] at \p {};
+\node[below] at (1.5,-0.4) {\small from a vertex};
+% face walk
+\begin{scope}[shift={(4.9,0)}]
+\foreach \p in {(0,0),(1,0),(1,1),(2,1)} \fill[gray!25] \p rectangle ++(1,1);
+\draw[gray!45] (-0.3,-0.3) grid (3.3,2.3);
+\draw[line width=1.4pt, dashed] (0.5,0.5) -- (1.5,0.5) -- (1.5,1.5) -- (2.5,1.5);
+\foreach \p in {(0.5,0.5),(1.5,0.5),(1.5,1.5),(2.5,1.5)} \draw[fill=white] \p circle (2pt);
+\node[below] at (1.5,-0.4) {\small from a face};
+\end{scope}
+% edge walk
+\begin{scope}[shift={(9.8,0)}]
+\fill[gray!25] (1,0) rectangle (2,2);
+\draw[gray!45] (-0.3,-0.3) grid (3.3,2.3);
+\foreach \a/\b in {{(0,0)}/{(1,0)}, {(1,0)}/{(2,0)}, {(1,1)}/{(2,1)}, {(1,2)}/{(2,2)}, {(2,2)}/{(3,2)}} \draw[line width=2.2pt] \a -- \b;
+\node[site, inner sep=2pt] at (1,0) {}; \node[site, inner sep=2pt] at (2,2) {};
+\draw[arr, gray!50!black] (1.5,0.12) -- (1.5,0.88); \draw[arr, gray!50!black] (1.5,1.12) -- (1.5,1.88);
+\node[below] at (1.5,-0.4) {\small from an edge};
+\end{scope}
+\end{tikzpicture}
+\fig{Three walks. A vertex travels along the edges. A face travels across the edges, on the dual mesh. An edge slides along its own line through a vertex, or moves sideways across a face.}
+\end{center}
+
+A vertex travels along the edges, which is the usual picture of a path. A face travels across the edges, on the dual mesh. An edge does both. Every kind of cell has its walks, and the pseudoscalar exchanges them.
+
+Two moves make a step to a neighbour of the same kind. Taken in pairs, the walks are paths, and solving~\eqref{eq:K} is summing over them: a path of $k$ steps counts $1/M^{k+1}$. This is Feynman's reading of a field equation~\cite{feynman1948}: go from one place to another by every route, and add. The free energy is the sum over the closed paths. Let $w_k$ be the number of paths of $k$ steps that return to where they started.
+\begin{center}
+\begin{tabular}{rrrrrr}
+\toprule
+$k$ & 0 & 2 & 4 & 6 & 8 \\
+\midrule
+$w_k$ & 1 & 4 & 36 & 400 & 4900 \\
+\bottomrule
+\end{tabular}
+\end{center}
+Then
+\begin{equation}
+f(M) = \log M - \sum_{k \ge 1} \frac{w_k}{k\,M^k} .
+\label{eq:closed}
+\end{equation}
+
+\begin{example}{closed paths, by hand}
+Two steps return only by going out and back: $w_2 = 4$. Four steps return in 36 ways: six stay on the horizontal line (two steps right and two left, in any order), six on the vertical, and 24 take one step in each of the four directions. Now feed a unit current into one vertex of the leaky network with $M = 5$. The voltage at that vertex is
+\[
+\frac15 + \frac{4}{5^3} + \frac{36}{5^5} + \frac{400}{5^7} + \cdots = 0.2541 ,
+\]
+each term being the current that wanders $k$ steps and comes home. An engineer would call 0.2541 the resistance of the network to ground.
+\end{example}
+
+\paragraph{A step of size $p$}
+Now the prime. Take $p$ steps, one after another. A path of $p$ steps is a list of $p$ moves. Shift the first move to the end of the list: the result is a different path that ends at the same site. After $p$ shifts the list is back where it began, so the paths to any site come in sets of $p$. The only exceptions are the paths a shift does not change, the four straight ones.
+
+\begin{center}
+\begin{tikzpicture}[scale=0.85]
+\draw[gray!45] (-0.3,-0.3) grid (3.3,2.3);
+\draw[line width=1.8pt] (0,0) -- (3,0) -- (3,2);
+\draw[line width=1.8pt, dashed] (0,0) -- (0,2) -- (3,2);
+\draw[line width=1.8pt, gray!65] (0,0) -- (0,1) -- (3,1) -- (3,2);
+\draw[line width=1.8pt] (3,1) -- (3,2);
+\node[site, inner sep=2.2pt] at (0,0) {}; \node[site, inner sep=2.2pt] at (3,2) {};
+\node[right, align=left] at (3.7,1.55) {\small the same five moves in shifted order:};
+\node[right, align=left] at (3.7,1.05) {\small five paths, one end};
+\begin{scope}[shift={(10.2,1)}]
+\draw[gray!45] (-0.3,0) -- (5.3,0);
+\foreach \x in {0,...,5} \draw[gray!45] (\x,-0.25) -- (\x,0.25);
+\draw[arr, line width=1.8pt] (0,0) -- (5,0);
+\node[site, inner sep=2.2pt] at (0,0) {}; \node[site, inner sep=2.2pt] at (5,0) {};
+\node[below] at (2.5,-0.4) {\small a straight path has one order only};
+\end{scope}
+\end{tikzpicture}
+\fig{Paths of five steps. Three of the five orders of one set of moves are drawn on the left.}
+\end{center}
+
+\begin{example}{three steps}
+Take $p = 3$ and write at each site the number of paths of three steps that end there.
+\begin{center}
+\begin{tikzpicture}[scale=0.5]
+\draw[gray!40, thin] (-3.4,-3.4) grid (3.4,3.4);
+\foreach \x/\y in {3/0, -3/0, 0/3, 0/-3} \node[fill=white, inner sep=1.5pt] at (\x,\y) {\small\textbf{1}};
+\foreach \x/\y in {2/1, 2/-1, -2/1, -2/-1, 1/2, 1/-2, -1/2, -1/-2} \node[fill=white, inner sep=1.5pt] at (\x,\y) {\small 3};
+\foreach \x/\y in {1/0, -1/0, 0/1, 0/-1} \node[fill=white, inner sep=1.5pt] at (\x,\y) {\small 9};
+\node[site] at (0,0) {};
+\node[anchor=west, align=left] at (4.3,0) {\small $4 \times 1 + 8 \times 3 + 4 \times 9 = 64 = 4^3$ paths\\[2pt] \small modulo 3 only the four 1s remain};
+\end{tikzpicture}
+\end{center}
+\end{example}
+
+Modulo $p$ a set of $p$ counts as nothing. So, modulo $p$, $p$ steps of one site are one step of $p$ sites. The mass goes along, because $M^p$ and $M$ leave the same remainder (a theorem of Fermat). The combined equation, used $p$ times, is therefore the same equation on the coarser mesh made of every $p$-th site.
+
+\begin{center}
+\begin{tikzpicture}[scale=0.62]
+\draw[gray!40] (-0.3,-0.3) grid (6.3,3.3);
+\foreach \x in {0,3,6} \foreach \y in {0,3} \node[site, inner sep=2.6pt] at (\x,\y) {};
+\draw[arr] (0.25,0) -- (0.9,0) node[midway, below] {\small $X$};
+\draw[arr, line width=1.3pt] (0.25,3) to[bend left=22] node[midway, above] {\small $X^p$} (2.75,3);
+\node[right, align=left] at (7.0,2.1) {\small the mesh, and the mesh of every $p$-th site};
+\node[right, align=left] at (7.0,1.2) {\small modulo $p$ they obey the same equation};
+\end{tikzpicture}
+\fig{Coarsening by $p$ (drawn for $p = 3$).}
+\end{center}
+
+In ordinary arithmetic a coarser mesh obeys a different equation, and keeping track of the change is the hard part of field theory. Modulo $p$, coarsening by $p$ changes nothing.
+
+On the coarse mesh a wave has step factors $X^p$ and $Y^p$. The solutions we counted were whole numbers modulo $p$, and for those $X^p = X$. So $N_p$ has a meaning on the mesh: it counts the allowed waves that look the same on the mesh and on the mesh $p$ times coarser.
+
+\paragraph{What a prime counts}
+Those waves all fit on a periodic mesh with $p - 1$ sites on a side, because $X^{p-1} = 1$ for every nonzero $X$ modulo $p$. Let $K$ be the combined equation there, $M$ minus the sum over neighbours. On a wave $K$ multiplies by the number $c = M - u - v$, and $K^{p-1}$ by $c^{\,p-1}$, which is 0 if the wave is allowed and 1 if it is not. So
+\begin{equation}
+P = 1 - K^{p-1}
+\label{eq:P}
+\end{equation}
+keeps the allowed waves and removes the rest. Read it in two ways. As a statement about waves, its value from a site back to itself is the number of allowed waves, $N_p$. As a statement about paths, multiply out $K^{p-1}$ modulo $p$: it is the sum of the paths of fewer than $p$ steps, a path of $k$ steps counting $1/M^k$. The two readings must agree:\footnote{The first reading gives $N_p$ divided by the number of sites, and $(p-1)^2$ is 1 modulo $p$. On the periodic mesh the four straight paths of $p - 1$ steps also close, by going once round, which is the 3 in $a_p = p - 3 - N_p$.}
+\begin{equation}
+a_p \equiv \sum_{k < p} \frac{w_k}{M^k} \pmod p .
+\label{eq:pathsap}
+\end{equation}
+
+\begin{example}{the prime 7}
+At $M = 5$, modulo 7, the inverse of 5 is 3. The closed paths shorter than 7 give $1 + 4\cdot3^2 + 36\cdot3^4 + 400\cdot3^6 = 294553 = 7 \times 42079$. So $a_7 = 0$, as in the table, and as in the product.
+\end{example}
+
+That is the reason. Counting solutions modulo $p$ is counting closed paths: $a_p$ is what the prime $p$ sees of the closed paths shorter than itself. The free energy~\eqref{eq:closed} is the sum over all the closed paths, and the L-function puts the primes' separate counts back together.
+
+Larger powers of $p$ see longer paths. Let $A_s$ be the sum~\eqref{eq:pathsap} over the closed paths shorter than $p^s$, kept as a fraction. Then $A_2/A_1 \equiv \alpha_p$ modulo $p^2$ and $A_3/A_2 \equiv \alpha_p$ modulo $p^3$, where $\alpha_p$ is a root of $T^2 - a_pT + p$, the polynomial in the factor of~\eqref{eq:L} at $p$.\footnote{Found at $M = 5$ for $p = 11$, 13, 17, 19 and 29, with $M$ changed by a multiple of $p$ so that $M^p \equiv M$ modulo $p^3$. Not proved.}
+
+\paragraph{Any direction can be time}
+Paths are usually thought of as histories, with time running along them. The mesh has no time, and needs none. On the line, equation~\eqref{eq:K1} gave each vertex from the two before it, and that was a step of evolution along the line. In the plane, slice the mesh into layers across any direction.
+
+\begin{center}
+\begin{tikzpicture}[scale=1.3]
+\foreach \x in {0,2.2} \foreach \y in {0,1} \fill[gray!18] (\x+0.08,\y+0.08) rectangle (\x+2.12,\y+0.92);
+\foreach \x in {0,2.2} \foreach \y in {0,1,2} \draw[gray!70, thick, dashed] (\x+0.08,\y) -- (\x+2.12,\y);
+\foreach \x in {0,2.2,4.4} { \draw[very thick] (\x,0) -- (\x,2); \foreach \y in {0,1,2} \node[site, inner sep=2pt] at (\x,\y) {}; }
+\node[anchor=base] at (0,-0.42) {\small layer}; \node[anchor=base] at (2.2,-0.42) {\small next layer};
+\draw[arr] (0.1,2.3) -- (1.05,2.3) node[midway, above] {\small $1 + N_1$};
+\draw[arr] (1.15,2.3) -- (2.1,2.3) node[midway, above] {\small $1 + N_2$};
+\node[right, align=left] at (4.9,1.45) {\small layer cells: vertices, and the edges along the layer};
+\node[right, align=left] at (4.9,0.75) {\small swept cells: the edges that cross (dashed), and the faces (shaded)};
+\end{tikzpicture}
+\fig{The mesh sliced into layers. The field crosses from one layer to the next in two half steps.}
+\end{center}
+
+The cells within a layer are fixed by the first constraint from one side, and the cells that reach between layers by the second, so the field is carried across in two half steps. Each has the form $1 + N$: keep every value, and add sums of neighbours. Because $N$ used twice gives zero, $1 + N$ is exactly $\e^N$. In the usual account a state moves forward in time by $\e^{iHt}$, defined as a limit of many small steps $1 + iH\,dt$. Here the steps are whole and exact, and the direction is any one we choose. On a wave, crossing a layer must multiply by $X$, and the condition that it does is equation~\eqref{eq:constraint} again.
+
+Physical time differs by one sign: its unit vector squares to $-1$. The equation becomes $(v - 2) - (u - 2) = m^2$, which for long waves is $E^2 = m^2 + k^2$. For counting, the sign changes nothing: replacing $X$ by $-X$ turns it back into $u + v = m^2$.
+
+\section{Forces}
+
+The field so far is free. Physics becomes interesting, and hard, when forces act. On the mesh a force is a change to the first link of the chain, and the rest of the chain follows as before.
+
+\paragraph{The first constraint, with turns}
+The field of a charged particle has at each cell a size and an angle. Think of a dial at each cell. The setting of any one dial means nothing; what matters is how each dial compares with the next, and something must keep track of that. So every edge carries a turn $U$, and the first constraint is changed in one way: a value is turned by $U$ whenever a sum carries it along that edge~\cite{wilson1974}. The turns are the \emph{potential} of electromagnetism.
+
+\begin{center}
+\begin{tikzpicture}[scale=1]
+\foreach \x/\a in {0/20, 2.2/65, 4.4/130} {
+  \draw[gray!60] (\x,0) circle (0.45);
+  \draw[arr] (\x,0) -- ++(\a:0.45);
+  \node[site, inner sep=1pt] at (\x,0) {};}
+\foreach \x in {0, 2.2} \draw[gray, {Stealth[length=4pt]}-{Stealth[length=4pt]}] (\x+0.6,0) -- (\x+1.6,0) node[midway, above, black] {\small $U$};
+\begin{scope}[shift={(7.6,-0.6)}, scale=1.25]
+\node[site] (a) at (0,0) {}; \node[site] (b) at (1,0) {}; \node[site] (c) at (1,1) {}; \node[site] (d) at (0,1) {};
+\draw[arr] (a) -- (b) node[midway, below] {\small $U_1$};
+\draw[arr] (b) -- (c) node[midway, right] {\small $U_2$};
+\draw[arr] (c) -- (d) node[midway, above] {\small $U_3$};
+\draw[arr] (d) -- (a) node[midway, left] {\small $U_4$};
+\draw[arr, gray] (0.68,0.5) arc (0:300:0.18);
+\node[right] at (1.6,0.5) {\small $W = U_4U_3U_2U_1$};
+\end{scope}
+\end{tikzpicture}
+\fig{Left: a dial at each cell, and a turn $U$ on each edge to compare neighbours. Right: the flux $W$ through a face.}
+\end{center}
+
+Resetting one dial changes the $U$ on every edge that meets it. What no resetting can change is the product of the turns round a closed loop. Round a single face that product is the flux $W$ of the potential through the face, in the same sense as before, with turns multiplied where numbers were added. It is the electric and magnetic field.
+
+Now recall the fact everything rested on: the first constraint used twice gives zero, because the two routes from a vertex to a face cancel. With turns on the edges, one route is turned relative to the other by the flux, and what survives is $1 - W$.
+
+\begin{center}
+\begin{tikzpicture}[scale=1.5]
+\fill[gray!15] (0,0) rectangle (1.4,1.4);
+\draw[gray!60] (0,0) rectangle (1.4,1.4);
+\node[site, inner sep=2.4pt] at (1.4,1.4) {};
+\draw[arr, line width=1.2pt] (1.28,1.32) -- (0.08,1.32) -- (0.08,0.12);
+\draw[arr, line width=1.2pt, dashed] (1.32,1.28) -- (1.32,0.08) -- (0.12,0.08);
+\draw[arr, gray] (0.88,0.7) arc (0:300:0.18);
+\node at (0.7,0.7) {};
+\node[right] at (2.0,0.95) {\small one route, minus the other:};
+\node[right] at (2.0,0.45) {\small $1 - W$ times the value at the corner};
+\end{tikzpicture}
+\fig{With flux through the face the two routes no longer cancel.}
+\end{center}
+
+This is what a force is on a mesh: the flux of a flux is no longer zero, and what it gives is the flux of the potential. The second constraint is the same one on the dual mesh, as always, and it fails in the same way.
+
+\paragraph{Together: one equation}
+Take the simplest case, half a turn of flux through every face, $W = -1$: a uniform magnetic field. Every $U$ can be taken as $+1$ or $-1$, and the two routes to a face add up to 2. In the continuum a magnetic field rearranges all the waves into new levels, and finding them is a calculation. On the mesh one looks at which pairs of steps cancel.
+
+The signs repeat every second site, so let $X$ and $Y$ be the factors a wave picks up over two steps. A pair of steps goes out and back, or straight on, or round a corner. The two ways round a corner enclose one face, so they carry opposite signs and cancel.
+
+\begin{center}
+\begin{tikzpicture}[scale=1.15]
+\draw[gray!45] (-0.3,0) -- (1.3,0);
+\node[site] at (0,0) {}; \node[site] at (1,0) {};
+\draw[arr] (0.08,0.07) to[bend left=28] (0.92,0.07);
+\draw[arr] (0.92,-0.07) to[bend left=28] (0.08,-0.07);
+\node[below] at (0.5,-0.45) {\small out and back};
+\begin{scope}[shift={(3.4,0)}]
+\draw[gray!45] (-0.3,0) -- (2.3,0);
+\node[site] at (0,0) {}; \node[site] at (1,0) {}; \node[site] at (2,0) {};
+\draw[arr] (0.08,0) -- (0.92,0); \draw[arr] (1.08,0) -- (1.92,0);
+\node[below] at (1,-0.45) {\small straight on};
+\end{scope}
+\begin{scope}[shift={(7.8,-0.35)}]
+\fill[gray!15] (0,0) rectangle (1,1);
+\draw[gray!45] (-0.3,0) -- (1.3,0); \draw[gray!45] (-0.3,1) -- (1.3,1);
+\draw[gray!45] (0,-0.3) -- (0,1.3); \draw[gray!45] (1,-0.3) -- (1,1.3);
+\node[site] at (0,0) {}; \node[site] at (1,1) {};
+\draw[arr] (0.08,0) -- (1,0) -- (1,0.92);
+\draw[arr, dashed] (0,0.08) -- (0,1) -- (0.92,1);
+\node at (1.25,0.4) {\small $+$}; \node at (-0.25,0.6) {\small $-$};
+\node[below] at (0.5,-0.1) {\small round a corner: they cancel};
+\end{scope}
+\end{tikzpicture}
+\fig{Pairs of steps, with half a unit of flux through the shaded face.}
+\end{center}
+
+What remains is the double step straight on, and the ways of going out and back. Along the four edges there are 4. The move from vertex to face that the flux has opened, out and back, counts $2 \times 2 = 4$ more. So the combined equation of the field on all its cells is
+\begin{equation}
+X + \frac1X + Y + \frac1Y = M^2 - 8 .
+\label{eq:flux}
+\end{equation}
+The magnetic field has not produced a new kind of equation. It is the free one with $M^2 - 8$ where $M$ was: the force has been absorbed into the mass. Field theory calls that a renormalization, and here it took one picture.
+
+\begin{example}{an electron in a crystal}
+An electron in a crystal hops from atom to atom, and its field sits on the vertices alone. With no magnetic field its energy on a wave is the sum over the neighbours, $E = 2\cos a + 2\cos b$, anywhere from $-4$ to $4$. With half a turn of flux through every face, the corner pairs cancel and the out-and-back pairs count 4, so
+\[
+E^2 = 4 + 2\cos 2a + 2\cos 2b .
+\]
+The energies now run only from $-2\sqrt2$ to $2\sqrt2$, in two bands that touch at $E = 0$.
+\end{example}
+
+\paragraph{Count, L-function, and what it computes}
+The equation has the old form, so the rest of the chain runs as in the plane. Take the massless field, $M = 4$, whose equation is $u + v = 8$.
+\begin{center}
+\begin{tabular}{rrrrrrrrr}
+\toprule
+$p$ & 7 & 11 & 13 & 17 & 19 & 23 & 29 & 31 \\
+\midrule
+$N_p$ & 4 & 4 & 12 & 12 & 20 & 28 & 20 & 20 \\
+$a_p$ & 0 & 4 & $-2$ & 2 & $-4$ & $-8$ & 6 & 8 \\
+\bottomrule
+\end{tabular}
+\end{center}
+The law for these counts is another product: $a_p$ is the coefficient of $q^p$ in
+\[
+q\prod_{n \ge 1}(1 - q^{2n})(1 - q^{4n})(1 - q^{6n})(1 - q^{12n}) = q - q^3 - 2q^5 + q^9 + 4q^{11} - 2q^{13} + 2q^{17} - 4q^{19} - \cdots
+\]
+With the L-function built from them as in~\eqref{eq:L}, the free energy of the massless field in the magnetic field, the average of $\log(8 - u - v)$ over the waves, is
+\begin{equation}
+f = \frac{24}{\pi^2}\,L(2) = 2.045696268\ldots
+\label{eq:fluxfree}
+\end{equation}
+
+The paths go along too, with one change. With flux, a step along one direction and then the other differs by a sign from the same two in the other order, so the shifting argument fails for single steps. It holds for pairs: modulo $p$, $p$ pairs of steps are one pair of steps $p$ sites long.
+
+\begin{center}
+\begin{tabular}{ll}
+\toprule
+\multicolumn{2}{c}{\emph{the chain in a magnetic field}} \\
+\midrule
+first constraint & flux conservation, with a turn on every edge \\
+second constraint & the same, on the dual mesh \\
+used twice & not zero: the flux \\
+together & $X + 1/X + Y + 1/Y = M^2 - 8$ \\
+count modulo $p$ & $a_p$ read off a product, at $M = 4$ \\
+it computes & the free energy, $(24/\pi^2)\,L(2)$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{Diagrams}
+A fixed flux is the simplest potential. In general the turn on an edge is $U = \e^{iA}$ with $A$ free to vary, and $U = 1 + iA - \frac12A^2 + \cdots$ Put this into a walk: the first term is the bare move, the second a move on which the field meets the potential once, the third twice. The potential is itself a field on the edges, with walks of its own, and the photon is a wave in it. So every term is a picture: a walk of the matter field, and a walk of the potential that begins and ends on it.
+
+\begin{center}
+\begin{tikzpicture}[scale=0.95]
+\fill[gray!18] (1,0) rectangle (2,2);
+\draw[gray!40] (-0.4,-0.4) grid (3.4,2.4);
+\draw[line width=1.6pt] (0,0) rectangle (3,2);
+\draw[arr, line width=1.2pt] (0.3,0) -- (0.75,0);
+\draw[arr, line width=1.2pt] (2.7,2) -- (2.25,2);
+\draw[line width=2.4pt] (1,0) -- (2,0); \draw[line width=2.4pt] (1,2) -- (2,2);
+\draw[line width=2.4pt, gray!70] (1,1) -- (2,1);
+\draw[photon, thick] (1.5,0) -- (1.5,2);
+\node[right, align=left] at (3.8,1.5) {\small solid: a closed walk of the matter field};
+\node[right, align=left] at (3.8,0.9) {\small wavy: the potential, from one edge of that walk};
+\node[right, align=left] at (3.8,0.5) {\small to another, sideways across two faces};
+\end{tikzpicture}
+\fig{A diagram on the mesh.}
+\end{center}
+
+These are Feynman's diagrams, drawn on the mesh, with every kind of cell in them. Half a turn of flux is the one case here where they have been summed: the whole series went into $M^2 - 8$. For a potential free to vary they have not. The expectation is that they go as the paths went: cancel in pairs, then be counted by each prime up to a size set by $p$. That is untested, and the diagram in the figure is the first case to try.
+
+\section{Turns That Do Not Commute}
+
+The weak force, which is behind radioactive decay, changes the first link once more. Its field has two components, the electron and the neutrino, and the turn on an edge rotates one into the other. Rotations in space, unlike turns of a dial, give different results in different orders.
+
+\paragraph{The first constraint, with rotations}
+Geometric algebra handles rotations with the rules we have. In the plane, $e_1e_2$ carries $e_1$ to $e_2$ and $e_2$ to $-e_1$: it is a quarter turn, and $(e_1e_2)^2 = -1$.
+
+\begin{center}
+\begin{tikzpicture}[scale=1.15]
+\draw[arr] (0,0) -- (1.5,0) node[right] {$e_1$};
+\draw[arr] (0,0) -- (0,1.5) node[above] {$e_2$};
+\draw[arr, gray] (0,0) -- (-1.5,0) node[left, black] {$-e_1$};
+\draw[arr, thin] (0.9,0) arc (0:86:0.9);
+\draw[arr, thin, gray] (0,0.9) arc (90:176:0.9);
+\node at (1.25,0.85) {\small $\times\,e_1e_2$};
+\node at (-1.25,0.85) {\small $\times\,e_1e_2$};
+\end{tikzpicture}
+\fig{Multiplying by $e_1e_2$ is a quarter turn.}
+\end{center}
+
+With three unit vectors there are three planes and a quarter turn in each, $e_2e_3$, $e_3e_1$ and $e_1e_2$. Take the simplest field of this kind: every step along the first direction applies one rotation and every step along the second another,
+\[
+R_1 = \frac{1 + e_2e_3}{\sqrt2}, \qquad R_2 = \frac{1 + e_3e_1}{\sqrt2} .
+\]
+
+\begin{center}
+\begin{tikzpicture}[scale=1.5]
+\node[site] (a) at (0,0) {}; \node[site] (b) at (1,0) {}; \node[site] (c) at (1,1) {}; \node[site] (d) at (0,1) {};
+\draw[arr] (a) -- (b) node[midway, below] {$R_1$};
+\draw[arr] (b) -- (c) node[midway, right] {$R_2$};
+\draw[arr] (c) -- (d) node[midway, above] {$\bar R_1$};
+\draw[arr] (d) -- (a) node[midway, left] {$\bar R_2$};
+\draw[arr, gray] (0.68,0.5) arc (0:300:0.18);
+\node[right] at (1.9,0.75) {\small once round a face: a sixth of a turn};
+\node[right] at (1.9,0.25) {\small vertex straight to face: $R_1R_2 - R_2R_1$, a quarter turn};
+\end{tikzpicture}
+\fig{The turning field: the same two turns at every site.}
+\end{center}
+
+Use the first constraint twice, from a vertex to a face. What is left is $R_1R_2 - R_2R_1$.
+
+\begin{example}{the two orders, multiplied out}
+Twice $R_1R_2$ is $(1 + e_2e_3)(1 + e_3e_1) = 1 + e_2e_3 + e_3e_1 + e_2e_3e_3e_1$, and the last term is $e_2e_1$ because $e_3e_3 = 1$. Twice $R_2R_1$ is $1 + e_3e_1 + e_2e_3 + e_3e_1e_2e_3$. In its last term move the leading $e_3$ to the right past $e_1$ and $e_2$: two changes of sign, so none, and $e_3e_3 = 1$ leaves $e_1e_2$. Subtract:
+\[
+R_1R_2 - R_2R_1 = \tfrac12\,(e_2e_1 - e_1e_2) = e_2e_1 .
+\]
+A quarter turn in the one plane neither rotation was in.
+\end{example}
+
+So the force is again the failure of the constraint, used twice, to give zero, and here that failure is exactly the failure of the rotations to commute.
+
+\paragraph{Together: one equation}
+On a wave the combined equation is no longer a number times the field. It is a number plus a rotation,
+\[
+K = (M - u - v) - e_2e_3\left(X - \frac1X\right) - e_3e_1\left(Y - \frac1Y\right)
+\]
+for a field on the vertices. A wave is allowed when $K$ cannot be divided by, and that is when $K$ times its partner (the same with the rotation part reversed, as $a - bi$ is the partner of $a + bi$) is zero. Quarter turns square to $-1$, and the product is
+\begin{equation}
+(M - u - v)^2 + u^2 + v^2 = 8 .
+\label{eq:turning}
+\end{equation}
+For the field on all the cells the 8 becomes 10, as $M^2 - 4$ became $M^2 - 8$ in the magnetic field. Still one whole-number equation.
+
+\paragraph{Count, and the L-function}
+Count it at $M = 5$. The count has a part of a new kind, which needs two numbers for each prime.
+\begin{center}
+\begin{tabular}{rrrrrrrrr}
+\toprule
+$p$ & 7 & 11 & 13 & 17 & 19 & 23 & 29 & 31 \\
+\midrule
+$N_p$ & 0 & 16 & 16 & 32 & 24 & 16 & 32 & 40 \\
+$a_p$ & 0 & 2 & 2 & $-4$ & 2 & 0 & 2 & 0 \\
+$b_p$ & 14 & 14 & 18 & 22 & 14 & $-18$ & 18 & 30 \\
+\bottomrule
+\end{tabular}
+\end{center}
+Its L-function has a longer factor,
+\begin{equation}
+L_t(s) = \prod_p \frac{1}{1 - a_p\,p^{-s} + b_p\,p^{-2s} - a_p\,p^{1-3s} + p^{2-4s}} ,
+\label{eq:Lt}
+\end{equation}
+and it is one new function, not two of the earlier kind multiplied together. Rotations that do not commute enlarge the L-function.
+
+\paragraph{What it computes: the present limit}
+At $M = 5$ the free energy and the value of the L-function are
+\[
+f_t = 2.606327095\ldots, \qquad L_t(2) = 1.435127590\ldots
+\]
+In the earlier cases the free energy was a simple fraction times $L(2)/\pi^2$. The natural guess, a simple fraction times $L_t(2)/\pi^4$, is wrong.\footnote{No whole numbers $a$, $b$, $c$ below a million, not all zero, give $a f_t + b\,\Lambda + c\log 2 = 0$, where $\Lambda = 2460\,L_t(2)/\pi^4$.} For L-functions of this larger kind number theory expects the value to match a combination of four integrals over the waves, with the free energy as one of them. The other three have not been found, and the last link of the chain is open here.
+
+\paragraph{The electron}
+One more thing can ride on a step: a vector, which squares to $+1$ where a rotation squares to $-1$. Wilson's electron~\cite{wilson1977} sits on the vertices with the factors $1 \mp e_1$ and $1 \mp e_2$ on its four steps. The same argument gives its equation,
+\begin{equation}
+(u - M)(v - M) = \frac{M^2 - 8}{2} .
+\label{eq:electron}
+\end{equation}
+Count it at $M = 2$. The counts are those of the massless field in the magnetic field, at every prime. Two different fields have one L-function, and the electron's free energy is a value of it:
+\begin{equation}
+f_e = \log 2 + \frac{18}{\pi^2}\,L(2) = 2.227419381\ldots
+\label{eq:efree}
+\end{equation}
+Why the two share an L-function is not understood.
+
+For both fields the paths go in pairs, one step from $K$ and one from its partner, and for the electron the closed paired paths shorter than $p$ sum to $a_p$ modulo $p$, as in~\eqref{eq:pathsap}.
+
+\begin{center}
+\begin{tikzpicture}[scale=1.1]
+\draw[gray!45] (-1.3,-1.3) grid (1.3,1.3);
+\foreach \x in {-1,0,1} \foreach \y in {-1,0,1} \node[site] at (\x,\y) {};
+\node[site, inner sep=2.2pt] at (0,0) {};
+\foreach \a in {0,90,180,270} \draw[arr] (\a:0.12) -- (\a:0.9);
+\foreach \a in {45,135,225,315} \draw[arr, gray] (\a:0.16) -- (\a:1.3);
+\node[fill=white, inner sep=1.5pt] at (0.55,0) {\small $2M$};
+\node[fill=white, inner sep=1.5pt] at (0.6,0.6) {\small $-2$};
+\node[right] at (1.8,0.3) {\small mass $M^2 + 8$};
+\node[right] at (1.8,-0.3) {\small no step straight on};
+\end{tikzpicture}
+\fig{The electron's steps, taken in pairs: a walk with ordinary numbers.}
+\end{center}
+
+\section{Codes}
+
+The last run along the chain computes something that is not a property of a field. It is the size of a code for quantum information, and it comes from the same two constraints and the same count.
+
+\paragraph{The two constraints are the two families of checks}
+Data stored so as to pass a set of tests is an error-correcting code: an error shows as a failed test. Put a small quantum system on every edge of the mesh, a qubit with two levels or more generally a system with $p$ levels. A quantum system can go wrong in two ways: its level can shift, or the phase between its levels can. So a quantum code needs two families of checks, and they must be compatible: measuring one must not disturb the other.
+
+The mesh has them ready~\cite{kitaev2003}. Every face checks that the flux round its four edges is zero: the first constraint. Every vertex checks the same on the dual mesh, the sum of its four edges: the second. An error is a place where flux is not conserved. The pseudoscalar exchanges the two families, as it exchanges faces and vertices. And they are compatible because the constraint used twice gives zero.
+
+\begin{center}
+\begin{tikzpicture}[scale=1.1]
+\draw[gray!45] (-0.4,-0.4) grid (3.4,2.4);
+\draw[line width=4.5pt, gray!45] (1,1) rectangle (2,2);
+\draw[line width=1.6pt] (0,1) -- (2,1); \draw[line width=1.6pt] (1,0) -- (1,2);
+\node[site, inner sep=2.4pt] at (1,1) {};
+\draw[arr, gray] (1.68,1.5) arc (0:300:0.18);
+\node[left] at (-0.5,1) {\small vertex check: its four edges};
+\node[right] at (3.5,1) {\small face check: the four edges round it};
+\end{tikzpicture}
+\fig{The two kinds of check. A vertex and a face share two edges or none.}
+\end{center}
+
+\begin{example}{the smallest code}
+Take the periodic mesh with two sites on a side and two-level systems. It has 8 edges, so 8 systems, with 4 vertex checks and 4 face checks. Add up all four vertex checks: every edge has two ends and is counted twice, which is zero modulo 2. So only 3 are independent, and likewise for the faces. That leaves $8 - 3 - 3 = 2$ protected systems. With three sites on a side the count is $18 - 8 - 8 = 2$, and with four, $32 - 15 - 15 = 2$.
+
+Now shift the level of one system. The vertex checks at the two ends of its edge fail and all the others pass, so the pair of failures marks the edge.
+\end{example}
+
+Nothing singles out the edges. Put the systems on any kind of cell and let the cells one dimension to either side do the checking:
+\begin{center}
+\begin{tabular}{lccccc}
+\toprule
+ & \multicolumn{5}{c}{protected, with the systems on the} \\
+mesh & vertices & edges & faces & volumes & four-cells \\
+\midrule
+two dimensions & 1 & 2 & 1 & & \\
+three dimensions & 1 & 3 & 3 & 1 & \\
+four dimensions & 1 & 4 & 6 & 4 & 1 \\
+\bottomrule
+\end{tabular}
+\end{center}
+There is one protected system for each kind of cell at a site. The 6 in the last row is the layout of Maxwell's equations on a mesh.
+
+\paragraph{The count is the size of the code}
+These numbers need no ranks of arrays. A wave gets past every check only if both constraints send it to zero. They multiply it by $X - 1$ and $Y - 1$, which both vanish only for the constant wave. So the protected systems are the solutions of an equation, counted.
+
+Nothing in that used the form of the constraints. Replace $X - 1$ and $Y - 1$ by any two operators $A$ and $B$ built from steps. Steps commute, so the two families are still compatible, and the code protects two systems for every common solution of $A = 0$ and $B = 0$.\footnote{Two sets of systems, $\phi_1$ and $\phi_2$, sit on two copies of the sites. One family of checks is $A\phi_1 + B\phi_2$ and the other is $\bar B\phi_1 - \bar A\phi_2$, where the bar reverses every step. Codes of this form are known~\cite{bravyi2024}.}
+
+So use the combined equation of the field itself. Stack copies of the mesh along a third direction with step factor $Z$. Let $A$ be the free field's equation within each layer, and $B = Z - 1$ the difference between one layer and the next.
+
+\begin{center}
+\begin{tikzpicture}[x={(1.25cm,0cm)}, y={(0.6cm,0.42cm)}, z={(0cm,1.7cm)}]
+\foreach \h in {0,1} {
+  \foreach \i in {0,1,2} { \draw[gray!55] (0,\i,\h) -- (2,\i,\h); \draw[gray!55] (\i,0,\h) -- (\i,2,\h); }
+  \foreach \i in {0,1,2} \foreach \j in {0,1,2} \node[site, inner sep=1pt] at (\i,\j,\h) {};
+}
+\draw[line width=1.5pt] (0,1,1) -- (2,1,1); \draw[line width=1.5pt] (1,0,1) -- (1,2,1);
+\draw[line width=1.5pt, dashed] (1,1,0) -- (1,1,1);
+\node[site, inner sep=2.2pt] at (1,1,1) {};
+\node[right] at (2.6,1,1) {\small $K$ within a layer};
+\node[right] at (2.6,1,0.45) {\small $Z - 1$ between layers};
+\end{tikzpicture}
+\fig{One check of the stacked code: a site, its four neighbours, and the edge to the next layer.}
+\end{center}
+
+A wave passes both when $X + 1/X + Y + 1/Y = M$ and $Z = 1$. With systems of $p$ levels on the mesh with $p - 1$ sites on a side, the code protects $2N_p$ systems: the count from the plane, doubled.
+\begin{center}
+\begin{tabular}{lrrr}
+\toprule
+$p$ & 7 & 11 & 13 \\
+\midrule
+systems & 432 & 2000 & 3456 \\
+protected, free field at $M = 5$ & 8 & 24 & 24 \\
+protected, electron at $M = 2$ & 8 & 8 & 24 \\
+\bottomrule
+\end{tabular}
+\end{center}
+In four dimensions, with the free equation along one pair of directions as $A$ and along the other pair as $B$, the code protects $2N_p^2$ systems: 32 out of 2592 at $p = 7$.
+
+So the number $a_p$ that the prime $p$ gives to the L-function also sets the size of a quantum code, $2(p - 3 - a_p)$ systems. And $P = 1 - K^{p-1}$ of equation~\eqref{eq:P} has three meanings: it keeps the $N_p$ allowed waves, it sums the paths shorter than $p$, and it holds the fields that pass every check.
+
+Two things are not done. A code is also judged by the fewest systems an error must touch to pass unnoticed, and for these codes that is not worked out.\footnote{One small case: modulo 7, on the mesh with six sites on a side, every solution of the free field is nonzero on at least 16 of the 36 sites.} And every code here has compatible checks. With a force the constraint used twice gives the flux, so the two families clash by exactly that. A code built on rotations that do not commute has not been made.
+
+\section{The Mesh and Its Dual}
+
+The chain was the same every time. Numbers on a mesh conserve flux through the boundary of every cell. The pseudoscalar of the space gives the dual mesh, where flux is conserved too. The two reduce to one whole-number equation. Its solutions are counted modulo each prime, the counts obey a law and make an L-function, and a value of the L-function is the quantity.
+
+\begin{center}
+\begin{tabular}{lll}
+\toprule
+mesh & the one equation & what was computed \\
+\midrule
+a line & $X + 1/X = 3$ & free energy $= \sqrt5\,L(1)$ \\
+the plane, no leak & $u + v = 4$ & spanning trees: $(4/\pi)\,L(2)$ \\
+the plane & $u + v = 5$ & free energy $= (45/2\pi^2)\,L(2)$ \\
+magnetic field, all cells & $u + v = M^2 - 8$ & free energy $= (24/\pi^2)\,L(2)$ at $M = 4$ \\
+electron & $(u - M)(v - M) = (M^2 - 8)/2$ & free energy $= \log 2 + (18/\pi^2)\,L(2)$ at $M = 2$ \\
+rotations & $(M - u - v)^2 + u^2 + v^2 = 8$ & a larger L-function; its value not yet matched \\
+any of these, modulo $p$ & & $a_p$ from closed paths shorter than $p$ \\
+stacked code & $u + v = M$, $Z = 1$ & protects $2N_p$ systems \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The first three rows are classical, the work of Dirichlet, Kirchhoff and Boyd, put in one frame. The rest were worked out for this article.
+
+One question stands behind all of it. Every equation in the table is unchanged when the mesh and its dual are exchanged, which replaces $X$ and $Y$ by $1/X$ and $1/Y$. An L-function has a symmetry of its own, between its values at $s$ and at $2 - s$. Is the first symmetry, which the pseudoscalar provides, the source of the second? If it is, the dual mesh is the reason the chain works. Nothing here answers that yet.
+
+\bibliographystyle{plain}
+{\footnotesize\bibliography{refs}}
+
+\end{document}

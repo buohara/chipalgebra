@@ -1,7 +1,8 @@
 # Constraints beyond the free field
 
-Working notes for `docs/lfunction/lfunction.tex`. The electron and turning-field results are in the
-article (section "Fields with a Direction" and Appendix C); the general rotor formula is not.
+Working notes for `docs/lfunction/lfunction.tex` (first draft) and `docs/lfunction/lfunction2.tex`
+(second draft). The electron and turning-field results are in both; the general rotor formula is in
+neither. Results found for the second draft are in the last section.
 
 ## The rule
 
@@ -125,3 +126,85 @@ mesh with p - 1 sites per side, mod p:
 - Fewest nonzero sites of a free field mod 7 on the 6 x 6 mesh: 16 of 36 (all 7^4 listed).
   Estimate, not measured: by the usual rule for product codes the four-dimensional code at
   p = 7 would have distance 16, and the stack distance at most p - 1.
+
+## Second draft: every kind of cell, steps in any direction, steps of size p (measured, 2026-12-05)
+
+Scripts: `cell_walks.py`, `prime_steps.py`, `turning_all_cells.py` (`make check2` in `docs/lfunction`).
+The field has a number on every cell (vertex, two edges, face per site); nabla = coboundary + boundary;
+a hop is one application of nabla.
+
+**All cells.**
+- nabla^2 = (four neighbours of the same kind) - 4 on vertices, x edges, y edges and faces, with
+  nothing between kinds (8 x 8 mesh). An edge reaches the edge round the corner through the vertex
+  (-1) and through the face (+1); the two cancel.
+- 1/(m + nabla) = sum over walks of hops (m = 3, 400 terms). Walks that survive alternate coboundary
+  and boundary hops: vertex-edge-vertex (paths), face-edge-face (dual paths), edges both ways.
+
+**Any direction as the stacking direction** (symbolic).
+- (m + nabla) psi = 0 written along x or along y: two half steps 1 + N1, 1 + N2 with N N = 0, so each
+  is exactly e^N. Layer map T = (1 + N2)(1 + N1), det T = 1,
+  det(lambda - T) = (lambda^2 - (M - v) lambda + 1)^2. The constraint is the eigenvalue equation.
+- One unit vector squaring to -1: det(m + nabla) = (m^2 + (u - 2) - (v - 2))^2. Under X -> -X this
+  is u + v = m^2, so the counts are those of the Euclidean constraint with M = m^2 (primes 7 to 47).
+
+**Steps of size p.**
+- S^p = S(p) modulo p (S(p) = sum over the four sites p away) as arrays, p = 3, 5, 7, 11, 13, on
+  meshes of side 2p + 3. Reason: the 4^p paths of p steps fall into sets of p under shifting the
+  first step to the end, except the 4 straight ones (counted at p = 5: 1020 and 4).
+- Mesh with p - 1 sites per side: K^p = K, K^(p-1) = (1 - S/M)^(p-1), rank(1 - K^(p-1)) = N_p
+  (p = 7, 11, 13, M = 5).
+- First-order operator D = m + nabla on all cells of that mesh (m = 1): D^p = m + Q nabla,
+  Q = (nabla^2)^((p-1)/2) = +1, -1, 0 as u + v - 4 is a square, not a square, zero mod p.
+  Fields with D psi = 0: 2 N_p; the same for m - nabla.
+- Layer map: T(Y)^p and T(Y^p) have the same characteristic polynomial mod p (p = 3, 5, 7).
+- Half flux: S^p is NOT S(p); (S S)^p = S(p) S(p) (p = 3, 5, 7, 11). Pairs first, then the prime.
+
+**Half a unit of flux, all cells.**
+- Two coboundary hops (vertex to face) no longer cancel: one entry of size 2 per face, from the
+  far corner. General flux W: 1 - W (derived, not run for other fluxes).
+- (nabla^2 + 4)^2 = 8 + S2 as arrays (S2 = double steps); vertices only: (neighbour sum)^2 = 4 + S2.
+  Constraint in two-step factors: u + v = M^2 - 8 on all cells, M^2 - 4 on vertices only.
+  log det (m^2 - nabla^2) = 2 x sum over waves of log(M^2 - 8 - S2), at m^2 = 0 and 1 (9 digits).
+- Massless (M = 4): u + v = 8, conductor 24. Average over waves of log(8 - u - v)
+  = 2.04569626821401488913 = (24/pi^2) L(2) to 19 digits (PARI, curve [0, 14, 0, 1, 0]).
+  This is log det(m + nabla) per site.
+- The electron at M = 2 (first draft) has the same N_p as u + v = 8 at every prime 5 to 199, and
+  PARI finds the two curves joined by an isogeny. Reason not understood.
+- u + v = 1 and u + v = 5 have the same count for primes 7 to 199 (M = 3: all cells and vertices only).
+
+**Turning field, all cells** (symbolic). With M = sqrt 2 (4 + m^2):
+- vertices only: det = ((M - u - v)^2 + u^2 + v^2 - 8) / 2, the first draft's constraint;
+- all cells: det(m + nabla) = ((M - u - v)^2 + u^2 + v^2 - 10)^2 / 4.
+- Two coboundary hops, vertex to face: X Y (R1 R2 - R2 R1), and R1 R2 - R2 R1 = k (size 1).
+- Counts mod p of the all-cells constraint, p = 7..31: M = 5: 0 12 0 0 12 26 24 24;
+  M = 6: 13 12 12 34 32 8 8 52. Not split into pieces; no L-function identified.
+- Pattern in both gauge cases: all cells = vertices only with the constant lowered by the square of
+  the vertex-to-face hop (4 for half flux; 1 for the turning field before the scaling by 2).
+  Two cases only; no general argument.
+
+**Checks on every kind of cell.** Systems with p levels on the k-cells of a periodic mesh, checked
+from the (k-1)- and (k+1)-cells: protected = 1 2 1 (two dimensions), 1 3 3 1 (three), 1 4 6 4 1
+(four); p = 2, 3, 5 (p = 2, 3 in four dimensions).
+
+**Open after this.**
+1. Diagrams with a fluctuating potential (matter walk plus potential walk sharing an edge): not summed.
+2. The all-cells turning-field count: pieces and L-function.
+3. General flux 1/Q on all cells (the analogue of M^2 - 8).
+4. Why the Wilson electron at M = 2 and the massless all-cells field in half flux share an L-function.
+5. Mesh/dual swap (X -> 1/X) against s <-> 2 - s: untested.
+
+### Worked examples for the second draft (measured, 2026-12-05, `worked_examples.py`)
+
+- Massless free field, M = 4: N_p = p - 3 - a_p with a_p = +1 (p = 1 mod 4), -1 (p = 3 mod 4), p up to 31.
+  Free energy 4G/pi = 1.166244 = growth rate of spanning trees (n x n periodic: 11664, 42467328, 1562500000000 for n = 3, 4, 5).
+- M = 5, constant along rows: Y = (3 - sqrt 5)/2 = 0.381966 per row; rows 0, 1, 3, 8, 21, 55, 144; modulo 11, Y = 5 or 9.
+- Three steps: 1 path to (3,0), 3 to (2,1), 9 to (1,0).
+- Return sum at M = 5: sum w_k / 5^(k+1) = 0.254050 = average of 1/(5 - u - v).
+- L(2) at M = 5 = 0.661475; a_1..a_6 = 1, -1, -1, -1, 1, 1.
+- Half flux on vertices: E^2 = 4 + 2 cos 2a + 2 cos 2b (8 x 8 mesh).
+- Code on edges, two levels, n = 2, 3, 4: 8 - 3 - 3, 18 - 8 - 8, 32 - 15 - 15 = 2.
+- The line, X + 1/X = 3: N_p = 2 for p ending in 1 or 9, 0 for 3 or 7 (p up to 31); sqrt 5 L(1, chi_5) = 2 log((1 + sqrt 5)/2) = 0.962424;
+  determinant of the combined equation on rings of 1..6 vertices: 1, 5, 16, 45, 121, 320.
+- a_p is the coefficient of q^p in q prod (1-q^n)(1-q^3n)(1-q^5n)(1-q^15n) for u + v = 5, and in
+  q prod (1-q^2n)(1-q^4n)(1-q^6n)(1-q^12n) for u + v = 8 (checked p = 7..37).
+- On a wave, boundary(X, Y) = I^-1 coboundary(1/X, 1/Y) I with I = left multiplication by e1e2.
