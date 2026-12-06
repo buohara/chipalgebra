@@ -26,17 +26,42 @@ python3 experiments/learning_cell/run.py --plot                # learning-cell s
 
 ## Mesh and L-function article
 
-`docs/lfunction/lfunction.tex` is an article with one story: a mesh and its dual, and the
-geometric-algebra derivative written on them (after `~/Documents/resuem/dsta`), read three ways.
-Waves: the constraint, and the L-function from counting its solutions modulo primes. Paths: sums
-over mesh paths, which is where Feynman diagrams come from. Checks: codes for quantum information,
-not codes for storage. Arithmetic modulo p runs through all three. Keep material off that story
-out of it; the loop-product section was cut, and `docs/lfunction/earlier/lfunction-with-loops.tex`
-has it. Build with
-`make` in that folder. Scripts and working notes are in `experiments/mesh_lfunction`. Write it as
-a straightforward article, one idea at a time, each term defined where it first appears; state
-results plainly without test-reporting ("agrees to 25 digits"), state only verified results, and
-say what is open.
+Two drafts. `docs/lfunction/lfunction.tex` is the first draft; leave it as it is. The second
+draft is a separate file, `docs/lfunction/draft2.tex`, written from scratch with fresh eyes.
+Scripts and working notes are in `experiments/mesh_lfunction` (`NOTES.md` has the measured
+results). Build with `make` in `docs/lfunction`.
+
+**Form.** Do not write the second draft as a journal paper with standard sections and formats.
+It should read like an article about cool new ideas: one idea at a time, pictures first, each
+term defined where it first appears. (Read as: no abstract, plan table, status tables or
+open-questions section as scaffolding; the ideas set the order.)
+
+**Story, in this order.**
+
+1. The mesh and its dual: boundary and coboundary, and the sums and constraints they imply on
+   the primal and dual meshes. The derivative is the geometric-algebra one, after
+   `~/Documents/resuem/dsta`.
+2. The L-functions those constraints generate, from counting solutions modulo primes.
+3. Feynman diagrams on the mesh.
+4. Each of these worked for free fields, then gauge fields, then the electroweak (non-abelian)
+   case.
+5. Last, codes for quantum information (not codes for storage).
+
+**Principles, to be observed throughout** (the user's, 2026-12-05):
+
+- *All mesh primitives are treated equally.* Vertices, edges, faces, volumes and their duals
+  stand on the same footing everywhere: in the fields, the sums, the diagrams and the checks. A
+  Feynman diagram is not only a path along edges.
+- *Time is not special.* Evolution e^(iHt) is to be written with the geometric derivative and
+  expanded as repeated steps 1 + iHt from an initial state, with no direction singled out as
+  time.
+- *Steps of prime size go with solutions modulo p.* A step of size p is tied to the solutions of
+  the constraint modulo p, and arithmetic modulo p runs through every part: waves, paths,
+  diagrams, codes.
+
+The second and third principles are the user's guesses, to be worked out; they are not yet
+results. State only verified results, state them plainly without test-reporting ("agrees to 25
+digits"), and say what is open. Say "boundary" and "coboundary", never "up" and "down".
 
 ## Droid chip
 
