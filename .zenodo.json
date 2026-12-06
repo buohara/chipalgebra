@@ -1,0 +1,23 @@
+{
+ "title": "Meshes, Duals and Primes (article and code)",
+ "upload_type": "publication",
+ "publication_type": "preprint",
+ "creators": [
+  {
+   "name": "O'Hara, Ben"
+  }
+ ],
+ "description": "Article and supporting code. Numbers on the cells of a mesh obey flux conservation, on the mesh and on its dual. The two constraints give one whole-number equation, whose solutions are counted modulo primes; the counts form an L-function whose values are physical quantities of the mesh. Includes numerical identities for the four-dimensional hypercubic lattice: the Green function at the origin equals (3/pi^2) L(f,2) and the spanning-tree constant equals (162/pi^4) L(f,4) + (14/3 pi^2) zeta(3), with f the weight-4 level-6 form eta(t)^2 eta(2t)^2 eta(3t)^2 eta(6t)^2.",
+ "keywords": [
+  "L-functions",
+  "geometric algebra",
+  "lattice field theory",
+  "Mahler measure",
+  "lattice Green function",
+  "spanning trees",
+  "Ising model",
+  "quantum error-correcting codes"
+ ],
+ "license": "MIT",
+ "access_right": "open"
+}

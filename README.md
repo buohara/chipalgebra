@@ -6,6 +6,10 @@ Hardware from algebraic structures. You state an algebra — its elements, its o
 the laws they obey — and the tool derives FPGA hardware for it, with a proof at each step that
 the hardware has the algebra's properties.
 
+> **Also here: _Meshes, Duals and Primes_**, an article by Ben O'Hara (December 2026) on computing
+> physical quantities on a mesh by counting solutions modulo primes.
+> [Read the PDF](docs/lfunction/lfunction2.pdf) or the [summary below](#article-meshes-duals-and-primes).
+
 > **Status: research prototype.** The paper in [docs/paper](docs/paper/chipalgebra.pdf)
 > describes the design this project is working toward. The code implements parts of it.
 > Not yet built: AI agents that propose designs, a specification language in which the user
@@ -53,9 +57,32 @@ chipalgebra build specs/gf256.calg --prove
 
 ## Article: Meshes, Duals and Primes
 
-[docs/lfunction/lfunction2.pdf](docs/lfunction/lfunction2.pdf) is a separate piece of work kept in
-this repository: an article on computing physical quantities by counting. Source:
-[lfunction2.tex](docs/lfunction/lfunction2.tex). It is a draft.
+**Author:** Ben O'Hara. **First posted:** 5 December 2026. **This version:** 6 December 2026.
+**Read:** [lfunction2.pdf](docs/lfunction/lfunction2.pdf) (source: [lfunction2.tex](docs/lfunction/lfunction2.tex)).
+**Cite:** see [CITATION.cff](CITATION.cff), or the "Cite this repository" button on GitHub.
+
+The idea, in three sentences. Numbers placed on the cells of a mesh obey flux conservation, and the
+same law holds on the dual mesh; together the two give one equation with whole-number coefficients.
+Refining the mesh by a prime p leaves that equation unchanged modulo p, so its solutions can be
+counted one prime at a time. The counts are held in an L-function, and partial products of the
+L-function compute real statistical quantities of the mesh: free energies, loop diagrams, the sizes
+of quantum codes.
+
+New results stated in the article. These are identities found by computing both sides to 30 or more
+digits; they are not proved, and we have not found them in the literature.
+
+- The lattice Green function of the four-dimensional hypercubic lattice at the origin (the 4D Watson
+  integral), the average of 1/(8 - u1 - u2 - u3 - u4) with u_i = 2 cos(theta_i):
+  G = (3 / pi^2) L(f, 2) = 0.15493339023106021408...
+- The spanning-tree constant of the four-dimensional hypercubic lattice, equal to the Mahler measure
+  of x1 + 1/x1 + x2 + 1/x2 + x3 + 1/x3 + x4 + 1/x4 - 8:
+  (162 / pi^4) L(f, 4) + (14 / 3 pi^2) zeta(3) = 1.99970764451731255968...
+- The return probability of the simple random walk in four dimensions: 1 - pi^2 / (24 L(f, 2)) = 0.1932...
+- Here f = eta(t)^2 eta(2t)^2 eta(3t)^2 eta(6t)^2, the modular form of weight 4 and level 6. The number of
+  solutions of u1 + u2 + u3 + u4 = 8 modulo p is p^3 - 4p^2 + 3p - 7 - a_p(f) - 3p a_p(E), with E the
+  elliptic curve u + v = 8 of conductor 24.
+- With a mass, u1 + u2 + u3 + u4 = 18, 21, 32: L-functions of degree 4 with conductors 480480, 672945 and
+  5040, each satisfying its functional equation s <-> 4 - s.
 
 The idea in one chain:
 
