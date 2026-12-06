@@ -264,9 +264,9 @@ A square mesh in the plane has three kinds of piece, vertices, edges and faces, 
 \fig{Left: the three kinds of cell. Right: the four cells that belong to one site, with their names in geometric algebra.}
 \end{center}
 
-The first constraint reads as on the line. For each cell, add the values on its boundary, with signs. For an edge that is the value at its head minus the value at its tail. For a face it is the sum of the four edges round it, with a minus sign for an edge that runs against its circulation. In this sum the cell is the interior and collects from its boundary, so we call it the \emph{interior} sum. The constraint balances it against the value on the cell.
+The boundary of a face is its four edges, and the boundary of an edge is its two ends. Said the other way round, a face is the interior of its four edges, and an edge is the interior of its two ends. The first constraint goes from boundary to interior. Each cell adds up the values on its boundary, with signs: an edge takes the value at its head minus the value at its tail, and a face takes the sum of the four edges round it, with a minus sign for an edge that runs against its circulation. We call this the \emph{interior} sum. It is the flux through the boundary, and the constraint balances it against the value on the cell, as on the line.
 
-The flux of a flux is zero. The value $a$ at a vertex reaches a face by two routes, through the two edges of the face that meet there. Both edges pick up $-a$, but one runs with the circulation of the face and the other against it.
+The flux of a flux is zero, because a boundary has no boundary of its own: the four edges round a face form a closed loop, which has no ends. In numbers, the value $a$ at a vertex reaches a face by two routes, through the two edges of the face that meet there. Both edges pick up $-a$, but one runs with the circulation of the face and the other against it.
 
 \begin{center}
 \begin{tikzpicture}[scale=1.5]
@@ -345,7 +345,7 @@ Vertices and faces change places, and each edge is exchanged for the edge at rig
 \fig{Each cell of the mesh has a partner in the dual mesh (dashed lines, open dots).}
 \end{center}
 
-The second constraint is flux conservation on the dual mesh: apply the interior sum there to $I\psi$, then undo the multiplication by $I$. Seen from the original mesh, a cell now acts as a piece of boundary and collects from the cells it bounds: a vertex adds the edges that leave it and subtracts the edges that arrive, and an edge takes the difference of the two faces beside it. This is the \emph{boundary} sum. In the circuit, with currents on the edges, the boundary sum at a vertex is the net current leaving it, so Kirchhoff's current law is the second constraint, as on the line.
+The second constraint is flux conservation on the dual mesh: apply the interior sum there to $I\psi$, then undo the multiplication by $I$. Seen from the original mesh it goes the other way, from interior to boundary. Each cell adds up the values on the cells it helps to bound: an edge takes the difference of the two faces beside it, and a vertex adds the edges that leave it and subtracts the edges that arrive. We call this the \emph{boundary} sum. In the circuit, with currents on the edges, the boundary sum at a vertex is the net current leaving it, so Kirchhoff's current law is the second constraint, as on the line.
 
 \begin{center}
 \begin{tikzpicture}[scale=1.15]
@@ -362,7 +362,7 @@ The second constraint is flux conservation on the dual mesh: apply the interior 
 \node[below] at (0.55,0) {\small $+$}; \node[right] at (1.1,0.55) {\small $+$};
 \node[above] at (0.55,1.1) {\small $-$}; \node[left] at (0,0.55) {\small $-$};
 \end{scope}
-\node at (2.05,-0.75) {\small interior: collect from your own boundary};
+\node at (2.05,-0.75) {\small interior sum: from boundary to interior};
 % boundary: vertex from its edges
 \begin{scope}[shift={(7.2,0.55)}]
 \draw[arr, thick] (0,0) -- (0.8,0); \draw[arr, thick] (0,0) -- (0,0.8);
@@ -378,9 +378,9 @@ The second constraint is flux conservation on the dual mesh: apply the interior 
 \draw[arr, very thick] (0.9,0) -- (0.9,1.1);
 \node at (0.45,0.55) {$d$}; \node at (1.35,0.55) {$d'$};
 \end{scope}
-\node at (8.6,-0.75) {\small boundary: collect from the cells you bound};
+\node at (8.6,-0.75) {\small boundary sum: from interior to boundary};
 \end{tikzpicture}
-\fig{The two sums. Left pair: an edge collects its two ends, a face its four edges. Right pair: a vertex collects the edges that meet it, an edge the two faces beside it.}
+\fig{The two sums. Left pair: an edge collects from its two ends, a face from its four edges. Right pair: a vertex collects from the edges it ends, an edge from the two faces it bounds.}
 \end{center}
 
 \paragraph{Together: one equation}
@@ -388,7 +388,9 @@ Add the two sums and call the result $\nabla$:
 \[
 \nabla = \text{interior} + \text{boundary} .
 \]
-This is the derivative of geometric algebra on a mesh; on a mesh so fine that it looks smooth it becomes $e_1\partial_1 + e_2\partial_2$, which holds both the curl and the divergence of vector calculus. The simplest equation that uses both constraints balances the two fluxes of every cell against $m$ times its value:
+These sums are the derivatives of vector calculus, defined with no limit taken. The interior sum is the difference along an edge (the gradient) and the circulation round a face (the curl). The boundary sum is the net flow out of a vertex (the divergence). The calculus course defines the same things by shrinking the cell to nothing; on a mesh the cell stays as it is and the sum is exact. And nothing in the definition is special to a line or a plane: every cell has a boundary in any number of dimensions, so the two sums are defined there too. On a mesh so fine that it looks smooth, $\nabla$ becomes $e_1\partial_1 + e_2\partial_2$, the derivative of geometric algebra.
+
+The simplest equation that uses both constraints balances the two fluxes of every cell against $m$ times its value:
 \begin{equation}
 (m + \nabla)\,\psi = 0 .
 \label{eq:free}
