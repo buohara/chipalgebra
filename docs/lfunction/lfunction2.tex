@@ -287,6 +287,13 @@ $\sqrt5\,\times$ the product so far & 0.978 & 0.962 & 0.9627 & 0.9624
 \end{center}
 Formula~\eqref{eq:f1} is Dirichlet's, from 1839. On a line it is not needed: the solution $x = 2.618$ is known, and $f$ is its logarithm. In the plane there is no such shortcut.
 
+\paragraph{Summing It All Up}
+We made a mesh on a line, of vertices and edges. On every edge and every vertex we set a flux constraint: the flow through the boundary of the cell is balanced against the value on the cell, and with no leak it sums to zero. We did the same on the dual mesh. Taken together, the two gave one constraint equation.
+
+We then counted its whole-number solutions modulo primes. For better accuracy we subdivided the mesh by primes and counted the solutions again. Using tricks of Fermat and Euler, we found that all these counts are held in one L-function. And partial products of the L-function approximate real statistical quantities of the mesh.
+
+The rest of this article applies the same technique to meshes of higher dimension, which model more exotic physics: quantum field theory, and the error-correcting codes of quantum computing.
+
 \begin{center}
 \begin{tabular}{ll}
 \toprule
