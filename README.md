@@ -63,20 +63,22 @@ chipalgebra build specs/gf256.calg --prove
 **DOI:** [10.5281/zenodo.24902117](https://doi.org/10.5281/zenodo.24902117) (archived on Zenodo).
 **Cite:** see [CITATION.cff](CITATION.cff), or the "Cite this repository" button on GitHub.
 
-The idea, in three sentences. Numbers placed on the cells of a mesh obey flux conservation, and the
-same law holds on the dual mesh; together the two give one equation with whole-number coefficients.
-Refining the mesh by a prime p leaves that equation unchanged modulo p, so its solutions can be
-counted one prime at a time. The counts are held in an L-function, and partial products of the
-L-function compute real statistical quantities of the mesh: free energies, loop diagrams, the sizes
-of quantum codes.
+Numbers placed on the cells of a mesh obey flux conservation, and the same law holds on the dual
+mesh. Together the two give one equation with whole-number coefficients. Refining the mesh by a
+prime p leaves that equation unchanged modulo p, so its solutions can be counted one prime at a
+time. The counts are collected in an L-function, and partial products of the L-function give
+statistical quantities of the mesh: free energies, loop diagrams, the sizes of quantum codes.
 
-New results stated in the article. These are identities found by computing both sides to 30 or more
-digits; they are not proved, and we have not found them in the literature.
+New results in the article. Both sides of each identity were computed to 30 or more digits; the
+identities are not proved.
 
-- The lattice Green function of the four-dimensional hypercubic lattice at the origin (the 4D Watson
-  integral), the average of 1/(8 - u1 - u2 - u3 - u4) with u_i = 2 cos(theta_i):
-  G = (3 / pi^2) L(f, 2) = 0.15493339023106021408...
-- The spanning-tree constant of the four-dimensional hypercubic lattice, equal to the Mahler measure
+- The one-loop tadpole of the four-dimensional mesh, the constant Z0 of lattice perturbation theory
+  (also the 4D Watson integral): the average of 1/(8 - u1 - u2 - u3 - u4) with u_i = 2 cos(theta_i), is
+  Z0 = (3 / pi^2) L(f, 2) = 0.15493339023106021408...
+  Z0 is known numerically to about 400 digits, and in 2008 no closed form was known
+  ([Capitani](https://arxiv.org/abs/hep-lat/0211036), [Laporta](https://arxiv.org/abs/0803.1007)). We have not
+  found this formula in later work, but have not searched exhaustively.
+- The spanning-tree constant of the four-dimensional mesh, equal to the Mahler measure
   of x1 + 1/x1 + x2 + 1/x2 + x3 + 1/x3 + x4 + 1/x4 - 8:
   (162 / pi^4) L(f, 4) + (14 / 3 pi^2) zeta(3) = 1.99970764451731255968...
 - The return probability of the simple random walk in four dimensions: 1 - pi^2 / (24 L(f, 2)) = 0.1932...
@@ -86,7 +88,7 @@ digits; they are not proved, and we have not found them in the literature.
 - With a mass, u1 + u2 + u3 + u4 = 18, 21, 32: L-functions of degree 4 with conductors 480480, 672945 and
   5040, each satisfying its functional equation s <-> 4 - s.
 
-The idea in one chain:
+The chain of steps:
 
 ```
 numbers on a mesh:    the volume element gives    one polynomial      count its solutions     the counts make     its values are the
@@ -96,7 +98,7 @@ on every cell         conserved there too        whole numbers
 
 Quantities on the cells of a mesh (vertices, edges, faces, written with geometric algebra) obey
 generalized flux conservation: the signed sum over the boundary of a cell is balanced by the
-value on the cell. The volume element (pseudoscalar) of the surrounding space exchanges each cell with its dual,
+value on the cell. The volume element of the surrounding space exchanges each cell with its dual,
 so the same law holds on the dual mesh. The two constraints reduce to one equation with
 whole-number coefficients, whose solutions can be counted modulo primes. Reciprocity laws (the
 Langlands programme) organise the counts into an L-function, and its values are free energies
@@ -107,7 +109,7 @@ and other quantities of lattice field theory.
 | a line (leaky resistor chain) | x + 1/x = 3 | free energy = sqrt(5) L(1) = 0.9624 (Dirichlet) |
 | the plane, massless | x + 1/x + y + 1/y = 4 | spanning-tree growth = (4/pi) L(2) = 1.1662 |
 | the plane, free field | x + 1/x + y + 1/y = 5 | free energy = (45 / 2 pi^2) L(2) = 1.507982602 |
-| four dimensions, massless | u1 + u2 + u3 + u4 = 8 | spanning-tree growth = (162 / pi^4) L(4) + (14 / 3 pi^2) zeta(3) = 1.9997076445; closed-path sum (4D Watson integral) = (3 / pi^2) L(2) = 0.1549333902; L of eta(t)^2 eta(2t)^2 eta(3t)^2 eta(6t)^2 |
+| four dimensions, massless | u1 + u2 + u3 + u4 = 8 | spanning-tree growth = (162 / pi^4) L(4) + (14 / 3 pi^2) zeta(3) = 1.9997076445; one-loop tadpole Z0 = (3 / pi^2) L(2) = 0.1549333902; L of eta(t)^2 eta(2t)^2 eta(3t)^2 eta(6t)^2 |
 | half a unit of magnetic flux, all cells | x + 1/x + y + 1/y = c^2 - 8 | free energy = (24 / pi^2) L(2) = 2.045696268 at c = 4 |
 | Wilson electron, c = 2 | (u - c)(v - c) = (c^2 - 8)/2 | free energy = log 2 + (18 / pi^2) L(2) = 2.227419381 |
 | non-commuting rotations | (c - u - v)^2 + u^2 + v^2 = 8 | a degree-4 L-function; its value is not yet matched |
@@ -120,6 +122,22 @@ Mahler-measure relations); the rest were worked out for the article and have not
 against the literature. Every number is recomputed by the scripts in
 [experiments/mesh_lfunction](experiments/mesh_lfunction/) (`make check2` in `docs/lfunction`);
 [NOTES.md](experiments/mesh_lfunction/NOTES.md) lists the measured results and what is open.
+
+### Tests and references
+
+The method is being built into one library for meshes in 1 to 5 dimensions,
+[meshga.py](experiments/mesh_lfunction/meshga.py): a multivector on every cell, flux conservation on the
+mesh and on its dual, and counting modulo primes. Each result is checked against an independent
+reference:
+
+| Test | Reference |
+|---|---|
+| Fields without interactions, 2D to 4D | direct sum over all patterns on a small mesh |
+| 4D one-loop tadpole | Z0 = 0.154933390231060214..., [Capitani, Lattice perturbation theory](https://arxiv.org/abs/hep-lat/0211036) |
+| 2D Ising model | Onsager's exact solution, Phys. Rev. 65 (1944) 117 |
+| 2D gauge fields | plaquette average I1(b)/I0(b) for U(1), I2(b)/I1(b) for SU(2), exact on any lattice ([hep-lat/9806017](https://arxiv.org/abs/hep-lat/9806017)) |
+| 3D Ising transition | K_c = 0.221654626(5), [Ferrenberg, Xu and Landau 2018](https://arxiv.org/abs/1806.03558) |
+| Electroweak one-loop diagrams | standard one-loop functions from [LoopTools](https://arxiv.org/abs/hep-ph/9807565), compared as the mesh spacing shrinks |
 
 ## Setup
 

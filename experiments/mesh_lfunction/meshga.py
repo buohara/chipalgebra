@@ -11,8 +11,10 @@
                                 kind "scalar": mass times psi; "volume": mass times (volume element) psi,
                                 which ties each cell to its dual partner.
     count(constraint, p)        solutions modulo the prime p, over all patterns with steps in 1..p-1
-    count(constraint, p, q)     solutions modulo the multivector q (q times its reverse = p):
-                                fields psi are counted up to adding (anything) q.
+    count(constraint, p, q)     EXPERIMENTAL, not valid as it stands: fields counted up to (anything) q.
+                                Right multiplication by q does not commute with the constraint unless q
+                                is built from 1 and the volume element, and even then it maps the mesh to
+                                its dual (steps reversed, mass sign flipped). See NOTES.md.
     patterns(grid), Z(...)      patterns repeating on a straight or tilted grid, and the whole-number
                                 product of the second-order constraint over them.
 
@@ -260,3 +262,57 @@ def scale_turns(mesh, p, grades=(0, 2)):
         if x and mesh.norm(x) == {0: p}:
             out.append(x)
     return out
+
+
+# ---- fast pattern counts and averages (plain mass) ------------------------------------------------
+# For K = nabla + m (kind "scalar"): (nabla + m)(nabla - m) = nabla^2 - m^2 and nabla^2 = sum_i sig_i (u_i - 2)
+# (checked symbolically in meshga_check.py, A). So K has a solution exactly where
+#     sum_i sig_i u_i = 2 sum_i sig_i + m^2,       u_i = x_i + 1/x_i.
+# count_fast counts those patterns modulo p by convolving the distribution of u; compare.py checks it
+# against the field count `count` (rank of K) at small primes.
+
+def dispersion_constant(con):
+    assert con.kind == "scalar"
+    m2 = con.mass ** 2
+    return 2 * sum(con.mesh.sig) + (round(m2) if abs(m2 - round(m2)) < 1e-9 else m2)
+
+
+def count_fast(con, p):
+    """number of patterns (x_i in 1..p-1) on which K has a solution, modulo p"""
+    g = np.zeros(p, dtype=object)
+    for x in range(1, p):
+        g[(x + pow(x, -1, p)) % p] += 1
+    acc = np.zeros(p, dtype=object)
+    acc[0] = 1
+    for s in con.mesh.sig:
+        gi = g if s == 1 else np.roll(g[::-1], 1)               # distribution of -u
+        new = np.zeros(p, dtype=object)
+        for a in range(p):
+            if acc[a]:
+                new += acc[a] * np.roll(gi, a)
+        acc = new
+    return int(acc[dispersion_constant(con) % p])
+
+
+def mesh_average(con, L, what="log"):
+    """average over the L^n patterns x_j = exp(2 pi i (j + 1/2)/L) of log D or 1/D, D = c - sum sig_i u_i"""
+    n = con.mesh.n
+    th = (np.arange(L) + 0.5) * 2 * np.pi / L
+    u = 2 * np.cos(th)
+    D = np.full((1,), float(dispersion_constant(con)))
+    for s in con.mesh.sig:
+        D = (D[:, None] - s * u[None, :]).reshape(-1)
+    return float(np.mean(np.log(D))) if what == "log" else float(np.mean(1 / D))
+
+
+def bessel_average(con, what="log", dps=30):
+    """the same averages on the infinite mesh, all sig = +1, from  avg e^(-t D) = e^(-t c) (e^(2t)... ) via Bessel"""
+    import mpmath as mp
+    assert all(s == 1 for s in con.mesh.sig)
+    mp.mp.dps = dps + 10
+    n, c = con.mesh.n, dispersion_constant(con)
+    m2 = c - 2 * n
+    h = lambda t: (mp.besseli(0, 2 * t) * mp.exp(-2 * t)) ** n * mp.exp(-m2 * t)     # avg e^(-t D)
+    if what == "inv":
+        return mp.quad(h, [0, 1, 10, 100, mp.inf])
+    return mp.quad(lambda t: (mp.exp(-t) - h(t)) / t, [0, 1, 10, 100, mp.inf])        # avg log D

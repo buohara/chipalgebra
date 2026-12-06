@@ -436,6 +436,47 @@ count(con, p, q) (modulo a multivector q of norm p: fields counted up to (anythi
 - Correction: (nabla + m I)^2 is NOT nabla^2 - m^2 on the mesh (true only when steps and reversed steps agree).
   Mass as the volume element gives a new equation; plane: (u + v - 4)^2 - m^2 (u(u-2) + v(v-2)) + m^4 = 0.
 - With a time direction and plain mass the plane's equation is u_space - u_time = m^2.
-- Modulo q = a + b e12 on the plane (mass 1): the field has 2 parts instead of 4; patterns with a solution:
-  3, 3, 11 for p = 5, 13, 17 (modulo p: 6, 12, 12 plain mass; 4, 8, 16 volume mass). Same for q and its mirror.
-  What these counts are is not yet worked out.
+- Withdrawn: counts "modulo q = a + b e12" (3, 3, 11 at p = 5, 13, 17). Multiplying the field by q from the right
+  does not commute with the constraint, so that quotient was not a legitimate operation.
+- What does hold (n = 2, 3, 4, massless constraint N): right multiplication by the volume element satisfies
+  R_I N(X) = -N(1/X) R_I. With mass (either kind) this gives R_I K(X, m) = -K(1/X, -m) R_I: multiplying by I maps a
+  solution on the mesh to one on the dual, steps reversed and the sign of the mass flipped. A bivector such as e12
+  has no such relation in 3D or 4D. So a "prime multivector" has to be built from 1 and I, and dividing by it mixes
+  the mesh with its dual.
+
+## Each prime as a turn (`angles.py`)
+
+Each prime acts on the solutions as one operation, the count is its trace; its eigenvalues give angles.
+- Plane (c = 5) and 4D massless: one angle per prime (e.g. plane 77.1, 90.0, 127.1 deg at 5, 7, 11).
+- W, Z, Higgs: two angles per prime, all real at every good prime tried (true turns in 4D, eigenvalues of size
+  p^(3/2)). The 4D turn does not split into two plane turns with whole-number counts (W, Z: 2 of 9 primes;
+  Higgs: 0 of 9), nor into left and right turns that are whole-number counts (0 of 9 for each).
+  So it is a genuine 4D turn, not two plane turns put together.
+- Angles depend only on M mod p (Z and Higgs agree at p = 11, where 21 = 32 mod 11).
+
+## Test set and references (agreed 2026-12-06)
+
+| # | Test | Reference value | Source |
+|---|---|---|---|
+| T1 | free fields, any dimension | direct sum over patterns on a small mesh (8^d) | our own brute force |
+| T2 | 4D one-loop tadpole on the mesh | Z0 = 0.154933390231060214... (known to ~400 digits; "no closed form known" in 2008) | Capitani, Lattice perturbation theory, hep-lat/0211036; Laporta, arXiv:0803.1007 |
+| T3 | 2D Ising free energy | Onsager's exact formula | Onsager, Phys. Rev. 65 (1944) 117 |
+| T4 | 2D gauge fields, plaquette | U(1): I1(b)/I0(b); SU(2): I2(b)/I1(b) (exact, any lattice size; check the b convention) | e.g. hep-lat/9806017 |
+| T5 | 3D Ising transition | K_c = 0.221654626(5) | Ferrenberg, Xu, Landau, Phys. Rev. E 97 (2018) 043301, arXiv:1806.03558 |
+| T6 | electroweak one loop | B0, C0 functions; W loop in Higgs -> two photons, as mesh spacing shrinks | LoopTools (Hahn, hep-ph/9807565); Djouadi, hep-ph/0503172 |
+
+Note: our 4D formula G = (3/pi^2) L(f,2) is a closed form for Z0. Searches found no prior closed form; check further
+before claiming it (Laporta 2008 reduces Z0 to a triple elliptic integral).
+
+## Comparison against references (`compare.py`, `references.py`; 24 of 24 pass, under a minute)
+
+- Field count (rank of K, meshga) = fast count, in 1D to 4D, with and without a time direction.
+- L-function coefficients read from meshga counts, primes < 200: line (5/p); plane c = 5, a_p = p - 3 - N_p
+  (curve of conductor 15); massless plane, p - 3 - N_p = (-4/p); 4D massless, the eta product; W, Z, Higgs agree
+  with the earlier count law.
+- Values: L-value formulas = averages over patterns on the infinite mesh (Bessel integrals, no primes) to 30 digits,
+  for line, plane (c = 4, 5) and 4D (free energy and Z0). Z0 agrees with the published digits.
+- 2D Ising: mesh/L-value = Onsager's formula at sinh 2K = 2 and at the transition.
+- B0: our formula agrees with published LoopTools output. The bubble on the 4D mesh tends to the continuum
+  B0(0; W, H) - B0(0; Z, Z) as the spacing shrinks: difference 4e-5 at spacing^2 = 4^-9, falling about 3.5x per step.
+- Not built yet: gauge fields (T4), 3D Ising (T5), electroweak diagrams beyond the bubble.
