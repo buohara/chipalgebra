@@ -58,7 +58,7 @@
 \usepackage{tikz}
 \usetikzlibrary{decorations.pathmorphing, arrows.meta}
 \usepackage[hidelinks]{hyperref}
-\hypersetup{pdftitle={The Mesh, Its Dual, and the Primes},
+\hypersetup{pdftitle={Meshes, Duals and Primes},
   pdfsubject={Flux conservation on a mesh and its dual, counted modulo primes: L-functions, free energies, Feynman paths and quantum codes},
   pdfkeywords={mesh, dual mesh, geometric algebra, pseudoscalar, volume element, flux conservation, boundary, coboundary, L-function, Langlands, quadratic reciprocity, modular form, Mahler measure, free energy, lattice field theory, Dirac-Kahler, gauge field, Feynman path, quantum error-correcting code, toric code}}
 
@@ -88,7 +88,7 @@
 \newcommand{\e}{\mathrm{e}}
 \newenvironment{example}[1]{\begin{list}{}{\leftmargin=1.6em\rightmargin=0pt\topsep=9pt\parsep=5pt}\item[]\textit{Example: #1.}\enspace}{\end{list}}
 
-\title{\headfont\fontsize{26}{30}\selectfont The Mesh, Its Dual, and the Primes}
+\title{\headfont\fontsize{26}{30}\selectfont Meshes, Duals and Primes}
 \author{Ben O'Hara}
 \date{}
 
@@ -101,7 +101,7 @@ The numbers obey a \emph{constraint}, which is a conservation law. Each piece is
 
 The space supplies a second mesh. Every space has a largest piece, its unit of volume: a length on a line, an area in the plane. We call it the \emph{volume element}. Multiplying by it exchanges points with tiles and lines with the lines that cross them, which draws a partner for the mesh, the \emph{dual mesh}. Flux conservation on the dual mesh is a \emph{second constraint} on the same numbers.
 
-Together the two constraints reduce to a single polynomial equation with whole-number coefficients. Such an equation can be studied one prime at a time: keep only remainders after division by a prime $p$, and count the solutions. The counts follow a law and assemble into one function, an \emph{L-function}, whose values are the quantities one wanted to compute.
+Together the two constraints reduce to a single polynomial equation with whole-number coefficients. A mesh can be subdivided, and when it is divided by a prime number $p$ the equation keeps its form, provided only remainders after division by $p$ are kept. So the equation is studied one prime at a time: keep the remainders, and count the solutions. The counts follow a law and assemble into one function, an \emph{L-function}, whose values are the quantities one wanted to compute.
 
 We follow the chain first on a line, where every link can be done by hand, then in the plane and in four dimensions, where the quantities matter to physics and the usual routes to them are hard. Then come forces, rotations that do not commute, a magnet whose parts all act on one another, and last, codes that protect quantum information. Each stage ends with a table of the links.
 
@@ -161,12 +161,14 @@ Put~\eqref{eq:ohm} into~\eqref{eq:kirchhoff} and the currents drop out:
 c\,a(j) = a(j-1) + a(j+1), \qquad c = 2 + m^2 .
 \label{eq:K1}
 \end{equation}
-Try a wave, $a(j) = x^j$, which is multiplied by $x$ at every step. It satisfies~\eqref{eq:K1} when
+The equation is the same at every vertex, so look for the simplest kind of solution: one that changes by the same factor $x$ at every step, $a(j+1) = x\,a(j)$. The two neighbours of $a(j)$ are then $a(j)/x$ and $x\,a(j)$, and~\eqref{eq:K1} reads $c\,a(j) = a(j)/x + x\,a(j)$. Divide by $a(j)$:
 \begin{equation}
 x + \frac1x = c .
 \label{eq:c1}
 \end{equation}
-The two constraints have become one polynomial equation with whole numbers in it. On a wave the first multiplies by $1 - x$ and the second by $1/x - 1$; their product, $x + 1/x - 2$, must equal $m^2$.
+We call such a solution a \emph{wave}, and $x$ its step factor. If $x$ is an ordinary number the wave grows or decays along the wire. If $x$ is a complex number of size 1, each step turns it through an angle, and it rises and falls as a wave should. Every solution of~\eqref{eq:K1} is a sum of waves, so nothing is lost by studying them one at a time.
+
+The two constraints have become one polynomial equation with whole numbers in it, and each has contributed a factor. On a wave, Ohm's law~\eqref{eq:ohm} gives $b(j) = (1 - x)\,a(j)$, and Kirchhoff's law~\eqref{eq:kirchhoff} gives $m^2 a(j) = (1/x - 1)\,b(j)$. Together, $(1 - x)(1/x - 1) = x + 1/x - 2 = m^2$, which is~\eqref{eq:c1} again.
 
 \begin{example}{the wire, vertex by vertex}
 Take $m = 1$, so $c = 3$. Equation~\eqref{eq:K1} gives each voltage from the two before it, $a(j+1) = 3a(j) - a(j-1)$. Start from 0 and 1:
@@ -177,7 +179,9 @@ These are every second Fibonacci number. The ratios $8/3$, $21/8$, $55/21$ close
 \end{example}
 
 \paragraph{Count modulo a prime}
-Now solve $x + 1/x = 3$ in a different arithmetic. Choose a prime $p$ and keep only remainders after division by $p$. There are $p - 1$ nonzero values of $x$ to try, so the solutions can simply be counted. Call their number $N_p$.
+Later we shall make the mesh coarser by keeping only every $p$-th vertex, with $p$ a prime. If only remainders after division by $p$ are kept, the coarser mesh obeys the same equation as the original, by a theorem of Fermat, and results from number theory then apply. So we study the equation in that arithmetic, called arithmetic \emph{modulo} $p$.
+
+The first thing to do is count the solutions. Take $x + 1/x = 3$. There are $p - 1$ nonzero values of $x$ to try. Call the number that work $N_p$.
 
 \begin{example}{modulo 11 and modulo 7}
 The equation is $x^2 - 3x + 1 = 0$, and the usual formula gives $x = (3 \pm \sqrt5)/2$. Modulo 11 there is a square root of 5: it is 4, since $4^2 = 16 = 11 + 5$. So $x = 7/2$ or $-1/2$. Dividing by 2 modulo 11 is multiplying by 6, which gives $x = 9$ or $x = 5$. Check: $1/9$ is 5, because $9 \times 5 = 45 = 44 + 1$, and $9 + 5 = 14$, which is 3. Two solutions. Modulo 7 the squares are 1, 2 and 4, so 5 has no square root and there are no solutions.

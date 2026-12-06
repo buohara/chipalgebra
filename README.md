@@ -51,7 +51,7 @@ a small Maude-style specification, testing each stage against the one before and
 chipalgebra build specs/gf256.calg --prove
 ```
 
-## Article: The Mesh, Its Dual, and the Primes
+## Article: Meshes, Duals and Primes
 
 [docs/lfunction/lfunction2.pdf](docs/lfunction/lfunction2.pdf) is a separate piece of work kept in
 this repository: an article on computing physical quantities by counting. Source:
