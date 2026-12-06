@@ -5,6 +5,7 @@ type: software
 authors:
   - family-names: "O'Hara"
     given-names: "Ben"
+doi: 10.5281/zenodo.24902117
 repository-code: "https://github.com/buohara/chipalgebra"
 license: MIT
 date-released: 2026-12-06
@@ -23,6 +24,7 @@ preferred-citation:
       given-names: "Ben"
   year: 2026
   month: 12
+  doi: 10.5281/zenodo.24902117
   url: "https://github.com/buohara/chipalgebra/blob/main/docs/lfunction/lfunction2.pdf"
   abstract: >-
     Numbers on the cells of a mesh obey flux conservation, on the mesh and on its dual. The two

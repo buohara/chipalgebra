@@ -1,6 +1,7 @@
 # chipalgebra
 
 [![tests](https://github.com/buohara/chipalgebra/actions/workflows/tests.yml/badge.svg)](https://github.com/buohara/chipalgebra/actions/workflows/tests.yml)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24902117.svg)](https://doi.org/10.5281/zenodo.24902117)
 
 Hardware from algebraic structures. You state an algebra — its elements, its operations and
 the laws they obey — and the tool derives FPGA hardware for it, with a proof at each step that
@@ -59,6 +60,7 @@ chipalgebra build specs/gf256.calg --prove
 
 **Author:** Ben O'Hara. **First posted:** 5 December 2026. **This version:** 6 December 2026.
 **Read:** [lfunction2.pdf](docs/lfunction/lfunction2.pdf) (source: [lfunction2.tex](docs/lfunction/lfunction2.tex)).
+**DOI:** [10.5281/zenodo.24902117](https://doi.org/10.5281/zenodo.24902117) (archived on Zenodo).
 **Cite:** see [CITATION.cff](CITATION.cff), or the "Cite this repository" button on GitHub.
 
 The idea, in three sentences. Numbers placed on the cells of a mesh obey flux conservation, and the
