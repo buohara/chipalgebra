@@ -16,13 +16,13 @@ the hardware has the algebra's properties.
 > Not yet built: AI agents that propose designs, a specification language in which the user
 > defines a new algebra from scratch, and a single build command that covers everything below.
 
-## What works today
+## Overview
 
-**Cheaper multiplication for Clifford algebras, proven.** Multiplying two elements of an
-n-dimensional algebra term by term takes up to n² multiplications. The tool derives schemes
-that need far fewer, for any Clifford algebra Cl(p,q,r) or its even part, checks each scheme by
-an exact integer identity, generates a Verilog datapath from it, and proves the Verilog for
-every input by evaluating its synthesized netlist on symbols.
+The main tool finds faster ways to multiply in Clifford algebras. Multiplying two elements of an
+n-dimensional algebra term by term takes up to n² multiplications. For any Clifford algebra Cl(p,q,r), or
+its even part, the tool derives a scheme that uses far fewer. Each scheme is checked by an exact identity
+in whole numbers, turned into a Verilog circuit, and the circuit is proved correct for every input by
+evaluating its synthesized netlist with symbols in place of numbers.
 
 | Algebra | Use | Term by term | Scheme |
 |---|---|---|---|
@@ -32,19 +32,19 @@ every input by evaluating its synthesized netlist on symbols.
 | Cl(4,1), even part | conformal motions | 256 | 56 |
 | Cl(4,1) | conformal geometry | 1024 | 147 |
 
-The counts follow from the classical structure of these algebras; what the tool adds is the
-checkable form, the proofs down to hardware, and measured cost. Fewer multipliers cost more
-adders: the Cl(4,1) datapath uses a seventh of the multiplier blocks and about a third more
-logic than the term-by-term one.
+The smaller counts follow from the known structure of these algebras. The tool contributes the
+checkable form, the proofs down to the circuit, and measured hardware cost. Fewer multipliers come at the
+price of more adders: the Cl(4,1) circuit uses a seventh of the multiplier blocks of the term-by-term
+version and about a third more logic.
 
 ```sh
 PYTHONPATH=src python3 experiments/multiplication_counts.py     # thirteen algebras
 PYTHONPATH=src python3 experiments/scheme_hardware.py --synth   # Verilog, simulation, sizes
 ```
 
-**Complete cores from a specification.** An earlier part of the project builds whole cores from
-a small Maude-style specification, testing each stage against the one before and, with
-`--prove`, proving what it can for every input.
+An earlier part of the project builds whole cores from a small specification written in a style like
+Maude. Each stage is tested against the one before it, and with `--prove` the tool proves what it can for
+every input.
 
 | Spec | Algebra | Core | Proven for every input |
 |---|---|---|---|
