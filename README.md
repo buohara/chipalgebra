@@ -87,11 +87,6 @@ failed: [TRIED.md](experiments/mesh_lfunction/TRIED.md).
 | charged field in a magnetic field | free energy, masses 0, 1, 2 | elliptic curves: (rational) × L(2)/π² | direct sum, 15 digits |
 | single loop (tadpole) | loop value | twisted curve, L(1) | direct sum (one factor fitted) |
 
-### 3D
-
-Nothing yet. The 3D Ising magnet was tried and failed: counting gives only the last digits of very large
-numbers. Reference for later: transition at K = 0.221654626.
-
 ### 4D (spacetime)
 
 | Model | Quantity | L-function → result | Compared against |
