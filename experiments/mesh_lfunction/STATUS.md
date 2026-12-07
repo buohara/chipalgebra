@@ -16,7 +16,7 @@ stuck, down to see which step is the bottleneck. ✓ worked · ½ partly · ✗ 
 2D  magnetic field         ✓          ✓            ✓          deg 2        ✓
 2D  Ising magnet           ✓          ✓            ✓          deg 2        ✓
 4D  free field             ✓          ✓            ✓          deg 2        ✓
-4D  massive field          ✓          ✓            ✓          deg 4        ✗
+4D  massive field          ✓          ✓            ✓          deg 4        ½
 4D  electron, massive      ✓          ✓            ½          2 + ?        ○
 4D  field in magnetic f.   ✓          ✓            ✗          ?            ○
 4D  electron + QED         ○          ○            ○                       ○
@@ -24,7 +24,8 @@ stuck, down to see which step is the bottleneck. ✓ worked · ½ partly · ✗ 
 4D  interacting QED        ○          ○            ○                       ○
 ```
 
-The mesh and the equation always work now. The breaks are in the last two columns, and only in 4D with mass.
+The mesh and the equation always work now. The breaks are in the last two columns, and only in 4D with mass. At the Higgs mass the value is a
+cross-product of two loop integrals, not a single one (two numbers per prime); W and Z not yet.
 The empty rows are the open questions; the best bet is an empty row that stays massless.
 
 ## Details
@@ -74,7 +75,8 @@ The empty rows are the open questions; the best bet is an empty row that stays m
 | ○ | &nbsp;&nbsp;Electron (Hestenes) with turns |  |  |  |
 | ○ | &nbsp;&nbsp;Maxwell on faces, A on edges |  |  |  |
 | | **Massive field** | | | |
-| ½ | &nbsp;&nbsp;W, Z, Higgs masses | free energy, tadpole | degree 4 | No value: only single quantities compared |
+| ✓ | &nbsp;&nbsp;Higgs mass (M = 32) | loop integrals | degree 4 | L(2) = −(π²/32) × cross-product of tadpole and a companion, 70 digits |
+| ½ | &nbsp;&nbsp;W, Z masses | loop integrals | degree 4 (sign −) | No cross-product matches L′(2); likely needs a log-type quantity |
 | ✓ | &nbsp;&nbsp;Electron: ψ even, centre values, mass as ψT | energy–momentum–mass relation | — | Correct relation |
 | ½ | &nbsp;&nbsp;Electron counts | counts | degree 2 weight 2 pieces + two unknown | Same core as W, Z, Higgs |
 | ✗ | &nbsp;&nbsp;Electron, right factors at one site or values at corners | — | — | Right multiplication must move cells half a step |

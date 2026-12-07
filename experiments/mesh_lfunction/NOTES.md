@@ -695,3 +695,16 @@ Reason (algebra): with equal scaling the sum of the halves squared is p^(3/2)(2 
 e = -2 p^3; mirrored halves of equal weight need even total weight, and these L-functions have odd weight 3
 (eigenvalues of size p^(3/2)). Together with the earlier tests (two plane turns; left x right with whole-number
 halves), the SU(2) x SU(2) split does not show in the counts of the scalar 4D massive field.
+
+## 4D massive field: L-value = cross-product of periods (2026-12-07, `periods4d.py`)
+
+The tadpole G(M) = average of 1/(M - u1 - .. - u4) = y0(z)/M, z = 1/M^2, y0 = sum w_n z^n (w_n closed walks).
+y0 satisfies an order-4 equation (fitted to the w_n, exact):
+  [th^4 - 4z(2th+1)^2(5th^2+5th+2) + 256z^2(th+1)^2(2th+1)(2th+3)] y = 0,  th = z d/dz,
+singular at z = 1/64, 1/16 (M^2 = 64, 16: the bad primes). Order 4 = degree of the L-function. Frobenius solutions
+at z = 0: y0 (the tadpole), y1, y2, y3 (with log z, log^2 z, log^3 z). Cross-products W_ij = y_i th y_j - y_j th y_i.
+- Higgs (M = 32, sign +1): L(2) = -(pi^2/32) W02, to 70 digits. W02 = c0 + W01 log z (no log^2 term), with
+  W01 = 1.0366302991575988925..., c0 = 0.024849150899132986512..., log z = -10 log 2.
+- W (M = 18) and Z (M = 21), sign -1 so L(2) = 0: L'(2) and L(3) match no combination of the W_ij (split by powers
+  of log z, plus log 2, 3, 7 times W01; coefficients up to 2000, 19 digits). Expected to need a different kind of
+  quantity (as L'(E,0) in 2D needs a log-type quantity rather than a period).
