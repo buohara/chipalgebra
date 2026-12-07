@@ -684,3 +684,14 @@ m = 1, all primes 7..97 except 13 (exceptions expected at primes dividing 3, 5, 
 - No rule for R_() (the plain 4D massive count, the old wall) or R_t (a new piece of the same kind; too large
   to be a single weight-4 form: |R_t| reaches 5.5 p^1.5).
 - So N^y = R_() + (1 + 3e) R_t + (terms with rules).
+
+## Mirrored-pair test of the two angles per prime (2026-12-07, `mirrored_pair.py`)
+
+Idea (from STA): Spin(4) = SU(2) x SU(2), and the volume element swaps the two halves like complex conjugation,
+so the left and right halves of each prime's 4D turn might be a conjugate pair r +- q sqrt(d), one d for all primes.
+Test on W, Z, Higgs (M = 18, 21, 32), 9 good primes each, halves 2 cos((th1 +- th2)/2) scaled by p^(i/4), p^(j/4)
+(i, j = 0..6, both orders): conjugate pair at 0 of 9 primes for every mass and every scaling.
+Reason (algebra): with equal scaling the sum of the halves squared is p^(3/2)(2 + e/p^3) + 2t, irrational unless
+e = -2 p^3; mirrored halves of equal weight need even total weight, and these L-functions have odd weight 3
+(eigenvalues of size p^(3/2)). Together with the earlier tests (two plane turns; left x right with whole-number
+halves), the SU(2) x SU(2) split does not show in the counts of the scalar 4D massive field.

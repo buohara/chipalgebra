@@ -58,130 +58,68 @@ chipalgebra build specs/gf256.calg --prove
 
 ## Article: Meshes, Duals and Primes
 
-**Author:** Ben O'Hara. **First posted:** 5 December 2026. **This version:** 6 December 2026.
-**Read:** [lfunction2.pdf](docs/lfunction/lfunction2.pdf) (source: [lfunction2.tex](docs/lfunction/lfunction2.tex)).
-**DOI:** [10.5281/zenodo.24902117](https://doi.org/10.5281/zenodo.24902117) (archived on Zenodo).
-**Cite:** see [CITATION.cff](CITATION.cff), or the "Cite this repository" button on GitHub.
+[Read the PDF](docs/lfunction/lfunction2.pdf) · Ben O'Hara · DOI [10.5281/zenodo.24902117](https://doi.org/10.5281/zenodo.24902117) · cite via [CITATION.cff](CITATION.cff)
 
-Numbers placed on the cells of a mesh obey flux conservation, and the same law holds on the dual
-mesh. Together the two give one equation with whole-number coefficients. Refining the mesh by a
-prime p leaves that equation unchanged modulo p, so its solutions can be counted one prime at a
-time. The counts are collected in an L-function, and partial products of the L-function give
-statistical quantities of the mesh: free energies, loop diagrams, the sizes of quantum codes.
+**The idea.**
 
-New results in the article. Both sides of each identity were computed to 30 or more digits; the
-identities are not proved.
-
-- The one-loop tadpole of the four-dimensional mesh, the constant Z0 of lattice perturbation theory
-  (also the 4D Watson integral): the average of 1/(8 - u1 - u2 - u3 - u4) with u_i = 2 cos(theta_i), is
-  Z0 = (3 / pi^2) L(f, 2) = 0.15493339023106021408...
-  Z0 is known numerically to about 400 digits, and in 2008 no closed form was known
-  ([Capitani](https://arxiv.org/abs/hep-lat/0211036), [Laporta](https://arxiv.org/abs/0803.1007)). We have not
-  found this formula in later work, but have not searched exhaustively.
-- The spanning-tree constant of the four-dimensional mesh, equal to the Mahler measure
-  of x1 + 1/x1 + x2 + 1/x2 + x3 + 1/x3 + x4 + 1/x4 - 8:
-  (162 / pi^4) L(f, 4) + (14 / 3 pi^2) zeta(3) = 1.99970764451731255968...
-- The return probability of the simple random walk in four dimensions: 1 - pi^2 / (24 L(f, 2)) = 0.1932...
-- Here f = eta(t)^2 eta(2t)^2 eta(3t)^2 eta(6t)^2, the modular form of weight 4 and level 6. The number of
-  solutions of u1 + u2 + u3 + u4 = 8 modulo p is p^3 - 4p^2 + 3p - 7 - a_p(f) - 3p a_p(E), with E the
-  elliptic curve u + v = 8 of conductor 24.
-- With a mass, u1 + u2 + u3 + u4 = 18, 21, 32: L-functions of degree 4 with conductors 480480, 672945 and
-  5040, each satisfying its functional equation s <-> 4 - s.
-
-The chain of steps:
+- Physics equations are constraints on fields over space and time.
+- Approximate space and time by a mesh. The constraint becomes an equation with whole-number coefficients.
+- Refine the mesh by a prime p and keep remainders. The equation survives, so its solutions can be
+  counted, one prime at a time.
+- The counts at all primes build one function, the **L-function**. Its values are the physical
+  quantities: free energies, loop diagrams, probabilities.
 
 ```
-numbers on a mesh:    the volume element gives    one polynomial      count its solutions     the counts make     its values are the
-flux is conserved  -> a dual mesh; flux is    -> equation in      -> modulo each prime    -> an L-function    -> quantities wanted
-on every cell         conserved there too        whole numbers
+field equation  ->  mesh  ->  whole-number equation  ->  count mod each prime  ->  L-function  ->  physical number
 ```
 
-Quantities on the cells of a mesh (vertices, edges, faces, written with geometric algebra) obey
-generalized flux conservation: the signed sum over the boundary of a cell is balanced by the
-value on the cell. The volume element of the surrounding space exchanges each cell with its dual,
-so the same law holds on the dual mesh. The two constraints reduce to one equation with
-whole-number coefficients, whose solutions can be counted modulo primes. Reciprocity laws (the
-Langlands programme) organise the counts into an L-function, and its values are free energies
-and other quantities of lattice field theory.
+Every result below is computed in [experiments/mesh_lfunction](experiments/mesh_lfunction/) and checked
+against an independent value. Details: [NOTES.md](experiments/mesh_lfunction/NOTES.md); what was tried and
+failed: [TRIED.md](experiments/mesh_lfunction/TRIED.md).
 
-| Mesh | Equation | Computed |
-|------|----------|----------|
-| a line (leaky resistor chain) | x + 1/x = 3 | free energy = sqrt(5) L(1) = 0.9624 (Dirichlet) |
-| the plane, massless | x + 1/x + y + 1/y = 4 | spanning-tree growth = (4/pi) L(2) = 1.1662 |
-| the plane, free field | x + 1/x + y + 1/y = 5 | free energy = (45 / 2 pi^2) L(2) = 1.507982602 |
-| four dimensions, massless | u1 + u2 + u3 + u4 = 8 | spanning-tree growth = (162 / pi^4) L(4) + (14 / 3 pi^2) zeta(3) = 1.9997076445; one-loop tadpole Z0 = (3 / pi^2) L(2) = 0.1549333902; L of eta(t)^2 eta(2t)^2 eta(3t)^2 eta(6t)^2 |
-| half a unit of magnetic flux, all cells | x + 1/x + y + 1/y = c^2 - 8 | free energy = (24 / pi^2) L(2) = 2.045696268 at c = 4 |
-| Wilson electron, c = 2 | (u - c)(v - c) = (c^2 - 8)/2 | free energy = log 2 + (18 / pi^2) L(2) = 2.227419381 |
-| non-commuting rotations | (c - u - v)^2 + u^2 + v^2 = 8 | a degree-4 L-function; its value is not yet matched |
-| Ising model, sinh 2K = 2 | x + 1/x + y + 1/y = 2(s + 1/s) = 5 | log Z per site = log 2 + (45 / 4 pi^2) L(2) = 1.447138482 |
-| any of these, modulo p | | a_p = closed paths shorter than p, modulo p (Feynman paths) |
-| stacked quantum code | free-field equation, z = 1 | protects 2 N_p systems |
+### 2D (the plane)
 
-Here u = x + 1/x and v = y + 1/y. The first three rows are classical (Dirichlet, Kirchhoff, Boyd's
-Mahler-measure relations); the rest were worked out for the article and have not been checked
-against the literature. Every number is recomputed by the scripts in
-[experiments/mesh_lfunction](experiments/mesh_lfunction/) (`make check2` in `docs/lfunction`);
-[NOTES.md](experiments/mesh_lfunction/NOTES.md) lists the measured results and what is open.
+| Model | Quantity | L-function → result | Compared against |
+|---|---|---|---|
+| field without mass | growth of spanning trees | (4/π) L(2) = 1.1662 | classical (Catalan's constant) |
+| field with mass | free energy | elliptic curve: (45/2π²) L(2) = 1.5080 | direct sum on the mesh |
+| Ising magnet | free energy | same kind of curve: log 2 + (45/4π²) L(2) = 1.4471 | Onsager's exact solution |
+| charged field in a magnetic field | free energy, masses 0, 1, 2 | elliptic curves: (rational) × L(2)/π² | direct sum, 15 digits |
+| single loop (tadpole) | loop value | twisted curve, L(1) | direct sum (one factor fitted) |
 
-### Tests and references
+### 3D
 
-The method is being built into one library for meshes in 1 to 5 dimensions,
-[meshga.py](experiments/mesh_lfunction/meshga.py): a multivector on every cell, flux conservation on the
-mesh and on its dual, and counting modulo primes. Each result is checked against an independent
-reference:
+Nothing yet. The 3D Ising magnet was tried and failed: counting gives only the last digits of very large
+numbers. Reference for later: transition at K = 0.221654626.
 
-| Test | Reference |
+### 4D (spacetime)
+
+| Model | Quantity | L-function → result | Compared against |
+|---|---|---|---|
+| field without mass | one-loop tadpole Z0 | modular form f: (3/π²) L(f, 2) = 0.154933390 | known to 400 digits, no closed form known ([Capitani](https://arxiv.org/abs/hep-lat/0211036)) |
+| field without mass | growth of spanning trees | (162/π⁴) L(f, 4) + (14/3π²) ζ(3) = 1.99971 | direct sum |
+| random walk | chance of never returning | 1 − π²/(24 L(f, 2)) = 0.1932 | known value |
+| fields with W, Z, Higgs masses | free energy | new L-functions found; **no value matched yet** | direct sum |
+| one-loop bubble | loop value | no L-function yet; mesh sum approaches the standard value | [LoopTools](https://arxiv.org/abs/hep-ph/9807565) |
+| electron (Dirac, Hestenes form) | counts of solutions | partly: some pieces are elliptic curves, two pieces unknown | — |
+
+**In progress: electron and electromagnetism in 4D.** Where each piece sits on the mesh
+([note with pictures](docs/lfunction/hestenes_mesh.pdf)):
+
+| Piece | Mesh cells |
 |---|---|
-| Fields without interactions, 2D to 4D | direct sum over all patterns on a small mesh |
-| 4D one-loop tadpole | Z0 = 0.154933390231060214..., [Capitani, Lattice perturbation theory](https://arxiv.org/abs/hep-lat/0211036) |
-| 2D Ising model | Onsager's exact solution, Phys. Rev. 65 (1944) 117 |
-| 2D gauge fields | plaquette average I1(b)/I0(b) for U(1), I2(b)/I1(b) for SU(2), exact on any lattice ([hep-lat/9806017](https://arxiv.org/abs/hep-lat/9806017)) |
-| 3D Ising transition | K_c = 0.221654626(5), [Ferrenberg, Xu and Landau 2018](https://arxiv.org/abs/1806.03558) |
-| Electroweak one-loop diagrams | standard one-loop functions from [LoopTools](https://arxiv.org/abs/hep-ph/9807565), compared as the mesh spacing shrinks |
+| electron wave ψ | vertices, faces, 4-volumes |
+| the equation | edges, 3-volumes |
+| electromagnetic potential A | edges: one turn per edge, used at every step along it |
+| mass | ψ times T = γ0γ1γ2, the 3-volume of time and the spin plane |
 
-### In progress: the electron and the gauge field in four dimensions
+With these placements the free electron gives the correct relation of energy, momentum and mass.
 
-Work after the article, not yet in it. The aim is the Dirac equation in Hestenes' form,
-∇ψ Iσ3 − eAψ = mψγ0, on the 4D mesh with one time direction, with every piece on the cells where it
-belongs. A working note with pictures is [hestenes_mesh.pdf](docs/lfunction/hestenes_mesh.pdf).
+**Next.**
 
-Placements that work (checked with `meshga`):
-
-| Piece | Where it goes | Check |
-|---|---|---|
-| wave function ψ (an even multivector) | vertices, faces, 4-volumes | |
-| ∇ψ, and the equation itself | edges, 3-volumes | |
-| value on a cell | taken at the cell's centre, so a wave has a factor y per half step | ∇ψ becomes one product kψ, k = Σ (y_i − 1/y_i) γ_i |
-| multiplying ψ on the right by a direction | moves each cell half a step along it | exact with centre values; commutes with ∇ |
-| mass term | m ψ T, with T = γ0γ1γ2 the 3-volume of time and the spin plane (Hestenes' γ0 and Iσ3 combined) | the constraint is the plain mass relation, Σ σ_i (u_i − 2) = −m² |
-| gauge field A | a turn on every edge, used in every step along that edge, in both sums | counts depend only on the flux (2D and 4D, field on all cells) |
-| mass for a field on all cells | on vertices (a plain number) | plane with half flux: law for the counts and exact free energies at m = 0, 1, 2 |
-
-Placements that fail: gauge turns in the interior sum only or the boundary sum only (counts change with
-the choice of turns); right multiplication applied without moving the cell (no mass relation); a value
-taken at a cell's corner (a leftover step factor on the mass).
-
-Counts modulo primes for the free electron equation kψ = mψT (m = 1, primes 7 to 97): the count splits into
-pieces according to which directions carry a square/non-square sign. The pieces with two, three and four
-such directions follow exact rules (multiples of p, and counts on elliptic curves). Two pieces have no rule
-yet: the plain massive 4D count, and one new piece of the same kind. In four dimensions with mass each prime
-carries two numbers where the plane carries one, and we do not yet have a way to turn such L-functions into
-physical values.
-
-Next steps:
-
-1. Add the gauge field to kψ = mψT. In Hestenes' equation the electromagnetic turn is a rotation of ψ in
-   the spin plane, applied on the right. Start with a magnetic field along the spin axis, half a unit of
-   flux per face.
-2. Measure both numbers per prime for the massive 4D counts, with the field off and on. A guess to test:
-   the two correspond to the two turns ψ admits on the right, the spin-plane rotation (electromagnetic) and
-   the rotation by the volume element (which belongs to Hestenes' electroweak form).
-3. Test the massive 4D L-values against cross-products of two mesh quantities (a loop and its change with
-   mass). Earlier searches compared them with single quantities only.
-4. Maxwell's equation on faces alone, with A on edges.
-
-What has been tried, and how each attempt came out, is in
-[TRIED.md](experiments/mesh_lfunction/TRIED.md).
+1. QED: add A to the electron equation (U(1) turns on edges).
+2. Electroweak: the same with SU(2) turns.
+3. In 4D each prime carries two numbers where the plane carries one; find what turns them into physical values.
 
 ## Setup
 
