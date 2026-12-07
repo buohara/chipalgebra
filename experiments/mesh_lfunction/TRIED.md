@@ -66,9 +66,12 @@ How the computations work:
 | Right multiplication as a half-step slide | `slides.py`, symbolic | worked: slides commute with nabla, anticommute, square to one step |
 | Hestenes electron, even psi, with slides (no charge) | `slides.py`; note `docs/lfunction/hestenes_mesh.tex` | mass relation with a leftover factor x1 x2 / x0 on m^2 (the two sides fetch psi from different places) |
 
-Ideas raised and not run: mass term averaged over both ends of an edge; the mass term as one trivector
-(nabla psi = m psi g0 g1 g2); counting modulo a rotor with slides as the right multiplication; Hestenes'
-electroweak form (right multiplications as the gauge group, no mass to start).
+| Mass term as one trivector, nabla psi = m psi T, values at cell centres | `trivector_mass.py` | worked: nabla psi = k psi, right multiplication exact, constraint = plain mass relation |
+| Counts for k psi = m psi T, split by square/non-square signs | `trivector_count.py`, `trivector_law.py` | partial: pieces with 2, 3, 4 signed directions follow rules (p, elliptic curves); the plain massive count and the one-sign piece have no rule |
+
+Ideas raised and not run: the gauge field in k psi = m psi T (a spin-plane rotation on the right); both numbers
+per prime with the field off and on; massive 4D L-values against cross-products of two mesh quantities;
+counting modulo a rotor; Hestenes' electroweak form (right multiplications as the gauge group, no mass to start).
 
 ## What "mod p" has meant, and how each meaning fared
 

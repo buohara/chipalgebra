@@ -643,3 +643,44 @@ edge -> vertex at its far end). On a pattern the entries that cross a site carry
 - The step factor is the mismatch between where the two sides land: S(I sigma3) moves psi by (e1 + e2)/2,
   S(gamma0) by e0/2. It goes to 1 on a fine mesh but breaks the mesh <-> dual symmetry (x -> 1/x).
 - Earlier failure explained: the old run moved an edge back to its own vertex instead of on to the next one.
+
+## Mass term as one trivector; cells labelled by their centres (2026-12-06, `trivector_mass.py`)
+
+Hestenes' equation rewritten: nabla psi = m psi T, T = g0 g1 g2 (T^2 = -1), psi even, 4D, + - - -.
+- A. Corner labels (factor x_i per whole step), T as the slide S0 S1 S2: S_T^2 = -1/(x0 x1 x2), and
+  det K = (sum sig_i (u_i - 2) + m^2/(x0 x1 x2))^4 (two numeric points). Still a leftover factor.
+- B. Centre labels: the value on a cell with directions a carries prod_{j in a} y_j, with y_j the factor per
+  half step (x_j = y_j^2). Exact, symbolic:
+    nabla = sum_i (y_i - 1/y_i) g_i   (plain left multiplication: interior and boundary sums merge)
+    slide S_j = (plain right multiplication by g_j) / y_j
+  With the mass term as plain right multiplication by T:
+    det K = (sum sig_i (y_i - 1/y_i)^2 + m^2)^4   (two numeric points)
+  and sum sig_i (y_i - 1/y_i)^2 = sum sig_i (u_i - 2). So the constraint is the plain mass equation, no
+  leftover factor. The equation is k psi = m psi T with the vector k = sum (y_i - 1/y_i) g_i.
+- Not done: counts in the y variables (x = y^2 covers only the squares modulo p); the gauge field.
+
+## Counts for the centre-label Hestenes equation (2026-12-06, `trivector_count.py`)
+
+k psi = m psi T, patterns in the half-step factors y_i, m = 1, signature + - - -.
+- Field count (8 x 8, even -> odd) = count of sum sig_i (y_i - 1/y_i)^2 = -m^2 at p = 5, 7, 11:
+  96, 448, 1248 patterns, 4 fields on each.
+- Counts in y, p = 5..29: 96, 448, 1248, 656, 3456, 4960, 9216, 24960 (all multiples of 16). The plain equation
+  in whole-step factors x gives 70, 176, 1056, 1593, 3760, 5248, 10208, 21232: different, as x = y^2 reaches
+  only the squares.
+- With w = y - 1/y the constraint is a quadric, w0^2 - w1^2 - w2^2 - w3^2 = -m^2, and each w carries the weight
+  1 + chi(w^2 + 4). Pieces by number of directions carrying chi are in the script's output (p up to 59).
+  No law looked for yet.
+
+## Rules in the counts of the centre-label Hestenes equation (2026-12-06, `trivector_law.py`)
+
+N^y = sum over subsets S of the four directions of R_S, R_S = sum over solutions x of the plain equation of
+prod_{i in S} chi(x_i) (chi = square/non-square sign mod p; x = y^2). t = time direction, s = a space direction.
+m = 1, all primes 7..97 except 13 (exceptions expected at primes dividing 3, 5, 13), e = chi(-1):
+- R_s = e R_t, R_ss = e R_ts, R_sss = e R_tss.
+- R_tsss = -16 e p.
+- R_tss = e p [A3(4 - m^2) + 3 A3(-m^2) + 3 A3(-m^2 - 4) + A3(-m^2 - 8)], A3(K) = sum_a chi(a (a + 4)(a + K)).
+- R_ts = p [2 A4(m^2) + A4(m^2 + 4) + A4(m^2 - 4)] - 4, A4(K) = sum_a chi(a (a + 4)(K - a)(K + 4 - a)).
+  (A3, A4: elliptic curves, one angle per prime each.)
+- No rule for R_() (the plain 4D massive count, the old wall) or R_t (a new piece of the same kind; too large
+  to be a single weight-4 form: |R_t| reaches 5.5 p^1.5).
+- So N^y = R_() + (1 + 3e) R_t + (terms with rules).

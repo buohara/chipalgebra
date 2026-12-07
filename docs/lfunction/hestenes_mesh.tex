@@ -1,6 +1,7 @@
 \documentclass[11pt]{article}
 \usepackage[margin=1.1in]{geometry}
 \usepackage{amsmath,amssymb,booktabs,tikz}
+\usetikzlibrary{calc}
 \setlength{\parindent}{0pt}
 \setlength{\parskip}{7pt}
 \newcommand{\w}{\wedge}
@@ -13,8 +14,8 @@
 \begin{document}
 \maketitle
 
-Computed with the mesh library; the script is
-\begin{center}\texttt{experiments/mesh\_lfunction/slides.py}\end{center}
+Computed with the mesh library; the scripts are \texttt{slides.py}, \texttt{trivector\_mass.py} and two more named below, in
+\begin{center}\texttt{experiments/mesh\_lfunction}\end{center}
 
 \section{The equation}
 
@@ -24,54 +25,105 @@ Hestenes' form of the Dirac equation is
 \label{eq:hestenes}
 \end{equation}
 $\psi$ is an even multivector, eight numbers. $A$ is a vector. On the right of $\psi$, $\gamma_0$ is a fixed
-time direction and $I\sigma_3 = \gamma_2\gamma_1$ is a fixed plane, the spin plane, which does the work of the
-imaginary unit. This note treats the free electron, $A = 0$.
+time direction and $I\sigma_3 = \gamma_2\gamma_1$ is a fixed plane, the spin plane. This note treats the free
+electron, $A = 0$.
+
+\paragraph{The trivector $T$.}
+A product of perpendicular unit directions is the unit piece of space they span: $\gamma_1\gamma_2$ is a unit
+square in the 1--2 plane, and
+\begin{equation}
+T = \gamma_0\gamma_1\gamma_2
+\label{eq:T}
+\end{equation}
+is a unit 3-volume, the box with one side along time and two sides in the spin plane. The one direction it
+does not contain is $\gamma_3$, the spin axis; $T$ is the dual of that axis, $T = -I\gamma_3$. Its square is
+$T^2 = -1$.
+
+\begin{center}
+\begin{tikzpicture}[scale=1.6]
+\coordinate (O) at (0,0); \coordinate (A) at (1.3,0); \coordinate (B) at (0.55,0.45); \coordinate (C) at (0,1.2);
+\fill[gray!25] (O) -- (A) -- ($(A)+(B)$) -- (B) -- cycle;
+\draw[thick] (O) -- (A) -- ($(A)+(C)$) -- (C) -- cycle;
+\draw[thick] (A) -- ($(A)+(B)$) -- ($(A)+(B)+(C)$) -- ($(A)+(C)$);
+\draw[thick] (C) -- ($(B)+(C)$) -- ($(A)+(B)+(C)$);
+\draw[dashed] (O) -- (B) -- ($(A)+(B)$); \draw[dashed] (B) -- ($(B)+(C)$);
+\draw[->, thick] (O) -- (1.75,0) node[right] {$\gamma_1$};
+\draw[->, thick] (O) -- (0.85,0.695) node[right] {$\gamma_2$};
+\draw[->, thick] (O) -- (0,1.65) node[above] {$\gamma_0$ (time)};
+\node at (0.95,0.22) {\small spin plane};
+\node[anchor=west] at (2.6,0.9) {the box is $T$};
+\node[anchor=west] at (2.6,0.5) {$\gamma_3$, the spin axis, points out of it};
+\node[anchor=west] at (2.6,0.1) {in the fourth direction};
+\end{tikzpicture}
+\end{center}
+
+Multiply~\eqref{eq:hestenes} on the right by $\gamma_1\gamma_2$, the inverse of $I\sigma_3$. Then
+$\gamma_0\,\gamma_1\gamma_2 = T$ stands on the right, and the equation is
+\begin{equation}
+\nabla\psi = m\,\psi\,T .
+\label{eq:trivector}
+\end{equation}
+The two fixed pieces, $\gamma_0$ and the spin plane, have become the one box $T$.
 
 \section{The derivative on the mesh}
 
 The mesh is cubic with directions $0,1,2,3$; direction 0 is time, so the squares $\sigma_i$ of the $\gamma_i$
-are $+1,-1,-1,-1$. Each site carries 16 cells, one for each basis $k$-vector.
+are $+1,-1,-1,-1$. Each site carries 16 cells, one for each basis $k$-vector. A cell reaches from its site one
+step along each of its directions, so its centre lies half a step along each of them.
 
-A \emph{pattern} is a field multiplied by a fixed factor $x_i$ at every step along direction $i$. On a pattern
-\begin{equation}
-\nabla = \sum_i \Big[\, (x_i - 1)\;\gamma_i \w \;+\; \big(1 - \tfrac{1}{x_i}\big)\;\gamma_i \cont \,\Big] .
-\label{eq:nabla}
-\end{equation}
-The first term is the interior sum, a step forward. The second is the boundary sum, a step back. Applied twice,
-\begin{equation}
-\nabla^2 = \sum_i \sigma_i\,(u_i - 2), \qquad u_i = x_i + \frac{1}{x_i} = 2 + (x_i - 1)\Big(1 - \frac{1}{x_i}\Big),
-\label{eq:nabla2}
-\end{equation}
-a number, the same on every kind of cell.
-
-\section{Multiplying on the right}
-
-The centre of a cell lies half a step along each of its directions. Multiplying on the right by $\gamma_j$ adds
-or removes direction $j$, so the centre moves half a step along $j$. We take the move forward and call it the
-slide $S_j$:
+A \emph{pattern} is a wave that is multiplied by a fixed factor at every step. Take the value on a cell to be
+the wave at the cell's centre, and let $y_i$ be the factor for \emph{half} a step along direction $i$. A whole
+step multiplies by $x_i = y_i^2$.
 
 \begin{center}
 \begin{tikzpicture}[scale=1.5]
 \draw[thick] (0,0) -- (4,0);
 \foreach \x in {0,2,4} \fill (\x,0) circle (2pt);
-\node[below] at (0,-0.1) {vertex $n$};
+\foreach \x in {1,3} \draw (\x,-0.07) -- (\x,0.07);
+\node[below] at (0,-0.1) {vertex};
 \node[below] at (1,-0.1) {edge};
-\node[below] at (2,-0.1) {vertex $n+1$};
-\draw[->, thick] (0.1,0.3) to[bend left=40] (0.95,0.3);
-\draw[->, thick] (1.05,0.3) to[bend left=40] (1.9,0.3);
-\node at (0.5,0.75) {$S_j$};
-\node at (1.5,0.75) {$S_j$};
+\node[below] at (2,-0.1) {vertex};
+\node[below] at (3,-0.1) {edge};
+\node[below] at (4,-0.1) {vertex};
+\foreach \x in {0,1,2,3} \draw[->] (\x+0.1,0.3) to[bend left=40] (\x+0.9,0.3);
+\foreach \x in {0,1,2,3} \node at (\x+0.5,0.7) {$y$};
 \end{tikzpicture}
 \end{center}
 
-A cell without $j$ gains it and stays at its site; a cell with $j$ loses it and lands at the next site. Signs
-are those of the product (cell)$\,\gamma_j$. On a pattern, a value arriving from the site behind carries
-$1/x_j$. Then
+The interior sum gives a cell the difference of the values on its two opposite faces, each half a step from
+its centre: a factor $y_i - 1/y_i$. The boundary sum gives a cell the difference of the values on the two cells
+it bounds, again half a step either side: the same factor. So the two sums join into one product,
 \begin{equation}
-S_j \nabla = \nabla S_j, \qquad S_i S_j = -S_j S_i \ \ (i \ne j), \qquad S_j^2 = \frac{\sigma_j}{x_j} .
-\label{eq:slides}
+\nabla\psi = k\,\psi, \qquad k = \sum_i \Big(y_i - \frac{1}{y_i}\Big)\gamma_i ,
+\label{eq:nabla}
 \end{equation}
-Two half steps make one step.
+and
+\begin{equation}
+\nabla^2 = k^2 = \sum_i \sigma_i\Big(y_i - \frac{1}{y_i}\Big)^2 = \sum_i \sigma_i\,(u_i - 2), \qquad u_i = x_i + \frac{1}{x_i} .
+\label{eq:nabla2}
+\end{equation}
+
+\section{Multiplying on the right}
+
+Multiplying a cell on the right by $\gamma_j$ adds direction $j$ to the cell if it lacks it, and removes it if
+it has it. Either way the centre moves half a step along $j$:
+
+\begin{center}
+\begin{tikzpicture}[scale=1.5]
+\fill (0,0) circle (2pt); \node[below] at (0,-0.1) {vertex};
+\draw[->, thick] (0.35,0) -- (0.95,0); \node[above] at (0.65,0) {$\gamma_1$};
+\draw[very thick] (1.3,0) -- (2.3,0); \fill (1.3,0) circle (1.2pt); \fill (2.3,0) circle (1.2pt);
+\node[below] at (1.8,-0.1) {edge along 1};
+\draw[->, thick] (2.65,0) -- (3.25,0); \node[above] at (2.95,0) {$\gamma_2$};
+\fill[gray!25] (3.6,-0.5) rectangle (4.6,0.5); \draw[very thick] (3.6,-0.5) rectangle (4.6,0.5);
+\node[below] at (4.1,-0.6) {face in the 1--2 plane};
+\draw[->, thick] (4.95,0) -- (5.55,0); \node[above] at (5.25,0) {$\gamma_1$};
+\draw[very thick] (6.1,-0.5) -- (6.1,0.5); \fill (6.1,-0.5) circle (1.2pt); \fill (6.1,0.5) circle (1.2pt);
+\node[below] at (6.1,-0.6) {edge along 2};
+\end{tikzpicture}
+\end{center}
+
+With values taken at the centres, this is the plain product $\psi\,\gamma_j$, with no step factor.
 
 \section{Where each piece sits}
 
@@ -81,55 +133,83 @@ Two half steps make one step.
 piece & cells \\
 \midrule
 $\psi$ (even) & vertices, faces, 4-volumes \\
-$\nabla\psi$ & edges, 3-volumes \\
-$\psi\,\gamma_0$ & $S_0\psi$: $\psi$ slid half a step along direction 0 \\
-$\psi\, I\sigma_3$ & $S_J\psi$, $\ S_J = -S_1 S_2$: $\psi$ slid half a step along directions 1 and 2 \\
+$\nabla\psi = k\psi$ & edges, 3-volumes \\
+$\psi\,T$ & edges, 3-volumes (each cell changes by directions 0, 1, 2) \\
 the equation & checked on edges and 3-volumes \\
 \bottomrule
 \end{tabular}
 \end{center}
 
+\begin{center}
+\begin{tikzpicture}[scale=1.6]
+% left: one face of the mesh
+\draw[thick] (0,0) rectangle (2,2);
+\foreach \p in {(0,0),(2,0),(0,2),(2,2)} \fill \p circle (2.4pt);
+\fill (1,1) circle (2.4pt);
+\foreach \p in {(1,0),(1,2),(0,1),(2,1)} {\draw[thick] \p ++(-0.09,-0.09) -- ++(0.18,0.18); \draw[thick] \p ++(-0.09,0.09) -- ++(0.18,-0.18);}
+\node[anchor=north] at (1,-0.25) {one face of the mesh};
+\fill (2.7,1.5) circle (2.4pt); \node[anchor=west] at (2.85,1.5) {$\psi$: vertices, face centre};
+\draw[thick] (2.61,0.91) -- (2.79,1.09); \draw[thick] (2.61,1.09) -- (2.79,0.91);
+\node[anchor=west] at (2.85,1.0) {the equation: edges};
+% right: psi T on a vertex
+\begin{scope}[shift={(6.6,0.1)}]
+\coordinate (O) at (0,0); \coordinate (A) at (1.3,0); \coordinate (B) at (0.55,0.45); \coordinate (C) at (0,1.2);
+\draw[thick] (O) -- (A) -- ($(A)+(C)$) -- (C) -- cycle;
+\draw[thick] (A) -- ($(A)+(B)$) -- ($(A)+(B)+(C)$) -- ($(A)+(C)$);
+\draw[thick] (C) -- ($(B)+(C)$) -- ($(A)+(B)+(C)$);
+\draw[dashed] (O) -- (B) -- ($(A)+(B)$); \draw[dashed] (B) -- ($(B)+(C)$);
+\fill (O) circle (2.4pt);
+\draw[thick] (0.835,0.735) -- (1.015,0.915); \draw[thick] (0.835,0.915) -- (1.015,0.735);
+\draw[->, thick] (0.08,0.07) -- (0.82,0.73);
+\node[anchor=north] at (0.9,-0.25) {$\psi\,T$: a vertex goes to its box};
+\end{scope}
+\end{tikzpicture}
+\end{center}
+
+Left: in any one face, $\psi$ has a value at the four vertices and at the centre, and the equation is checked
+at the middle of each edge, half a step from the values it uses. Right: multiplying by $T$ takes the value on a
+vertex to the centre of the box along directions 0, 1 and 2, half a step along each. In the same way a face
+goes to an edge or a 3-volume, and the 4-volume to the 3-volume across the spin axis.
+
 \section{The constraint}
 
-On the mesh, \eqref{eq:hestenes} with $A = 0$ is
+On the mesh, \eqref{eq:trivector} is
 \begin{equation}
-\nabla S_J\,\psi = m\, S_0\,\psi .
+k\,\psi = m\,\psi\,T .
 \label{eq:mesh}
 \end{equation}
-Apply $\nabla S_J$ to both sides. The slides commute with $\nabla$, and $S_0$ commutes with $S_J$, so
-\[
-\nabla^2 S_J^2\,\psi = m\, S_0\,\nabla S_J\,\psi = m^2 S_0^2\,\psi .
-\]
-With $S_J^2 = -1/(x_1x_2)$, $S_0^2 = 1/x_0$ and~\eqref{eq:nabla2}:
+Multiply on the left by $k$: $\ k^2\psi = m\,k\psi\,T = m^2\psi\,T^2 = -m^2\psi$. With~\eqref{eq:nabla2},
 \begin{equation}
-(u_0 - 2) - (u_1 - 2) - (u_2 - 2) - (u_3 - 2) \;=\; -\,m^2\,\frac{x_1 x_2}{x_0} .
+(u_0 - 2) - (u_1 - 2) - (u_2 - 2) - (u_3 - 2) \;=\; -\,m^2 .
 \label{eq:constraint}
 \end{equation}
 For a slowly varying wave, $x_i = e^{\mathrm{i}k_i}$ with small $k_i$, this is
-$k_0^2 = k_1^2 + k_2^2 + k_3^2 + m^2$.
+$k_0^2 = k_1^2 + k_2^2 + k_3^2 + m^2$. It is the same constraint as that of the equation on the whole
+multivector, $(\nabla + m)\psi = 0$.
 
-The factor $x_1x_2/x_0$ is there because the two sides of~\eqref{eq:mesh} land in different places: $S_J$
-moves $\psi$ along directions 1 and 2, $S_0$ along direction 0. The left side of~\eqref{eq:constraint} is
-unchanged under $x_i \to 1/x_i$; the right side is not. The equation on the whole multivector,
-$(\nabla + m)\psi = 0$, gives the same left side with $m^2$ alone on the right.
+\paragraph{Corner labels.}
+If the value on a cell is taken at its corner site, with a factor $x_i$ per whole step, the same equation
+picks up a leftover factor on the mass: $-m^2/(x_0x_1x_2)$ in place of $-m^2$, or $-m^2 x_1x_2/x_0$ in the
+form~\eqref{eq:hestenes}. Right multiplication is then a slide $S_j$ with $S_j^2 = \sigma_j/x_j$, and the two
+sides of the equation take $\psi$ from different places. Centre labels remove this.
 
 \section{Checked and open}
 
 Checked, on patterns of the four-dimensional cubic mesh with one time direction:
 \begin{itemize}
-\item \eqref{eq:nabla2} and~\eqref{eq:slides}: exactly, with symbols.
+\item \eqref{eq:nabla}, \eqref{eq:nabla2} and the statement of Section 3: exactly, with symbols.
 \item The determinant of~\eqref{eq:mesh}, as an 8 by 8 array from even cells to odd cells, equals the fourth
-power of the difference of the two sides of~\eqref{eq:constraint} divided by $(x_1x_2)^4$: exactly, at three
-choices of the $x_i$ and $m$.
+power of the difference of the two sides of~\eqref{eq:constraint}: exactly, at two choices of the $y_i$ and $m$.
+\item The corner-label factors: exactly, at two or three choices.
 \end{itemize}
 
 Open:
 \begin{itemize}
-\item The factor $x_1x_2/x_0$. A mass term that averages $\psi$ over the two ends of each edge should be
-unchanged under $x_i \to 1/x_i$. Not run.
+\item Counts modulo primes in the variables $y_i$ are well defined and equal the field count (script
+\texttt{trivector\_count.py}). They split into pieces; some follow exact rules, two do not yet
+(\texttt{trivector\_law.py}).
 \item The gauge field: a turn on every edge, used in every step along it. Tested on the whole multivector,
-not yet with the slides.
-\item Counts modulo primes for~\eqref{eq:constraint}.
+not yet in this form.
 \end{itemize}
 
 \end{document}

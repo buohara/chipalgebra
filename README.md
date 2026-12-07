@@ -139,6 +139,50 @@ reference:
 | 3D Ising transition | K_c = 0.221654626(5), [Ferrenberg, Xu and Landau 2018](https://arxiv.org/abs/1806.03558) |
 | Electroweak one-loop diagrams | standard one-loop functions from [LoopTools](https://arxiv.org/abs/hep-ph/9807565), compared as the mesh spacing shrinks |
 
+### In progress: the electron and the gauge field in four dimensions
+
+Work after the article, not yet in it. The aim is the Dirac equation in Hestenes' form,
+∇ψ Iσ3 − eAψ = mψγ0, on the 4D mesh with one time direction, with every piece on the cells where it
+belongs. A working note with pictures is [hestenes_mesh.pdf](docs/lfunction/hestenes_mesh.pdf).
+
+Placements that work (checked with `meshga`):
+
+| Piece | Where it goes | Check |
+|---|---|---|
+| wave function ψ (an even multivector) | vertices, faces, 4-volumes | |
+| ∇ψ, and the equation itself | edges, 3-volumes | |
+| value on a cell | taken at the cell's centre, so a wave has a factor y per half step | ∇ψ becomes one product kψ, k = Σ (y_i − 1/y_i) γ_i |
+| multiplying ψ on the right by a direction | moves each cell half a step along it | exact with centre values; commutes with ∇ |
+| mass term | m ψ T, with T = γ0γ1γ2 the 3-volume of time and the spin plane (Hestenes' γ0 and Iσ3 combined) | the constraint is the plain mass relation, Σ σ_i (u_i − 2) = −m² |
+| gauge field A | a turn on every edge, used in every step along that edge, in both sums | counts depend only on the flux (2D and 4D, field on all cells) |
+| mass for a field on all cells | on vertices (a plain number) | plane with half flux: law for the counts and exact free energies at m = 0, 1, 2 |
+
+Placements that fail: gauge turns in the interior sum only or the boundary sum only (counts change with
+the choice of turns); right multiplication applied without moving the cell (no mass relation); a value
+taken at a cell's corner (a leftover step factor on the mass).
+
+Counts modulo primes for the free electron equation kψ = mψT (m = 1, primes 7 to 97): the count splits into
+pieces according to which directions carry a square/non-square sign. The pieces with two, three and four
+such directions follow exact rules (multiples of p, and counts on elliptic curves). Two pieces have no rule
+yet: the plain massive 4D count, and one new piece of the same kind. In four dimensions with mass each prime
+carries two numbers where the plane carries one, and we do not yet have a way to turn such L-functions into
+physical values.
+
+Next steps:
+
+1. Add the gauge field to kψ = mψT. In Hestenes' equation the electromagnetic turn is a rotation of ψ in
+   the spin plane, applied on the right. Start with a magnetic field along the spin axis, half a unit of
+   flux per face.
+2. Measure both numbers per prime for the massive 4D counts, with the field off and on. A guess to test:
+   the two correspond to the two turns ψ admits on the right, the spin-plane rotation (electromagnetic) and
+   the rotation by the volume element (which belongs to Hestenes' electroweak form).
+3. Test the massive 4D L-values against cross-products of two mesh quantities (a loop and its change with
+   mass). Earlier searches compared them with single quantities only.
+4. Maxwell's equation on faces alone, with A on edges.
+
+What has been tried, and how each attempt came out, is in
+[TRIED.md](experiments/mesh_lfunction/TRIED.md).
+
 ## Setup
 
 ```sh
