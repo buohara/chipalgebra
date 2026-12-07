@@ -7,7 +7,7 @@ Hardware from algebraic structures. You state an algebra — its elements, its o
 the laws they obey — and the tool derives FPGA hardware for it, with a proof at each step that
 the hardware has the algebra's properties.
 
-> **Also here: _Meshes, Duals and Primes_**, an article by Ben O'Hara (December 2026) on computing
+> **Also here: _Meshes, Duals and Primes_**, an article on computing
 > physical quantities on a mesh by counting solutions modulo primes.
 > [Read the PDF](docs/lfunction/lfunction2.pdf) or the [summary below](#article-meshes-duals-and-primes).
 
