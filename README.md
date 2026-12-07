@@ -90,8 +90,8 @@ Each row is a physical system; each column is a step of the chain. ✓ worked ·
 2D  magnetic field         ✓          ✓            ✓          deg 2        ✓
 2D  Ising magnet           ✓          ✓            ✓          deg 2        ✓
 4D  free field             ✓          ✓            ✓          deg 2        ✓
-4D  massive field          ✓          ✓            ✓          deg 4        ½
-4D  electron, massive      ✓          ✓            ½          2 + ?        ○
+4D  massive field (free)   ✓          ✓            ✓          deg 4        ½
+4D  electron, massive      ✓          ✓            ½          2+4+?        ○
 4D  field in magnetic f.   ✓          ✓            ✗          ?            ○
 4D  electron + QED         ○          ○            ○                       ○
 4D  electroweak            ○          ○            ○                       ○
@@ -99,7 +99,7 @@ Each row is a physical system; each column is a step of the chain. ✓ worked ·
 ```
 
 Every system goes as far as an equation on the mesh. 2D and 4D without mass go all the way to a physical value;
-4D with mass: the Higgs mass gives a value (a cross-product of two loop integrals); W and Z not yet. QED and electroweak are next.
+4D with mass: masses with symmetry sign + give a value (a cross-product of two loop integrals); sign − open. QED and electroweak are next.
 
 ### 2D (the plane)
 
@@ -118,8 +118,8 @@ Every system goes as far as an equation on the mesh. 2D and 4D without mass go a
 | field without mass | one-loop tadpole Z0 | modular form f: (3/π²) L(f, 2) = 0.154933390 | known to 400 digits, no closed form known ([Capitani](https://arxiv.org/abs/hep-lat/0211036)) |
 | field without mass | growth of spanning trees | (162/π⁴) L(f, 4) + (14/3π²) ζ(3) = 1.99971 | direct sum |
 | random walk | chance of never returning | 1 − π²/(24 L(f, 2)) = 0.1932 | known value |
-| field with Higgs mass | cross-product of two loop integrals | degree 4: −(π²/32) × cross-product = L(2), 70 digits | direct sum |
-| fields with W, Z masses | loop integrals | degree 4; **no value matched yet** | direct sum |
+| free massive field, M = 32 (symmetry sign +) | cross-product of two loop integrals | degree 4: −(π²/32) × cross-product = L(2), 70 digits | direct sum |
+| free massive field, M = 18, 21 (sign −) | loop integrals | degree 4; **no value yet** | direct sum |
 | one-loop bubble | loop value | no L-function yet; mesh sum approaches the standard value | [LoopTools](https://arxiv.org/abs/hep-ph/9807565) |
 | electron (Dirac, Hestenes form) | counts of solutions | partly: some pieces are elliptic curves, two pieces unknown | — |
 

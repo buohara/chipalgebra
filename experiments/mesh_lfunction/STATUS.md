@@ -16,16 +16,16 @@ stuck, down to see which step is the bottleneck. ✓ worked · ½ partly · ✗ 
 2D  magnetic field         ✓          ✓            ✓          deg 2        ✓
 2D  Ising magnet           ✓          ✓            ✓          deg 2        ✓
 4D  free field             ✓          ✓            ✓          deg 2        ✓
-4D  massive field          ✓          ✓            ✓          deg 4        ½
-4D  electron, massive      ✓          ✓            ½          2 + ?        ○
+4D  massive field (free)   ✓          ✓            ✓          deg 4        ½
+4D  electron, massive      ✓          ✓            ½          2+4+?        ○
 4D  field in magnetic f.   ✓          ✓            ✗          ?            ○
 4D  electron + QED         ○          ○            ○                       ○
 4D  electroweak            ○          ○            ○                       ○
 4D  interacting QED        ○          ○            ○                       ○
 ```
 
-The mesh and the equation always work now. The breaks are in the last two columns, and only in 4D with mass. At the Higgs mass the value is a
-cross-product of two loop integrals, not a single one (two numbers per prime); W and Z not yet.
+The mesh and the equation always work now. The breaks are in the last two columns, and only in 4D with mass. For a free massive field, masses with
+symmetry sign + give a value as a cross-product of two loop integrals (two numbers per prime); sign − is open.
 The empty rows are the open questions; the best bet is an empty row that stays massless.
 
 ## Details
@@ -75,10 +75,10 @@ The empty rows are the open questions; the best bet is an empty row that stays m
 | ○ | &nbsp;&nbsp;Electron (Hestenes) with turns |  |  |  |
 | ○ | &nbsp;&nbsp;Maxwell on faces, A on edges |  |  |  |
 | | **Massive field** | | | |
-| ✓ | &nbsp;&nbsp;Higgs mass (M = 32) | loop integrals | degree 4 | L(2) = −(π²/32) × cross-product of tadpole and a companion, 70 digits |
-| ½ | &nbsp;&nbsp;W, Z masses | loop integrals | degree 4 (sign −) | No cross-product matches L′(2); likely needs a log-type quantity |
+| ✓ | &nbsp;&nbsp;Free field, M = 32 (sign +; the "Higgs" mass) | loop integrals | degree 4 | L(2) = −(π²/32) × cross-product of tadpole and a companion, 70 digits |
+| ½ | &nbsp;&nbsp;Free field, M = 18, 21 (sign −; the "W, Z" masses) | loop integrals, free energy | degree 4 (sign −) | L(2) = 0; L′(2) matches no closed-surface cross-product (38 digits); predicted to need a boundary-sourced integral (parked) |
 | ✓ | &nbsp;&nbsp;Electron: ψ even, centre values, mass as ψT | energy–momentum–mass relation | — | Correct relation |
-| ½ | &nbsp;&nbsp;Electron counts | counts | degree 2 weight 2 pieces + two unknown | Same core as W, Z, Higgs |
+| ½ | &nbsp;&nbsp;Electron counts | counts | degree 2 pieces + degree 4 core + one unknown | Core = free massive field at mass² m² + 4 |
 | ✗ | &nbsp;&nbsp;Electron, right factors at one site or values at corners | — | — | Right multiplication must move cells half a step |
 | ✗ | &nbsp;&nbsp;A special mass with simple counts | — | degree 4 | None found |
 | ✗ | &nbsp;&nbsp;SU(2) × SU(2) split of the two numbers | — | degree 4 | Failed on scalar counts (odd weight); untested on the electron |
@@ -88,8 +88,8 @@ The empty rows are the open questions; the best bet is an empty row that stays m
 
 ## Pattern
 
-Degree 1 and 2 give exact values. Degree 4 (4D with mass) gives clean L-functions but no values yet. Mass is the
-obstacle, not the gauge field. In 4D, the gauge field and the interacting field are mostly untried.
+Degree 1 and 2 give exact values. Degree 4 (4D with mass) gives a value at masses with symmetry sign + (M = 32) as a
+cross-product of two loop integrals; sign − (M = 18, 21) not yet. Mass is the obstacle, not the gauge field. In 4D, the gauge field and the interacting field are mostly untried.
 
 ## Next (4D only: EM, QED, electroweak)
 
@@ -99,3 +99,25 @@ obstacle, not the gauge field. In 4D, the gauge field and the interacting field 
       from the Higgs.
 - [ ] **Mass last.** Massive electron: both numbers per prime with the field off and on; test values against
       cross-products of two mesh quantities.
+
+## Queued
+
+**Sign − masses M = 18, 21** (done, `wz_precise.py`, parked): L-functions good to about 60 digits
+(`lvalues_W.json`, `lvalues_Z.json`). L′(2) matches no closed-surface cross-product at 38 digits; predicted to need
+a boundary-sourced integral (candidate: propagators to nearby sites). Off the path to physics; parked.
+The "W, Z, Higgs" masses are only mass values of a free field; the real W and Z are in the electroweak row.
+
+**1. Make the M = 32 identity airtight** — our best candidate for an original result:
+L(2) = −(π²/32) × (y0 θy2 − y2 θy0) at M = 32 (`periods4d.py`).
+- [ ] Literature check: Calabi–Yau periods and L-values (Candelas, de la Ossa, van Straten; Golyshev; Zudilin),
+      4D lattice Green functions (Guttmann), Feynman integrals and L-values (Broadhurst; Bloch, Kerr, Vanhove).
+- [ ] 100+ digits (more coefficients, as for W and Z).
+- [ ] Other masses with sign +: build their L-functions (factors at the bad primes) and test the same formula.
+      One identity is a curiosity; a family is a result.
+- [ ] If it holds: short arXiv note (identity in the title, conjecture with evidence, code), emails to a few experts,
+      L-function data to the LMFDB.
+
+**2. A two-loop QED diagram on the mesh** — tests whether counting can replace integrating beyond one loop.
+- [ ] Pick the diagram: electron vacuum polarisation or the sunset, on the 4D mesh, electron as kψ = mψT.
+- [ ] Write its denominator as a whole-number equation; count solutions mod p.
+- [ ] Build the L-function; compare its value with a direct sum over the mesh.

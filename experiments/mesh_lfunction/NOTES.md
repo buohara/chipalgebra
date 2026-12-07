@@ -708,3 +708,22 @@ at z = 0: y0 (the tadpole), y1, y2, y3 (with log z, log^2 z, log^3 z). Cross-pro
 - W (M = 18) and Z (M = 21), sign -1 so L(2) = 0: L'(2) and L(3) match no combination of the W_ij (split by powers
   of log z, plus log 2, 3, 7 times W01; coefficients up to 2000, 19 digits). Expected to need a different kind of
   quantity (as L'(E,0) in 2D needs a log-type quantity rather than a period).
+
+## 4D massive field: free-energy tests for W, Z (and Higgs as control) (2026-12-07)
+
+- `freeenergy4d.py`: L'(2) against cross-products of the free-energy family F_k (integrals of the y_k) with the
+  loop family (y_k, th y_k), groups of 1 to 3, powers pi^-4..4, coefficients up to 3000, 17 digits: no relation for
+  Higgs (control, L'(2) = -0.9549), W or Z.
+- `freeenergy_lvalues.py`: free energy f(M) against L(4)/pi^4, L(3)/pi^2, L(E_M,3)/pi^2, L(E_M,2)/pi^2, zeta(3)/pi^2
+  and logs, groups of 1 to 4 (E_M: the curve u + v = M, conductors 42, 1848, 1785). Higgs at 38 digits: none.
+  W, Z at 18 digits: three hits with 4-digit coefficients in groups of 4, which is what chance gives at that
+  precision (the W, Z L-values are only good to about 20 digits); not counted.
+- Free energy as entropy: D = m^2 + Laplacian (m^2 = M - 8), so det = weighted number of rooted spanning forests
+  (each tree weight m^2; matrix-forest theorem). Free energy per site = log of that count per site.
+
+## W, Z with 400,000 coefficients (2026-12-07, `wz_precise.py`)
+
+L-functions good to about 60 digits (functional equation 247 and 246 bits); values in `lvalues_W.json`, `lvalues_Z.json`.
+L'(2) and L(3) against groups of up to three of {cross-products y_i th y_j - y_j th y_i split by powers of log z,
+W01 log q for q = 2, 3, 5, 7, 11, 13, 17, 29}, times pi^-4..4, coefficients up to 10^5, 38 digits: no relation for
+W or Z. The Higgs-shaped formula does not carry over to the sign-minus cases; precision is no longer the limit.
