@@ -23,6 +23,7 @@ on the cells of a site, with K psi = 0. `count` returns the number of patterns t
 solution and the total number of independent fields.
 """
 import itertools
+from fractions import Fraction
 
 import numpy as np
 
@@ -523,3 +524,91 @@ class DualPair:
                 K[:, 4 + r, c] = g * (D[r][c] % p) % p
         null = 8 - rank_mod(K, p)
         return {"patterns": int((null > 0).sum()), "fields": int(null.sum())}
+
+
+class DualPairN:
+    """Mesh and dual as two fields in n dimensions, mass = coupling of each cell to its dual partner.
+
+    Mesh cell a (directions in a) at site n has its centre at n + (1/2) sum_{i in a} e_i. Its partner is the dual
+    cell b = a times the volume element (the other directions), anchored at the dual site n - sum_{i in b} e_i
+    + (1/2, ..., 1/2), which puts its centre at the same place. Factors: dual -> mesh prod_{i in b} 1/x_i,
+    mesh -> dual prod_{i in b} x_i, with the sign of a I. Both meshes use the library operator."""
+
+    def __init__(self, n, g, time=()):
+        self.mesh, self.g = Mesh(n, time), g
+        self.base = Constraint(self.mesh, 0)
+
+    def K(self, X, Xi, p):
+        n, size, b = self.mesh.n, self.mesh.size, len(X)
+        N = self.base.K(X, Xi, p) % p
+        out = np.zeros((b, 2 * size, 2 * size), dtype=np.int64)
+        out[:, :size, :size] = N
+        out[:, size:, size:] = N
+        for a in range(size):
+            s, c = self.mesh.dual(a)
+            to_mesh = np.ones(b, dtype=np.int64)
+            to_dual = np.ones(b, dtype=np.int64)
+            for i in range(n):
+                if c >> i & 1:
+                    to_mesh = to_mesh * Xi[:, i] % p
+                    to_dual = to_dual * X[:, i] % p
+            out[:, a, size + c] = s * self.g * to_mesh % p
+            out[:, size + c, a] = s * self.g * to_dual % p
+        return out % p
+
+    def count(self, p):
+        X, Xi = all_patterns(self.mesh.n, p)
+        null = 2 * self.mesh.size - rank_mod(self.K(X, Xi, p), p)
+        return {"patterns": int((null > 0).sum()), "fields": int(null.sum())}
+
+
+class NeighbourPairN:
+    """Mesh and dual as two fields in n dimensions; each cell linked to the 2^n dual cells of its kind half a
+    diagonal away (offsets +-1/2 in every direction), averaged: strength g = 1/2^n by default.
+    Factors: dual -> mesh prod_i (1 + 1/x_i), mesh -> dual prod_i (1 + x_i)."""
+
+    def __init__(self, n, g=None, time=()):
+        self.mesh = Mesh(n, time)
+        self.g = g if g is not None else Fraction(1, 2 ** n)
+        self.base = Constraint(self.mesh, 0)
+
+    def K(self, X, Xi, p):
+        size, b = self.mesh.size, len(X)
+        g = Fraction(self.g)
+        gp = g.numerator * pow(g.denominator, -1, p) % p
+        N = self.base.K(X, Xi, p) % p
+        c = np.ones(b, dtype=np.int64)
+        d = np.ones(b, dtype=np.int64)
+        for i in range(self.mesh.n):
+            c = c * (1 + Xi[:, i]) % p
+            d = d * (1 + X[:, i]) % p
+        out = np.zeros((b, 2 * size, 2 * size), dtype=np.int64)
+        out[:, :size, :size] = N
+        out[:, size:, size:] = N
+        idx = np.arange(size)
+        out[:, idx, size + idx] = (gp * c % p)[:, None]
+        out[:, size + idx, idx] = (gp * d % p)[:, None]
+        return out
+
+    def count(self, p):
+        X, Xi = all_patterns(self.mesh.n, p)
+        null = 2 * self.mesh.size - rank_mod(self.K(X, Xi, p), p)
+        return {"patterns": int((null > 0).sum()), "fields": int(null.sum())}
+
+    def count_fast(self, p):
+        """patterns with  sum_i sig_i (u_i - 2) = g^2 prod_i (2 + u_i)  (the reduced equation), over the u grid"""
+        assert all(s == 1 for s in self.mesh.sig)
+        g = Fraction(self.g)
+        g2 = g.numerator ** 2 * pow(g.denominator ** 2, -1, p) % p
+        mult = np.zeros(p, dtype=np.int64)
+        for x in range(1, p):
+            mult[(x + pow(x, -1, p)) % p] += 1
+        uu = np.arange(p, dtype=np.int64)
+        S = np.zeros(1, dtype=np.int64)            # running sum of (u_i - 2)
+        Pr = np.ones(1, dtype=np.int64)            # running product of (2 + u_i)
+        W = np.ones(1, dtype=np.int64)             # multiplicity
+        for _ in range(self.mesh.n):
+            S = ((S[:, None] + uu[None, :] - 2) % p).reshape(-1)
+            Pr = ((Pr[:, None] * (2 + uu[None, :])) % p).reshape(-1)
+            W = (W[:, None] * mult[None, :]).reshape(-1)
+        return int(W[(S - g2 * Pr) % p == 0].sum())

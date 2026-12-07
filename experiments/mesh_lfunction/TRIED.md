@@ -47,20 +47,47 @@ How the computations work:
 | Tilted refinement acting on patterns | (x, y) -> (x^a y^-b, x^b y^a) | scrambles solutions; raising to p respects addition mod p, a tilt does not |
 | Mass as a hidden looping direction | conductors for m^2 = 1..12 | loop masses 1..4 are not simpler |
 | Mass as a tie to the dual (triangular mesh) | determinants of both versions | only moves the constant; same kind of equation (on the square mesh it does give a new equation, not followed up) |
-| Mass as the coupling between mesh and dual, partner version | meshga DualPair | exactly the plain massive field (worked, see NOTES) |
+| Mass as the coupling between mesh and dual, partner version | meshga DualPair, DualPairN | exactly the plain massive field in 2D to 5D, with or without time (worked, see NOTES) |
 | Mass as the coupling, neighbour version (half a diagonal) | meshga DualPair | plain averaging gives the quarter-turn curve (counts from prime multivectors); free energy matches no L-value combination |
 | Mass written with the volume element (plane, m = 1) | meshga counts; free energy against L-values | counts are clean (conductor-42 curve plus the line's character), free energy matches no L-value combination |
+| Neighbour coupling in 4D (averaged over 16 dual neighbours) | meshga NeighbourPairN; counts split into pieces | no quarter-turn pattern; other strengths not scanned |
 | A 4D mass with simple counts | scan whole M = 9..80 and M^2 = 1..1599 | none; the 4D scalar equation does not carry the mesh's turns |
+
+## Placement and the electron (6 December 2026)
+
+| Idea | How | Result |
+|---|---|---|
+| Gauge turns in the interior sum only, or the boundary sum only | `placement2d.py`, `placement4d.py`: same flux, different turns | failed: counts change with the choice of turns |
+| Gauge turns on edges, used in both sums | same | worked in 2D and 4D: counts depend only on the flux; unchanged under mesh <-> dual |
+| Plane, half flux, mass on vertices | counts, curve u + v = (4 + m^2)^2 - 8, L(2) | worked: law for p up to 59; free energy = rational x N L(2)/pi^2 at m = 0, 1, 2 (probably in Boyd's tables) |
+| Plane, half flux, mass on faces (volume element) | exact determinants, counts | clean law at m = 1 (u + v = 25/4, conductor 1230); free energy matches no simple multiple |
+| 4D, half flux in one or two planes, all cells, mass on vertices | reduced equation against field counts; pieces of the counts | equation found, (m^2 + 8 - u2 - u3)^2 = 8 + U0 + U1 (flux plane tied to free plane by one number); no law found for the counts |
+| Hestenes electron, even psi, right factors applied at the same site | `electron4d.py` | failed: does not give the mass relation |
+| Right multiplication as a half-step slide | `slides.py`, symbolic | worked: slides commute with nabla, anticommute, square to one step |
+| Hestenes electron, even psi, with slides (no charge) | `slides.py`; note `docs/lfunction/hestenes_mesh.tex` | mass relation with a leftover factor x1 x2 / x0 on m^2 (the two sides fetch psi from different places) |
+
+Ideas raised and not run: mass term averaged over both ends of an edge; the mass term as one trivector
+(nabla psi = m psi g0 g1 g2); counting modulo a rotor with slides as the right multiplication; Hestenes'
+electroweak form (right multiplications as the gauge group, no mass to start).
+
+## What "mod p" has meant, and how each meaning fared
+
+| Meaning | Status |
+|---|---|
+| Keep the step factors x_i modulo an ordinary prime p (the quotient mesh with p sites per direction); refinement is x -> x^p | works in every dimension: counts are well defined and make clean L-functions |
+| Modulo a prime multivector a + b e12 as a tilted sub-mesh | counts come out this way only at special masses (massless plane, quarter-turn mass) |
+| A tilted refinement as a map on solutions | failed: only x -> x^p respects addition |
+| Modulo a multivector by multiplying the field on the right | invalid as first built (does not commute with the constraint); not retried with slides |
+| Each prime as a turn (the angles of its factor in the L-function) | measured: one angle per prime in the plane, two in 4D with mass; the 4D turns do not split into plane turns |
 
 ## Not tried yet
 
 - Prime counting for interacting gauge fields (only Monte Carlo, as a check).
-- Counting with the turns inside the equation in 4D (the library can do it; only small 2D runs so far).
 - Loops with outside momentum; electroweak diagrams beyond the zero-momentum loop.
 - Codes: how many errors the stacked codes survive.
 
 ## Pattern so far
 
 The method gives physical values when the counts make an L-function with two numbers per prime (line, plane,
-4D massless). With four numbers per prime (4D with mass) it gives clean L-functions but no values yet. It has
+4D massless). With four numbers per prime (4D with mass) it gives clean L-functions but no values yet; with charge in 4D, a clean equation but no law yet. It has
 not yet produced anything for an interacting model.

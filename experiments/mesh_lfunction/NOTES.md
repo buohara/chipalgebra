@@ -558,3 +558,88 @@ form a prime multivector cannot act as a refinement of the counts. It can enter 
   Other strengths (1/3, 3/5, 1, 2, 1/8) give curves without the symmetry; g = 1/2 has it but no long-distance mass.
 - Free energy at g = 1/4: avg log((u-14)(v-14) - 128) = 4.11880737038855050155407487986; no relation with the
   conductor-32/64 quarter-turn L(2)/pi^2, log 2, log 3, log(1 + sqrt 2), Catalan/pi.
+
+## Partner coupling in 2 to 5 dimensions (`dual_mass_nd.py`, meshga DualPairN)
+
+- Mesh and dual as two fields, each cell tied to its dual partner (cell times the volume element, same centre)
+  with strength g. Counts modulo p equal the plain massive field sum_i sig_i (u_i - 2) = g^2 in every case run:
+  n = 2, 3, 4 (g = 1, 2, 3) and n = 5 (g = 1), with and without a time direction; primes up to 37 (2D),
+  23 (3D), 11 (4D), 7 (5D). So in every dimension, mass is exactly the tie between the mesh and its dual.
+- Consequence: the W, Z and Higgs equations are this coupling at g^2 = 10, 13, 24; the counts and L-functions are
+  the same as before, so this reframes the masses but gives no new values.
+
+## Neighbour coupling in 4D (`neighbour_nd.py`, meshga NeighbourPairN)
+
+- Each cell linked to the 16 dual cells of its kind half a diagonal away, averaged (g = 1/16). Reduced equation
+  sum_i (u_i - 2) = prod_i (2 + u_i)/256 (field count = reduced count at p = 5, 7). Long-distance mass^2 = 4/3.
+- Counts p = 5..61: no quarter-turn pattern. Split into pieces (sums of prod chi(u_i^2 - 4) over the equation), the
+  genuinely 4D piece (|S| = 4) is -11, -10, -25, 162, -244, -116, 85, ... at p = 5, 7, 11, 13, 17, 19, 23: not zero at
+  primes 3 mod 4. The 2D effect does not carry over at the averaged strength. Other strengths not scanned.
+
+## The DSTA electron on the 4D mesh, neutral and charged (`electron4d.py`, `electron4d_equation.py`)
+
+- Hestenes form, nabla psi I sigma3 = m psi gamma0 with psi even: on the mesh it does NOT square to the plain mass
+  equation (counts 61, 169, 1362 against 57, 188, 729 at p = 5, 7, 11). Reason: right multiplication does not
+  commute with the mesh derivative, whose interior part steps forward and boundary part backward. The DSTA note's
+  layered meshes and partner pairing are its way round this; not reproduced here.
+- Whole-multivector form, (nabla + m) psi = 0 (16 parts): uncharged counts equal the plain equation.
+- Charged, half a unit of flux through every face of the 1-2 plane (edge turns -1 on alternate rows), signature
+  (+,-,-,-): the equation is
+      (u0 - u3 - m^2 + 4)^2 = U1 + u2^2 + 6,        U1 = X1 + 1/X1 for the two-site step along direction 1,
+  checked against the field count at p = 5, 7, 11 (50, 234, 570). In the flux plane, nabla^2 has eigenvalues lam
+  with (lam + 4)^2 = U1 + u2^2 + 6 (symbolic). The plain charged-particle guess has 2 in place of 6; the extra 4
+  is the flux acting on the multivector's parts.
+- So charge does put the turns into the 4D equation: one step term is squared and one direction is doubled.
+  Not yet done: the counts' structure (pieces, L-function) and values.
+
+## Placement of gauge turns and mass, the plane with half flux (2026-12-06, `placement2d.py`)
+
+Field on all cells, K = interior + boundary + mass, turns of +1/-1 on edges, flux -1 through every face,
+2 x 2 block, counts over the two-step factors.
+- Gauge test (three sets of turns, same flux, p = 5..13): turns in the interior sum only FAIL, in the
+  boundary sum only FAIL, in both PASS. Same for scalar and volume-element mass.
+- Mesh <-> dual swap (X -> 1/X): same counts, both masses, m = 0, 1.
+- Scalar mass m (vertices, grade 0): det K = ((4 + m^2)^2 - 8 - u - v)^4. One equation u + v = c.
+  a_p = p - 3 - N_p matches the curve y^2 = x^3 + (c^2/4 - 2) x^2 + x for p up to 59.
+  Free energy per site f = average of log(c - u - v):
+    m = 0: c = 8,  conductor 24,    f = 24 L(2)/pi^2 (known from before)
+    m = 1: c = 17, conductor 4641,  f = (4641/96) L(2)/pi^2   (ratio 1/96 to 15 digits)
+    m = 2: c = 56, conductor 10920, f = (10920/256) L(2)/pi^2 (ratio 1/256 to 15 digits)
+- Volume-element mass m (faces, grade 2): det K = Q^2 with s = u + v and
+  Q = (m^2-1)^2 s^2 - 2 (m^6 - 3 m^4 - 4 m^2 + 8) s + (m^4 - 4 m^2 + 8)^2  (fitted from exact determinants).
+  Two values of s, joined by sqrt(m^4 - 8 m^2 + 8). m = 1: one value, s = 25/4, counts match, conductor
+  1230, law holds, but f pi^2/(N L(2)) = 0.011002717... is not a simple fraction. m = 2: needs sqrt(-2);
+  solutions only at p = 11, 17, 19 (of p up to 37), the primes where -2 is a square.
+- J: with a fixed background there is no separate J to place; in a linear model the source is the mass
+  term (J = m^2 A on the same cells as A). A J built from the matter field makes the problem non-linear.
+
+## The same placement in 4D (2026-12-06, `placement4d.py`)
+
+All 16 kinds of cell, turns on edges used in both sums, mass on vertices, half flux.
+- Gauge test (p = 5, 7; flux in plane 0-1): turns in both sums PASS for every re-gauging tried; interior-only
+  and boundary-only FAIL (e.g. 77 against 34 patterns at p = 5). Some re-gaugings do not tell them apart.
+- Reduced equations, each equal to the field count at p = 5, 7 (m = 0, 1). U = two-step factor in a flux
+  plane, u = one-step factor elsewhere:
+    one plane (0-1), all space:  (m^2 + 8 - u2 - u3)^2 = 8 + U0 + U1
+    one plane, direction 2 time: (m^2 + u2 - u3 + 4)^2 = 8 + U0 + U1
+    two planes (0-1, 2-3):       sqrt(8 + U0 + U1) +- sqrt(8 + U2 + U3) = +-(m^2 + 8)
+  So the flux plane enters only through w^2 = 8 + U0 + U1, the plane's own half-flux equation (u + v = w^2 - 8).
+- Pieces of the one-plane count, p up to 73: S1 (flux plane alone) is of size p, T (all four directions) of
+  size p^1.5, as a weight-3 and a weight-4 object would be. S1 + p (1 + (2/p)) stays within 2p but is not zero
+  on the inert primes of any field tried (so not a quarter-turn-type form), and no named L-function was matched.
+- Status: placement and equation settled in 4D; the law for the counts is not found (same wall as the
+  uncharged massive 4D case: four numbers per prime).
+
+## Right multiplication as a half-step slide; Hestenes' equation on the mesh (2026-12-06, `slides.py`)
+
+Slide S_j: right multiplication by e_j, with the cell moved half a step along j (vertex -> edge ahead,
+edge -> vertex at its far end). On a pattern the entries that cross a site carry 1/x_j. Symbolic, 4D, + - - -:
+- S_j commutes with nabla (all four directions); S_i S_j = -S_j S_i; S_j^2 = sigma_j / x_j (two slides = one step).
+- Hestenes, uncharged, psi even (8 parts): K psi = nabla S(I sigma3) psi - m S(gamma0) psi. I sigma3 = -e23 in the
+  library's labels (the spin plane, directions 1 and 2), S(I sigma3)^2 = -1/(x1 x2).
+  det K = Q^4 exactly (three numeric points), with
+      Q:  sum_i sig_i (u_i - 2) = - m^2 x1 x2 / x0
+  = the plain mass equation (correct sign, k0^2 = k^2 + m^2 near x = 1) times a step factor x1 x2 / x0.
+- The step factor is the mismatch between where the two sides land: S(I sigma3) moves psi by (e1 + e2)/2,
+  S(gamma0) by e0/2. It goes to 1 on a fine mesh but breaks the mesh <-> dual symmetry (x -> 1/x).
+- Earlier failure explained: the old run moved an edge back to its own vertex instead of on to the next one.

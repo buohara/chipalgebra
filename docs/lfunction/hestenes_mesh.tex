@@ -1,0 +1,135 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.1in]{geometry}
+\usepackage{amsmath,amssymb,booktabs,tikz}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{7pt}
+\newcommand{\w}{\wedge}
+\newcommand{\cont}{\,\lrcorner\,}
+
+\title{The Electron Equation on the Mesh and Its Constraint}
+\author{Working note, 6 December 2026}
+\date{}
+
+\begin{document}
+\maketitle
+
+Computed with the mesh library; the script is
+\begin{center}\texttt{experiments/mesh\_lfunction/slides.py}\end{center}
+
+\section{The equation}
+
+Hestenes' form of the Dirac equation is
+\begin{equation}
+\nabla\psi\, I\sigma_3 - eA\,\psi = m\,\psi\,\gamma_0 .
+\label{eq:hestenes}
+\end{equation}
+$\psi$ is an even multivector, eight numbers. $A$ is a vector. On the right of $\psi$, $\gamma_0$ is a fixed
+time direction and $I\sigma_3 = \gamma_2\gamma_1$ is a fixed plane, the spin plane, which does the work of the
+imaginary unit. This note treats the free electron, $A = 0$.
+
+\section{The derivative on the mesh}
+
+The mesh is cubic with directions $0,1,2,3$; direction 0 is time, so the squares $\sigma_i$ of the $\gamma_i$
+are $+1,-1,-1,-1$. Each site carries 16 cells, one for each basis $k$-vector.
+
+A \emph{pattern} is a field multiplied by a fixed factor $x_i$ at every step along direction $i$. On a pattern
+\begin{equation}
+\nabla = \sum_i \Big[\, (x_i - 1)\;\gamma_i \w \;+\; \big(1 - \tfrac{1}{x_i}\big)\;\gamma_i \cont \,\Big] .
+\label{eq:nabla}
+\end{equation}
+The first term is the interior sum, a step forward. The second is the boundary sum, a step back. Applied twice,
+\begin{equation}
+\nabla^2 = \sum_i \sigma_i\,(u_i - 2), \qquad u_i = x_i + \frac{1}{x_i} = 2 + (x_i - 1)\Big(1 - \frac{1}{x_i}\Big),
+\label{eq:nabla2}
+\end{equation}
+a number, the same on every kind of cell.
+
+\section{Multiplying on the right}
+
+The centre of a cell lies half a step along each of its directions. Multiplying on the right by $\gamma_j$ adds
+or removes direction $j$, so the centre moves half a step along $j$. We take the move forward and call it the
+slide $S_j$:
+
+\begin{center}
+\begin{tikzpicture}[scale=1.5]
+\draw[thick] (0,0) -- (4,0);
+\foreach \x in {0,2,4} \fill (\x,0) circle (2pt);
+\node[below] at (0,-0.1) {vertex $n$};
+\node[below] at (1,-0.1) {edge};
+\node[below] at (2,-0.1) {vertex $n+1$};
+\draw[->, thick] (0.1,0.3) to[bend left=40] (0.95,0.3);
+\draw[->, thick] (1.05,0.3) to[bend left=40] (1.9,0.3);
+\node at (0.5,0.75) {$S_j$};
+\node at (1.5,0.75) {$S_j$};
+\end{tikzpicture}
+\end{center}
+
+A cell without $j$ gains it and stays at its site; a cell with $j$ loses it and lands at the next site. Signs
+are those of the product (cell)$\,\gamma_j$. On a pattern, a value arriving from the site behind carries
+$1/x_j$. Then
+\begin{equation}
+S_j \nabla = \nabla S_j, \qquad S_i S_j = -S_j S_i \ \ (i \ne j), \qquad S_j^2 = \frac{\sigma_j}{x_j} .
+\label{eq:slides}
+\end{equation}
+Two half steps make one step.
+
+\section{Where each piece sits}
+
+\begin{center}
+\begin{tabular}{ll}
+\toprule
+piece & cells \\
+\midrule
+$\psi$ (even) & vertices, faces, 4-volumes \\
+$\nabla\psi$ & edges, 3-volumes \\
+$\psi\,\gamma_0$ & $S_0\psi$: $\psi$ slid half a step along direction 0 \\
+$\psi\, I\sigma_3$ & $S_J\psi$, $\ S_J = -S_1 S_2$: $\psi$ slid half a step along directions 1 and 2 \\
+the equation & checked on edges and 3-volumes \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{The constraint}
+
+On the mesh, \eqref{eq:hestenes} with $A = 0$ is
+\begin{equation}
+\nabla S_J\,\psi = m\, S_0\,\psi .
+\label{eq:mesh}
+\end{equation}
+Apply $\nabla S_J$ to both sides. The slides commute with $\nabla$, and $S_0$ commutes with $S_J$, so
+\[
+\nabla^2 S_J^2\,\psi = m\, S_0\,\nabla S_J\,\psi = m^2 S_0^2\,\psi .
+\]
+With $S_J^2 = -1/(x_1x_2)$, $S_0^2 = 1/x_0$ and~\eqref{eq:nabla2}:
+\begin{equation}
+(u_0 - 2) - (u_1 - 2) - (u_2 - 2) - (u_3 - 2) \;=\; -\,m^2\,\frac{x_1 x_2}{x_0} .
+\label{eq:constraint}
+\end{equation}
+For a slowly varying wave, $x_i = e^{\mathrm{i}k_i}$ with small $k_i$, this is
+$k_0^2 = k_1^2 + k_2^2 + k_3^2 + m^2$.
+
+The factor $x_1x_2/x_0$ is there because the two sides of~\eqref{eq:mesh} land in different places: $S_J$
+moves $\psi$ along directions 1 and 2, $S_0$ along direction 0. The left side of~\eqref{eq:constraint} is
+unchanged under $x_i \to 1/x_i$; the right side is not. The equation on the whole multivector,
+$(\nabla + m)\psi = 0$, gives the same left side with $m^2$ alone on the right.
+
+\section{Checked and open}
+
+Checked, on patterns of the four-dimensional cubic mesh with one time direction:
+\begin{itemize}
+\item \eqref{eq:nabla2} and~\eqref{eq:slides}: exactly, with symbols.
+\item The determinant of~\eqref{eq:mesh}, as an 8 by 8 array from even cells to odd cells, equals the fourth
+power of the difference of the two sides of~\eqref{eq:constraint} divided by $(x_1x_2)^4$: exactly, at three
+choices of the $x_i$ and $m$.
+\end{itemize}
+
+Open:
+\begin{itemize}
+\item The factor $x_1x_2/x_0$. A mass term that averages $\psi$ over the two ends of each edge should be
+unchanged under $x_i \to 1/x_i$. Not run.
+\item The gauge field: a turn on every edge, used in every step along it. Tested on the whole multivector,
+not yet with the slides.
+\item Counts modulo primes for~\eqref{eq:constraint}.
+\end{itemize}
+
+\end{document}
