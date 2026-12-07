@@ -75,7 +75,8 @@ field equation  ->  mesh  ->  whole-number equation  ->  count mod each prime  -
 
 Every result below is computed in [experiments/mesh_lfunction](experiments/mesh_lfunction/) and checked
 against an independent value. Details: [NOTES.md](experiments/mesh_lfunction/NOTES.md); what was tried and
-failed: [TRIED.md](experiments/mesh_lfunction/TRIED.md).
+failed: [TRIED.md](experiments/mesh_lfunction/TRIED.md); current status and next steps:
+[STATUS.md](experiments/mesh_lfunction/STATUS.md).
 
 ### 2D (the plane)
 
