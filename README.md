@@ -78,6 +78,29 @@ against an independent value. Details: [NOTES.md](experiments/mesh_lfunction/NOT
 failed: [TRIED.md](experiments/mesh_lfunction/TRIED.md); current status and next steps:
 [STATUS.md](experiments/mesh_lfunction/STATUS.md).
 
+### Status at a glance
+
+Each row is a physical system; each column is a step of the chain. ✓ worked · ½ partly · ✗ didn't · ○ not tried.
+
+```
+                          on the   one whole-   counts      L-function   physical
+                          mesh     number eq.   obey law    type         value
+2D  free field             ✓          ✓            ✓          deg 1        ✓
+2D  massive field          ✓          ✓            ✓          deg 2        ✓
+2D  magnetic field         ✓          ✓            ✓          deg 2        ✓
+2D  Ising magnet           ✓          ✓            ✓          deg 2        ✓
+4D  free field             ✓          ✓            ✓          deg 2        ✓
+4D  massive field          ✓          ✓            ✓          deg 4        ✗
+4D  electron, massive      ✓          ✓            ½          2 + ?        ○
+4D  field in magnetic f.   ✓          ✓            ✗          ?            ○
+4D  electron + QED         ○          ○            ○                       ○
+4D  electroweak            ○          ○            ○                       ○
+4D  interacting QED        ○          ○            ○                       ○
+```
+
+Every system goes as far as an equation on the mesh. 2D and 4D without mass go all the way to a physical value;
+4D with mass stops at the L-function. QED and electroweak are next.
+
 ### 2D (the plane)
 
 | Model | Quantity | L-function → result | Compared against |
