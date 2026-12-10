@@ -159,6 +159,9 @@ is a fixed point modulo p. Going finer needs roots of x, and only special masses
 numbers. Open: the same for the 4D mass term and for charge, where the edge rotor R would run
 as R → R^N.
 
+We speculate that a similar converging sequence shows up in mass and charge renormalization in
+other physical theories. This is a guess, not yet tested.
+
 **Next.**
 
 1. QED: add A to the electron equation (U(1) turns on edges).
