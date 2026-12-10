@@ -727,3 +727,13 @@ L-functions good to about 60 digits (functional equation 247 and 246 bits); valu
 L'(2) and L(3) against groups of up to three of {cross-products y_i th y_j - y_j th y_i split by powers of log z,
 W01 log q for q = 2, 3, 5, 7, 11, 13, 17, 29}, times pi^-4..4, coefficients up to 10^5, 38 digits: no relation for
 W or Z. The Higgs-shaped formula does not carry over to the sign-minus cases; precision is no longer the limit.
+
+## M = 32 identity: literature and precision (2026-12-07)
+
+- Precision: L(2) + (pi^2/32) W02 = -1.8e-114 at 115 digits (80,000 coefficients, functional equation 365 bits).
+- Literature (searches, abstracts only): L-values equal to period combinations are Deligne's conjecture. For one-parameter
+  Calabi-Yau threefold families it has been checked numerically (Yang, "Deligne's conjecture and mirror symmetry",
+  arXiv:2001.03283; Candelas, de la Ossa, Elmi, van Straten, arXiv:1912.06146, at rank-two attractor points;
+  Bonisch, Klemm, Scheidegger, Zagier, arXiv:2203.09426, at conifold points). The 4D hypercubic lattice Green
+  function's order-4 equation is a known Calabi-Yau operator (Guttmann, arXiv:1004.1435). No source found that
+  states this identity for the 4D lattice family. So: likely a new instance of a known phenomenon, not a new phenomenon.

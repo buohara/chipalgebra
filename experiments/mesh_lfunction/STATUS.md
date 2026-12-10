@@ -107,6 +107,13 @@ cross-product of two loop integrals; sign − (M = 18, 21) not yet. Mass is the 
 a boundary-sourced integral (candidate: propagators to nearby sites). Off the path to physics; parked.
 The "W, Z, Higgs" masses are only mass values of a free field; the real W and Z are in the electroweak row.
 
+**More masses** (`mass_family.py`, parked): M = 9 gives a good L-function (conductor 3315, sign −). M = 11, 13
+fail the functional-equation check because the factors at primes dividing M are unknown; M = 15 and up time out.
+
+**Mass as a limit of ratios** (line case checked; README and article): on the wire, mass log x = 0.9624 is the limit
+of ratios of the voltages 0, 1, 3, 8, 21, ...; joining N steps runs the constant 3 → x^N + x^−N = 7, 18, 47, 123;
+modulo p it returns to 3. Next: the same for the 4D mass term and for the edge rotor (charge), R → R^N.
+
 **1. Make the M = 32 identity airtight** — our best candidate for an original result:
 L(2) = −(π²/32) × (y0 θy2 − y2 θy0) at M = 32 (`periods4d.py`).
 - [ ] Literature check: Calabi–Yau periods and L-values (Candelas, de la Ossa, van Straten; Golyshev; Zudilin),

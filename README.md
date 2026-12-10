@@ -118,7 +118,7 @@ Every system goes as far as an equation on the mesh. 2D and 4D without mass go a
 | field without mass | one-loop tadpole Z0 | modular form f: (3/π²) L(f, 2) = 0.154933390 | known to 400 digits, no closed form known ([Capitani](https://arxiv.org/abs/hep-lat/0211036)) |
 | field without mass | growth of spanning trees | (162/π⁴) L(f, 4) + (14/3π²) ζ(3) = 1.99971 | direct sum |
 | random walk | chance of never returning | 1 − π²/(24 L(f, 2)) = 0.1932 | known value |
-| free massive field, M = 32 (symmetry sign +) | cross-product of two loop integrals | degree 4: −(π²/32) × cross-product = L(2), 70 digits | direct sum |
+| free massive field, M = 32 (symmetry sign +) | cross-product of two loop integrals | degree 4: −(π²/32) × cross-product = L(2), 114 digits. An instance of Deligne's conjecture (known phenomenon); this family's identity not found in the literature | direct sum |
 | free massive field, M = 18, 21 (sign −) | loop integrals | degree 4; **no value yet** | direct sum |
 | one-loop bubble | loop value | no L-function yet; mesh sum approaches the standard value | [LoopTools](https://arxiv.org/abs/hep-ph/9807565) |
 | electron (Dirac, Hestenes form) | counts of solutions | partly: some pieces are elliptic curves, two pieces unknown | — |
@@ -134,6 +134,30 @@ Every system goes as far as an equation on the mesh. 2D and 4D without mass go a
 | mass | ψ times T = γ0γ1γ2, the 3-volume of time and the spin plane |
 
 With these placements the free electron gives the correct relation of energy, momentum and mass.
+
+**Mass as the limit of a ratio (idea, line case checked).** On the wire with constant c = 3, the
+voltages along the line are 0, 1, 3, 8, 21, 55, 144, … Their ratios converge:
+
+```
+3/1   8/3    21/8   55/21  144/55
+3.0   2.667  2.625  2.619  2.618  →  x = 2.618 (the golden ratio squared)
+```
+
+The physical mass is log x = 0.9624, how fast a disturbance dies off per step. Mass is not put
+in as a number; it is the limit of a ratio of whole numbers that the constraint produces.
+
+Refining the mesh changes the constant, which is what renormalization means here:
+
+| mesh | constant that gives the same physical mass |
+|---|---|
+| steps N times coarser | x^N + x^−N = 3, 7, 18, 47, 123 for N = 1…5 |
+| steps 2 times finer | √5 = 2.236 (no longer a whole number) |
+
+Modulo a prime p, the constant on the mesh p times coarser is the original one again: for p = 5
+it is 123 = 24·5 + 3, for p = 7 it is 843 = 120·7 + 3 (Fermat's trick). So under prime refinement the mass
+is a fixed point modulo p. Going finer needs roots of x, and only special masses stay whole
+numbers. Open: the same for the 4D mass term and for charge, where the edge rotor R would run
+as R → R^N.
 
 **Next.**
 

@@ -287,6 +287,28 @@ $\sqrt5\,\times$ the product so far & 0.978 & 0.962 & 0.9627 & 0.9624
 \end{center}
 Formula~\eqref{eq:f1} is Dirichlet's, from 1839. On a line it is not needed: the solution $x = 2.618$ is known, and $f$ is its logarithm. In the plane there is no such shortcut.
 
+\emph{Mass as a limit.} The number $f$ has a second meaning. Go back to the voltages on the wire, $0, 1, 3, 8, 21, 55, 144$, and divide each by the one before:
+\begin{center}
+\begin{tabular}{l|rrrrr}
+ratio & $3/1$ & $8/3$ & $21/8$ & $55/21$ & $144/55$ \\
+\midrule
+value & 3.000 & 2.667 & 2.625 & 2.619 & 2.618
+\end{tabular}
+\end{center}
+The ratios close in on $x = 2.618$, so far along the wire each voltage is $x$ times the last. Read the other way, a disturbance dies off by the factor $1/x$ at every step, and $\log x = 0.9624$ is the rate. A rate at which a disturbance dies off with distance is what a physicist calls a mass. So the mass of the wire is not a number we put in: it is the limit of a ratio of whole numbers that the constraint produces, and it equals $f$.
+
+\emph{Refining changes the constant.} Join every $N$ steps into one. The step factor becomes $x^N$, and the constant that produces it is $x^N + x^{-N}$:
+\begin{center}
+\begin{tabular}{l|rrrrr}
+steps joined, $N$ & 1 & 2 & 3 & 4 & 5 \\
+\midrule
+constant $x^N + x^{-N}$ & 3 & 7 & 18 & 47 & 123
+\end{tabular}
+\end{center}
+The physical mass per unit length stays the same, but the constant in the equation changes with the size of the step. Going finer, halving each step, the constant becomes $\sqrt5 = 2.236$, no longer a whole number. In physics this change of the constants with the step size is called renormalization.
+
+Modulo a prime the change disappears. Join $p$ steps: the constant modulo $p$ is $3$ again, by Fermat's trick ($123 = 24\cdot5 + 3$ for $p = 5$, $843 = 120\cdot7 + 3$ for $p = 7$). So refinement by a prime, counted modulo that prime, leaves the mass where it was. Whether the same holds for the mass on a mesh of spacetime, and for the strength of a charge, is open.
+
 \paragraph{Summing It All Up}
 We made a mesh on a line, of vertices and edges. On every edge and every vertex we set a flux constraint: the flow through the boundary of the cell is balanced against the value on the cell, and with no leak it sums to zero. We did the same on the dual mesh. Taken together, the two gave one constraint equation.
 
