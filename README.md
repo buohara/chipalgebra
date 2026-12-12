@@ -76,15 +76,19 @@ field equation  ->  mesh  ->  whole-number equation  ->  count mod each prime  -
 **The equations.** On the mesh, ∇ = ∇∧ + ∇· acts on cells of every dimension. ∇∧ (interior sum): a k-cell
 to the (k+1)-cells around it. ∇· (boundary sum): a k-cell to the (k−1)-cells on its boundary. Each grade of a field
 sits on cells of that dimension; the equation holds on every cell it reaches. Step factors yᵢ turn it into one
-polynomial, counted modulo p (d = dimension, a = step).
+polynomial, counted modulo p (d = dimension, a = step, (ma)² a whole number).
 
-| Model | Continuous | Field on | Equation on | Counted modulo p |
+```
+continuous equation  ->  sum over mesh cells (whole-number coefficients)  ->  polynomial in step factors yᵢ  ->  count solutions mod p
+```
+
+| Model | Continuous | Cells | Sum on the mesh | Whole-number equation |
 |---|---|---|---|---|
-| field without mass | ∇·∇∧φ = 0 | φ: vertices | ∇∧φ: edges; ∇·∇∧φ: vertices; ∇∧∇∧φ = 0: faces | Σᵢ (yᵢ + 1/yᵢ) = 2d |
-| field with mass m | ∇·∇∧φ = m²φ | φ: vertices | as above | Σᵢ (yᵢ + 1/yᵢ) = 2d + (ma)² |
-| charged field, magnetic field | (∇ − ieA)²φ = m²φ | φ: vertices; A: edge rotors | rotors in both sums | small matrix in the yᵢ |
-| Ising magnet | energy −J Σ s s′ | spins: vertices | coupling: edges | reduces to a free field |
-| electron | ∇ψ = mψT, T = γ₀γ₁γ₂ | ψ: vertices, faces, 4-volumes | ∇ψ: edges, 3-volumes | Σ σᵢ(uᵢ − 2) = −m², uᵢ = yᵢ² + 1/yᵢ² |
+| field without mass | ∇·∇∧φ = 0 | φ: vertices; ∇∧φ: edges | Σ over edges e at n of [φ(end of e) − φ(n)] = 0 | Σᵢ (yᵢ + 1/yᵢ) = 2d |
+| field with mass m | ∇·∇∧φ = m²φ | same | Σ over edges e at n of [φ(end of e) − φ(n)] = (ma)² φ(n) | Σᵢ (yᵢ + 1/yᵢ) = 2d + (ma)² |
+| charged field, magnetic field | (∇ − ieA)²φ = m²φ | φ: vertices; A: rotors R on edges | Σ over edges e at n of [R_e φ(end of e) − φ(n)] = (ma)² φ(n) | small matrix in the yᵢ |
+| Ising magnet | energy −J Σ s s′ | spins: vertices; coupling: edges | Σ over spins of Π over edges e^(K s s′) | reduces to a free field |
+| electron | ∇ψ = mψT, T = γ₀γ₁γ₂ | ψ: vertices, faces, 4-volumes; ∇ψ: edges, 3-volumes | Σᵢ γᵢ [ψ(n + ½eᵢ) − ψ(n − ½eᵢ)] = m ψ(n) T | Σ σᵢ(uᵢ − 2) = −m², uᵢ = yᵢ² + 1/yᵢ² |
 
 Worked example (M = 12, mass from counts): [mass note](docs/lfunction/mass_note.pdf).
 
