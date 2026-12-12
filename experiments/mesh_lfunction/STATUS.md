@@ -40,6 +40,8 @@ Notes: [GAUGE_COUNTING.md](GAUGE_COUNTING.md).
 | ½ | 128 | 4173840 | sign −: L(2) = 0, needs L′(2) |
 | ○ | odd M, M → 8 | | |
 
+**5. Applications** — investigation topics where counting could beat existing methods: [APPLICATIONS.md](APPLICATIONS.md).
+
 ## At a glance
 
 Each row is a physical system; each column is a step of the chain. Read across to see where a system gets

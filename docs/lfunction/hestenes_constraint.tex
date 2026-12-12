@@ -1,0 +1,187 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.95in]{geometry}
+\usepackage{amsmath, amsthm}
+\usepackage{unicode-math}
+\usepackage{booktabs}
+\usepackage{titlesec}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, calc}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={The Electron Equation on the Mesh: from Terms to One Constraint}, pdfauthor={Ben O'Hara}}
+
+\setmainfont{EBGaramond.ttf}[
+  Path=./fonts/, ItalicFont=EBGaramond-Italic.ttf,
+  BoldFont=EBGaramond.ttf, BoldItalicFont=EBGaramond-Italic.ttf,
+  Numbers={Lining,Proportional}, Ligatures=TeX]
+\setmathfont{Garamond-Math.otf}[Path=./fonts/, StylisticSet={7,9}]
+\newfontfamily\headfont{CormorantGaramond.ttf}[Path=./fonts/, Numbers=Lining, LetterSpace=2, Ligatures=TeX]
+
+\linespread{0.97}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.55em}
+\renewcommand{\textbf}[1]{#1}
+\titleformat{\section}{\headfont\fontsize{22}{26}\selectfont}{}{0pt}{}
+\titleformat{\paragraph}[hang]{\headfont\fontsize{14}{17}\selectfont}{}{0pt}{}
+\titlespacing{\section}{0pt}{1.6em}{0.6em}
+\titlespacing{\paragraph}{0pt}{1.1em}{0.2em}
+\setcounter{secnumdepth}{0}
+\tikzset{site/.style={circle, fill, inner sep=1.3pt}, arr/.style={-{Stealth[length=5pt]}, thick}}
+
+\title{\headfont\fontsize{26}{30}\selectfont The Electron Equation on the Mesh}
+\author{Ben O'Hara}
+\date{Working note, 12 December 2026}
+
+\begin{document}
+\maketitle
+
+This note goes from Hestenes' form of the Dirac equation to the one whole-number equation that is counted modulo
+primes. The space is 3+1 spacetime, with directions $\gamma_0$ (time), $\gamma_1, \gamma_2, \gamma_3$ and
+$\gamma_0^2 = 1$, $\gamma_i^2 = -1$ for $i = 1, 2, 3$.
+
+\section{The Equation and Its Terms}
+
+Hestenes' equation is
+\begin{equation}
+\nabla\psi\, I\sigma_3 \;-\; eA\,\psi \;=\; m\,\psi\,\gamma_0 ,
+\label{eq:hestenes}
+\end{equation}
+with $I\sigma_3 = \gamma_2\gamma_1$, the spin plane. The electron $\psi$ is an even multivector: eight numbers,
+one scalar, six bivector parts and one part along the volume element $I$. A $k$-vector part lives on $k$-cells,
+so $\psi$ sits on the vertices, the faces and the 4-volumes. The potential $A$ is a vector, on the edges.
+
+Each term of~\eqref{eq:hestenes} is odd, with grades 1 and 3, so each lands on edges and 3-volumes:
+\begin{center}
+\begin{tabular}{llll}
+\toprule
+term & grade & parts per vertex & made from \\
+\midrule
+$\nabla\psi\, I\sigma_3$ & 1, 3 & 8: 4 edges, 4 3-volumes & differences of $\psi$ between neighbouring cells \\
+$eA\psi$ & 1, 3 & 8: 4 edges, 4 3-volumes & the edge value of $A$ times $\psi$ \\
+$m\psi\gamma_0$ & 1, 3 & 8: 4 edges, 4 3-volumes & $\psi$ moved half a step along time \\
+\bottomrule
+\end{tabular}
+\end{center}
+The unknown $\psi$ has eight parts per vertex and the equation eight, so the two balance. Only $eA\psi$ multiplies
+two unknowns. On the mesh, $A$ enters as a \emph{rotor} $R_i$ on each edge: a step along direction $i$ turns
+$\psi$ by $R_i$ in the spin plane, acting from the right.
+
+Values sit at the centres of their cells. Neighbouring cells, an edge and a vertex for instance, are half a step
+apart.
+
+\section{Why a Wave}
+
+The mesh equation is the same at every vertex. Look for a pattern that is also the same at every vertex, up to an
+overall factor. Then moving one step along direction $i$ can only multiply it by a fixed number. Call the factor
+for half a step $y_i$:
+\begin{center}
+\begin{tikzpicture}[x=1.7cm]
+\draw[gray] (-0.4,0) -- (4.4,0);
+\foreach \n/\l in {0/{\psi_0}, 1/{y\,\psi_0}, 2/{y^2\psi_0}, 3/{y^3\psi_0}, 4/{y^4\psi_0}} {
+  \node[site] at (\n,0) {};
+  \node[below=3pt] at (\n,0) {$\l$};
+}
+\foreach \n in {0,1,2,3} \draw[arr,gray] (\n+0.12,0.22) to[bend left] node[above] {\small $\times y$} (\n+0.88,0.22);
+\node[right] at (4.5,0) {\small cell centres, half a step apart};
+\end{tikzpicture}
+\end{center}
+This is a \emph{wave}:
+\[
+\psi(n) = \psi_0 \prod_i y_i^{\,n_i},
+\]
+with $n_i$ counting half steps along direction $i$ and $\psi_0$ a fixed even multivector.
+
+The substitution trades unknowns on every cell for a few numbers:
+\begin{center}
+\begin{tabular}{lll}
+\toprule
+ & before & after \\
+\midrule
+unknowns & 8 numbers on every cell & 4 step factors $y_i$, and the 8 parts of $\psi_0$ \\
+equations & 8 per vertex, all linked & 8, the same at every vertex \\
+counting modulo $p$ & try every value on every cell: $p^{\text{cells}}$ & try every set of step factors: about $p^4$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+Nothing is lost. Modulo $p$, Fermat's trick gives $y^{p-1} = 1$ for every nonzero $y$, so every wave closes up on a
+ring of $p - 1$ cells in each direction. Every periodic pattern on that mesh is a sum of such waves, so the step
+factors that solve the equation account for all its periodic solutions. This is the move made on the line, where
+the step factor $x$ obeyed $x + 1/x = 3$.
+
+\section{The Constraint}
+
+\paragraph{The derivative becomes a vector.} The difference across half a step forward and half a step back
+along direction $i$ is $(y_i - 1/y_i)$ times the value. So on a wave
+\[
+\nabla\psi = k\,\psi, \qquad k = \sum_i \Big(y_i - \frac1{y_i}\Big)\gamma_i .
+\]
+
+\paragraph{One equation for $\psi_0$.} With no field, $A = 0$, equation~\eqref{eq:hestenes} becomes
+\[
+k\,\psi_0\, I\sigma_3 = m\,\psi_0\,\gamma_0 .
+\]
+These are eight linear equations for the eight parts of $\psi_0$.
+
+\paragraph{Squaring.} Multiply both sides on the left by $k$, and use the equation once more on the right-hand
+side. Three facts are needed: $(I\sigma_3)^2 = -1$, $\gamma_0^2 = 1$, and $\gamma_0$ commutes with
+$I\sigma_3 = \gamma_2\gamma_1$. They give
+\[
+k^2\,\psi_0 = -\,m^2\,\psi_0 .
+\]
+A nonzero $\psi_0$ exists exactly when $k^2 = -m^2$.
+
+\paragraph{The whole-number equation.} Write $x_i = y_i^2$ for the factor over a full step and
+$u_i = x_i + 1/x_i$. Since $\gamma_0^2 = 1$ and $\gamma_i^2 = -1$,
+\[
+k^2 = \Big(y_0 - \frac1{y_0}\Big)^2 - \sum_{i=1}^3 \Big(y_i - \frac1{y_i}\Big)^2
+    = (u_0 - 2) - (u_1 - 2) - (u_2 - 2) - (u_3 - 2),
+\]
+and the constraint is
+\begin{equation}
+(u_0 - 2) - (u_1 - 2) - (u_2 - 2) - (u_3 - 2) = -\,m^2 .
+\label{eq:constraint}
+\end{equation}
+Its coefficients are whole numbers, so it can be read modulo any prime and its solutions $(x_0, x_1, x_2, x_3)$
+counted.
+
+\paragraph{A check.} For a slowly varying wave, $x_i = \mathrm{e}^{\mathrm{i}\theta_i}$ with small $\theta_i$, each
+$u_i - 2$ is about $-\theta_i^2$, and~\eqref{eq:constraint} reads $\theta_0^2 = m^2 + \theta_1^2 + \theta_2^2 +
+\theta_3^2$: energy squared equals mass squared plus momentum squared.
+
+\section{Adding the Field}
+
+\paragraph{Rotors with no field.} If every edge along direction $i$ carries the same rotor $R_i$, each step
+picks up the same turn. The rotors lie in the spin plane, which commutes with $I\sigma_3$ and $\gamma_0$, so on
+the wave they act as numbers: the full-step factor $x_i$ becomes $x_i R_i$. Around any face the four turns cancel,
+so there is no field. The constraint keeps its form and the counts do not change.
+
+\paragraph{A real field.} Now let the four rotors around each face of the 1--2 plane multiply to $w \ne 1$, the
+same $w$ on every face: a uniform magnetic field along $\gamma_3$.
+\begin{center}
+\begin{tikzpicture}[scale=1.6]
+\node[site] (a) at (0,0) {}; \node[site] (b) at (1,0) {}; \node[site] (c) at (1,1) {}; \node[site] (d) at (0,1) {};
+\draw[arr] (a) -- node[below] {\small step 1} (b);
+\draw[arr] (b) -- node[right] {\small step 2} (c);
+\draw[arr] (a) -- node[left] {\small step 2} (d);
+\draw[arr] (d) -- node[above] {\small step 1} (c);
+\node at (0.5,0.5) {\small $w$};
+\node[right, align=left] at (2.1,0.5) {\small the two routes to the far corner\\ \small differ by the turn $w$};
+\end{tikzpicture}
+\end{center}
+Write $S_1$ and $S_2$ for a step along 1 and along 2. Then
+\[
+S_1 S_2 = w\, S_2 S_1 .
+\]
+Two numbers always commute, so with $w \ne 1$ the steps cannot both be single step factors. The wave of the
+previous section no longer solves the equation.
+
+\paragraph{The way forward.} If $w^N = 1$, the steps can be written as $N \times N$ arrays. One multiplies the
+$j$-th entry by $w^j$, the other shifts the entries round by one:
+\[
+S_1 = \begin{pmatrix} 1 & & & \\ & w & & \\ & & \ddots & \\ & & & w^{N-1} \end{pmatrix}, \qquad
+S_2 = \begin{pmatrix} & & & 1 \\ 1 & & & \\ & \ddots & & \\ & & 1 & \end{pmatrix},
+\]
+and these satisfy $S_1S_2 = wS_2S_1$. Modulo $p$ this needs a rotor $w$ with $w^N = 1$, which exists when $N$
+divides $p + 1$ or $p - 1$. The constraint~\eqref{eq:constraint} then becomes the vanishing of a determinant of
+size $8N$, still in whole numbers. Deriving its exact form is the next step.
+
+\end{document}
