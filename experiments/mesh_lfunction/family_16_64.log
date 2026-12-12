@@ -1,0 +1,85 @@
+PARI stack size set to 4000000000 bytes, maximum size set to 4000002048
+M = 16: bad primes [2, 3, 5]; from counts {3: [1, 0, -9], 5: [1, 13, 35, -625]}; to search [2]
+  *** lfuncheckfeq: Warning: #an = 4000 < 4043, results may be imprecise.
+  *** lfuncheckfeq: Warning: #an = 4000 < 4043, results may be imprecise.
+   best: conductor 180, sign +1, factors at searched primes {2: [1, 4]}, functional equation 11 bits (short check)
+   with 20000 coefficients: functional equation 11 bits
+   L(2) = 0.2858768897875882635130131;  L(2) / (pi^2 W02) = -0.00455644388313999115522333058853 = None
+M = 64: bad primes [2, 3, 5, 7, 17]; from counts {3: [1, 0, -9], 5: [1, 13, 35, -625], 7: [1, 9, 231, -2401], 17: [1, -35, 5219, -83521]}; to search [2]
+  *** lfuncheckfeq: Warning: #an = 4000 < 11405, results may be imprecise.
+  *** lfuncheckfeq: Warning: #an = 4000 < 11405, results may be imprecise.
+  *** lfuncheckfeq: Warning: #an = 4000 < 16316, results may be imprecise.
+  *** lfuncheckfeq: Warning: #an = 4000 < 16316, results may be imprecise.
+  *** lfuncheckfeq: Warning: #an = 4000 < 23340, results may be imprecise.
+  *** lfuncheckfeq: Warning: #an = 4000 < 23340, results may be imprecise.
+  *** lfuncheckfeq: Warning: #an = 4000 < 33387, results may be imprecise.
+  *** lfuncheckfeq: Warning: #an = 4000 < 33387, results may be imprecise.
+  *** lfuncheckfeq: Warning: #an = 4000 < 11405, results may be imprecise.
+  *** lfuncheckfeq: Warning: #an = 4000 < 11405, results may be imprecise.
+  *** lfuncheckfeq: Warning: #an = 4000 < 16316, results may be imprecise.
+  *** lfuncheckfeq: Warning: #an = 4000 < 16316, results may be imprecise.
+  *** lfuncheckfeq: Warning: #an = 4000 < 23340, results may be imprecise.
+  *** lfuncheckfeq: Warning: #an = 4000 < 23340, results may be imprecise.
+  *** lfuncheckfeq: Warning: #an = 4000 < 33387, results may be imprecise.
+  *** lfuncheckfeq: Warning: #an = 4000 < 33387, results may be imprecise.
+  *** lfuncheckfeq: Warning: #an = 4000 < 47754, results may be imprecise.
+  *** lfuncheckfeq: Warning: #an = 4000 < 47754, results may be imprecise.
+  *** lfuncheckfeq: Warning: #an = 4000 < 11405, results may be imprecise.
+  *** lfuncheckfeq: Warning: #an = 4000 < 11405, results may be imprecise.
+  *** lfuncheckfeq: Warning: #an = 4000 < 16316, results may be imprecise.
+  *** lfuncheckfeq: Warning: #an = 4000 < 16316, results may be imprecise.
+  *** lfuncheckfeq: Warning: #an = 4000 < 23340, results may be imprecise.
+  *** lfuncheckfeq: Warning: #an = 4000 < 23340, results may be imprecise.
+  *** lfuncheckfeq: Warning: #an = 4000 < 33387, results may be imprecise.
+  *** lfuncheckfeq: Warning: #an = 4000 < 33387, results may be imprecise.
+  *** lfuncheckfeq: Warning: #an = 4000 < 11405, results may be imprecise.
+  *** lfuncheckfeq: Warning: #an = 4000 < 11405, results may be imprecise.
+  *** lfuncheckfeq: Warning: #an = 4000 < 16316, results may be imprecise.
+  *** lfuncheckfeq: Warning: #an = 4000 < 16316, results may be imprecise.
+  *** lfuncheckfeq: Warning: #an = 4000 < 23340, results may be imprecise.
+  *** lfuncheckfeq: Warning: #an = 4000 < 23340, results may be imprecise.
+  *** lfuncheckfeq: Warning: #an = 4000 < 33387, results may be imprecise.
+  *** lfuncheckfeq: Warning: #an = 4000 < 33387, results may be imprecise.
+  *** lfuncheckfeq: Warning: #an = 4000 < 11405, results may be imprecise.
+  *** lfuncheckfeq: Warning: #an = 4000 < 11405, results may be imprecise.
+  *** lfuncheckfeq: Warning: #an = 4000 < 16316, results may be imprecise.
+  *** lfuncheckfeq: Warning: #an = 4000 < 16316, results may be imprecise.
+  *** lfuncheckfeq: Warning: #an = 4000 < 23340, results may be imprecise.
+  *** lfuncheckfeq: Warning: #an = 4000 < 23340, results may be imprecise.
+  *** lfuncheckfeq: Warning: #an = 4000 < 33387, results may be imprecise.
+  *** lfuncheckfeq: Warning: #an = 4000 < 33387, results may be imprecise.
+  *** lfuncheckfeq: Warning: #an = 4000 < 11405, results may be imprecise.
+  *** lfuncheckfeq: Warning: #an = 4000 < 11405, results may be imprecise.
+  *** lfuncheckfeq: Warning: #an = 4000 < 16316, results may be imprecise.
+  *** lfuncheckfeq: Warning: #an = 4000 < 16316, results may be imprecise.
+  *** lfuncheckfeq: Warning: #an = 4000 < 23340, results may be imprecise.
+  *** lfuncheckfeq: Warning: #an = 4000 < 23340, results may be imprecise.
+  *** lfuncheckfeq: Warning: #an = 4000 < 33387, results may be imprecise.
+  *** lfuncheckfeq: Warning: #an = 4000 < 33387, results may be imprecise.
+  *** lfuncheckfeq: Warning: #an = 4000 < 11405, results may be imprecise.
+  *** lfuncheckfeq: Warning: #an = 4000 < 11405, results may be imprecise.
+  *** lfuncheckfeq: Warning: #an = 4000 < 16316, results may be imprecise.
+  *** lfuncheckfeq: Warning: #an = 4000 < 16316, results may be imprecise.
+  *** lfuncheckfeq: Warning: #an = 4000 < 23340, results may be imprecise.
+  *** lfuncheckfeq: Warning: #an = 4000 < 23340, results may be imprecise.
+  *** lfuncheckfeq: Warning: #an = 4000 < 11405, results may be imprecise.
+  *** lfuncheckfeq: Warning: #an = 4000 < 11405, results may be imprecise.
+  *** lfuncheckfeq: Warning: #an = 4000 < 16316, results may be imprecise.
+  *** lfuncheckfeq: Warning: #an = 4000 < 16316, results may be imprecise.
+  *** lfuncheckfeq: Warning: #an = 4000 < 23340, results may be imprecise.
+  *** lfuncheckfeq: Warning: #an = 4000 < 23340, results may be imprecise.
+  *** lfuncheckfeq: Warning: #an = 4000 < 11405, results may be imprecise.
+  *** lfuncheckfeq: Warning: #an = 4000 < 11405, results may be imprecise.
+  *** lfuncheckfeq: Warning: #an = 4000 < 16316, results may be imprecise.
+  *** lfuncheckfeq: Warning: #an = 4000 < 16316, results may be imprecise.
+  *** lfuncheckfeq: Warning: #an = 4000 < 23340, results may be imprecise.
+  *** lfuncheckfeq: Warning: #an = 4000 < 23340, results may be imprecise.
+  *** lfuncheckfeq: Warning: #an = 4000 < 11405, results may be imprecise.
+  *** lfuncheckfeq: Warning: #an = 4000 < 11405, results may be imprecise.
+  *** lfuncheckfeq: Warning: #an = 4000 < 16316, results may be imprecise.
+  *** lfuncheckfeq: Warning: #an = 4000 < 16316, results may be imprecise.
+  *** lfuncheckfeq: Warning: #an = 4000 < 23340, results may be imprecise.
+  *** lfuncheckfeq: Warning: #an = 4000 < 23340, results may be imprecise.
+   best: conductor 5355, sign +1, factors at searched primes {2: [1, -4]}, functional equation 12 bits (short check)
+   with 20000 coefficients: functional equation 12 bits
+   L(2) = 2.786456560147067921091747;  L(2) / (pi^2 W02) = -0.0336678121386058436300171337276 = None

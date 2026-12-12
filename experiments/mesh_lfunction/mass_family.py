@@ -70,7 +70,10 @@ def coeffs(M, badfac, B):
     return [int(x) for x in an[1:]]
 
 
-def build(M, pari, B=20000, verbose=True):
+SHORT = 4000
+
+
+def build(M, pari, B=int(__import__("os").environ.get("BIG", 20000)), verbose=True):
     bad = [p for p in primes(2, 200) if (2 * M * (M * M - 16) * (M * M - 64)) % p == 0]
     BAD[M] = set(bad)
     fixed, cond = {}, 1
@@ -103,11 +106,11 @@ def build(M, pari, B=20000, verbose=True):
         N = cond
         for p, c in zip(unknown, choice):
             fac[p] = c
-        for exps in itertools.product(*[range(0, 6 if p == 2 else 3) for p in unknown]):
-            if any((len(c) - 1) + e > 4 or (len(c) == 5 and e) for c, e in zip(choice, exps)):
+        for exps in itertools.product(*[range(0, 9 if p == 2 else 3) for p in unknown]):
+            if any(p != 2 and ((len(c) - 1) + e > 4 or (len(c) == 5 and e)) for p, c, e in zip(unknown, choice, exps)):  # 2 is not capped (M = 32 has 1 - 2T with 2^4)
                 continue
             NN = N * int(np.prod([p ** e for p, e in zip(unknown, exps)]))
-            an = coeffs(M, fac, min(B, 4000))
+            an = coeffs(M, fac, min(B, SHORT))
             pari(f"an={an}")
             for eps in (1, -1):
                 pari(f"Lt=lfuncreate([an,0,[-1,0,0,1],4,{NN},{eps}])")
@@ -149,5 +152,7 @@ if __name__ == "__main__":
     pari = cypari.pari
     pari.allocatemem(4 * 10 ** 9)
     pari.default("realprecision", 45)
+    import os
+    SHORT = int(os.environ.get("SHORT", 4000))
     for M in map(int, sys.argv[1:] or ["9"]):
         test(M, pari)

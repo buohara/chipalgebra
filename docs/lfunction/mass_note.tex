@@ -1,0 +1,239 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.1in]{geometry}
+\usepackage{amsmath,amssymb,booktabs,tikz}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{7pt}
+
+\title{Mass on the Mesh, by Counting}
+\author{Working note, 12 December 2026}
+\date{}
+
+\begin{document}
+\maketitle
+
+This note follows one example from start to finish: a massive field on a four-dimensional mesh, and how its mass
+comes out of counting whole-number solutions modulo primes. The numbers are computed by
+\texttt{mass\_limit4d.py} in \texttt{experiments/mesh\_lfunction}.
+
+\section{The equation}
+
+\paragraph{The physics.} A field with mass obeys
+\begin{equation}
+\nabla^2 \phi = m^2 \phi ,
+\label{eq:kg}
+\end{equation}
+where $\nabla$ is the geometric derivative and $m$ is the mass. Read it in two steps. First $\nabla\phi$, a vector:
+how fast $\phi$ changes in each direction. Then $\nabla\cdot(\nabla\phi)$, a scalar: how much of that change flows
+out of a point. The equation says the outflow at a point equals $m^2$ times the value there. With $m = 0$ what
+flows in flows out; with mass, every point soaks up flow in proportion to its value, so a disturbance dies off.
+
+This is the electron equation squared. Hestenes' form, $\nabla\psi\,I\sigma_3 = m\,\psi\,\gamma_0$, is first order;
+applying it twice, the factors on the right square to a sign, and each of the eight numbers in $\psi$
+obeys~\eqref{eq:kg}.
+
+We use the form for space in all four directions, where solutions die off. In spacetime one direction has the
+opposite sign and solutions oscillate along it instead; the counts modulo primes are the same in both
+forms (flipping that sign turns a step factor $y_0$ into $-y_0$).
+
+\paragraph{On the mesh.} Put one number $v$ on every vertex of a four-dimensional square mesh with step $a$. Each
+vertex has eight neighbours, two along each direction. The picture shows two of the four directions:
+\begin{center}
+\begin{tikzpicture}[scale=1.3]
+\draw[gray] (-1.6,0) -- (1.6,0); \draw[gray] (0,-1.3) -- (0,1.3);
+\fill (0,0) circle (2.5pt) node[below right] {$v$};
+\foreach \p/\l/\a in {(1.2,0)/v_{\rm right}/above, (-1.2,0)/v_{\rm left}/above, (0,1.1)/v_{\rm up}/right, (0,-1.1)/v_{\rm down}/right}
+  \fill \p circle (2pt) node[\a] {$\l$};
+\foreach \d in {0,90,180,270} \draw[->,thick] (\d:0.15) -- (\d:0.65);
+\node[align=left,right] at (2.2,0) {\small and four more neighbours,\\ \small along the other two directions};
+\end{tikzpicture}
+\end{center}
+The two steps of $\nabla^2$ become two sums.
+\begin{center}
+\begin{tabular}{lll}
+\toprule
+ & continuous & on the mesh \\
+\midrule
+field & $\phi$ & a number $v$ on each vertex \\
+$\nabla\phi$ & a vector & on each edge, the difference $v_{\rm neighbour} - v$ (the arrows) \\
+$\nabla\cdot\nabla\phi$ & a scalar & at each vertex, the sum of the eight edge differences \\
+\bottomrule
+\end{tabular}
+\end{center}
+Write $v(n)$ for the value at vertex $n$ and $n \pm e_i$ for its two neighbours along direction $i$. The mesh form
+of~\eqref{eq:kg} is
+\begin{equation}
+\sum_{i=1}^{4} \Big[\, v(n + e_i) - v(n) \;+\; v(n - e_i) - v(n) \,\Big] = (ma)^2\, v(n) ,
+\label{eq:kgmesh}
+\end{equation}
+at every vertex $n$. Gather the $v(n)$ terms on the right:
+\begin{equation}
+\text{sum of the eight neighbours} = M\, v(n), \qquad M = 8 + (ma)^2 .
+\label{eq:mesh}
+\end{equation}
+The 8 counts the edges at a vertex, and $(ma)^2$ is the mass measured in steps. With $M = 8$ a constant value
+solves it: no mass. In this note $M = 12$, so $ma = 2$.
+
+\section{Along one axis}
+
+Look for a pattern that changes along one axis only and is constant across the other three. Then the six
+neighbours across all equal $v$, and only the two along the axis differ:
+\begin{center}
+\begin{tikzpicture}[scale=1.3]
+\draw[gray] (-2.4,0) -- (2.4,0);
+\fill (-1.6,0) circle (2pt) node[below] {$v/y$};
+\fill (0,0) circle (2.5pt) node[below] {$v$};
+\fill (1.6,0) circle (2pt) node[below] {$y\,v$};
+\node at (0,1.25) {\small six neighbours across, each $v$};
+\draw[->,gray] (-1.45,0.25) to[bend left] node[above] {\small $\times y$} (-0.15,0.25);
+\draw[->,gray] (0.15,0.25) to[bend left] node[above] {\small $\times y$} (1.45,0.25);
+\end{tikzpicture}
+\end{center}
+Going one step along the axis multiplies the value by a step factor $y$. The constraint at the middle vertex reads
+$v/y + y\,v + 6v = 12\,v$, or
+\begin{equation}
+y + \frac1y = 6, \qquad y = 3 \pm 2\sqrt2 = 5.828\ \text{or}\ 0.172 .
+\label{eq:axis}
+\end{equation}
+The larger root is $x = 5.828$. Away from a disturbance the field falls by the factor $1/x$ at every step:
+\begin{center}
+\begin{tikzpicture}[xscale=0.9,yscale=2]
+\draw[->] (-4.6,0) -- (4.8,0) node[right] {\small vertices along the axis};
+\foreach \n in {-4,...,4} {
+  \pgfmathsetmacro{\h}{5.828^(-abs(\n))}
+  \draw[line width=3pt,gray] (\n,0) -- (\n,\h);
+  \fill (\n,0) circle (1.5pt);
+}
+\node[above] at (0,1) {\small source};
+\node at (2.6,0.55) {\small each step $\times\,1/5.828$};
+\end{tikzpicture}
+\end{center}
+The rate of this fall, per step, is the mass on the mesh:
+\[
+\mu = \log x = 1.7627 .
+\]
+It is slightly less than $ma = 2$. The two agree when the steps are small: exactly, $2\sinh(\mu/2) = ma$.
+
+\section{The mass as a limit of ratios}
+
+The number $x$ can be reached by whole numbers alone. Along the axis the constraint~\eqref{eq:axis} says
+$v_{n+1} = 6v_n - v_{n-1}$. Start from $0$ and $1$:
+\[
+0,\ 1,\ 6,\ 35,\ 204,\ 1189,\ 6930,\ 40391,\ \ldots
+\]
+Divide each by the one before:
+\begin{center}
+\begin{tabular}{l|rrrrrr}
+ratio & $6/1$ & $35/6$ & $204/35$ & $1189/204$ & $6930/1189$ & $40391/6930$ \\
+\midrule
+value & 6.000 & 5.833 & 5.8286 & 5.82843 & 5.828427 & 5.8284271
+\end{tabular}
+\end{center}
+The ratios close in on $x = 5.8284271$, and the mass is the logarithm of the limit.
+
+The full four-dimensional mesh gives the same limit. Put a unit source at one vertex, solve the
+constraint~\eqref{eq:mesh} everywhere else, and read the field $G(r)$ at distance $r$ along the axis:
+\begin{center}
+\begin{tabular}{l|rrrrr}
+$r$ & 1 & 4 & 16 & 64 & 256 \\
+\midrule
+$G(r)/G(r+1)$ & 10.17 & 8.54 & 6.435 & 5.968 & 5.863
+\end{tabular}
+\end{center}
+The approach is slower than on a line: in four dimensions the field also thins out as it spreads, which adds about
+$x \cdot 3/(2r)$ to each ratio.
+
+\section{Counting modulo primes}
+
+Now count. Take a prime $p$ and ask how many step factors $y$ among $1, 2, \ldots, p-1$ satisfy
+$y + 1/y = 6$, which is $y^2 - 6y + 1 = 0$, on division by $p$. Write $a_p$ for the count less one:
+\begin{center}
+\begin{tabular}{l|rrrrrrrr}
+$p$ & 3 & 5 & 7 & 11 & 13 & 17 & 19 & 23 \\
+\midrule
+solutions $y$ & -- & -- & 2, 4 & -- & -- & 8, 15 & -- & 13, 16 \\
+$a_p$ & $-1$ & $-1$ & $+1$ & $-1$ & $-1$ & $+1$ & $-1$ & $+1$ \\
+remainder of $p$ on division by 8 & 3 & 5 & 7 & 3 & 5 & 1 & 3 & 7
+\end{tabular}
+\end{center}
+For instance, modulo 7: $2 + 4 = 6$ and $2 \times 4 = 8$, which is $1$; so $4$ is $1/2$ and $y = 2$ works.
+
+The counts depend only on the remainder of $p$ on division by 8: $+1$ for remainders 1 and 7, $-1$ for 3 and 5.
+The reason is short. The equation is $(y-3)^2 = 8$, so it has solutions exactly when 8, and so 2, has a square
+root modulo $p$; and whether 2 has one depends only on $p$ modulo 8.
+
+\section{The series from prime refinements}
+
+Each prime $p$ stands for one refinement: split every step into $p$. As in the article, the counts on the
+refinements by $p, p^2, p^3, \ldots$ are $a_p, a_p^2, a_p^3, \ldots$ Tag the $k$-th one with $1/p^k$ and add:
+\[
+1 + \frac{a_p}{p} + \frac{a_p^2}{p^2} + \cdots = \frac{1}{1 - a_p/p} .
+\]
+So each prime gives one factor, a little above 1 when $a_p = +1$ and a little below when $a_p = -1$. Multiply the
+factors one prime at a time, and multiply by $\sqrt8$:
+\begin{center}
+\begin{tabular}{r|r|r|r}
+prime $p$ & $a_p$ & its factor $1/(1 - a_p/p)$ & $\sqrt8 \times$ product so far \\
+\midrule
+2 & 0 & 1 & 2.828 \\
+3 & $-1$ & 0.750 & 2.121 \\
+5 & $-1$ & 0.833 & 1.768 \\
+7 & $+1$ & 1.167 & 2.062 \\
+11 & $-1$ & 0.917 & 1.891 \\
+13 & $-1$ & 0.929 & 1.756 \\
+17 & $+1$ & 1.063 & 1.865 \\
+19 & $-1$ & 0.950 & 1.772 \\
+23 & $+1$ & 1.045 & 1.853 \\
+\midrule
+up to 1000 & & & 1.768 \\
+up to 100\,000 & & & 1.7634 \\
+up to 1\,000\,000 & & & 1.7629 \\
+\midrule
+all & & & 1.7627472
+\end{tabular}
+\end{center}
+The product swings above and below and settles on $1.7627472$, which is $\log x$, the mass. In symbols,
+\[
+\mu = \sqrt8\;L(1), \qquad L(s) = \prod_p \frac{1}{1 - a_p\,p^{-s}} .
+\]
+Each prime refinement adds one correction, and the corrections shrink like $1/p$. The mass on the mesh, the rate
+at which the field dies off, is held in the counts of solutions modulo primes. This is Dirichlet's formula of
+1839; what is new here is only the reading, that $\log x$ is a mass.
+
+The same holds at the other masses we tried. At $M = 32$ the counts repeat every 168 and $\mu = \sqrt{168}\,L(1)/4$;
+at $M = 18$ every 140, and $\mu = \sqrt{140}\,L(1)/4$. The extra factor is a whole number that also comes out of the
+counts.
+
+\section{Changing the step}
+
+Join $N$ steps along the axis into one. The step factor becomes $x^N$, and the constant in~\eqref{eq:axis} that
+produces it is $x^N + x^{-N}$:
+\begin{center}
+\begin{tabular}{l|rrrrr}
+steps joined, $N$ & 1 & 2 & 3 & 4 & 5 \\
+\midrule
+constant $x^N + x^{-N}$ & 6 & 34 & 198 & 1154 & 6726
+\end{tabular}
+\end{center}
+The mass per unit length is unchanged, but the constant in the equation is not: it must change with the size of
+the step. This change of the constant with the step is what physicists call renormalization.
+
+When $N$ is a prime, the new constant leaves the same remainder as $6$ on division by $N$:
+$198 = 66 \cdot 3$ and $6 = 2 \cdot 3$; $6726 = 1345 \cdot 5 + 1$ and $6 = 5 + 1$; for $N = 7$ the constant is
+$228486 = 32640 \cdot 7 + 6$. Refining by a prime and counting modulo that prime leaves the mass where it was.
+
+\section{What is checked, what is open}
+
+Checked: on the axis of the four-dimensional mesh the mass is the logarithm of a limit of whole-number ratios, and
+the counts modulo primes give it through $L(1)$, at $M = 12$, $18$ and $32$.
+
+Open: this is a field without interaction, where the mass only rescales with the step. Whether the same holds
+for the joined steps of the full four-dimensional mesh, for the mass of an interacting field, and for the strength
+of a charge, is not known.
+
+\paragraph{One level up.} The counts above are of one equation in one unknown, $y$, and give one sign per prime.
+Counting the full four-dimensional constraint, with a step factor in each direction, gives two numbers per prime
+and a larger L-function. Its value at $s = 2$ is, at $M = 16$, $32$ and $64$, a simple fraction times $\pi^2$ times
+a product of two loop integrals of the mesh, with fractions $-1/64$, $-1/32$ and $-3/128$. At $M = 128$ the
+value is zero. The rule behind these fractions is open.
+
+\end{document}

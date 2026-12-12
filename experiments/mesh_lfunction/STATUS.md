@@ -1,7 +1,42 @@
 # Status: what worked, what didn't, what's next
 
 Short tracking sheet. Details and numbers: [NOTES.md](NOTES.md). Full log: [TRIED.md](TRIED.md).
-Last updated 7 December 2026.
+Last updated 12 December 2026.
+
+## Tracks
+
+✓ done · ½ partly · ○ next · ⏳ running
+
+**1. Catalog** — the grid below. Rows come from tracks 3 and 4.
+
+**2. Constants as mesh limits**
+
+| | Item | Result |
+|---|---|---|
+| ✓ | mass, line | log 2.618 = 0.9624 = √5 L(1) |
+| ✓ | mass, 4D free (M = 18, 32) | log x = √q L(1)/4; mesh ratios → x |
+| ○ | join N steps in 4D | |
+| ○ | charge: edge rotor R → R^N | needs track 3 |
+
+**3. Tractable gauge counting**
+
+| | Lever | Saving |
+|---|---|---|
+| ○ | row-reduce ψ | ψ leaves the exponent |
+| ○ | fluxes only | one p per vertex |
+| ○ | N steps around, p ≡ 1 mod N | 8 × 8 blocks |
+| ○ | symmetry | up to 384 N⁴ |
+| ○ | charge order by order (e² = 0) | one loop per order |
+
+**4. Massive loop family**: L(2) = r π² W02
+
+| | M | conductor | r |
+|---|---|---|---|
+| ✓ | 16 | 720 | −1/64 |
+| ✓ | 32 | 5040 | −1/32 |
+| ✓ | 64 | 85680 | −3/128 |
+| ½ | 128 | 4173840 | sign −: L(2) = 0, needs L′(2) |
+| ○ | odd M, M → 8 | | |
 
 ## At a glance
 
@@ -75,7 +110,8 @@ The empty rows are the open questions; the best bet is an empty row that stays m
 | ○ | &nbsp;&nbsp;Electron (Hestenes) with turns |  |  |  |
 | ○ | &nbsp;&nbsp;Maxwell on faces, A on edges |  |  |  |
 | | **Massive field** | | | |
-| ✓ | &nbsp;&nbsp;Free field, M = 32 (sign +; the "Higgs" mass) | loop integrals | degree 4 | L(2) = −(π²/32) × cross-product of tadpole and a companion, 70 digits |
+| ✓ | &nbsp;&nbsp;Free field, M = 16, 32, 64 (sign +) | loop integrals | degree 4 | L(2) = r π² × cross-product of tadpole and a companion; r = −1/64, −1/32, −3/128 |
+| ✓ | &nbsp;&nbsp;Free field, mass as a limit | mass | degree 1 | log x = √q L(1)/4 (M = 18, 32); mesh ratios converge to x |
 | ½ | &nbsp;&nbsp;Free field, M = 18, 21 (sign −; the "W, Z" masses) | loop integrals, free energy | degree 4 (sign −) | L(2) = 0; L′(2) matches no closed-surface cross-product (38 digits); predicted to need a boundary-sourced integral (parked) |
 | ✓ | &nbsp;&nbsp;Electron: ψ even, centre values, mass as ψT | energy–momentum–mass relation | — | Correct relation |
 | ½ | &nbsp;&nbsp;Electron counts | counts | degree 2 pieces + degree 4 core + one unknown | Core = free massive field at mass² m² + 4 |

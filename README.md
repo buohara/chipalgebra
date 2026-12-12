@@ -73,6 +73,23 @@ chipalgebra build specs/gf256.calg --prove
 field equation  ->  mesh  ->  whole-number equation  ->  count mod each prime  ->  L-function  ->  physical number
 ```
 
+**The equations.** Each model starts from a continuous equation. On the mesh, ∇ becomes differences
+across edges, so the equation becomes a whole-number rule at each vertex n (eᵢ = one step in direction i,
+a = the step length, d = dimension). A wave that grows by a step factor yᵢ per step in direction i turns that
+rule into one polynomial equation, and that is what is counted modulo primes.
+
+| Model | Continuous | On the mesh, at each vertex n | Counted modulo p |
+|---|---|---|---|
+| field without mass | ∇²φ = 0 | Σᵢ [v(n+eᵢ) + v(n−eᵢ)] = 2d·v(n) | Σᵢ (yᵢ + 1/yᵢ) = 2d |
+| field with mass m | ∇²φ = m²φ | Σᵢ [v(n+eᵢ) + v(n−eᵢ)] = M·v(n), M = 2d + (ma)² | Σᵢ (yᵢ + 1/yᵢ) = M |
+| charged field in a magnetic field | (∇ − ieA)²φ = m²φ | Σᵢ [Rᵢ(n) v(n+eᵢ) + Rᵢ(n−eᵢ)⁻¹ v(n−eᵢ)] = M·v(n), Rᵢ = edge rotor e^(ieaAᵢ) | a small matrix in the yᵢ ([NOTES](experiments/mesh_lfunction/NOTES.md)) |
+| Ising magnet | energy −J Σ s s′ over neighbours | spins ±1 on vertices, the sum over edges | reduces to a free field ([NOTES](experiments/mesh_lfunction/NOTES.md)) |
+| electron (Hestenes) | ∇ψ = m ψ T, T = γ₀γ₁γ₂ | Σᵢ γᵢ [ψ(n+½eᵢ) − ψ(n−½eᵢ)] = m ψ(n) T, ψ even | (u₀−2) − (u₁−2) − (u₂−2) − (u₃−2) = −m², uᵢ = yᵢ² + 1/yᵢ² |
+
+Example, 4D with M = 12: along one axis the rule is y + 1/y = 6, the field falls by 1/5.828 per step, and the
+mass log 5.828 = 1.7627 comes back from the counts as √8·L(1). Worked step by step in the
+[mass note](docs/lfunction/mass_note.pdf).
+
 Every result below is computed in [experiments/mesh_lfunction](experiments/mesh_lfunction/) and checked
 against an independent value. Details: [NOTES.md](experiments/mesh_lfunction/NOTES.md); what was tried and
 failed: [TRIED.md](experiments/mesh_lfunction/TRIED.md); current status and next steps:

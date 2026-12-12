@@ -737,3 +737,45 @@ W or Z. The Higgs-shaped formula does not carry over to the sign-minus cases; pr
   Bonisch, Klemm, Scheidegger, Zagier, arXiv:2203.09426, at conifold points). The 4D hypercubic lattice Green
   function's order-4 equation is a known Calabi-Yau operator (Guttmann, arXiv:1004.1435). No source found that
   states this identity for the 4D lattice family. So: likely a new instance of a known phenomenon, not a new phenomenon.
+
+## Mass as a limit of ratios on the 4D mesh (2026-12-12, `mass_limit4d.py`)
+
+Free massive field, constraint u1 + u2 + u3 + u4 = M. Along one axis it reduces to y + 1/y = M - 6, larger root x.
+
+A1. Mesh response along an axis, G(r) = int e^{-Mt} I_r(2t) I_0(2t)^3 dt. At M = 32 (x = 13 + 2 sqrt 42 = 25.9615):
+
+| r | 16 | 32 | 64 | 128 | 256 |
+|---|---|---|---|---|---|
+| G(r)/G(r+1) | 28.847 | 27.433 | 26.619 | 26.276 | 26.116 |
+| r (ratio/x - 1) | 1.78 | 1.81 | 1.62 | 1.55 | 1.52 |
+
+The ratios converge to x; the last row approaches 3/2 (the 4D spreading factor r^{-3/2}). Coarse quadrature
+breakpoints gave a wrong value at r = 64; fixed with breakpoints every 0.5 up to t = 60. M = 18 the same (x = 11.916).
+
+A2. Counts of y + 1/y = M - 6 modulo p (primes to 20000) repeat with period q = 168 (M = 32) and 140 (M = 18).
+The L-function built from the counts gives L(1) = 1.00501288551789 (M = 32), 0.837679281258859 (M = 18), and
+L(1) sqrt(q) / (2 log x) = 2 exactly in both (15 digits): mass log x = sqrt(q) L(1) / 4.
+The whole number 2 is the class number of Q(sqrt 42) and Q(sqrt 35) (reference only; it came out of the counts).
+
+## Loop family at M = 16, 32, 64 (2026-12-12, `mass_family.py`)
+
+Fix: the search capped the exponent of 2 in the conductor at 4 minus the degree of the factor at 2. The prime 2 is
+not bound by that (M = 32 has 1 - 2T with 2^4). With the cap lifted, the search finds M = 32 from scratch.
+
+| M | conductor | sign | factor at 2 | functional eq. | r = L(2) / (pi^2 W02) |
+|---|---|---|---|---|---|
+| 16 | 720 = 2^4 3^2 5 | + | 1 - 2T | 195 bits | -1/64 |
+| 32 | 5040 = 2^4 3^2 5 7 | + | 1 - 2T | 193 bits | -1/32 |
+| 64 | 85680 = 2^4 3^2 5 7 17 | + | 1 - 2T | 189 bits | -3/128 |
+
+r is an exact fraction to 30 digits at all three. The guess r = -M/1024 fails at M = 64 (predicted -1/16).
+
+## Counting levers for STA gauge fields (2026-12-12, plan)
+
+For fixed A the equation is linear in psi, so the cost is in A, about p^(edges).
+1. Count psi by row-reduction: p^(free directions). 2. Gauge: only fluxes matter. 3. Torus of N steps with
+p ≡ 1 mod N: N-th roots of unity exist mod p; constant flux splits K into N^4 blocks of 8 x 8.
+4. Gauge wave of order d mod p links step factors into rings of length d. 5. Hypercube symmetry (384) and shifts.
+6. Charge order by order (count with e^2 = 0, e^3 = 0, ...): each order about one loop. Untested idea.
+- M = 128: conductor 4173840 = 2^4 3^2 5 11 17 31, factor at 2 is 1 - 2T, sign -1, functional equation 190 bits
+  (400000 coefficients). L(2) = 0, so it is outside the L(2) identity, like M = 18, 21.
