@@ -1,4 +1,11 @@
-all: lfunction.pdf lfunction2.pdf
+all: lfunction.pdf lfunction2.pdf notes
+
+# working notes (no bibliography)
+NOTES = hestenes_mesh.pdf mass_note.pdf theories.pdf
+notes: $(NOTES)
+$(NOTES): %.pdf: %.tex
+	lualatex $*.tex
+	lualatex $*.tex
 
 # first draft (left as it is) and second draft
 %.pdf: %.tex
@@ -28,5 +35,6 @@ check2:
 	cd ../../experiments/mesh_lfunction && python3 wzh_lfunction.py
 
 clean:
+	rm -f *.aux *.log *.out *.bbl *.blg
 	rm -f lfunction.aux lfunction.bbl lfunction.blg lfunction.log lfunction.out
 	rm -f lfunction2.aux lfunction2.bbl lfunction2.blg lfunction2.log lfunction2.out

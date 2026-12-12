@@ -20,6 +20,8 @@ Last updated 12 December 2026.
 
 **3. Tractable gauge counting**
 
+Notes: [GAUGE_COUNTING.md](GAUGE_COUNTING.md).
+
 | | Lever | Saving |
 |---|---|---|
 | ○ | row-reduce ψ | ψ leaves the exponent |

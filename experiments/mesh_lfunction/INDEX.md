@@ -1,0 +1,92 @@
+# Scripts
+
+One line per script, from its docstring. Results: [NOTES.md](NOTES.md); status: [STATUS.md](STATUS.md).
+
+
+## Shared code and checks
+
+| Script | What it does |
+|---|---|
+| [meshga.py](meshga.py) | Mesh, multivector field, constraint, counter: one library for the mesh experiments. |
+| [ga.py](ga.py) | A small geometric-algebra helper for meshes in any dimension. |
+| [sta.py](sta.py) | Spacetime algebra with exact coefficients. A multivector is a dict {blade bitmask: coefficient}. |
+| [references.py](references.py) | Reference values for the comparison tests (compare.py). Each is independent of the mesh method. |
+| [compare.py](compare.py) | The mesh method (meshga.py) against independent references (references.py). |
+| [meshga_check.py](meshga_check.py) | Checks of meshga.py against results already known, then first runs of the new pieces. |
+| [check.py](check.py) | Numerical checks of the identities stated in lfunction.tex. Run: python3 scripts/check.py |
+| [worked_examples.py](worked_examples.py) | The small worked examples of the second draft (docs/lfunction/lfunction2.tex), each recomputed. |
+
+## Line and plane: free and massive fields
+
+| Script | What it does |
+|---|---|
+| [cell_derivative.py](cell_derivative.py) | Free field on all the cells of a square mesh (vertices, edges, faces). |
+| [cell_walks.py](cell_walks.py) | The field on every kind of cell (vertices, edges, faces) of a square mesh, and its walks. |
+| [prime_steps.py](prime_steps.py) | Steps along any direction, and steps of prime size, for the field on all the cells of a square mesh. |
+| [mesh_lvalue.py](mesh_lvalue.py) | Free energy per site of a free field on the infinite square mesh with mass^2 = 1, |
+| [plane_grades.py](plane_grades.py) | The plane, cell by cell: which L-values appear on vertices, edges and faces. |
+| [dual_mass.py](dual_mass.py) | Mesh and dual as two fields, mass as the coupling between them (meshga DualPair), plane. |
+| [volume_mass.py](volume_mass.py) | Mass written with the volume element, on the plane (meshga Constraint kind="volume"). |
+| [mass_tests.py](mass_tests.py) | Two readings of mass, tested. |
+| [rotation_mass.py](rotation_mass.py) | The plane at the one mass where the counts are built from prime multivectors: c = 4 sqrt 2 (c^2 = 32). |
+| [tilted_grids.py](tilted_grids.py) | Refinements that scale and turn: tilted grids on the plane and in four dimensions. |
+| [tilted_refinement.py](tilted_refinement.py) | Tilted refinement on the plane: lambda = a + b e12 (a^2 + b^2 = p) acting on patterns modulo p by |
+| [h3_refinement.py](h3_refinement.py) | H3, level 2 and 3: refine the periodic square mesh from p^s x p^s to p^(s+1) x p^(s+1). |
+| [h3_resolution.py](h3_resolution.py) | H3: does a mesh whose size is a prime p 'see' the per-prime number a_p? |
+| [three_readings.py](three_readings.py) | One mesh operator read three ways: as waves (count of solutions), as paths, and as checks. |
+| [projector_mod_p.py](projector_mod_p.py) | One operator, three readings, modulo p. |
+| [paths_mod_p.py](paths_mod_p.py) | Sums over closed mesh paths, read modulo p, against the numbers a_p from counting solutions. |
+
+## Plane: gauge fields and interactions
+
+| Script | What it does |
+|---|---|
+| [flux_constraint.py](flux_constraint.py) | A background gauge field changes the constraint itself. |
+| [rotor_constraint.py](rotor_constraint.py) | A field whose internal direction turns as it hops (uniform non-commuting background). |
+| [turning_all_cells.py](turning_all_cells.py) | The field on all the cells in the turning field (steps along x turn by R1, steps along y by R2). |
+| [turning_lvalue.py](turning_lvalue.py) | Turning field (quarter turns that do not commute): is the free energy a value of its L-function? |
+| [placement2d.py](placement2d.py) | Where do the gauge turns and the mass go? The plane, half a unit of flux through every face. |
+| [electron_lvalue.py](electron_lvalue.py) | The lattice electron (Wilson-Dirac field) on the square mesh: constraint, count mod p, L-value. |
+| [electron_masses.py](electron_masses.py) | Lattice electron: at which masses is the free energy a value of the constraint's L-function? |
+| [ising.py](ising.py) | The two-dimensional Ising model on the chain: mesh, dual, one equation, primes, L-function. |
+| [clock.py](clock.py) | The three-state clock (Potts) model: flux conserved modulo 3, no known reduction to free paths. |
+| [refinement_tests.py](refinement_tests.py) | Prime refinement on models with interactions: what carries over, and what does not yet. |
+| [interaction_levels.py](interaction_levels.py) | Do interacting quantities have their own refinement number? |
+| [four_photon.py](four_photon.py) | One electron loop with four photons attached, massless QED on a 2D mesh. |
+| [loop_schwinger.py](loop_schwinger.py) | One-loop photon self-energy of massless QED in two dimensions on an N x N mesh. |
+| [lattice_exact.py](lattice_exact.py) | One-loop bubble on a periodic N x N lattice, computed exactly: modular Fourier transforms |
+
+## 4D: free and massive fields
+
+| Script | What it does |
+|---|---|
+| [mesh4d.py](mesh4d.py) | The massless field on the four-dimensional mesh. |
+| [dual_mass_nd.py](dual_mass_nd.py) | Mass as the coupling between each cell and its dual partner, in 2, 3, 4 (and 5) dimensions, with and |
+| [neighbour_nd.py](neighbour_nd.py) | Neighbour coupling (each cell to the dual cells of its kind half a diagonal away, averaged) in 2D and 4D. |
+| [wzh_lfunction.py](wzh_lfunction.py) | The L-functions of the W, Z and Higgs on the 4D mesh: u1 + u2 + u3 + u4 = M, M = 18, 21, 32. |
+| [wz_precise.py](wz_precise.py) | W and Z (sign -): L-functions with more coefficients, then a search for the Higgs-shaped formula. |
+| [periods4d.py](periods4d.py) | Massive 4D field (W, Z, Higgs masses): L-values against cross-products of periods. |
+| [mass_family.py](mass_family.py) | More masses for the identity L(2) = r x pi^2 x (y0 th y2 - y2 th y0) (found at M = 32 with r = -1/32). |
+| [mass_limit4d.py](mass_limit4d.py) | Mass as a limit of ratios on the 4D mesh (plan A1, A2). |
+| [freeenergy4d.py](freeenergy4d.py) | Massive 4D field: L'(2) against cross-products of the free-energy family with the loop family. |
+| [freeenergy_lvalues.py](freeenergy_lvalues.py) | Massive 4D field: free energy f(M) against L(4), L(3), L(E_M, 2 or 3), zeta(3), logs (single quantities). |
+| [scan4d_masses.py](scan4d_masses.py) | 4D: is there a mass where the counts of u1 + u2 + u3 + u4 = M become simple (vanish on a class of primes, or split |
+| [mirrored_pair.py](mirrored_pair.py) | Mirrored-pair test for the two angles per prime (W, Z, Higgs masses, 4D). |
+| [angles.py](angles.py) | Each prime acts on the solutions as one operation; its trace is the count. Pull out its angles. |
+
+## 4D: electron and gauge fields
+
+| Script | What it does |
+|---|---|
+| [dsta_handedness.py](dsta_handedness.py) | Tests on the DSTA Dirac operator (imported read-only from ~/Documents/resuem/dsta/code), massless, |
+| [electron4d.py](electron4d.py) | The DSTA electron on the 4D mesh, neutral and charged, counted modulo primes. |
+| [electron4d_equation.py](electron4d_equation.py) | Check: the charged mesh electron (whole multivector, half a unit of flux in the 1-2 plane, time direction 0) |
+| [placement4d.py](placement4d.py) | The plane's placement, carried to four dimensions. |
+| [slides.py](slides.py) | Right multiplication on the mesh as a half-step slide. |
+| [trivector_mass.py](trivector_mass.py) | Hestenes' equation with the mass term as one trivector:  nabla psi = m psi T,  T = g0 g1 g2,  psi even, 4D (+ - - -). |
+| [trivector_count.py](trivector_count.py) | Counts modulo p for Hestenes' equation in the centre-label form  k psi = m psi T  (trivector_mass.py). |
+| [trivector_law.py](trivector_law.py) | Pieces of the counts for the centre-label Hestenes equation, and the rules they follow (4D, + - - -). |
+| [gauge_lfunction.py](gauge_lfunction.py) | L-function of the 4D charged field in a uniform half-flux (face turn w = -1 in the 0-1 plane). |
+| [su2_mesh.py](su2_mesh.py) | An SU(2) gauge field on the four-dimensional mesh, counted modulo p, and the rotation at each prime. |
+| [electroweak.py](electroweak.py) | The electroweak fields on the four-dimensional mesh, to second order about the Higgs vacuum. |
+| [w_self.py](w_self.py) | The W's self-interaction on the mesh: a W moving through a W field. |

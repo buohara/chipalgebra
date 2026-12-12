@@ -1,0 +1,202 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.95in]{geometry}
+\usepackage{amsmath, amsthm}
+\usepackage{unicode-math}
+\usepackage{booktabs}
+\usepackage{titlesec}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, calc}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Physical Theories on Meshes}, pdfauthor={Ben O'Hara}}
+
+\setmainfont{EBGaramond.ttf}[
+  Path=./fonts/, ItalicFont=EBGaramond-Italic.ttf,
+  BoldFont=EBGaramond.ttf, BoldItalicFont=EBGaramond-Italic.ttf,
+  Numbers={Lining,Proportional}, Ligatures=TeX]
+\setmathfont{Garamond-Math.otf}[Path=./fonts/, StylisticSet={7,9}]
+\newfontfamily\headfont{CormorantGaramond.ttf}[Path=./fonts/, Numbers=Lining, LetterSpace=2, Ligatures=TeX]
+
+\linespread{0.97}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.55em}
+\renewcommand{\textbf}[1]{#1}
+\titleformat{\section}{\headfont\fontsize{22}{26}\selectfont}{}{0pt}{}
+\titleformat{\paragraph}[hang]{\headfont\fontsize{14}{17}\selectfont}{}{0pt}{}
+\titlespacing{\section}{0pt}{1.6em}{0.6em}
+\titlespacing{\paragraph}{0pt}{1.1em}{0.2em}
+\setcounter{secnumdepth}{0}
+\tikzset{arr/.style={-{Stealth[length=5pt]}, thick}}
+\newcommand{\ok}{checked}
+\newcommand{\rd}{by the rule}
+
+\title{\headfont\fontsize{26}{30}\selectfont Physical Theories on Meshes}
+\author{Ben O'Hara}
+\date{Working note, 12 December 2026}
+
+\begin{document}
+\maketitle
+
+Each theory below is a constraint on fields over a space. Written in geometric algebra, every part of a field has
+a grade, and one rule places it on the mesh: a $k$-vector part lives on $k$-cells, the cell spanned by its
+directions. The tables list, for each theory and each space, what sits on which cells, how many parts there are
+per vertex, and what couples them.
+
+\section{The Rule}
+
+The geometric derivative splits into two sums. The \emph{interior} sum, $\nabla\wedge$, takes a value on a $k$-cell
+to the $(k+1)$-cells around it. The \emph{boundary} sum, $\nabla\cdot$, takes it to the $(k-1)$-cells on its
+boundary.
+\begin{center}
+\begin{tikzpicture}[x=2.6cm]
+\foreach \k/\n in {0/vertex, 1/edge, 2/face, 3/3-volume, 4/4-volume} {
+  \node (c\k) at (\k,0) {\small \n};
+  \node[above=2pt] at (\k,0.25) {\small grade \k};
+}
+\foreach \a/\b in {0/1, 1/2, 2/3, 3/4} {
+  \draw[arr] ($(c\a.east)+(0,0.08)$) -- node[above] {\scriptsize interior} ($(c\b.west)+(0,0.08)$);
+  \draw[arr] ($(c\b.west)+(0,-0.08)$) -- node[below] {\scriptsize boundary} ($(c\a.east)+(0,-0.08)$);
+}
+\end{tikzpicture}
+\end{center}
+From the rule:
+\begin{center}
+\begin{tabular}{ll}
+\toprule
+item & placement \\
+\midrule
+field & each grade on cells of that dimension \\
+equation & on the cells of $\nabla$(field) \\
+other terms & same grades as the equation, so the same cells \\
+fixed factor on the right & right multiplication by $\gamma_j$ slides a value half a step along $j$ \\
+gauge field & a rotor on each edge, used in both sums; its product around a face is the field there \\
+volume element $I$ & exchanges $k$-cells with $(N-k)$-cells of the dual mesh \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{Spaces}
+
+The tables use spaces whose volume element squares to $-1$.
+\begin{center}
+\begin{tabular}{llcc}
+\toprule
+space & directions & $I$ & $I^2$ \\
+\midrule
+plane & $e_1, e_2$ & $e_1e_2$ & $-1$ \\
+3D space & $e_1, e_2, e_3$ & $e_1e_2e_3$ & $-1$ \\
+2+1 spacetime & $\gamma_0$ (time), $\gamma_1, \gamma_2$ & $\gamma_0\gamma_1\gamma_2$ & $-1$ \\
+3+1 spacetime & $\gamma_0$ (time), $\gamma_1, \gamma_2, \gamma_3$ & $\gamma_0\gamma_1\gamma_2\gamma_3$ & $-1$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+Four-dimensional space with no time direction has $I^2 = +1$. The four-dimensional counts so far used it; they
+agree with 3+1 spacetime, since flipping one sign changes a step factor $y_0$ to $-y_0$.
+
+A mesh in $N$ dimensions has $\binom{N}{k}$ cells of dimension $k$ per vertex:
+\begin{center}
+\begin{tabular}{lccccc}
+\toprule
+space & vertices & edges & faces & 3-volumes & 4-volumes \\
+\midrule
+plane & 1 & 2 & 1 & & \\
+3D, 2+1 & 1 & 3 & 3 & 1 & \\
+3+1 & 1 & 4 & 6 & 4 & 1 \\
+\bottomrule
+\end{tabular}
+\end{center}
+The last column of each table says whether a placement has been checked on the mesh or only read off from the rule.
+
+\section{Maxwell}
+
+The potential $A$ is a vector, on edges. The field $F = \nabla\wedge A$ is a bivector, on faces. The equations are
+$\nabla\cdot F = J$ on edges and $\nabla\wedge F = 0$ on 3-volumes; the second holds automatically. Turning the
+frame at one vertex changes nothing, which removes one part per vertex.
+\begin{center}
+\begin{tabular}{lcccccc}
+\toprule
+space & $A$ (edges) & $F$ (faces) & $\nabla\cdot F = J$ & $\nabla\wedge F = 0$ & coupling & \\
+\midrule
+plane & 2 & 1 & 2 & -- & rotor per edge & \ok \\
+3D & 3 & 3 magnetic & 3 & 1 & rotor per edge & \rd \\
+2+1 & 3 & 2 electric, 1 magnetic & 3 & 1 & rotor per edge & \rd \\
+3+1 & 4 & 3 electric, 3 magnetic & 4 & 4 & rotor per edge & \ok \\
+\bottomrule
+\end{tabular}
+\end{center}
+Per vertex, the parts of $A$ less the one free turn equal the equations less one identity,
+$\nabla\cdot(\nabla\cdot F) = 0$: in 3+1, $4 - 1 = 4 - 1$.
+
+\section{Dirac}
+
+In Hestenes' form the electron $\psi$ is an even multivector and $\nabla\psi$ is odd. The mass term is $\psi$
+times a fixed odd multivector on the right, so it lands on the cells of $\nabla\psi$. The gauge rotor on each edge
+turns $\psi$ from the right, in the spin plane.
+\begin{center}
+\begin{tabular}{lllllc}
+\toprule
+space & $\psi$, even & $\nabla\psi$, odd & mass term & spin plane & \\
+\midrule
+plane & 2: vertex, face & 2: edges & $m\psi e$ ($e$ a vector) & $e_1e_2$ & \ok \\
+3D & 4: vertex, 3 faces & 4: 3 edges, 3-volume & $m\psi I$ & $e_1e_2$ & \rd \\
+2+1 & 4: vertex, 3 faces & 4: 3 edges, 3-volume & $m\psi\gamma_0$ & $\gamma_1\gamma_2$ & \rd \\
+3+1 & 8: vertex, 6 faces, 4-volume & 8: 4 edges, 4 3-volumes & $m\psi T$, $T = \gamma_0\gamma_1\gamma_2$ & $\gamma_1\gamma_2$ & \ok \\
+\bottomrule
+\end{tabular}
+\end{center}
+Per vertex, the parts of $\psi$ equal the parts of the equation: $2^{N-1}$ each.
+
+\section{Ising Magnet}
+
+A spin $s = \pm1$, a scalar, sits on each vertex, and the coupling between neighbours on each edge. This is not a
+differential equation: each spin obeys $s^2 = 1$, and the quantity computed is a weighted sum over all spins. The
+interior sum $\nabla\wedge s$, on edges, marks the walls between regions of up and down spins; on the dual mesh
+the walls close up.
+\begin{center}
+\begin{tabular}{llllc}
+\toprule
+space & $s$ & coupling & walls, on the dual mesh & \\
+\midrule
+plane & 1 per vertex & 2 per vertex, on edges & closed loops & \ok \\
+3D & 1 per vertex & 3 per vertex, on edges & closed surfaces & \rd \\
+3+1 & 1 per vertex & 4 per vertex, on edges & closed 3-volumes & \rd \\
+\bottomrule
+\end{tabular}
+\end{center}
+In the plane the dual of the magnet is again a magnet, on the faces. In 3D it is a gauge field, with rotors on the
+dual edges.
+
+\section{Fluids}
+
+The velocity $v$ is a vector, on edges; the vorticity $\omega = \nabla\wedge v$ a bivector, on faces; the
+pressure $p$ a scalar, on vertices. An incompressible fluid has $\nabla\cdot v = 0$ on vertices. The equation of
+motion contains $(v\cdot\nabla)v$, a product of edge values, so it is not linear.
+\begin{center}
+\begin{tabular}{lccccl c}
+\toprule
+space & $v$ & $\omega$ & $p$ & $\nabla\cdot v = 0$ & shortcut & \\
+\midrule
+plane & 2 & 1 & 1 & 1 & $v = \nabla\cdot(\phi I)$, $\phi$ on faces: $\nabla\cdot v = 0$ holds by itself & \rd \\
+3D & 3 & 3 & 1 & 1 & $\omega$ on faces as the main unknown & \rd \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{What Makes Counting Hard}
+
+\begin{center}
+\begin{tabular}{llll}
+\toprule
+theory & linear? & parts per vertex & obstacle to counting \\
+\midrule
+Maxwell alone & yes & $4 - 1$ (3+1) & none: step factors only \\
+Dirac in a fixed field & yes & 8 (3+1) & none: step factors and face rotors \\
+Dirac with Maxwell (QED) & no: $R\psi$ and $J(\psi)$ & $8 + 3$ (3+1) & products of edge and cell values \\
+Ising & no: $s^2 = 1$ & 1 & sum over all spins \\
+fluids & no: $(v\cdot\nabla)v$ & $3 + 1$ (3D) & products of edge values \\
+\bottomrule
+\end{tabular}
+\end{center}
+The linear theories count through step factors alone. Each of the others is hard for the same reason: a product of
+values on cells.
+
+\end{document}

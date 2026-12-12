@@ -779,3 +779,15 @@ p ≡ 1 mod N: N-th roots of unity exist mod p; constant flux splits K into N^4 
 6. Charge order by order (count with e^2 = 0, e^3 = 0, ...): each order about one loop. Untested idea.
 - M = 128: conductor 4173840 = 2^4 3^2 5 11 17 31, factor at 2 is 1 - 2T, sign -1, functional equation 190 bits
   (400000 coefficients). L(2) = 0, so it is outside the L(2) identity, like M = 18, 21.
+
+## Gauge field: 4D charged field, half flux in one plane, m = 1 (2026-12-12, `gauge_lfunction.py`)
+
+- Count T = sum_r A(r) A(f(r)), f(r) = (c - r)^2 - 8, c = m^2 + 8: the massive-field sum (f(r) = M - r) with the
+  flux polynomial x^2 - 8 inserted. Matches the field count (placement4d) at p = 5, 7, 11, 13. Fields of size up to
+  5^9, 7^7, 11^6, 13^5 in seconds.
+- With a(s) = -1 - A(s): T = q + P1 + P2 + P3; P1 = -q - 1 exactly; P2 = -q - 1 + Y, Y = sum chi(s + 8) a(s).
+- Y at p = 5: recurrence of order 4, factor (1 - 25T^2)(1 + 2T + 25T^2).
+- T, P3, P3 over generic r: no short recurrence and no symmetric (weight 3) factor up to degree 2(K - 2), even with
+  corrections n1 + n2 (-1)^k + n3 q + n4 (-q)^k + nY Y (|n| <= 4), at p = 5, 11, 13. One fit at p = 7 (degree 8),
+  likely a bad prime (7 | 161 = f(-4)). Trial-and-error fitting dropped.
+- Next: redo the derivation of the massive-field correction formula with x^2 - 8 in place of x.

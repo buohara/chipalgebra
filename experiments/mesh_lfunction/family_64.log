@@ -1,5 +1,0 @@
-PARI stack size set to 4000000000 bytes, maximum size set to 4000002048
-M = 64: bad primes [2, 3, 5, 7, 17]; from counts {3: [1, 0, -9], 5: [1, 13, 35, -625], 7: [1, 9, 231, -2401], 17: [1, -35, 5219, -83521]}; to search [2]
-   best: conductor 85680, sign +1, factors at searched primes {2: [1, -2]}, functional equation 130 bits (short check)
-   with 80000 coefficients: functional equation 189 bits
-   L(2) = 1.939762980724272192532838;  L(2) / (pi^2 W02) = -0.0234375 = -((3/128))
