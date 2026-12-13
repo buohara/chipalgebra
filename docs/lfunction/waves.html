@@ -1,0 +1,635 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Waves on a repeating cell</title>
+<meta name="claude:search" content="An interactive 3D picture of waves on a repeating cell, counted prime by prime. Choose a line or a plane, a constant for the rule and a prime; the page lists every wave that prime admits, as numbers or as rotors, marks the ones that satisfy the rule, and draws the chosen wave in colour on a ring or a donut that can be turned. Pointing at a cell shows the rule checked there with actual numbers. Related to point counts on curves over finite fields, Legendre symbols and Frobenius angles.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  /* layout: setup and prime strip across the top; the ring or donut on the left, waves and counts on the right; one column on phones */
+  --bg: #eceff4;
+  --panel: #fafbfc;
+  --ink: #18202c;
+  --muted: #586475;
+  --line: #cdd5df;
+  --accent: #1d5bd0;
+  --num: #0b7a84;
+  --rot: #b9500f;
+  --torus-base: #263040;
+  --font-display: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --font-body: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0f131a; --panel: #171d27; --ink: #e4e8ee; --muted: #94a1b4; --line: #2b3545;
+    --accent: #7aacff; --num: #56c6d0; --rot: #f09b5e; --torus-base: #080b10;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0f131a; --panel: #171d27; --ink: #e4e8ee; --muted: #94a1b4; --line: #2b3545;
+  --accent: #7aacff; --num: #56c6d0; --rot: #f09b5e; --torus-base: #080b10;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { background: var(--bg); color: var(--ink); font-family: var(--font-body); font-size: 15px; line-height: 1.5; }
+.page { max-width: 1180px; margin: 0 auto; padding: 28px 20px 40px; display: flex; flex-direction: column; gap: 18px; }
+h1 { font-family: var(--font-display); font-weight: 600; font-size: 38px; line-height: 1.1; margin: 0 0 6px; text-wrap: balance; }
+h2 { font-family: var(--font-display); font-weight: 600; font-size: 24px; line-height: 1.2; margin: 0; text-wrap: balance; }
+.lede { margin: 0; max-width: 68ch; color: var(--muted); }
+.k { font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); font-weight: 500; }
+.mono, td.n, output { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+.controls { display: flex; flex-wrap: wrap; gap: 14px 28px; align-items: center; }
+.controls > div { display: flex; align-items: center; gap: 10px; }
+button { font: inherit; color: inherit; cursor: pointer; }
+button:focus-visible, canvas:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.seg { border: 1px solid var(--line); border-radius: 8px; overflow: hidden; gap: 0 !important; background: var(--panel); }
+.seg button { border: 0; background: transparent; padding: 7px 18px; }
+.seg button[aria-pressed="true"] { background: var(--ink); color: var(--panel); }
+.stepper button { width: 30px; height: 30px; border: 1px solid var(--line); border-radius: 8px; background: var(--panel); line-height: 1; font-size: 17px; }
+.stepper button:disabled { opacity: 0.4; cursor: default; }
+.stepper output { min-width: 2ch; text-align: center; font-size: 17px; font-weight: 500; }
+#rule-text { font-size: 15px; }
+.primes { display: flex; flex-direction: column; gap: 8px; }
+.keynote { text-transform: none; letter-spacing: 0; margin-left: 10px; }
+.keynote svg { vertical-align: -2px; margin: 0 3px 0 10px; }
+.strip { display: flex; flex-wrap: wrap; gap: 6px; }
+.strip button { display: flex; flex-direction: column; align-items: center; gap: 3px; min-width: 44px; padding: 6px 6px 5px; border: 1px solid var(--line); border-radius: 8px; background: var(--panel); font-family: var(--font-mono); font-size: 14px; }
+.strip button[aria-pressed="true"] { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+.grid { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 18px; align-items: start; }
+.card { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 18px; display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.sub { margin: 4px 0 0; color: var(--muted); }
+.canvas-wrap { position: relative; width: 100%; aspect-ratio: 4 / 3; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; background: var(--panel); }
+#gl { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; cursor: grab; }
+#gl-fallback { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; padding: 20px; text-align: center; color: var(--muted); }
+#gl-fallback[hidden] { display: none; }
+.legend { display: flex; gap: 10px; align-items: flex-start; color: var(--muted); font-size: 13.5px; }
+.wheel { flex: 0 0 auto; width: 18px; height: 18px; margin-top: 2px; border-radius: 50%; background: conic-gradient(hsl(0 68% 56%), hsl(60 68% 56%), hsl(120 68% 56%), hsl(180 68% 56%), hsl(240 68% 56%), hsl(300 68% 56%), hsl(360 68% 56%)); }
+.check { border-top: 1px solid var(--line); padding-top: 12px; display: flex; flex-direction: column; gap: 4px; }
+.check .row { display: grid; grid-template-columns: 9.5em minmax(0, 1fr); gap: 10px; font-family: var(--font-mono); font-size: 13.5px; overflow-wrap: anywhere; }
+.check .row .lab { font-family: var(--font-body); color: var(--muted); }
+.pill { display: inline-block; padding: 1px 9px; border-radius: 999px; font-size: 12.5px; font-weight: 600; border: 1px solid currentColor; }
+.pill.ok { color: var(--num); }
+.pill.no { color: var(--rot); }
+.summary { margin: 0; max-width: 60ch; }
+.summary + .summary { color: var(--muted); }
+table { border-collapse: collapse; width: 100%; font-size: 14px; }
+th, td { text-align: left; padding: 5px 10px 5px 0; border-bottom: 1px solid var(--line); vertical-align: baseline; }
+th { font-weight: 500; color: var(--muted); font-size: 12.5px; }
+td.n { text-align: right; padding-right: 16px; }
+.maps { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.maps.one { grid-template-columns: minmax(0, 320px); }
+.map { display: flex; flex-direction: column; gap: 5px; min-width: 0; }
+.map .cap { display: flex; justify-content: space-between; gap: 8px; font-size: 13px; color: var(--muted); }
+.map .cap b { color: var(--ink); font-family: var(--font-mono); font-weight: 500; }
+.map canvas { width: 100%; aspect-ratio: 1; display: block; border: 1px solid var(--line); border-radius: 6px; cursor: crosshair; background: var(--panel); }
+.mapkey { font-size: 13px; color: var(--muted); margin: 0; }
+.sw { display: inline-block; width: 9px; height: 9px; margin: 0 4px 0 8px; vertical-align: 0; }
+.sw.num { background: var(--num); }
+.sw.rot { border: 2px solid var(--rot); border-radius: 50%; }
+.sw.sel { border: 2px solid var(--accent); border-radius: 50%; }
+.wave, .product { border-top: 1px solid var(--line); padding-top: 12px; }
+.wave p, .product p { margin: 0 0 4px; }
+.dial { display: flex; align-items: center; gap: 12px; }
+.notes { color: var(--muted); font-size: 13.5px; max-width: 78ch; display: flex; flex-direction: column; gap: 6px; }
+.notes p { margin: 0; }
+@media (max-width: 860px) {
+  .grid { grid-template-columns: minmax(0, 1fr); }
+  h1 { font-size: 31px; }
+}
+@media (max-width: 420px) {
+  .page { padding: 20px 16px 32px; }
+  .check .row { grid-template-columns: minmax(0, 1fr); gap: 0; }
+}
+</style>
+</head>
+<body>
+<main class="page">
+  <header>
+    <h1>Waves on a repeating cell</h1>
+    <p class="lede">One cell and one rule, repeated without end. A prime p admits a finite set of waves on it: numbers, which stretch from cell to cell, and rotors, which turn. The waves that satisfy the rule are counted, prime by prime.</p>
+  </header>
+
+  <section class="controls" aria-label="Setup">
+    <div class="seg" role="group" aria-label="Shape">
+      <button type="button" id="mode-line" aria-pressed="true">Line</button>
+      <button type="button" id="mode-plane" aria-pressed="false">Plane</button>
+    </div>
+    <div><span class="k">Rule</span> <span id="rule-text" class="mono"></span></div>
+    <div class="stepper">
+      <span class="k">Constant c</span>
+      <button type="button" id="c-down" aria-label="Lower the constant">&minus;</button>
+      <output id="c-val" for="c-down c-up">3</output>
+      <button type="button" id="c-up" aria-label="Raise the constant">+</button>
+    </div>
+  </section>
+
+  <section class="primes" aria-label="Primes">
+    <div class="k">Prime p <span id="strip-key" class="keynote"></span></div>
+    <div id="strip" class="strip"></div>
+  </section>
+
+  <div class="grid">
+    <section class="card">
+      <div>
+        <h2 id="view-title"></h2>
+        <p id="view-sub" class="sub"></p>
+      </div>
+      <div class="canvas-wrap">
+        <canvas id="gl" tabindex="0" aria-label="The chosen wave drawn in colour on a ring or donut of cells"></canvas>
+        <div id="gl-fallback" hidden>WebGL is turned off in this browser, so the shape cannot be drawn. The counts, the maps and the rule check still work.</div>
+      </div>
+      <div class="legend"><span class="wheel" aria-hidden="true"></span><span>Colour is the phase of the value in a cell: how far round its cycle it has gone. Drag to turn the shape. Point at a cell to check the rule there, and click to hold it.</span></div>
+      <div id="check" class="check"></div>
+    </section>
+
+    <section class="card">
+      <h2 id="side-title"></h2>
+      <div id="summary"></div>
+      <div id="counts"></div>
+      <div id="maps"></div>
+      <div id="wave" class="wave"></div>
+      <div id="product" class="product" hidden></div>
+    </section>
+  </div>
+
+  <footer class="notes">
+    <p>Where a dot sits on a map depends on which generator is used to number the waves. The counts do not depend on it.</p>
+    <p>A rotor here is a + b&#8239;e<sub>12</sub> with a&sup2; + b&sup2; = 1 mod p. At primes where &minus;1 already has a square root among the numbers (5, 13, 17, &hellip;) the plane of the rotor is given B&sup2; = d, the smallest non-square, in place of e<sub>12</sub>&sup2; = &minus;1, so that there are still p + 1 of them.</p>
+  </footer>
+</main>
+
+<script id="nt">
+/* Number theory, no page access. */
+var NT = (function () {
+  function mod(a, p) { return ((a % p) + p) % p; }
+  function powmod(a, e, p) { var r = 1; a = mod(a, p); while (e > 0) { if (e & 1) r = r * a % p; a = a * a % p; e >>= 1; } return r; }
+  function legendre(a, p) { a = mod(a, p); if (a === 0) return 0; return powmod(a, (p - 1) / 2, p) === 1 ? 1 : -1; }
+  function primRoot(p) {
+    for (var g = 2; g < p; g++) {
+      var x = 1, ok = true;
+      for (var i = 1; i < p - 1; i++) { x = x * g % p; if (x === 1) { ok = false; break; } }
+      if (ok) return g;
+    }
+    return 1;
+  }
+  function setup(p) {
+    var g = primRoot(p), d = p - 1, j, a, b;
+    if (p % 4 === 1) { d = 2; while (legendre(d, p) !== -1) d++; }
+    function mul(A, B) { return [mod(A[0] * B[0] + d * A[1] * B[1], p), mod(A[0] * B[1] + A[1] * B[0], p)]; }
+    var num = [], x = 1;
+    for (j = 0; j < p - 1; j++) { num.push([x, 0]); x = x * g % p; }
+    var els = [];
+    for (a = 0; a < p; a++) for (b = 0; b < p; b++) if (mod(a * a - d * b * b, p) === 1) els.push([a, b]);
+    var rho = null;
+    for (j = 0; j < els.length && !rho; j++) {
+      var y = els[j], n = 1;
+      while (!(y[0] === 1 && y[1] === 0)) { y = mul(y, els[j]); n++; }
+      if (n === p + 1) rho = els[j];
+    }
+    var rot = [], z = [1, 0];
+    for (j = 0; j <= p; j++) { rot.push(z); z = mul(z, rho); }
+    var uNum = num.map(function (v, i) { return (v[0] + num[(p - 1 - i) % (p - 1)][0]) % p; });
+    var uRot = rot.map(function (v) { return 2 * v[0] % p; });
+    return { p: p, g: g, d: d, mul: mul, num: num, rot: rot, uNum: uNum, uRot: uRot, nRotors: els.length, N: { num: p - 1, rot: p + 1 } };
+  }
+  function stepPow(s, kind, idx, n) { var arr = s[kind], N = arr.length; return arr[mod(idx * n, N)]; }
+  function uOf(s, kind, idx) { return (kind === 'num' ? s.uNum : s.uRot)[idx]; }
+  function lineSolutions(s, c) {
+    var cm = mod(c, s.p), out = { num: [], rot: [] };
+    s.uNum.forEach(function (u, j) { if (u === cm) out.num.push(j); });
+    s.uRot.forEach(function (u, k) { if (u === cm) out.rot.push(k); });
+    return out;
+  }
+  function planeCounts(s, c) {
+    var p = s.p, cm = mod(c, p), hn = [], hr = [], u;
+    for (u = 0; u < p; u++) { hn.push(0); hr.push(0); }
+    s.uNum.forEach(function (v) { hn[v]++; });
+    s.uRot.forEach(function (v) { hr[v]++; });
+    var N = { 'num,num': 0, 'rot,num': 0, 'num,rot': 0, 'rot,rot': 0 }, s2 = 0;
+    for (u = 0; u < p; u++) {
+      var w = mod(cm - u, p);
+      N['num,num'] += hn[u] * hn[w]; N['rot,num'] += hr[u] * hn[w];
+      N['num,rot'] += hn[u] * hr[w]; N['rot,rot'] += hr[u] * hr[w];
+      s2 += (hn[u] - 1) * (hn[w] - 1);
+    }
+    return { N: N, a: -1 - s2, special: mod(c * (c * c - 16), p) === 0 };
+  }
+  return { mod: mod, powmod: powmod, legendre: legendre, primRoot: primRoot, setup: setup, stepPow: stepPow, uOf: uOf, lineSolutions: lineSolutions, planeCounts: planeCounts };
+})();
+if (typeof module !== 'undefined') module.exports = NT;
+</script>
+
+<script>
+(function () {
+  var PRIMES = [3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47, 53, 59, 61];
+  var CRANGE = { line: [3, 12], plane: [1, 12] };
+  var KINDS = [['num', 'num'], ['rot', 'num'], ['num', 'rot'], ['rot', 'rot']];
+  var LABEL = { 'num,num': ['1', 'neither direction turns'], 'rot,num': ['e<sub>1</sub>', 'the first turns'], 'num,rot': ['e<sub>2</sub>', 'the second turns'], 'rot,rot': ['e<sub>1</sub>e<sub>2</sub>', 'both turn (volume element)'] };
+  var state = { mode: 'line', c: { line: 3, plane: 5 }, p: 7, wave: null, cell: [1, 0], pinned: false };
+  var cache = {};
+  function S(p) { return cache[p] || (cache[p] = NT.setup(p)); }
+  function $(id) { return document.getElementById(id); }
+  function css(name) { return getComputedStyle(document.documentElement).getPropertyValue(name).trim(); }
+  function rgb(hex) { var h = hex.replace('#', ''); return [parseInt(h.substr(0, 2), 16) / 255, parseInt(h.substr(2, 2), 16) / 255, parseInt(h.substr(4, 2), 16) / 255]; }
+  function plane() { return state.mode === 'plane'; }
+  function cst() { return state.c[state.mode]; }
+  function Bname(s) { return s.d === s.p - 1 ? 'e<sub>12</sub>' : 'B'; }
+  function fmt(s, v) {
+    if (v[1] === 0) return '' + v[0];
+    var b = (v[1] === 1 ? '' : v[1]) + Bname(s);
+    return v[0] === 0 ? b : v[0] + ' + ' + b;
+  }
+  function add(s, A, B) { return [(A[0] + B[0]) % s.p, (A[1] + B[1]) % s.p]; }
+  function scale(s, k, A) { return [NT.mod(k * A[0], s.p), NT.mod(k * A[1], s.p)]; }
+  function waveU(s, w) { var u = 0; for (var i = 0; i < w.kinds.length; i++) u += NT.uOf(s, w.kinds[i], w.idx[i]); return u % s.p; }
+  function fits(s, w) { return waveU(s, w) === NT.mod(cst(), s.p); }
+  function val(s, w, pos) { var v = [1, 0]; for (var i = 0; i < w.kinds.length; i++) v = s.mul(v, NT.stepPow(s, w.kinds[i], w.idx[i], pos[i])); return v; }
+  function dims(s, w) { return [s.N[w.kinds[0]], plane() ? s.N[w.kinds[1]] : 1]; }
+
+  function defaultWave() {
+    var s = S(state.p), c = cst();
+    if (!plane()) {
+      var sol = NT.lineSolutions(s, c);
+      if (sol.num.length) return { kinds: ['num'], idx: [sol.num[0]] };
+      if (sol.rot.length) return { kinds: ['rot'], idx: [sol.rot[0]] };
+      return { kinds: ['num'], idx: [1] };
+    }
+    var cm = NT.mod(c, s.p);
+    for (var q = 0; q < KINDS.length; q++) {
+      var k = KINDS[q], N1 = s.N[k[0]], N2 = s.N[k[1]];
+      for (var j = 1; j < N1; j++) for (var i = 1; i < N2; i++)
+        if ((NT.uOf(s, k[0], j) + NT.uOf(s, k[1], i)) % s.p === cm) return { kinds: k.slice(), idx: [j, i] };
+    }
+    return { kinds: ['num', 'num'], idx: [1, 1] };
+  }
+
+  /* ---------- text panels ---------- */
+  function renderControls() {
+    $('mode-line').setAttribute('aria-pressed', String(!plane()));
+    $('mode-plane').setAttribute('aria-pressed', String(plane()));
+    var c = cst(), r = CRANGE[state.mode];
+    $('c-val').textContent = c;
+    $('c-down').disabled = c <= r[0];
+    $('c-up').disabled = c >= r[1];
+    $('rule-text').innerHTML = plane()
+      ? 'left + right + down + up = ' + c + ' &middot; centre'
+      : 'left + right = ' + c + ' &middot; centre';
+  }
+
+  function glyph(kind, theta) {
+    var ink = 'currentColor';
+    if (kind === 'num') return '<svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><rect x="3" y="3" width="8" height="8" fill="var(--num)"/></svg>';
+    if (kind === 'rot') return '<svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><circle cx="7" cy="7" r="4" fill="none" stroke="var(--rot)" stroke-width="2"/></svg>';
+    if (kind === 'dot') return '<svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><circle cx="7" cy="7" r="1.6" fill="' + ink + '"/></svg>';
+    if (kind === 'none') return '<svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><circle cx="7" cy="7" r="5.5" fill="none" stroke="var(--muted)" stroke-width="1" stroke-dasharray="2 2"/></svg>';
+    var x = 7 + 5.5 * Math.cos(theta), y = 7 - 5.5 * Math.sin(theta);
+    return '<svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><circle cx="7" cy="7" r="5.5" fill="none" stroke="var(--muted)" stroke-width="1"/><line x1="7" y1="7" x2="' + x.toFixed(2) + '" y2="' + y.toFixed(2) + '" stroke="var(--accent)" stroke-width="1.6" stroke-linecap="round"/></svg>';
+  }
+
+  function renderStrip() {
+    var c = cst(), html = '';
+    PRIMES.forEach(function (q) {
+      var g, tip;
+      if (!plane()) {
+        var l = NT.legendre(c * c - 4, q);
+        g = glyph(l === 1 ? 'num' : l === -1 ? 'rot' : 'dot');
+        tip = l === 1 ? 'the waves are numbers' : l === -1 ? 'the waves are rotors' : 'the two waves coincide';
+      } else {
+        var pc = NT.planeCounts(S(q), c);
+        if (pc.special) { g = glyph('none'); tip = 'special prime for this rule'; }
+        else { var th = Math.acos(pc.a / (2 * Math.sqrt(q))); g = glyph('dial', th); tip = 'angle ' + (th * 180 / Math.PI).toFixed(1) + ' degrees'; }
+      }
+      html += '<button type="button" data-p="' + q + '" aria-pressed="' + (q === state.p) + '" title="' + q + ': ' + tip + '">' + q + g + '</button>';
+    });
+    $('strip').innerHTML = html;
+    $('strip-key').innerHTML = plane()
+      ? glyph('dial', 1.0) + 'the hand shows the angle of each prime' + glyph('none') + 'special prime'
+      : glyph('num') + 'the waves are numbers' + glyph('rot') + 'the waves are rotors' + glyph('dot') + 'they coincide';
+  }
+
+  function sqrtMod(a, p) { a = NT.mod(a, p); for (var r = 0; r <= p / 2; r++) if (r * r % p === a) return r; return -1; }
+
+  function renderSummary() {
+    var s = S(state.p), p = s.p, c = cst(), h = '';
+    $('side-title').textContent = 'Waves mod ' + p;
+    if (!plane()) {
+      var D = c * c - 4, sol = NT.lineSolutions(s, c), big = (c + Math.sqrt(D)) / 2;
+      if (sol.num.length === 2) {
+        var r = sqrtMod(D, p);
+        h += '<p class="summary">Mod ' + p + ', both waves of the rule are <strong>numbers</strong>: x = ' + s.num[sol.num[0]][0] + ' and ' + s.num[sol.num[1]][0] + '. This happens because ' + D + ' has a square root mod ' + p + ' (' + r + '&sup2; = ' + (r * r) + ' &equiv; ' + NT.mod(D, p) + ').</p>';
+      } else if (sol.rot.length === 2) {
+        var v = s.rot[sol.rot[0]], b = Math.min(v[1], p - v[1]);
+        h += '<p class="summary">Mod ' + p + ', both waves of the rule are <strong>rotors</strong>: R = ' + v[0] + ' &plusmn; ' + (b === 1 ? '' : b) + Bname(s) + '. This happens because ' + D + ' has no square root among the numbers mod ' + p + '.</p>';
+      } else {
+        var one = sol.num.length ? s.num[sol.num[0]][0] : '?';
+        h += '<p class="summary">Mod ' + p + ', the two waves of the rule coincide: x = ' + one + ' (the same as ' + (one === 1 ? '+1' : '&minus;1') + '). This happens because ' + p + ' divides ' + D + '.</p>';
+      }
+      h += '<p class="summary">With no modulus the two waves are x = (' + c + ' &plusmn; &radic;' + D + ')/2, that is ' + big.toFixed(3) + ' and ' + (1 / big).toFixed(3) + ': one grows from cell to cell and the other fades.</p>';
+      $('summary').innerHTML = h;
+      $('counts').innerHTML = '';
+      return;
+    }
+    var pc = NT.planeCounts(s, c), tot = 0;
+    KINDS.forEach(function (k) { tot += pc.N[k.join(',')]; });
+    h += '<p class="summary">Mod ' + p + ', <strong>' + tot + '</strong> waves fit the rule (4p of them, at every prime). They split by which directions turn, and the split is set by one whole number, a = ' + pc.a + '.</p>';
+    if (pc.special) {
+      h += '<p class="summary">' + p + ' divides c(c&sup2; &minus; 16) = ' + (c * (c * c - 16)) + ', so this is a special prime for the rule, and a is not read as an angle here.</p>';
+    } else {
+      var th = Math.acos(pc.a / (2 * Math.sqrt(p)));
+      h += '<div class="dial">' + bigDial(th) + '<p class="summary" style="color:var(--muted)">Read as a turn: a = 2&radic;' + p + ' &middot; cos &theta;, with &theta; = ' + (th * 180 / Math.PI).toFixed(1) + '&deg;. Each prime has its own angle.</p></div>';
+    }
+    $('summary').innerHTML = h;
+    var f = { 'num,num': 'p &minus; 3 &minus; a', 'rot,num': 'p + 1 + a', 'num,rot': 'p + 1 + a', 'rot,rot': 'p + 1 &minus; a' };
+    var t = '<table><thead><tr><th>Label</th><th>Directions that turn</th><th style="text-align:right;padding-right:16px">Waves that fit</th><th>Equal to</th></tr></thead><tbody>';
+    KINDS.forEach(function (k) { var key = k.join(','); t += '<tr><td class="mono">' + LABEL[key][0] + '</td><td>' + LABEL[key][1] + '</td><td class="n">' + pc.N[key] + '</td><td class="mono">' + f[key] + '</td></tr>'; });
+    $('counts').innerHTML = t + '</tbody></table>';
+  }
+
+  function bigDial(th) {
+    var x = 30 + 24 * Math.cos(th), y = 30 - 24 * Math.sin(th);
+    return '<svg width="60" height="60" viewBox="0 0 60 60" role="img" aria-label="Dial showing the angle"><circle cx="30" cy="30" r="24" fill="none" stroke="var(--line)" stroke-width="1.5"/><line x1="6" y1="30" x2="54" y2="30" stroke="var(--line)" stroke-width="1"/><line x1="30" y1="30" x2="' + x.toFixed(2) + '" y2="' + y.toFixed(2) + '" stroke="var(--accent)" stroke-width="2.5" stroke-linecap="round"/><circle cx="30" cy="30" r="2.5" fill="var(--accent)"/></svg>';
+  }
+
+  function renderWave() {
+    var s = S(state.p), w = state.wave, p = s.p, c = cst(), h = '', parts = [], us = [];
+    for (var i = 0; i < w.kinds.length; i++) {
+      var N = s.N[w.kinds[i]], v = s[w.kinds[i]][w.idx[i]], u = NT.uOf(s, w.kinds[i], w.idx[i]);
+      var nm = plane() ? (i === 0 ? 'First' : 'Second') + ' direction: ' : 'Step factor: ';
+      parts.push('<p>' + nm + '<span class="mono">' + (w.kinds[i] === 'num' ? 'x' : 'R') + ' = ' + fmt(s, v) + '</span>, ' + (w.kinds[i] === 'num' ? 'a number' : 'a rotor') + ', frequency <span class="mono">' + w.idx[i] + '/' + N + '</span>. Step plus its inverse: <span class="mono">' + u + '</span>.</p>');
+      us.push(u);
+    }
+    var tot = waveU(s, w), ok = fits(s, w);
+    h += '<div class="k">Chosen wave</div>' + parts.join('');
+    h += '<p>' + (plane() ? 'Sum over both directions: <span class="mono">' + us.join(' + ') + ' &equiv; ' + tot + '</span>. ' : '') + 'The rule needs <span class="mono">' + NT.mod(c, p) + '</span>. ' + (ok ? '<span class="pill ok">fits the rule</span>' : '<span class="pill no">does not fit</span>') + '</p>';
+    $('wave').innerHTML = h;
+    var d = dims(s, w);
+    $('view-title').textContent = plane() ? 'The wave on a donut of ' + d[0] + ' × ' + d[1] + ' cells' : 'The wave on a ring of ' + d[0] + ' cells';
+    $('view-sub').innerHTML = plane()
+      ? 'One step along the first direction multiplies the value by <span class="mono">' + fmt(s, s[w.kinds[0]][w.idx[0]]) + '</span>, and one step along the second by <span class="mono">' + fmt(s, s[w.kinds[1]][w.idx[1]]) + '</span>.'
+      : 'One step along the ring multiplies the value by <span class="mono">' + fmt(s, s[w.kinds[0]][w.idx[0]]) + '</span>.';
+  }
+
+  function renderProduct() {
+    var el = $('product');
+    if (plane() || cst() !== 3) { el.hidden = true; el.innerHTML = ''; return; }
+    var prod = 1 / (1 + 1 / 2);
+    PRIMES.forEach(function (q) { if (q <= state.p) prod *= 1 / (1 - NT.legendre(5, q) / q); });
+    el.hidden = false;
+    el.innerHTML = '<div class="k">From the counts to a value</div><p>Each prime gives one factor: 1/(1 &minus; 1/p) where the waves are numbers, 1/(1 + 1/p) where they are rotors. Multiplied over the primes up to ' + state.p + ' and by &radic;5: <span class="mono">' + (Math.sqrt(5) * prod).toFixed(4) + '</span>.</p><p>Over all primes the product is <span class="mono">0.9624</span> = log 2.618, the rate at which the fading wave dies out per cell. The product closes in slowly.</p>';
+  }
+
+  function renderCheck() {
+    var s = S(state.p), w = state.wave, d = dims(s, w), p = s.p, c = cst();
+    var m = state.cell[0] % d[0], n = state.cell[1] % d[1];
+    state.cell = [m, n];
+    var nb = plane()
+      ? [[(m + d[0] - 1) % d[0], n], [(m + 1) % d[0], n], [m, (n + d[1] - 1) % d[1]], [m, (n + 1) % d[1]]]
+      : [[(m + d[0] - 1) % d[0], 0], [(m + 1) % d[0], 0]];
+    var vc = val(s, w, [m, n]), sum = [0, 0], terms = [];
+    nb.forEach(function (q) { var v = val(s, w, q); sum = add(s, sum, v); terms.push(v[1] === 0 ? fmt(s, v) : '(' + fmt(s, v) + ')'); });
+    var rhs = scale(s, c, vc), ok = sum[0] === rhs[0] && sum[1] === rhs[1];
+    var where = plane() ? 'Cell (' + m + ', ' + n + ')' : 'Cell ' + m;
+    var h = '<div class="k">' + where + (state.pinned ? ', held' : '') + ' &nbsp; <span class="pill ' + (ok ? 'ok">balanced' : 'no">not balanced') + '</span></div>';
+    h += '<div class="row"><span class="lab">value in the cell</span><span>' + fmt(s, vc) + '</span></div>';
+    h += '<div class="row"><span class="lab">sum of neighbours</span><span>' + terms.join(' + ') + ' &equiv; ' + fmt(s, sum) + '</span></div>';
+    h += '<div class="row"><span class="lab">' + c + ' &times; the cell</span><span>' + c + ' &middot; ' + (vc[1] === 0 ? fmt(s, vc) : '(' + fmt(s, vc) + ')') + ' &equiv; ' + fmt(s, rhs) + '</span></div>';
+    $('check').innerHTML = h;
+    return nb;
+  }
+
+  /* ---------- maps of the waves ---------- */
+  var mapHits = [];
+  function prep(cv) {
+    var dpr = window.devicePixelRatio || 1, w = cv.clientWidth, h = cv.clientHeight;
+    cv.width = Math.max(1, Math.round(w * dpr)); cv.height = Math.max(1, Math.round(h * dpr));
+    var ctx = cv.getContext('2d'); ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, w, h);
+    return { ctx: ctx, w: w, h: h };
+  }
+  function buildMaps() {
+    var s = S(state.p), el = $('maps'), h;
+    if (!plane()) {
+      h = '<div class="maps one"><div class="map"><div class="cap"><span>Every wave mod ' + s.p + '</span></div><canvas id="map0" aria-label="Map of the waves"></canvas></div></div>';
+      h += '<p class="mapkey">Inner ring: the ' + (s.p - 1) + ' numbers. Outer ring: the ' + (s.p + 1) + ' rotors. Angle is frequency.<br><span class="sw num"></span>number that fits <span class="sw rot"></span>rotor that fits <span class="sw sel"></span>chosen wave. Click any dot to choose it.</p>';
+    } else {
+      var pc = NT.planeCounts(s, cst());
+      h = '<div class="maps">';
+      KINDS.forEach(function (k, i) { var key = k.join(','); h += '<div class="map"><div class="cap"><span><b>' + LABEL[key][0] + '</b> &nbsp;' + LABEL[key][1] + '</span><b>' + pc.N[key] + '</b></div><canvas id="map' + i + '" data-i="' + i + '" aria-label="Map of the waves for this label"></canvas></div>'; });
+      h += '</div><p class="mapkey">Each square lists every wave of that kind: frequency along the first direction across, along the second down. Dark dots fit the rule. <span class="sw sel"></span>chosen wave. Click anywhere to choose a wave.</p>';
+    }
+    el.innerHTML = h;
+  }
+  function drawMaps() {
+    var s = S(state.p), w = state.wave, cm = NT.mod(cst(), s.p);
+    var ink = css('--ink'), muted = css('--muted'), num = css('--num'), rot = css('--rot'), acc = css('--accent');
+    mapHits = [];
+    if (!plane()) {
+      var cv = $('map0'); if (!cv) return;
+      var o = prep(cv), ctx = o.ctx, cx = o.w / 2, cy = o.h / 2, half = Math.min(o.w, o.h) / 2;
+      [['num', 0.5], ['rot', 0.84]].forEach(function (row) {
+        var kind = row[0], rad = row[1] * half, N = s.N[kind];
+        ctx.strokeStyle = css('--line'); ctx.lineWidth = 1; ctx.beginPath(); ctx.arc(cx, cy, rad, 0, 2 * Math.PI); ctx.stroke();
+        for (var i = 0; i < N; i++) {
+          var a = -Math.PI / 2 + 2 * Math.PI * i / N, x = cx + rad * Math.cos(a), y = cy + rad * Math.sin(a);
+          var hit = NT.uOf(s, kind, i) === cm, sel = w.kinds[0] === kind && w.idx[0] === i;
+          var r0 = Math.max(1.4, Math.min(3.2, 2 * Math.PI * rad / N * 0.22));
+          if (hit) {
+            if (kind === 'num') { ctx.fillStyle = num; ctx.fillRect(x - 5, y - 5, 10, 10); }
+            else { ctx.strokeStyle = rot; ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(x, y, 5, 0, 2 * Math.PI); ctx.stroke(); }
+          } else { ctx.fillStyle = muted; ctx.globalAlpha = 0.7; ctx.beginPath(); ctx.arc(x, y, r0, 0, 2 * Math.PI); ctx.fill(); ctx.globalAlpha = 1; }
+          if (sel) { ctx.strokeStyle = acc; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(x, y, 10, 0, 2 * Math.PI); ctx.stroke(); }
+          mapHits.push({ x: x, y: y, kind: kind, idx: i });
+        }
+      });
+      return;
+    }
+    KINDS.forEach(function (k, qi) {
+      var cv = $('map' + qi); if (!cv) return;
+      var o = prep(cv), ctx = o.ctx, N1 = s.N[k[0]], N2 = s.N[k[1]], cw = o.w / N1, ch = o.h / N2;
+      var r0 = Math.max(0.5, Math.min(2.2, cw * 0.16)), r1 = Math.max(1.6, Math.min(5, cw * 0.36));
+      ctx.fillStyle = muted; ctx.globalAlpha = 0.45;
+      for (var j = 0; j < N1; j++) for (var i = 0; i < N2; i++) { ctx.beginPath(); ctx.arc((j + 0.5) * cw, (i + 0.5) * ch, r0, 0, 2 * Math.PI); ctx.fill(); }
+      ctx.globalAlpha = 1; ctx.fillStyle = ink;
+      for (j = 0; j < N1; j++) for (i = 0; i < N2; i++)
+        if ((NT.uOf(s, k[0], j) + NT.uOf(s, k[1], i)) % s.p === cm) { ctx.beginPath(); ctx.arc((j + 0.5) * cw, (i + 0.5) * ch, r1, 0, 2 * Math.PI); ctx.fill(); }
+      if (w.kinds[0] === k[0] && w.kinds[1] === k[1]) {
+        ctx.strokeStyle = acc; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc((w.idx[0] + 0.5) * cw, (w.idx[1] + 0.5) * ch, Math.max(r1 + 3, 6), 0, 2 * Math.PI); ctx.stroke();
+      }
+    });
+  }
+  $('maps').addEventListener('click', function (e) {
+    var cv = e.target; if (!cv || cv.tagName !== 'CANVAS') return;
+    var r = cv.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top, s = S(state.p);
+    if (!plane()) {
+      var best = null, bd = 1e9;
+      mapHits.forEach(function (h) { var d = (h.x - x) * (h.x - x) + (h.y - y) * (h.y - y); if (d < bd) { bd = d; best = h; } });
+      if (best && bd < 900) state.wave = { kinds: [best.kind], idx: [best.idx] }; else return;
+    } else {
+      var k = KINDS[+cv.dataset.i], N1 = s.N[k[0]], N2 = s.N[k[1]];
+      state.wave = { kinds: k.slice(), idx: [Math.min(N1 - 1, Math.floor(x / r.width * N1)), Math.min(N2 - 1, Math.floor(y / r.height * N2))] };
+    }
+    state.pinned = false;
+    afterWave();
+  });
+
+  /* ---------- the shape, in WebGL ---------- */
+  var canvas = $('gl'), gl = null, prog, buf, nverts = 0, loc = {}, fbo = null, fboTex, fboDepth, fboW = 0, fboH = 0;
+  var yaw = 0.6, pitch = -0.95, meshDims = [1, 1], nbCells = [];
+  function hsl(h) {
+    var s = 0.68, l = 0.56, c = (1 - Math.abs(2 * l - 1)) * s, hp = h * 6, x = c * (1 - Math.abs(hp % 2 - 1)), m = l - c / 2, r = 0, g = 0, b = 0;
+    if (hp < 1) { r = c; g = x; } else if (hp < 2) { r = x; g = c; } else if (hp < 3) { g = c; b = x; } else if (hp < 4) { g = x; b = c; } else if (hp < 5) { r = x; b = c; } else { r = c; b = x; }
+    return [r + m, g + m, b + m];
+  }
+  function idCol(id) { return [(id & 255) / 255, ((id >> 8) & 255) / 255, ((id >> 16) & 255) / 255]; }
+  function initGL() {
+    try { gl = canvas.getContext('webgl', { antialias: true, preserveDrawingBuffer: true }) || canvas.getContext('experimental-webgl'); } catch (e) { gl = null; }
+    if (!gl) { $('gl-fallback').hidden = false; return; }
+    var vs = 'attribute vec3 aPos; attribute vec3 aNor; attribute vec3 aCol; attribute vec3 aId; uniform mat4 uMVP; uniform mat4 uM; varying vec3 vNor; varying vec3 vCol; varying vec3 vId; void main(){ vNor = (uM * vec4(aNor, 0.0)).xyz; vCol = aCol; vId = aId; gl_Position = uMVP * vec4(aPos, 1.0); }';
+    var fs = '#ifdef GL_FRAGMENT_PRECISION_HIGH\nprecision highp float;\n#else\nprecision mediump float;\n#endif\nvarying vec3 vNor; varying vec3 vCol; varying vec3 vId; uniform float uPick; uniform vec3 uHot; uniform vec3 uNb[4]; void main(){ if (uPick > 0.5) { gl_FragColor = vec4(vId, 1.0); return; } vec3 n = normalize(vNor); float sh = 0.58 + 0.42 * max(dot(n, normalize(vec3(0.35, 0.45, 0.82))), 0.0); vec3 col = vCol * sh; if (distance(vId, uHot) < 0.0015) { col = mix(col, vec3(1.0), 0.62); } else { for (int i = 0; i < 4; i++) { if (distance(vId, uNb[i]) < 0.0015) col = mix(col, vec3(1.0), 0.3); } } gl_FragColor = vec4(col, 1.0); }';
+    function sh(type, src) { var o = gl.createShader(type); gl.shaderSource(o, src); gl.compileShader(o); if (!gl.getShaderParameter(o, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(o)); return o; }
+    try {
+      prog = gl.createProgram(); gl.attachShader(prog, sh(gl.VERTEX_SHADER, vs)); gl.attachShader(prog, sh(gl.FRAGMENT_SHADER, fs)); gl.linkProgram(prog);
+      if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(prog));
+    } catch (e) { gl = null; $('gl-fallback').hidden = false; return; }
+    gl.useProgram(prog);
+    ['aPos', 'aNor', 'aCol', 'aId'].forEach(function (n) { loc[n] = gl.getAttribLocation(prog, n); });
+    ['uMVP', 'uM', 'uPick', 'uHot', 'uNb'].forEach(function (n) { loc[n] = gl.getUniformLocation(prog, n); });
+    buf = gl.createBuffer();
+  }
+  function buildMesh() {
+    if (!gl) return;
+    var s = S(state.p), w = state.wave, d = dims(s, w), N1 = d[0], N2 = d[1], pl = plane();
+    meshDims = d;
+    var R = 1, r = pl ? 0.45 : 0.16, s1 = Math.max(1, Math.ceil(72 / N1)), s2 = pl ? Math.max(1, Math.ceil(40 / N2)) : 20;
+    var g1 = 0.1, g2 = pl ? 0.1 : 0, B1 = 72, B2 = 36, TAU = 2 * Math.PI;
+    nverts = (N1 * N2 * s1 * s2 + B1 * B2) * 6;
+    var data = new Float32Array(nverts * 12), o = 0;
+    function vert(th, ph, rr, col, id) {
+      var ct = Math.cos(th), st = Math.sin(th), cp = Math.cos(ph), sp = Math.sin(ph);
+      data[o++] = (R + rr * cp) * ct; data[o++] = (R + rr * cp) * st; data[o++] = rr * sp;
+      data[o++] = cp * ct; data[o++] = cp * st; data[o++] = sp;
+      data[o++] = col[0]; data[o++] = col[1]; data[o++] = col[2];
+      data[o++] = id[0]; data[o++] = id[1]; data[o++] = id[2];
+    }
+    function quad(t0, t1, p0, p1, rr, col, id) {
+      vert(t0, p0, rr, col, id); vert(t1, p0, rr, col, id); vert(t1, p1, rr, col, id);
+      vert(t0, p0, rr, col, id); vert(t1, p1, rr, col, id); vert(t0, p1, rr, col, id);
+    }
+    var base = rgb(css('--torus-base')), zero = [0, 0, 0], i, j, m, n, a, b;
+    for (i = 0; i < B1; i++) for (j = 0; j < B2; j++) quad(i / B1 * TAU, (i + 1) / B1 * TAU, j / B2 * TAU, (j + 1) / B2 * TAU, r * 0.965, base, zero);
+    for (m = 0; m < N1; m++) for (n = 0; n < N2; n++) {
+      var hue = (w.idx[0] * m / N1 + (pl ? w.idx[1] * n / N2 : 0)) % 1, col = hsl(hue), id = idCol(1 + m * N2 + n);
+      var t0 = (m + g1 / 2) / N1 * TAU, t1 = (m + 1 - g1 / 2) / N1 * TAU, p0 = (n + g2 / 2) / N2 * TAU, p1 = (n + 1 - g2 / 2) / N2 * TAU;
+      for (a = 0; a < s1; a++) for (b = 0; b < s2; b++)
+        quad(t0 + (t1 - t0) * a / s1, t0 + (t1 - t0) * (a + 1) / s1, p0 + (p1 - p0) * b / s2, p0 + (p1 - p0) * (b + 1) / s2, r, col, id);
+    }
+    gl.bindBuffer(gl.ARRAY_BUFFER, buf); gl.bufferData(gl.ARRAY_BUFFER, data, gl.STATIC_DRAW);
+  }
+  function mul4(a, b) { var o = new Float32Array(16); for (var c = 0; c < 4; c++) for (var r = 0; r < 4; r++) { var v = 0; for (var k = 0; k < 4; k++) v += a[k * 4 + r] * b[c * 4 + k]; o[c * 4 + r] = v; } return o; }
+  function rotX(t) { var c = Math.cos(t), s = Math.sin(t); return new Float32Array([1, 0, 0, 0, 0, c, s, 0, 0, -s, c, 0, 0, 0, 0, 1]); }
+  function rotZ(t) { var c = Math.cos(t), s = Math.sin(t); return new Float32Array([c, s, 0, 0, -s, c, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1]); }
+  function persp(fovy, asp, near, far) { var f = 1 / Math.tan(fovy / 2), nf = 1 / (near - far); return new Float32Array([f / asp, 0, 0, 0, 0, f, 0, 0, 0, 0, (far + near) * nf, -1, 0, 0, 2 * far * near * nf, 0]); }
+  function sizeCanvas() {
+    var dpr = Math.min(window.devicePixelRatio || 1, 2), w = Math.max(1, Math.round(canvas.clientWidth * dpr)), h = Math.max(1, Math.round(canvas.clientHeight * dpr));
+    if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; }
+  }
+  function ensureFbo() {
+    if (fbo && fboW === canvas.width && fboH === canvas.height) return;
+    if (!fbo) { fbo = gl.createFramebuffer(); fboTex = gl.createTexture(); fboDepth = gl.createRenderbuffer(); }
+    fboW = canvas.width; fboH = canvas.height;
+    gl.bindTexture(gl.TEXTURE_2D, fboTex);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, fboW, fboH, 0, gl.RGBA, gl.UNSIGNED_BYTE, null);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.NEAREST); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.NEAREST);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+    gl.bindRenderbuffer(gl.RENDERBUFFER, fboDepth); gl.renderbufferStorage(gl.RENDERBUFFER, gl.DEPTH_COMPONENT16, fboW, fboH);
+    gl.bindFramebuffer(gl.FRAMEBUFFER, fbo);
+    gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, fboTex, 0);
+    gl.framebufferRenderbuffer(gl.FRAMEBUFFER, gl.DEPTH_ATTACHMENT, gl.RENDERBUFFER, fboDepth);
+    gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+  }
+  function draw(pick) {
+    if (!gl) return;
+    sizeCanvas();
+    if (pick) { ensureFbo(); gl.bindFramebuffer(gl.FRAMEBUFFER, fbo); } else gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+    gl.viewport(0, 0, canvas.width, canvas.height);
+    var bg = pick ? [0, 0, 0] : rgb(css('--panel'));
+    gl.clearColor(bg[0], bg[1], bg[2], 1); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+    gl.enable(gl.DEPTH_TEST); gl.enable(gl.CULL_FACE);
+    var asp = canvas.width / canvas.height, M = mul4(rotX(pitch), rotZ(yaw)), dist = asp < 1.1 ? 4.6 : 3.7;
+    var V = new Float32Array([1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, -dist, 1]);
+    var MVP = mul4(persp(0.75, asp, 0.1, 50), mul4(V, M));
+    gl.useProgram(prog); gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+    var st = 48;
+    [['aPos', 0], ['aNor', 12], ['aCol', 24], ['aId', 36]].forEach(function (a) { if (loc[a[0]] >= 0) { gl.enableVertexAttribArray(loc[a[0]]); gl.vertexAttribPointer(loc[a[0]], 3, gl.FLOAT, false, st, a[1]); } });
+    gl.uniformMatrix4fv(loc.uMVP, false, MVP); gl.uniformMatrix4fv(loc.uM, false, M); gl.uniform1f(loc.uPick, pick ? 1 : 0);
+    var hot = idCol(1 + state.cell[0] * meshDims[1] + state.cell[1]), nb = [];
+    for (var i = 0; i < 4; i++) { var q = nbCells[i]; var c = q ? idCol(1 + q[0] * meshDims[1] + q[1]) : [-1, -1, -1]; nb.push(c[0], c[1], c[2]); }
+    gl.uniform3fv(loc.uHot, new Float32Array(hot)); gl.uniform3fv(loc.uNb, new Float32Array(nb));
+    gl.drawArrays(gl.TRIANGLES, 0, nverts);
+    if (pick) gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+  }
+  function pickAt(e) {
+    if (!gl) return null;
+    var r = canvas.getBoundingClientRect(), x = Math.floor((e.clientX - r.left) / r.width * canvas.width), y = Math.floor((1 - (e.clientY - r.top) / r.height) * canvas.height);
+    draw(true);
+    gl.bindFramebuffer(gl.FRAMEBUFFER, fbo);
+    var px = new Uint8Array(4); gl.readPixels(x, y, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, px);
+    gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+    var id = px[0] + px[1] * 256 + px[2] * 65536;
+    if (!id) return null;
+    id -= 1; return [Math.floor(id / meshDims[1]), id % meshDims[1]];
+  }
+  var drag = null, pending = false;
+  canvas.addEventListener('pointerdown', function (e) { drag = { x: e.clientX, y: e.clientY, moved: 0 }; try { canvas.setPointerCapture(e.pointerId); } catch (err) {} canvas.style.cursor = 'grabbing'; });
+  canvas.addEventListener('pointermove', function (e) {
+    if (drag) {
+      var dx = e.clientX - drag.x, dy = e.clientY - drag.y; drag.x = e.clientX; drag.y = e.clientY; drag.moved += Math.abs(dx) + Math.abs(dy);
+      yaw += dx * 0.01; pitch = Math.max(-2.9, Math.min(-0.15, pitch + dy * 0.01)); draw(false); return;
+    }
+    if (state.pinned || pending) return;
+    pending = true;
+    requestAnimationFrame(function () { pending = false; var c = pickAt(e); if (c && (c[0] !== state.cell[0] || c[1] !== state.cell[1])) { state.cell = c; nbCells = renderCheck(); } draw(false); });
+  });
+  function endDrag(e) {
+    if (drag && drag.moved < 5) {
+      var c = pickAt(e);
+      if (c) { if (state.pinned && c[0] === state.cell[0] && c[1] === state.cell[1]) state.pinned = false; else { state.cell = c; state.pinned = true; } nbCells = renderCheck(); }
+      else if (state.pinned) { state.pinned = false; nbCells = renderCheck(); }
+    }
+    drag = null; canvas.style.cursor = 'grab'; draw(false);
+  }
+  canvas.addEventListener('pointerup', endDrag);
+  canvas.addEventListener('pointercancel', function () { drag = null; canvas.style.cursor = 'grab'; });
+  canvas.addEventListener('keydown', function (e) {
+    var k = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key]; if (!k) return;
+    e.preventDefault(); state.cell = [(state.cell[0] + k[0] + meshDims[0]) % meshDims[0], (state.cell[1] + k[1] + meshDims[1]) % meshDims[1]]; state.pinned = true; nbCells = renderCheck(); draw(false);
+  });
+
+  /* ---------- wiring ---------- */
+  function afterWave() { renderWave(); drawMaps(); nbCells = renderCheck(); buildMesh(); draw(false); }
+  function update() {
+    state.wave = defaultWave(); state.pinned = false; state.cell = [1, 0];
+    renderControls(); renderStrip(); renderSummary(); renderProduct(); buildMaps(); afterWave();
+  }
+  $('mode-line').addEventListener('click', function () { if (plane()) { state.mode = 'line'; update(); } });
+  $('mode-plane').addEventListener('click', function () { if (!plane()) { state.mode = 'plane'; update(); } });
+  $('c-down').addEventListener('click', function () { if (cst() > CRANGE[state.mode][0]) { state.c[state.mode]--; update(); } });
+  $('c-up').addEventListener('click', function () { if (cst() < CRANGE[state.mode][1]) { state.c[state.mode]++; update(); } });
+  $('strip').addEventListener('click', function (e) { var b = e.target.closest ? e.target.closest('button') : null; if (b && b.dataset.p) { state.p = +b.dataset.p; update(); } });
+  function redraw() { drawMaps(); buildMesh(); draw(false); }
+  window.addEventListener('resize', redraw);
+  if (window.matchMedia) { var mq = window.matchMedia('(prefers-color-scheme: dark)'); if (mq.addEventListener) mq.addEventListener('change', redraw); }
+  if (window.MutationObserver) new MutationObserver(redraw).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { drawMaps(); });
+  initGL();
+  update();
+})();
+</script>
+</body>
+</html>

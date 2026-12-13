@@ -51,7 +51,7 @@ the one before it; `--prove` proves what it can for every input.
 
 ## Physics on meshes: L-functions
 
-Article: [Meshes, Duals and Primes](docs/lfunction/lfunction2.pdf) · DOI [10.5281/zenodo.24902117](https://doi.org/10.5281/zenodo.24902117) · citation: [CITATION.cff](CITATION.cff) · scripts: [experiments/mesh_lfunction](experiments/mesh_lfunction/) ([index](experiments/mesh_lfunction/INDEX.md))
+Article: [Meshes, Duals and Primes](docs/lfunction/lfunction2.pdf) · DOI [10.5281/zenodo.24902117](https://doi.org/10.5281/zenodo.24902117) · citation: [CITATION.cff](CITATION.cff) · scripts: [experiments/mesh_lfunction](experiments/mesh_lfunction/) ([index](experiments/mesh_lfunction/INDEX.md)) · interactive picture: [waves.html](docs/lfunction/waves.html) (opens in a browser)
 
 **The idea.**
 
