@@ -1,0 +1,338 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.95in]{geometry}
+\usepackage{amsmath, amsthm}
+\usepackage{unicode-math}
+\usepackage{booktabs}
+\usepackage{titlesec}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, calc}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Transforms and Sampling with Whole-Number Rotors}, pdfauthor={Ben O'Hara}}
+
+\setmainfont{EBGaramond.ttf}[
+  Path=./fonts/, ItalicFont=EBGaramond-Italic.ttf,
+  BoldFont=EBGaramond.ttf, BoldItalicFont=EBGaramond-Italic.ttf,
+  Numbers={Lining,Proportional}, Ligatures=TeX]
+\setmathfont{Garamond-Math.otf}[Path=./fonts/, StylisticSet={7,9}]
+\newfontfamily\headfont{CormorantGaramond.ttf}[Path=./fonts/, Numbers=Lining, LetterSpace=2, Ligatures=TeX]
+
+\linespread{0.97}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.55em}
+\renewcommand{\textbf}[1]{#1}
+\titleformat{\section}{\headfont\fontsize{22}{26}\selectfont}{}{0pt}{}
+\titleformat{\paragraph}[hang]{\headfont\fontsize{14}{17}\selectfont}{}{0pt}{}
+\titlespacing{\section}{0pt}{1.6em}{0.6em}
+\titlespacing{\paragraph}{0pt}{1.1em}{0.2em}
+\setcounter{secnumdepth}{0}
+\tikzset{site/.style={circle, fill, inner sep=1.3pt}, arr/.style={-{Stealth[length=5pt]}, thick}}
+
+\title{\headfont\fontsize{26}{30}\selectfont Transforms and Sampling\\ with Whole-Number Rotors}
+\author{Ben O'Hara}
+\date{Working note, 12 December 2026}
+
+\begin{document}
+\maketitle
+
+Two tools of signal processing rest on arithmetic. The \emph{number-theoretic transform} is the Fourier transform
+done with whole numbers modulo a prime: every step is exact, with no rounding. \emph{Sampling theory} says how
+finely a signal must be measured for nothing to be lost; on a mesh, the answer is a statement about the dual mesh.
+Both are usually stated on a line or a flat grid. This note carries them over to rotations, where the natural
+whole numbers are \emph{whole-number rotors}, and records what was measured. Every number below is recomputed by
+the script \texttt{worked\_examples.py} in \texttt{experiments/sampling}.
+
+\section{The Transform Modulo a Prime}
+
+Modulo 17, the powers of 2 run through eight numbers and return to 1:
+\begin{center}
+\begin{tikzpicture}[scale=1.25]
+\draw[gray] (0,0) circle (1);
+\foreach \k/\v in {0/1, 1/2, 2/4, 3/8, 4/16, 5/15, 6/13, 7/9} {
+  \node[site] at ({90-45*\k}:1) {};
+  \node at ({90-45*\k}:1.32) {$\v$};
+}
+\draw[arr,gray] (80:0.75) arc (80:10:0.75);
+\node at (0,0) {\small $\times 2$};
+\node[right, align=left] at (2.0,0) {\small $2^8 = 256 = 15\cdot 17 + 1$, so $2^8 = 1$ modulo 17.\\[2pt]
+\small The eight powers play the part of the eight complex\\ \small roots of unity $\mathrm{e}^{2\pi\mathrm{i}k/8}$.};
+\end{tikzpicture}
+\end{center}
+A number $w$ with $w^N = 1$, and no smaller power equal to 1, is a \emph{root of unity} of order $N$. Modulo a
+prime $p$ such a $w$ exists exactly when $N$ divides $p - 1$. With $w$ in place of $\mathrm{e}^{2\pi\mathrm{i}/N}$,
+the transform of a list $x_0, \dots, x_{N-1}$ is
+\[
+X_k = \sum_j x_j\, w^{jk} \pmod p ,
+\]
+and the usual fast algorithm and the usual inverse carry over unchanged.
+
+\paragraph{A worked example.} The transform turns a \emph{convolution}, the sum $c_n = \sum_j a_j\, b_{n-j}$ that
+gives the coefficients of a product of polynomials, into a product of single numbers. Take $a = (1,2,3)$ and
+$b = (2,1)$, padded with zeros to length 8:
+\begin{center}
+\begin{tabular}{lcccccccc}
+\toprule
+$k$ & 0 & 1 & 2 & 3 & 4 & 5 & 6 & 7 \\
+\midrule
+$A_k$ & 6 & 0 & 6 & 5 & 2 & 9 & 7 & 7 \\
+$B_k$ & 3 & 4 & 6 & 10 & 1 & 0 & 15 & 11 \\
+\bottomrule
+\end{tabular}
+\end{center}
+Multiplying $A_k B_k$ modulo 17 and transforming back gives $(2, 5, 8, 3, 0, 0, 0, 0)$, the coefficients of
+$(1 + 2t + 3t^2)(2 + t) = 2 + 5t + 8t^2 + 3t^3$. Nothing was rounded. Hardware for lattice cryptography uses
+this transform for exactly that reason; the repository's \texttt{ntt\_12289} core is one.
+
+\section{Sampling and the Dual Mesh}
+
+Sample a signal at points a distance $a$ apart. A wave $\mathrm{e}^{\mathrm{i}\theta x}$ and the wave
+$\mathrm{e}^{\mathrm{i}(\theta + 2\pi/a)x}$ take the same values at every sample, so the samples see frequencies
+only up to multiples of $2\pi/a$:
+\begin{center}
+\begin{tikzpicture}[x=0.55cm]
+\draw[gray] (0,0) -- (8,0);
+\foreach \n in {0,...,8} \node[site] at (\n,0) {};
+\draw[|<->|] (0,-0.45) -- node[below] {\small $a$} (1,-0.45);
+\node[above] at (4,0.25) {\small samples (the mesh)};
+\begin{scope}[xshift=7.5cm]
+\draw[->,gray] (-0.5,0) -- (10.5,0) node[right] {\small frequency};
+\foreach \c in {1,5,9} \draw[thick] (\c-1.2,0) .. controls (\c-0.6,0.9) and (\c+0.6,0.9) .. (\c+1.2,0);
+\draw[|<->|] (5,-0.45) -- node[below] {\small $2\pi/a$} (9,-0.45);
+\draw[dashed] (3,0) -- (3,1); \draw[dashed] (7,0) -- (7,1);
+\node[above] at (5,0.85) {\small one dual cell};
+\end{scope}
+\end{tikzpicture}
+\end{center}
+The spectrum repeats with period $2\pi/a$: the frequencies live on the dual mesh, and one cell of it holds
+everything the samples can tell apart. Nothing is lost when the spectrum fits inside one dual cell. If it does
+not, copies overlap and high frequencies pass for low ones (\emph{aliasing}). This is the Nyquist condition. In
+more dimensions the same holds with the dual lattice in place of $2\pi/a$.
+
+\paragraph{Coprime sampling.} An array of sensors, for antennas, microphones or ultrasound, measures the
+correlation between each pair of sensors. That correlation depends only on the difference of the two positions, so
+an array samples it at all \emph{differences} of its positions. Two sparse rows with coprime spacings cover many
+differences with few sensors. Six sensors spaced 4 apart and four spaced 3 apart:
+\begin{center}
+\begin{tikzpicture}[x=0.5cm]
+\draw[gray] (0,0) -- (20,0);
+\foreach \n in {0,...,20} \draw[gray] (\n,-0.07) -- (\n,0.07);
+\foreach \n in {0,4,8,12,16,20} \node[circle, fill, inner sep=1.8pt] at (\n,0) {};
+\foreach \n in {3,6,9} \node[draw, fill=white, circle, inner sep=1.8pt] at (\n,0) {};
+\node[below] at (0,-0.1) {\small 0}; \node[below] at (20,-0.1) {\small 20};
+\node[right, align=left] at (21,0) {\small $\bullet$ spacing 4, \ $\circ$ spacing 3};
+\end{tikzpicture}
+\end{center}
+These are 9 sensors (0 is shared). Their differences cover every whole number from $-14$ to $14$, 29 values with
+no gaps; a full row of 9 sensors covers $-8$ to $8$. The method is due to Vaidyanathan and Pal (2011), who also
+gave the version in several dimensions, with two integer matrices in place of the two spacings.
+
+\section{Whole-Number Rotors}
+
+In the geometric algebra of space, a \emph{rotor}
+\[
+R = a + b\,e_{23} + c\,e_{31} + d\,e_{12}
+\]
+turns a vector $v$ by $v \mapsto R\,v\,\tilde R / |R|^2$, where $\tilde R$ flips the signs of the three bivector
+parts and $|R|^2 = a^2 + b^2 + c^2 + d^2$ is the \emph{size} of $R$. When $a, b, c, d$ are whole numbers, the
+rotation has rational entries with denominator $|R|^2$. Sizes multiply: the product of two rotors of size 5 has
+size 25.
+
+\paragraph{An example.} $R = 1 + 2e_{12}$ has size 5 and turns the 1--2 plane:
+\[
+\frac15\begin{pmatrix} -3 & -4 & 0 \\ 4 & -3 & 0 \\ 0 & 0 & 5 \end{pmatrix},
+\qquad \cos\theta = -\tfrac35,\quad \theta = 126.87^\circ .
+\]
+The angle is not a rational number of degrees, but the rotation is exact. Composed with $1 + 2e_{23}$, the result
+is
+\[
+\frac1{25}\begin{pmatrix} -15 & 12 & 16 \\ 20 & 9 & 12 \\ 0 & 20 & -15 \end{pmatrix},
+\]
+still exact, with no trigonometry and no drift from rounding.
+
+\paragraph{Rotors of prime size.} A trick of Jacobi's counts the ways to write a number as a sum of four squares:
+for a prime $p$ there are $8(p + 1)$. When $p$ leaves remainder 1 on division by 4, fixing $a$ odd and positive
+and $b, c, d$ even leaves exactly $p + 1$ rotors. For $p = 5$ they are
+\[
+1 \pm 2e_{23}, \qquad 1 \pm 2e_{31}, \qquad 1 \pm 2e_{12},
+\]
+three rotations and their reverses. The count $p + 1$ was checked for $p = 5, 13, 17, 29$.
+
+\section{Refining Rotations by a Prime}
+
+Start from one rotation and multiply by any of the $p + 1$ rotors of size $p$, never undoing the step just
+taken. Each rotation then has $p$ children:
+\begin{center}
+\begin{tikzpicture}[scale=0.95]
+\node[site] (r) at (0,0) {};
+\foreach \i in {0,...,5} {
+  \coordinate (c\i) at ({90+60*\i}:1.3);
+  \draw (r) -- (c\i); \node[site] at (c\i) {};
+  \foreach \j in {-2,...,2} {
+    \coordinate (g) at ($(c\i)+({90+60*\i+18*\j}:0.75)$);
+    \draw[gray] (c\i) -- (g); \node[circle, fill=gray, inner sep=0.8pt] at (g) {};
+  }
+}
+\node[right, align=left] at (2.8,0) {\small $p = 5$: one rotation, then 6, then 30, then 150, \dots\\[2pt]
+\small after $k$ steps, $6 \cdot 5^{k-1}$ new rotations, all exact,\\
+\small with denominator $5^k$};
+\end{tikzpicture}
+\end{center}
+The question is how evenly these rotations fill all rotations. Lubotzky, Phillips and Sarnak (1986) answered it
+with an averaging step. For a pattern $f$ on the sphere, average it over the six rotors:
+\[
+(Tf)(x) = \frac16 \sum_{i=1}^{6} f(R_i\, x) .
+\]
+A constant pattern is unchanged. Any other pattern shrinks, and how much it shrinks measures how well the rotors
+mix the sphere. Patterns of \emph{degree} $\ell$ are the spherical harmonics with $\ell$ oscillations, from the
+dipole ($\ell = 1$) up. On each degree, the largest factor by which $T$ can keep a pattern is at most
+\[
+\frac{2\sqrt p}{p + 1} = \frac{2\sqrt5}{6} = 0.7454 ,
+\]
+for every $\ell$ at once, and no set of six rotations closed under reversal can do better for all $\ell$. Measured
+for the six rotors and, for comparison, for three random rotations and their reverses:
+\begin{center}
+\small\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lcccccccccccc}
+\toprule
+$\ell$ & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8 & 9 & 10 & 11 & 12 \\
+\midrule
+rotors of size 5 & 0.067 & 0.493 & 0.573 & 0.553 & 0.637 & 0.613 & 0.669 & 0.536 & 0.688 & 0.579 & 0.714 & 0.620 \\
+random & 0.738 & 0.683 & 0.807 & 0.766 & 0.622 & 0.615 & 0.714 & 0.649 & 0.702 & 0.659 & 0.729 & 0.693 \\
+\bottomrule
+\end{tabular}
+\end{center}
+The rotors stay below 0.7454 at every degree; the random rotations go above it at $\ell = 3$ and $4$.
+
+\paragraph{Where the bound comes from.} Count the rotors of size $n$, each weighted by the value of a harmonic at
+its rotation. These weighted counts, one for each $n$, are the coefficients of a modular form, the same kind of
+object whose per-prime numbers build the L-functions of the mesh article. Deligne's bound on those per-prime
+numbers is what gives $2\sqrt p$. The quality of the sampling is a statement about primes.
+
+\paragraph{Integrating on the sphere.} The rotations can be turned into points by applying them to one direction.
+The worst error in averaging harmonics of degree 1 to $L$ over these points, against random points and against the
+Fibonacci spiral, a standard even spread of points:
+\begin{center}
+\begin{tabular}{rrcccc}
+\toprule
+steps & points & $L$ & rotor points & random (mean of 20) & spiral \\
+\midrule
+3 & 187 & 2 & 0.029 & 0.050 & 0.0002 \\
+3 & 187 & 8 & 0.147 & 0.092 & 0.0021 \\
+4 & 937 & 2 & 0.019 & 0.023 & 0.0000 \\
+4 & 937 & 8 & 0.057 & 0.041 & 0.0002 \\
+\bottomrule
+\end{tabular}
+\end{center}
+For integrating smooth functions on the sphere the spiral is far better, and the rotor points beat random points
+only at low degree. What the rotors offer is different: exact rational rotations, refinement in nested levels, and
+a guarantee that holds at every degree. Their natural use is on rotations themselves, for searches over
+orientation (robot poses, matching shapes, cryo-electron microscopy), where no spiral exists. That comparison has
+not been made yet.
+
+\section{The Algebra Modulo a Prime}
+
+The geometric algebra of space has eight parts per element, and a product term by term takes $8 \times 8 = 64$
+multiplications. Its volume element $I = e_{123}$ commutes with everything and squares to $-1$. Modulo a prime
+that leaves remainder 1 on division by 4, $-1$ has a square root: modulo 13, $5^2 = 25 = -1$. So $I$ acts either
+as $5$ or as $-5 = 8$, and the algebra splits into two halves, one for each. Each half is the algebra of
+$2 \times 2$ matrices, with $e_1, e_2, e_3$ sent to the Pauli matrices with $\mathrm{i} = 5$ or $8$:
+\begin{center}
+\begin{tabular}{lcc}
+\toprule
+ & half with $I = 5$ & half with $I = 8$ \\
+\midrule
+$e_1$ & $\begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix}$ & same \\[8pt]
+$e_2$ & $\begin{pmatrix} 0 & -5 \\ 5 & 0 \end{pmatrix}$ & $\begin{pmatrix} 0 & -8 \\ 8 & 0 \end{pmatrix}$ \\[8pt]
+$e_3$ & $\begin{pmatrix} 1 & 0 \\ 0 & -1 \end{pmatrix}$ & same \\
+\bottomrule
+\end{tabular}
+\end{center}
+The map was checked on 200 random products modulo 13. A product of two $2 \times 2$ matrices takes 8
+multiplications, or 7 with Strassen's arrangement, so
+\begin{center}
+\begin{tabular}{lc}
+\toprule
+product in the algebra of space & multiplications \\
+\midrule
+term by term & 64 \\
+scheme over whole numbers (this repository's tool) & 21 \\
+modulo $p$, two $2 \times 2$ halves & 16 \\
+modulo $p$, two halves with Strassen & 14 \\
+\bottomrule
+\end{tabular}
+\end{center}
+The change into the two halves and back uses only additions and multiplications by the fixed numbers 5 and 8.
+A field of multivectors on a mesh can therefore be transformed part by part with the number-theoretic transform,
+and multiplied point by point in the two halves.
+
+\section{A Transform with Rotor Steps}
+
+A scalar transform of length $N$ modulo $p$ needs $N$ to divide $p - 1$. Rotors modulo $p$ reach other lengths.
+Modulo 5 no number has order 6 (the orders of $1, 2, 3, 4$ are $1, 4, 4, 2$), but the rotor
+\[
+R = 3 + e_{31} + e_{12}, \qquad |R|^2 = 11 = 1 \pmod 5,
+\]
+has $R^6 = 1$ and no smaller power equal to 1:
+\begin{center}
+\begin{tabular}{lcccccc}
+\toprule
+$k$ & 0 & 1 & 2 & 3 & 4 & 5 \\
+\midrule
+$R^k$ & $1$ & $3 + e_{31} + e_{12}$ & $2 + e_{31} + e_{12}$ & $4$ & $2 + 4e_{31} + 4e_{12}$ & $3 + 4e_{31} + 4e_{12}$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+With $R$ in place of $w$, the transform of length 6 turns convolution into products of rotors: for $a = (1,2,3)$
+and $b = (4,1)$ it returns $(4,4,4,3,0,0)$, the convolution modulo 5. In general rotors modulo $p$ give lengths that
+divide $p + 1$. The powers of $R$ commute with one another and form a field with $p^2$ elements, so this is the
+known transform over that field, with a rotor in the place of a complex root of unity.
+
+\section{Rotor Steps in the Plane: Sparse Arrays}
+
+In the plane, the rotor $2 + e_{12}$ scales by $\sqrt5$ and turns by $26.57^\circ$; its reverse $2 - e_{12}$ turns the
+other way. Writing a point of the plane as $x + y\,\mathrm{i}$, they are multiplication by $2 + \mathrm{i}$ and by
+$2 - \mathrm{i}$. Place sensors at $(2 + \mathrm{i})z$ for $z$ in a $4 \times 5$ box and at $(2 - \mathrm{i})w$ for
+$w$ in a $5 \times 8$ box:
+\begin{center}
+\begin{tikzpicture}[scale=0.26]
+\draw[gray!40] (-8,0) -- (18,0); \draw[gray!40] (0,-5) -- (0,18);
+\foreach \a in {0,...,3} \foreach \b in {0,...,4}
+  \node[circle, fill, inner sep=1.4pt] at ({2*\a-\b},{\a+2*\b}) {};
+\foreach \a in {0,...,4} \foreach \b in {0,...,7}
+  \node[draw, fill=white, circle, inner sep=1.4pt] at ({2*\a+\b},{-\a+2*\b}) {};
+\node[right, align=left] at (20,9) {\small $\bullet$ $(2 + \mathrm{i})z$, $z$ in a $4 \times 5$ box\\[2pt]
+\small $\circ$ $(2 - \mathrm{i})w$, $w$ in a $5 \times 8$ box\\[2pt] \small 58 sensors in all};
+\end{tikzpicture}
+\end{center}
+\begin{center}
+\begin{tabular}{lcc}
+\toprule
+array & sensors & differences covered with no gaps \\
+\midrule
+full $7 \times 7$ & 49 & $13 \times 13$ \\
+full $8 \times 8$ & 64 & $15 \times 15$ \\
+rotor pair $2 \pm e_{12}$ & 58 & $21 \times 21$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+The box sizes come from a search over boxes up to $5 \times 5$ and $8 \times 8$. This is a case of the
+several-dimensional coprime arrays of Vaidyanathan and Pal, with the two integer matrices taken to be a rotor and
+its reverse.
+
+\section{Rigid Motions}
+
+The steps above use rotors in space and in the plane. Rigid motions, a turn together with a shift, are written in
+the same way with \emph{motors}, the rotors of the projective and conformal geometric algebras. Motors with
+whole-number parts compose exactly, as rotors do. The next steps are to find the motors of prime size, to
+measure whether refining by them spreads poses as evenly as the rotors spread rotations, and to compare the rotor
+rotations with the standard grids of rotations used in orientation search. A multiplier for rotors modulo $p$ in
+the two $2 \times 2$ halves, with a proof down to the circuit, fits the tool in this repository.
+
+\section{Sources}
+
+A.~Lubotzky, R.~Phillips, P.~Sarnak, Hecke operators and distributing points on the sphere, \emph{Comm. Pure Appl.
+Math.} 39 (1986) and 40 (1987).\\
+P.~P.~Vaidyanathan, P.~Pal, Sparse sensing with co-prime samplers and arrays, \emph{IEEE Trans. Signal Process.} 59
+(2011); Theory of sparse coprime sensing in multiple dimensions, same journal and volume.\\
+J.~M.~Pollard, The fast Fourier transform in a finite field, \emph{Math. Comp.} 25 (1971).
+
+\end{document}

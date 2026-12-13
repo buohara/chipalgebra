@@ -93,7 +93,7 @@ truly do not commute: quarter turns (after scaling), and the 24 unit quaternions
 2. Electron in a turning field (the electroweak-shaped case): norm in the product algebra.
 3. Storage codes (dropped from the article 2026-12-05; the target is quantum codes). The
    solutions of a constraint mod p as symbol positions: built and measured in
-   `experiments/mesh_codes` (results.txt, results_grouped.txt): same strength as the standard
+   `experiments/codes/storage` (results.txt, results_grouped.txt): same strength as the standard
    codes, 9 to 12% longer.
 
 ## Paths and checks, modulo p: `paths_mod_p.py`, `projector_mod_p.py` (measured)

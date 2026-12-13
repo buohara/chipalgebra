@@ -20,3 +20,9 @@ docs/lfunction/*.blg
 docs/lfunction/*.log
 docs/lfunction/*.out
 docs/lfunction/fonts/
+
+# The sampling note: same rules as the paper
+docs/sampling/*.aux
+docs/sampling/*.log
+docs/sampling/*.out
+docs/sampling/fonts

@@ -41,7 +41,7 @@ Notes: [GAUGE_COUNTING.md](GAUGE_COUNTING.md).
 | ○ | odd M, M → 8 | | |
 
 **5. Applications** — investigation topics where counting could beat existing methods: [APPLICATIONS.md](APPLICATIONS.md).
-Quantum codes tested: counting reproduces the published counts, the same way IBM's codes are already counted; a parallel, not new ([notes](../quantum_codes/NOTES.md)).
+Quantum codes tested: counting reproduces the published counts, the same way IBM's codes are already counted; a parallel, not new ([notes](../codes/quantum/NOTES.md)).
 
 ## At a glance
 

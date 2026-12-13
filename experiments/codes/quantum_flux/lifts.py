@@ -5,7 +5,7 @@ s_ij on each edge. The lifted code has checks (i, g) and bits (j, g), with (i, g
 (j, s_ij g). Labels on a spanning tree can be set to the identity without changing the code
 (gauge fixing), so only (J-1)(K-1) labels are free.
 
-Run:  python3 experiments/nonabelian_codes/lifts.py
+Run:  python3 experiments/codes/quantum_flux/lifts.py
 """
 import argparse
 import itertools

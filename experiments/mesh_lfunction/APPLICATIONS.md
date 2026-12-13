@@ -23,7 +23,7 @@ literature check is still needed).
 | Topic | Test | Check against |
 |---|---|---|
 | 1 | reproduce the protected-qubit counts of IBM's [[144,12,12]] code and Microsoft's Hadamard code from the counting rule; then predict counts for all mesh sizes | their published tables |
-| 1 | Hestenes placement modulo 2 as a 4D code (qubits on faces, checks on edges and 3-volumes: 6 protected qubits measured) with flux S1 S2 = w S2 S1 (Heisenberg group, see `experiments/nonabelian_codes`) | brute-force rank modulo 2 |
+| 1 | Hestenes placement modulo 2 as a 4D code (qubits on faces, checks on edges and 3-volumes: 6 protected qubits measured) with flux S1 S2 = w S2 S1 (Heisenberg group, see `experiments/codes/quantum_flux`) | brute-force rank modulo 2 |
 | 2 | ground-state counts of the Z_N Laplacian model on L x L tori from step-factor counting | the mod-N Jacobian formula |
 | 3 | the M family's split points against known rank-two attractor examples | Candelas et al. |
 | 4 | coincidence rotations of the square and triangular meshes as prime rotors; one twisted-bilayer supercell | direct diagonalisation |
@@ -34,7 +34,7 @@ Counting gives the number of protected qubits, not the code distance; distance n
 
 | Topic | Tested | Outcome |
 |---|---|---|
-| 1 | 12 December 2026 | Counting modulo 2 reproduces the published protected-qubit counts (toric code, IBM's codes, 69 of 71 published codes). A parallel, not a new result: it is the algebra already used for these codes, the L-function does no work, and the count does not give the distance. Not pursued. Notes: [../quantum_codes/NOTES.md](../quantum_codes/NOTES.md) |
+| 1 | 12 December 2026 | Counting modulo 2 reproduces the published protected-qubit counts (toric code, IBM's codes, 69 of 71 published codes). A parallel, not a new result: it is the algebra already used for these codes, the L-function does no work, and the count does not give the distance. Not pursued. Notes: [../codes/quantum/NOTES.md](../codes/quantum/NOTES.md) |
 
 ## Sources
 
