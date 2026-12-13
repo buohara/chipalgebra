@@ -72,7 +72,9 @@ computation, with actual numbers, attached to real physics or applied mathematic
 3. Feynman diagrams on the mesh.
 4. Each of these worked for free fields, then gauge fields, then the electroweak (non-abelian)
    case.
-5. Last, codes for quantum information (not codes for storage).
+
+Quantum codes were removed from the article and the repository (user, 2026-12-12); they are not part of the
+story.
 
 **Principles, to be observed throughout** (the user's, 2026-12-05):
 
@@ -84,7 +86,7 @@ computation, with actual numbers, attached to real physics or applied mathematic
   time.
 - *Steps of prime size go with solutions modulo p.* A step of size p is tied to the solutions of
   the constraint modulo p, and arithmetic modulo p runs through every part: waves, paths,
-  diagrams, codes.
+  diagrams.
 
 **Guesses to keep in mind and verify** (the user's, 2026-12-06):
 

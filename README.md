@@ -4,13 +4,12 @@
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24902117.svg)](https://doi.org/10.5281/zenodo.24902117)
 
 Hardware from algebraic structures, with a proof at each step, and arithmetic methods (counting solutions
-modulo primes, whole-number rotors) for physics, codes and signal processing.
+modulo primes, whole-number rotors) for physics and signal processing.
 
 | Part | Writeup | Code |
 |---|---|---|
 | [Hardware from algebras](#hardware-from-algebras) | [paper](docs/paper/chipalgebra.pdf) (the target design; the code implements parts of it) | [src/chipalgebra](src/chipalgebra/), [experiments](experiments/) (top-level scripts) |
 | [Physics on meshes: L-functions](#physics-on-meshes-l-functions) | [Meshes, Duals and Primes](docs/lfunction/lfunction2.pdf); working notes in [docs/lfunction](docs/lfunction/) | [experiments/mesh_lfunction](experiments/mesh_lfunction/) |
-| [Quantum codes on meshes](#quantum-codes-on-meshes) | [notes](experiments/codes/quantum/NOTES.md) | [experiments/codes](experiments/codes/) |
 | [Transforms and sampling](#transforms-and-sampling-with-whole-number-rotors) | [Transforms and Sampling with Whole-Number Rotors](docs/sampling/sampling.pdf) | [experiments/sampling](experiments/sampling/) |
 | Learning-cell chip | [docs/DROID.md](docs/DROID.md) | [experiments/learning_cell](experiments/learning_cell/) |
 
@@ -173,32 +172,6 @@ needs roots of x, and only special masses stay whole numbers. Open: the same for
 2. Electroweak: the same with SU(2) turns.
 3. In 4D each prime carries two numbers where the plane carries one; what turns them into physical values is open.
 
-## Quantum codes on meshes
-
-Scripts: [experiments/codes](experiments/codes/) · notes: [quantum/NOTES.md](experiments/codes/quantum/NOTES.md)
-
-The two mesh constraints taken modulo 2 are the checks of a quantum error-correcting code: qubits on edges,
-interior sums at vertices, boundary sums on faces. The number of protected qubits k is a count of solutions
-modulo 2. This is the toric code; IBM's bivariate bicycle codes are the same construction with longer check
-patterns, and the counting is the algebra already used for them. A parallel, not a new result.
-
-| Code | Grid | Qubits | k published | k from counting |
-|---|---|---|---|---|
-| toric | 6 × 6, 5 × 7, 12 × 6 | 72, 70, 144 | 2 | 2 |
-| IBM | 6 × 6 | 72 | 12 | 12 |
-| IBM | 9 × 6 | 108 | 8 | 8 |
-| IBM | 12 × 6 | 144 | 12 | 12 |
-
-Counting reproduces the published k for 69 of 71 codes from three papers (the other two are most likely
-transcription slips). The L-function does no work here, and the count does not give the distance (how many
-errors a code survives).
-
-| Folder | Contents |
-|---|---|
-| [codes/quantum](experiments/codes/quantum/) | k by counting against brute-force rank (`check_counts.py`); published codes (`codes_table.py`, `root_pattern.py`) |
-| [codes/quantum_flux](experiments/codes/quantum_flux/) | codes lifted from a small graph with group labels (a gauge field); which group to use |
-| [codes/storage](experiments/codes/storage/) | storage codes whose symbol positions are solutions of the mesh constraint; same strength as standard codes, 9 to 12% longer |
-
 ## Transforms and sampling with whole-number rotors
 
 Note: [Transforms and Sampling with Whole-Number Rotors](docs/sampling/sampling.pdf) · scripts:
@@ -222,52 +195,6 @@ coprime    spacings p, q                 a rotor and its reverse in the plane
 | rotor transform modulo 5 | length 6 with R = 3 + e₃₁ + e₁₂ (no scalar root of order 6 exists) | known (field with p² elements) |
 | sparse array in the plane, rotors 2 ± e₁₂ | 58 sensors cover a gap-free 21 × 21 block of differences; a full 8 × 8 array (64) covers 15 × 15 | measured; a case of Vaidyanathan and Pal (2011) |
 | rigid motions (motors) of prime size | — | next |
-
-## Use
-
-```sh
-pip install -e ".[dev]"                     # Python 3.10+
-chipalgebra build specs/gf256.calg --prove  # or: PYTHONPATH=src python3 -m chipalgebra build ...
-python3 -m pytest                           # 71 tests, under a minute
-```
-
-A build prints every check and writes `build/<module>/`: Verilog (`rtl/`), a self-checking testbench (`tb/`),
-Quartus project files for a Stratix 10 (`quartus/`, untested), solver files (`proofs/`, with `--prove`) and
-`report.json`. Options: `--prove`, `--proof-timeout` (seconds per proof; a timeout is reported as such); for
-Clifford specs `--width`, `--regs`, `--mult-budget`, `--lanes`. Hardware checks need the
-[OSS CAD Suite](https://github.com/YosysHQ/oss-cad-suite-build/releases) (Yosys, Icarus, Verilator, SymbiYosys,
-Bitwuzla) on `PATH`; checks whose tools are missing are skipped. The PDFs are built with LuaLaTeX (`make` in each
-docs folder); the fonts are not redistributed (EB Garamond, Cormorant Garamond, Garamond-Math in `docs/*/fonts/`).
-
-## Layout
-
-```
-src/chipalgebra/          the hardware tool
-  bilinear.py             multiplication schemes: format, checker, derivation for Clifford algebras
-  rtl_scheme.py           Verilog datapath from a scheme
-  netlist.py              proof of a Verilog datapath by evaluating its netlist on symbols
-  symbolic.py             polynomials, for proofs by symbolic evaluation
-  spec.py, model.py       specification parser; law and agreement checks
-  families/               GF(2^m), transform and Clifford cores: models, generators, proofs
-  rtl/                    hand-written Verilog used by those cores
-  prove.py                solver runner
-  pipeline.py, cli.py     the build command
-specs/                    algebra specifications (.calg)
-tests/
-experiments/
-  *.py                    multiplication counts and scheme hardware
-  mesh_lfunction/         physics on meshes: counting modulo primes, L-functions (INDEX.md lists the scripts)
-  codes/                  quantum codes (quantum/, quantum_flux/) and storage codes (storage/)
-  sampling/               transforms and sampling with whole-number rotors
-  learning_cell/          learning-cell chip simulation
-docs/
-  paper/                  the hardware paper
-  lfunction/              Meshes, Duals and Primes, and working notes
-  sampling/               Transforms and Sampling with Whole-Number Rotors
-  DESIGN.md               design, proof obligations, what is and is not verified
-  LITERATURE.md           what is and is not new
-  DROID.md                learning-cell chip
-```
 
 ## License
 
