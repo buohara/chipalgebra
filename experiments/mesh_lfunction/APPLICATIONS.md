@@ -30,6 +30,12 @@ literature check is still needed).
 
 Counting gives the number of protected qubits, not the code distance; distance needs separate work.
 
+## Outcome of the tests
+
+| Topic | Tested | Outcome |
+|---|---|---|
+| 1 | 12 December 2026 | Counting modulo 2 reproduces the published protected-qubit counts (toric code, IBM's codes, 69 of 71 published codes). A parallel, not a new result: it is the algebra already used for these codes, the L-function does no work, and the count does not give the distance. Not pursued. Notes: [../quantum_codes/NOTES.md](../quantum_codes/NOTES.md) |
+
 ## Sources
 
 - Gapped lineon and fracton models on graphs: https://arxiv.org/abs/2210.03727

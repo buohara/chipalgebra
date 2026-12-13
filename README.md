@@ -187,6 +187,25 @@ other physical theories. This is a guess, not yet tested.
 2. Electroweak: the same with SU(2) turns.
 3. In 4D each prime carries two numbers where the plane carries one; find what turns them into physical values.
 
+### Quantum codes: a parallel, not a new result
+
+The two mesh constraints taken modulo 2 are the checks of a quantum error-correcting code: qubits on edges,
+interior sums at vertices, boundary sums on faces. The number of protected qubits k is a count of solutions
+modulo 2. This is the toric code, and IBM's bivariate bicycle codes are the same construction with longer check
+patterns. The counting is the algebra already used for those codes; nothing here is new.
+
+| Code | Grid | Qubits | k published | k from counting |
+|---|---|---|---|---|
+| toric | 6 × 6, 5 × 7, 12 × 6 | 72, 70, 144 | 2 | 2 |
+| IBM | 6 × 6 | 72 | 12 | 12 |
+| IBM | 9 × 6 | 108 | 8 | 8 |
+| IBM | 12 × 6 | 144 | 12 | 12 |
+
+Counting reproduces the published k for 69 of 71 codes from three papers (the other two are most likely
+transcription slips). The L-function does no work here: the count itself is the answer. The count does not give
+the distance (how many errors a code survives). Details:
+[experiments/quantum_codes/NOTES.md](experiments/quantum_codes/NOTES.md).
+
 ## Setup
 
 ```sh
