@@ -150,4 +150,27 @@ $B$ is a unit plane perpendicular to $v$: the product of two perpendicular unit 
 
 This is one factor. Which prime it belongs to, and what the other factors hold, is open.
 
+\paragraph{A Guess for the Primes}
+The number part of $s$ above is $\sigma=-\log\rho/\log p$, which says $|k-eA|/m=p^{-\sigma}$. If $\sigma$ is the same at every prime, each prime picks one size of momentum, and with $\sigma=1$ that size is $m/p$. Momentum is one over wavelength, so the prime $p$ is a wave $p$ steps long, with steps of length $1/m$.
+\begin{center}
+\begin{tikzpicture}[x=0.62cm, y=1cm]
+\foreach \p/\row in {2/0, 3/-1.15, 5/-2.3} {
+  \draw[thick] plot[domain=0:15, samples=240] (\x, {\row+0.33*cos(360*\x/\p)});
+  \foreach \n in {0,...,15} \fill (\n, {\row+0.33*cos(360*\n/\p)}) circle (1.5pt);
+  \node[left, font=\small] at (-0.5,\row) {$p=\p$};
+  \node[right, font=\small] at (15.5,\row) {momentum $m/\p$};
+}
+\end{tikzpicture}\\[4pt]
+{\small The prime $p$ as a wave that repeats every $p$ points. The longer the wave, the smaller the momentum.}
+\end{center}
+A whole number is a product of primes, so the term $n^{-s}$ is several of these waves together: $6^{-s}$ holds the two-step wave and the three-step wave. The sum over all whole numbers is then a sum over every collection of waves, as $Z$ is the sum over all the ways.
+
+These are not electrons seen in the lab. A lab electron has $(k-eA)^2=m^2$, so $\rho=1$, and there the factor blows up:
+\[
+\frac{1}{1-p^{-s}}=\frac{1+p^{-s}}{1-\rho^2}
+\]
+For $\rho<1$ each further power of $p^{-s}$ is smaller by $\rho$, and the wave fades. Such waves exist only inside the sum. The lab electron is the edge they approach, where the number part of $s$ is zero.
+
+A wave $p$ steps long closes up on a mesh after $p$ steps, and because $p$ is prime no shorter wave does, apart from the constant one. Solutions on such a mesh are what is counted modulo $p$ in \emph{Meshes, Duals and Primes}. So the prime would give the size of the momentum, and the count would give what the size leaves out: the directions and planes that fit.
+
 \end{document}
