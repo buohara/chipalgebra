@@ -8,12 +8,12 @@ modulo primes, whole-number rotors) for physics and signal processing.
 
 | Part | Writeup | Code |
 |---|---|---|
-| [Hardware from algebras](#hardware-from-algebras) | [paper](docs/paper/chipalgebra.pdf) (the target design; the code implements parts of it) | [src/chipalgebra](src/chipalgebra/), [experiments](experiments/) (top-level scripts) |
-| [Physics on meshes: L-functions](#physics-on-meshes-l-functions) | [Meshes, Duals and Primes](docs/lfunction/lfunction2.pdf); working notes in [docs/lfunction](docs/lfunction/) | [experiments/mesh_lfunction](experiments/mesh_lfunction/) |
-| [Transforms and sampling](#transforms-and-sampling-with-whole-number-rotors) | [Transforms and Sampling with Whole-Number Rotors](docs/sampling/sampling.pdf) | [experiments/sampling](experiments/sampling/) |
+| [Hardware from Algebras](#hardware-from-algebras) | [paper](docs/paper/chipalgebra.pdf) (the target design; the code implements parts of it) | [src/chipalgebra](src/chipalgebra/), [experiments](experiments/) (top-level scripts) |
+| [Physics on Meshes: L-Functions](#physics-on-meshes-l-functions) | [Meshes, Duals and Primes](docs/lfunction/lfunction2.pdf); working notes in [docs/lfunction](docs/lfunction/) | [experiments/mesh_lfunction](experiments/mesh_lfunction/) |
+| [Transforms and Sampling](#transforms-and-sampling-with-whole-number-rotors) | [Transforms and Sampling with Whole-Number Rotors](docs/sampling/sampling.pdf) | [experiments/sampling](experiments/sampling/) |
 | Learning-cell chip | [docs/DROID.md](docs/DROID.md) | [experiments/learning_cell](experiments/learning_cell/) |
 
-## Hardware from algebras
+## Hardware from Algebras
 
 An algebra is given by its elements, operations and laws; the tool generates FPGA hardware for it and proves at
 each step that the hardware has the algebra's properties. Not yet built: agents that propose designs, a
@@ -49,7 +49,7 @@ the one before it; `--prove` proves what it can for every input.
 | [ntt_12289.calg](specs/ntt_12289.calg) | length-1024 transform over Z/12289 | in-place transform with one butterfly | the modular multiplier |
 | [cga.calg](specs/cga.calg) | Cl(4,1) | register machine, 8 multipliers, 129 cycles per product | laws, circuit model, sign logic |
 
-## Physics on meshes: L-functions
+## Physics on Meshes: L-Functions
 
 Article: [Meshes, Duals and Primes](docs/lfunction/lfunction2.pdf) · DOI [10.5281/zenodo.24902117](https://doi.org/10.5281/zenodo.24902117) · citation: [CITATION.cff](CITATION.cff) · scripts: [experiments/mesh_lfunction](experiments/mesh_lfunction/) ([index](experiments/mesh_lfunction/INDEX.md)) · interactive picture: [waves.html](docs/lfunction/waves.html) (opens in a browser)
 
@@ -88,7 +88,7 @@ Worked example (M = 12, mass from counts): [mass note](docs/lfunction/mass_note.
 Every result below is checked against an independent value. Results: [NOTES.md](experiments/mesh_lfunction/NOTES.md);
 tried and failed: [TRIED.md](experiments/mesh_lfunction/TRIED.md); status: [STATUS.md](experiments/mesh_lfunction/STATUS.md).
 
-### Status at a glance
+### Status at a Glance
 
 Each row is a physical system; each column is a step of the chain. ✓ worked · ½ partly · ✗ didn't · ○ not tried.
 
@@ -111,7 +111,7 @@ Each row is a physical system; each column is a step of the chain. ✓ worked ·
 Every system goes as far as an equation on the mesh. 2D and 4D without mass go all the way to a physical value;
 4D with mass: masses with symmetry sign + give a value (a cross-product of two loop integrals); sign − open. QED and electroweak are next.
 
-### 2D (the plane)
+### 2D (the Plane)
 
 | Model | Quantity | L-function → result | Compared against |
 |---|---|---|---|
@@ -121,7 +121,7 @@ Every system goes as far as an equation on the mesh. 2D and 4D without mass go a
 | charged field in a magnetic field | free energy, masses 0, 1, 2 | elliptic curves: (rational) × L(2)/π² | direct sum, 15 digits |
 | single loop (tadpole) | loop value | twisted curve, L(1) | direct sum (one factor fitted) |
 
-### 4D (spacetime)
+### 4D (Spacetime)
 
 | Model | Quantity | L-function → result | Compared against |
 |---|---|---|---|
@@ -172,7 +172,7 @@ needs roots of x, and only special masses stay whole numbers. Open: the same for
 2. Electroweak: the same with SU(2) turns.
 3. In 4D each prime carries two numbers where the plane carries one; what turns them into physical values is open.
 
-### QED from the Euler product side
+### QED from the Euler Product Side
 
 Working note: [QED as a Product over Primes](docs/lfunction/qed_primes.pdf) · what was tried: [TRIED.md](experiments/mesh_lfunction/TRIED.md).
 
@@ -185,7 +185,7 @@ Working note: [QED as a Product over Primes](docs/lfunction/qed_primes.pdf) · w
 - So far the note expands the QED partition function and the product side by side, and puts the spacetime vectors
   k and A into p⁻ˢ = (k − eA)/m. Which prime that factor belongs to is open.
 
-## Transforms and sampling with whole-number rotors
+## Transforms and Sampling with Whole-Number Rotors
 
 Note: [Transforms and Sampling with Whole-Number Rotors](docs/sampling/sampling.pdf) · scripts:
 [experiments/sampling](experiments/sampling/) (`worked_examples.py` recomputes every number in the note)
