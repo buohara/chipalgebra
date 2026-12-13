@@ -46,7 +46,7 @@ A quantum system of electrons and photons is like a gas. The particles can move,
 {\small One of the ways. Closed curves: paths of electrons. Wavy lines: photons passed.}
 \end{center}
 
-\paragraph{Path integral}
+\paragraph{Path Integral}
 \[
 Z=\int \mathcal{D}A\,\mathcal{D}\bar\psi\,\mathcal{D}\psi\;e^{-S}
 \]
@@ -77,7 +77,7 @@ with $\langle\;\rangle$ the average at $e=0$. Each term is drawn as a diagram:
 \end{center}
 Each diagram is an integral over every place the paths can run and the photons can attach, and each order is harder than the one before. That is the difficulty.
 
-\paragraph{Euler product}
+\paragraph{Euler Product}
 Number theory has a trick for sums of this size. Every whole number is a product of primes in one way only, so the sum over all whole numbers is a product with one factor for each prime:
 \[
 1+2^{-s}+3^{-s}+4^{-s}+\cdots=\prod_p\bigl(1-p^{-s}\bigr)^{-1}
@@ -88,7 +88,7 @@ The question of this note: is $Z$ such a product? Something must then play the p
 
 What is found here: one term of the product balances the leading term of $Z/Z_0$ at every order in the charge, with the mass and the charge both in $s$. The second prime does not balance, and the reason says what kind of primes would.
 
-\paragraph{Taking logarithms}
+\paragraph{Taking Logarithms}
 Both sides are products. Two diagrams that do not touch are independent, so their weights multiply, and all of $Z/Z_0$ is built from the diagrams in one piece. The log turns products into sums,
 \[
 (1+x)(1+y)=1+x+y+xy,\qquad \log\bigl((1+x)(1+y)\bigr)\approx x+y,
@@ -102,14 +102,14 @@ so after the log only the building blocks are left on each side:
 \]
 $D_k$ is the sum of the diagrams in one piece with $k$ photons. On the right only primes and their powers appear; $6^{-s}$ is gone. These two lines are to be balanced.
 
-\paragraph{The left side}
+\paragraph{The Left Side}
 Each $D_k$ is a number once its integrals are done. For a heavy electron they have been done, as finite sums on a grid of points in four dimensions. Per unit volume $V$,
 \[
 \frac1V\log\frac{Z}{Z_0}=-24\,\kappa^4e^2+3\,\kappa^4e^4-\tfrac14\,\kappa^4e^6+\cdots,\qquad \kappa=\frac{1}{2(m+4)}
 \]
 $\kappa$ is small when the mass $m$ is large, and terms with higher powers of $\kappa$ are left out for now.
 
-\paragraph{The right side}
+\paragraph{The Right Side}
 $Z/Z_0$ is 1 at $e=0$, so the product is taken relative to its value at $e=0$. With $s_0$ the value of $s$ at $e=0$,
 \[
 \log\prod_p\frac{1-p^{-s_0}}{1-p^{-s}}=\bigl(2^{-s}-2^{-s_0}\bigr)+\bigl(3^{-s}-3^{-s_0}\bigr)+\tfrac12\bigl(4^{-s}-4^{-s_0}\bigr)+\cdots
@@ -142,13 +142,12 @@ $G$ is the electron with the charge off. The order of the factors is kept, since
 \end{center}
 The series for $Z/Z_0$ on the first page is sorted the same way. Its average over the photon keeps the even terms and joins the $A$'s in pairs: two joined are one photon, four are two.
 
+Solved for $s$, with $k$ and $A$ taken as plain vectors: write $v=(k-eA)/m$, with $v^2=\rho^2$ a number and $\hat v=v/\rho$. For $v^2>0$,
+\[
+s=-\frac{1}{\log p}\Bigl[\log\rho+\frac{\pi}{2}\,B\,(1-\hat v)\Bigr]
+\]
+$B$ is a unit plane perpendicular to $v$: the product of two perpendicular unit vectors, with $B^2=-1$. So $s$ has a number part, a plane part $B$, and a part $B\hat v$ that is a plane times a vector. It has no vector part; the vector in $p^{-s}$ comes from the last two together. Any such plane will do, so $s$ is not unique. With no field and $k^2=m^2$, $\rho=1$ and the number part is zero.
+
 This is one factor. Which prime it belongs to, and what the other factors hold, is open.
-
-\paragraph{Where this stands}
-One term of the product balances the leading term of $Z/Z_0$ at every order in the charge. The second prime cannot, for a reason that does not depend on the details: the prime numbers have logs that are not whole multiples of one number. A product that goes further needs primes whose logs are. Number theory has such products. They come from counting the solutions of an equation modulo one fixed prime, where the building blocks have sizes $p,\,p^2,\,p^3,\dots$ That is the next thing to try.
-
-Nothing here makes the integrals easier yet. The terms on the left were computed first, and $s$ was fitted to them.
-
-The numbers on the left were computed for an electron on a four-dimensional grid of unit spacing. The $e^2$ term was computed directly from the path integral. The full dependence on $e$ was checked by sampling the photon field at $e=1,2,3$. The expansion with vectors was checked on a small grid with a random photon field. Scripts: \texttt{qed\_primes.py}, \texttt{qed\_e2.py}, \texttt{qed\_balance.py}, \texttt{qed\_vector\_s.py} in \texttt{experiments/mesh\_lfunction}.
 
 \end{document}
