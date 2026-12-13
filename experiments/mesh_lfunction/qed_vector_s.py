@@ -138,3 +138,14 @@ if __name__ == "__main__":
     print("   vector square roots of the primes 2, 3, 5, 7:", [cnt[p] for p in (2, 3, 5, 7)], "= 8(p + 1) for odd p")
     p = 5; s = 2.0; Sm = (s - 0.5) * I4 + 0.5 * g[3]
     print(f"   factor at p = 5: det(1 - p^-S) with S = s - 1/2 + (1/2)(unit vector): {np.linalg.det(I4 - expm(-Sm * math.log(p))).real:.8f}; [(1 - p^-s)(1 - p^(1-s))]^2 = {((1 - p**-s) * (1 - p**(1-s)))**2:.8f}")
+
+    print("E. reference value for the one-photon term: D1/V = 4 m^2 I + 2(d-2) A B - (d-2) A^2")
+    # A: one electron wave, B: one photon (zero in continuous space with no temperature), I: the double integral of
+    # 1/((k^2+m^2)(q^2+m^2)(k-q)^2). In continuous space I = -(d-2)/(2(d-3)) A^2/m^2, so D1/V = -(d-1)(d-2)/(d-3) A^2.
+    from mpmath import gamma
+    d = mpf(5) / 2; A1 = gamma(1 - d / 2) / (4 * pi) ** (d / 2)                # m = 1
+    inner = lambda k: gamma(2 - d / 2) / (4 * pi) ** (d / 2) * quad(lambda x: (x + x * (1 - x) * k * k) ** (d / 2 - 2), [0, 0.5, 1])
+    Idir = 2 * pi ** (d / 2) / gamma(d / 2) / (2 * pi) ** d * quad(lambda k: k ** (d - 1) * inner(k) / (k * k + 1), [0, 1, 10, 100, inf])
+    print(f"   d = 2.5: I by direct integration = {mp.nstr(Idir, 10)}; -(d-2)/(2(d-3)) A^2 = {mp.nstr(-(d - 2) / (2 * (d - 3)) * A1 ** 2, 10)}")
+    print("   factor -(d-1)(d-2)/(d-3) at d = 4:", -(4 - 1) * (4 - 2) / (4 - 3))
+    print(f"   same formula with no mass at temperature 1 (A = f, B = b, d = 4): {4 * bq * fq - 2 * fq ** 2}; -5/288 = {mpf(-5) / 288}")
