@@ -1,0 +1,154 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.95in]{geometry}
+\usepackage{amsmath, amsthm}
+\usepackage{unicode-math}
+\usepackage{titlesec}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, calc, decorations.pathmorphing}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={QED as a Product over Primes}, pdfauthor={Ben O'Hara}}
+
+\setmainfont{EBGaramond.ttf}[
+  Path=./fonts/, ItalicFont=EBGaramond-Italic.ttf,
+  BoldFont=EBGaramond.ttf, BoldItalicFont=EBGaramond-Italic.ttf,
+  Numbers={Lining,Proportional}, Ligatures=TeX]
+\setmathfont{latinmodern-math.otf}[Scale=MatchLowercase]
+\newfontfamily\headfont{CormorantGaramond.ttf}[Path=./fonts/, Numbers=Lining, LetterSpace=2, Ligatures=TeX]
+
+\linespread{0.97}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.55em}
+\renewcommand{\textbf}[1]{#1}
+\titleformat{\section}{\headfont\fontsize{22}{26}\selectfont}{}{0pt}{}
+\titleformat{\paragraph}[hang]{\headfont\fontsize{14}{17}\selectfont}{}{0pt}{}
+\titlespacing{\section}{0pt}{1.6em}{0.6em}
+\titlespacing{\paragraph}{0pt}{1.1em}{0.2em}
+\setcounter{secnumdepth}{0}
+\tikzset{site/.style={circle, fill, inner sep=1.3pt}, arr/.style={-{Stealth[length=5pt]}, thick}}
+
+\title{\headfont\fontsize{26}{30}\selectfont QED as a Product over Primes}
+\author{Ben O'Hara}
+\date{Working note, 13 December 2026}
+
+\begin{document}
+\maketitle
+
+A quantum system of electrons and photons is like a gas. The particles can move, and pass photons between them, in an enormous number of ways. No single way is observed. The lab measures averages over all of them.
+\begin{center}
+\begin{tikzpicture}[scale=0.6, photon/.style={decorate, decoration={snake, amplitude=1.3pt, segment length=5.5pt}}]
+\draw[very thick] plot[smooth cycle, tension=0.8] coordinates {(0,0.2) (1.2,-0.3) (2.0,0.6) (1.3,1.7) (0.2,1.4)};
+\draw[very thick] plot[smooth cycle, tension=0.8] coordinates {(4.0,-0.4) (6.2,-0.2) (6.6,1.2) (5.4,2.2) (4.2,1.6)};
+\draw[very thick] plot[smooth cycle, tension=0.8] coordinates {(9,0.3) (10.2,0.1) (10.5,1.2) (9.4,1.6)};
+\draw[photon] (1.93,0.95) -- (4.03,1.15);
+\draw[photon] (1.83,0.25) -- (3.93,0.25);
+\draw[photon] (4.75,-0.42) -- (6.25,1.72);
+\end{tikzpicture}\\[4pt]
+{\small One of the ways. Closed curves: paths of electrons. Wavy lines: photons passed.}
+\end{center}
+
+\paragraph{Path integral}
+\[
+Z=\int \mathcal{D}A\,\mathcal{D}\bar\psi\,\mathcal{D}\psi\;e^{-S}
+\]
+$Z$ is the sum over all the ways. $\psi$ is the electron's wave and $A$ the photon's field, and the integral runs over everything the two can do. The action $S$ is a number given to each way, and $e^{-S}$ is its weight, as $e^{-E/kT}$ weights a state of a gas. A measured quantity is a ratio of two such sums.
+
+$S$ has three pieces:
+\[
+S=\underbrace{\int \bar\psi\,(\partial\!\!\!/+m)\,\psi}_{\text{electron alone}}
+\;+\;\underbrace{\int\tfrac14F^2}_{\text{photon alone}}
+\;+\;\underbrace{ie\int \bar\psi A\!\!\!/\psi}_{\text{where they meet}}
+\]
+$m$ is the electron's mass and $e$ its charge. The charge is the only link between the two. ($\bar\psi$ is the partner of $\psi$, $\partial\!\!\!/$ the derivative, $A\!\!\!/$ the field $A$ as a vector, and $F$ the electric and magnetic field made from $A$.)
+
+At $e=0$ the electron and the photon do not meet, and the sum can be done; call it $Z_0$. $Z$ alone depends on how the sum is normalised. The ratio $Z/Z_0$ does not, and it holds exactly what the charge does. In powers of the charge,
+\[
+\frac{Z}{Z_0}=1\;-\;\underbrace{\frac{e^2}{2}\Bigl\langle\Bigl(\int\bar\psi A\!\!\!/\psi\Bigr)^{2}\Bigr\rangle}_{\text{one photon}}
+\;+\;\underbrace{\frac{e^4}{24}\Bigl\langle\Bigl(\int\bar\psi A\!\!\!/\psi\Bigr)^{4}\Bigr\rangle}_{\text{two photons}}\;-\;\cdots
+\]
+with $\langle\;\rangle$ the average at $e=0$. Each term is drawn as a diagram:
+\begin{center}
+\begin{tikzpicture}[scale=0.55, thick, photon/.style={thin, decorate, decoration={snake, amplitude=1.2pt, segment length=5pt}}]
+\draw (0,0) circle (0.8); \node[below, font=\small] at (0,-1.0) {no photon, in $Z_0$};
+\begin{scope}[shift={(5,0)}] \draw (0,0) circle (0.8); \draw[photon] (-0.8,0)--(0.8,0); \node[below, font=\small] at (0,-1.0) {one photon, $e^2$}; \end{scope}
+\begin{scope}[shift={(10.5,0)}] \draw (0,0) circle (0.8); \draw[photon] (-0.69,0.4)--(0.69,0.4); \draw[photon] (-0.69,-0.4)--(0.69,-0.4); \end{scope}
+\begin{scope}[shift={(14,0)}] \draw (0,0) circle (0.8); \draw (3,0) circle (0.8); \draw[photon] (0.69,0.4)--(2.31,0.4); \draw[photon] (0.69,-0.4)--(2.31,-0.4); \end{scope}
+\node[below, font=\small] at (13.5,-1.0) {two photons, $e^4$};
+\end{tikzpicture}
+\end{center}
+Each diagram is an integral over every place the paths can run and the photons can attach, and each order is harder than the one before. That is the difficulty.
+
+\paragraph{Euler product}
+Number theory has a trick for sums of this size. Every whole number is a product of primes in one way only, so the sum over all whole numbers is a product with one factor for each prime:
+\[
+1+2^{-s}+3^{-s}+4^{-s}+\cdots=\prod_p\bigl(1-p^{-s}\bigr)^{-1}
+\]
+$p$ runs over the primes $2,3,5,\dots$ and $s$ is an exponent.
+
+The question of this note: is $Z$ such a product? Something must then play the part of the primes, and everything particular to electrons and photons must sit in $s$.
+
+What is found here: one term of the product balances the leading term of $Z/Z_0$ at every order in the charge, with the mass and the charge both in $s$. The second prime does not balance, and the reason says what kind of primes would.
+
+\paragraph{Taking logarithms}
+Both sides are products. Two diagrams that do not touch are independent, so their weights multiply, and all of $Z/Z_0$ is built from the diagrams in one piece. The log turns products into sums,
+\[
+(1+x)(1+y)=1+x+y+xy,\qquad \log\bigl((1+x)(1+y)\bigr)\approx x+y,
+\]
+so after the log only the building blocks are left on each side:
+\[
+\log\frac{Z}{Z_0}=e^2D_1+e^4D_2+e^6D_3+\cdots
+\]
+\[
+\log\prod_p\bigl(1-p^{-s}\bigr)^{-1}=2^{-s}+3^{-s}+\tfrac12\,4^{-s}+5^{-s}+7^{-s}+\tfrac13\,8^{-s}+\cdots
+\]
+$D_k$ is the sum of the diagrams in one piece with $k$ photons. On the right only primes and their powers appear; $6^{-s}$ is gone. These two lines are to be balanced.
+
+\paragraph{The left side}
+Each $D_k$ is a number once its integrals are done. For a heavy electron they have been done, as finite sums on a grid of points in four dimensions. Per unit volume $V$,
+\[
+\frac1V\log\frac{Z}{Z_0}=-24\,\kappa^4e^2+3\,\kappa^4e^4-\tfrac14\,\kappa^4e^6+\cdots,\qquad \kappa=\frac{1}{2(m+4)}
+\]
+$\kappa$ is small when the mass $m$ is large, and terms with higher powers of $\kappa$ are left out for now.
+
+\paragraph{The right side}
+$Z/Z_0$ is 1 at $e=0$, so the product is taken relative to its value at $e=0$. With $s_0$ the value of $s$ at $e=0$,
+\[
+\log\prod_p\frac{1-p^{-s_0}}{1-p^{-s}}=\bigl(2^{-s}-2^{-s_0}\bigr)+\bigl(3^{-s}-3^{-s_0}\bigr)+\tfrac12\bigl(4^{-s}-4^{-s_0}\bigr)+\cdots
+\]
+The charge has to enter $s$.
+
+\paragraph{Vectors in $s$}
+The terms of $Z/Z_0$ are made of vectors. In geometric algebra vectors multiply: a unit vector squares to $+1$ or $-1$, and two perpendicular ones change sign when swapped. Spacetime algebra is the geometric algebra of spacetime. Its four directions are unit vectors $\gamma_0,\dots,\gamma_3$, and the electron's momentum and the photon's field are the vectors
+\[
+k=k^\mu\gamma_\mu,\qquad A=A^\mu\gamma_\mu
+\]
+$k$ is what the derivative $\partial\!\!\!/$ of the first page gives on a wave, and $A$ is $A\!\!\!/$. A product that balances such terms must have these vectors in $p^{-s}$. The simplest choice is
+\[
+p^{-s}=\frac{k-eA}{m}
+\]
+One factor of the product, expanded and sorted by the number of times $A$ appears:
+\[
+\frac{1}{1-p^{-s}}=1+p^{-s}+p^{-2s}+\cdots
+=\underbrace{G}_{\text{no }A}\;-\;\underbrace{e\,G\,\frac{A}{m}\,G}_{A\text{ once}}\;+\;\underbrace{e^2\,G\,\frac{A}{m}\,G\,\frac{A}{m}\,G}_{A\text{ twice}}\;-\;\cdots,
+\qquad G=\frac{1}{1-k/m}
+\]
+$G$ is the electron with the charge off. The order of the factors is kept, since vectors do not commute.
+\begin{center}
+\begin{tikzpicture}[scale=0.55, thick, photon/.style={thin, decorate, decoration={snake, amplitude=1.2pt, segment length=5pt}}]
+\draw (0,0)--(3,0); \node[below, font=\small] at (1.5,-0.3) {no $A$};
+\begin{scope}[shift={(6,0)}] \draw (0,0)--(3,0); \draw[photon] (1.5,0)--(1.5,1.2); \node[below, font=\small] at (1.5,-0.3) {$A$ once, $e$}; \end{scope}
+\begin{scope}[shift={(12,0)}] \draw (0,0)--(3,0); \draw[photon] (1,0)--(1,1.2); \draw[photon] (2,0)--(2,1.2); \node[below, font=\small] at (1.5,-0.3) {$A$ twice, $e^2$}; \end{scope}
+\end{tikzpicture}\\[4pt]
+{\small Straight line: the electron. Wavy stub: one $A$.}
+\end{center}
+The series for $Z/Z_0$ on the first page is sorted the same way. Its average over the photon keeps the even terms and joins the $A$'s in pairs: two joined are one photon, four are two.
+
+This is one factor. Which prime it belongs to, and what the other factors hold, is open.
+
+\paragraph{Where this stands}
+One term of the product balances the leading term of $Z/Z_0$ at every order in the charge. The second prime cannot, for a reason that does not depend on the details: the prime numbers have logs that are not whole multiples of one number. A product that goes further needs primes whose logs are. Number theory has such products. They come from counting the solutions of an equation modulo one fixed prime, where the building blocks have sizes $p,\,p^2,\,p^3,\dots$ That is the next thing to try.
+
+Nothing here makes the integrals easier yet. The terms on the left were computed first, and $s$ was fitted to them.
+
+The numbers on the left were computed for an electron on a four-dimensional grid of unit spacing. The $e^2$ term was computed directly from the path integral. The full dependence on $e$ was checked by sampling the photon field at $e=1,2,3$. The expansion with vectors was checked on a small grid with a random photon field. Scripts: \texttt{qed\_primes.py}, \texttt{qed\_e2.py}, \texttt{qed\_balance.py}, \texttt{qed\_vector\_s.py} in \texttt{experiments/mesh\_lfunction}.
+
+\end{document}

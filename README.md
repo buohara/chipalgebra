@@ -172,6 +172,19 @@ needs roots of x, and only special masses stay whole numbers. Open: the same for
 2. Electroweak: the same with SU(2) turns.
 3. In 4D each prime carries two numbers where the plane carries one; what turns them into physical values is open.
 
+### QED from the Euler product side
+
+Working note: [QED as a Product over Primes](docs/lfunction/qed_primes.pdf) · what was tried: [TRIED.md](experiments/mesh_lfunction/TRIED.md).
+
+- The mesh work above reaches the L-function by counting solutions modulo each prime.
+- This note approaches it from the other side, the Euler product: a sum over all whole numbers written as a
+  product with one factor for each prime. Every L-function above is such a product.
+- The count of solutions on the mesh is analogous to a partition function, the sum over everything a system can do.
+- The question: can the partition function be treated as a sum that equals an Euler product? That would tie the
+  three together: Euler product, mesh count, partition function.
+- So far the note expands the QED partition function and the product side by side, and puts the spacetime vectors
+  k and A into p⁻ˢ = (k − eA)/m. Which prime that factor belongs to is open.
+
 ## Transforms and sampling with whole-number rotors
 
 Note: [Transforms and Sampling with Whole-Number Rotors](docs/sampling/sampling.pdf) · scripts:

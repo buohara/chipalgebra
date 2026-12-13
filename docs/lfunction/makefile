@@ -1,7 +1,7 @@
 all: lfunction.pdf lfunction2.pdf notes
 
 # working notes (no bibliography)
-NOTES = hestenes_mesh.pdf hestenes_constraint.pdf mass_note.pdf theories.pdf
+NOTES = hestenes_mesh.pdf hestenes_constraint.pdf mass_note.pdf theories.pdf qed_primes.pdf
 notes: $(NOTES)
 $(NOTES): %.pdf: %.tex
 	lualatex $*.tex

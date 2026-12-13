@@ -90,3 +90,12 @@ One line per script, from its docstring. Results: [NOTES.md](NOTES.md); status: 
 | [su2_mesh.py](su2_mesh.py) | An SU(2) gauge field on the four-dimensional mesh, counted modulo p, and the rotation at each prime. |
 | [electroweak.py](electroweak.py) | The electroweak fields on the four-dimensional mesh, to second order about the Higgs vacuum. |
 | [w_self.py](w_self.py) | The W's self-interaction on the mesh: a W moving through a W field. |
+
+## QED against an Euler product
+
+| Script | What it does |
+|---|---|
+| [qed_primes.py](qed_primes.py) | QED on the 4D mesh as a product over prime closed paths. |
+| [qed_e2.py](qed_e2.py) | The e^2 term on the 4D mesh: direct expansion against the prime closed paths. |
+| [qed_balance.py](qed_balance.py) | Checks for the note qed_primes.tex: determinant, one and two prime paths, sampled photon field. |
+| [qed_vector_s.py](qed_vector_s.py) | Where the STA vectors can sit in an Euler product: four placements, each expanded and checked. |

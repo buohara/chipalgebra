@@ -73,6 +73,52 @@ Ideas raised and not run: the gauge field in k psi = m psi T (a spin-plane rotat
 per prime with the field off and on; massive 4D L-values against cross-products of two mesh quantities;
 counting modulo a rotor; Hestenes' electroweak form (right multiplications as the gauge group, no mass to start).
 
+## QED against an Euler product (12 and 13 December 2026)
+
+The question: expand Z/Z0 in powers of the charge e, expand a product over primes of 1/(1 - p^-s), choose s, and
+balance the two. Z is the sum over all the ways electrons and photons can move and meet; Z0 is the same with the
+charge switched off. Note: `docs/lfunction/qed_primes.tex` (it covers rows 1 to 5 only).
+
+Left sides used:
+
+- Heavy electron on the 4D mesh (our sums): (1/V) log Z/Z0 = -24 k^4 e^2 + 3 k^4 e^4 - (1/4) k^4 e^6, then k^6 terms
+  (-1152, +236.1, -32.3), with k = 1/(2(m + 4)).
+- Hot gas of electrons and photons (literature, per V T^3): 11 pi^2/180 - (5/288) e^2 + e^3/(36 sqrt3 pi), then e^4 and
+  e^5 terms (Arnold and Zhai 1994; Parwani 1994).
+
+| # | Where s and the primes were put | How | Result |
+|---|---|---|---|
+| 1 | Primes are closed paths on the mesh; each path has its own s (number part from length and corners, angle from the charge) | `qed_primes.py`, `qed_e2.py`, `qed_balance.py` | exact for the electron's determinant, e^2 term matches the direct expansion. Set aside: the paths are an imported picture, not the ordinary primes |
+| 2 | Ordinary primes; the whole charge series put into the prime 2; charge in the number part, s = s0 + c e^2 | algebra, in the note | balances the leading (k^4) term at every order, c ln 2 = 1/4. A fit: nothing left to test |
+| 3 | Same, charge in a fixed plane part, s = s0 + (plane) e | algebra | fits e^2 and e^4, gives 0.15 k^4 at e^6 against 0.25 k^4. Failed |
+| 4 | Same, plane part with an averaged angle | algebra | equal to row 2 |
+| 5 | The prime 3 for the k^6 terms, same s as the prime 2 | algebra | power of k comes out 6.34, not 6. Failed for one s shared by 2 and 3 |
+| 6 | One prime for each connected term: e^2 D1 with 2^-s, e^4 D2 with 3^-s, e^6 D3 with 5^-s; products fill in 4, 6, 8, ... | stated, not run with values | open |
+| 7 | Reading the hot-gas numbers as sums over whole numbers | identities, 25 digits | e^0 is a sum of 1/n^4; e^2 is a product of two sums of 1/n^2; the electron changes only the factor at 2; e^4 holds derivatives in s at two values of s |
+| A | p^-s = (k - eA)/m, with k and A as STA vectors, in one factor | `qed_vector_s.py` A | true term by term: 1/(1 - p^-s) is the electron line with 0, 1, 2 photons attached; p^-2s is a number part plus e times a plane part made of the differences of A; odd powers have no number part. But one factor is already the whole electron side, so the primes have no part and there is nothing to fit |
+| B | One constant multivector s = sigma + v for all primes | `qed_vector_s.py` B | n^-s splits in two: n^-(sigma + \|v\|) on (1 + v^)/2 and n^-(sigma - \|v\|) on (1 - v^)/2 when v^2 > 0; a complex power when v^2 < 0. One electron line has the same two-piece form. Ruled out as the whole answer: every term commutes and points along v, and the terms of Z/Z0 need vectors in different directions |
+| C | s = 1 + D/mu, where D = m - (k - eA) is the electron's operator (the electron line is 1/D) and mu is a large scale | `qed_vector_s.py` C | the sum of n^-s is mu/D + 0.5772 + terms that shrink as mu grows: the electron line with all its photons is the pole of the sum at s = 1. The product over ordinary primes converges to it. p^-s = (1/p) exp(-ln p D/mu), one step of size ln p, with every grade present. Open: closing the line and averaging over the photon |
+| D | The vector in the label instead of in s: in a periodic box the momentum is a whole-number vector n; electron line n^-1 (a vector), photon line n^-2 (a number) | `qed_vector_s.py` D | each term of the e^2 sum reduces to squares alone, because k.p = (k^2 + p^2 - (p - k)^2)/2; so the e^2 term is a product of two single sums, and gives -5/288. The e^3 term is the n = 0 term of the photon's sum, 0.0051049. Open: the e^4 term |
+
+Notes on the rows:
+
+- **B, what it leaves.** s has to hold the operators k and A themselves (row C), or differ from prime to prime, or the
+  vectors have to sit in the labels (row D).
+- **C, limits seen so far.** Each step exp(-ln p D/mu) is as hard to compute as the line itself. In the free results
+  above the free energy is an L-value; here it would be the log of a product, a different form. On paper, once the
+  momentum sums are done the weights hold ln n1 ln n2 + ..., which does not split over primes (not computed).
+  Literature: zeta as a partition function with energies ln p is known (arithmetic gas); the operator placed in s
+  was not found in one search.
+- **D, what else was checked.** A photon line multiplies what sits between its ends by 4, -2, 0, 2, -4 for grades
+  0 to 4. A whole number N has vector square roots, the whole-number vectors with n^2 = N; in 4D there are 8(p + 1)
+  for an odd prime (classical). Their counts are the coefficients of zeta(s) zeta(s - 1), so each prime carries two
+  values of s, one apart: the form of row B with a vector part of length 1/2. Whether the direction of that vector
+  means anything is not tested.
+
+Not tried yet: row 6 with real values; a direction for each prime (a vector square root of p in place of p); the
+e^4 term in row D (a sum over three whole-number vectors); in row C, the number part of the step of size ln p
+against a count modulo p; a product whose prime sizes are p, p^2, p^3 (counting modulo one fixed prime).
+
 ## What "mod p" has meant, and how each meaning fared
 
 | Meaning | Status |
