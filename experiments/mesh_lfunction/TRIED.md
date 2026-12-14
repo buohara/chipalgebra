@@ -77,7 +77,12 @@ counting modulo a rotor; Hestenes' electroweak form (right multiplications as th
 
 The question: expand Z/Z0 in powers of the charge e, expand a product over primes of 1/(1 - p^-s), choose s, and
 balance the two. Z is the sum over all the ways electrons and photons can move and meet; Z0 is the same with the
-charge switched off. Note: `docs/lfunction/qed_primes.tex` (it covers rows 1 to 5 only).
+charge switched off.
+
+**Outcome (13 December): set aside.** s is arithmetic: one number, the same at every prime, which picks where the
+function is read. The geometry (mass, A, directions) goes into the constraint and so into the counts. The note
+`qed_primes.tex` and the scripts `qed_primes.py`, `qed_balance.py`, `qed_vector_s.py` were removed; the committed
+versions are in the git history (last at b050746). The checks for rows E to K were scratch runs, never committed.
 
 Left sides used:
 
@@ -99,6 +104,43 @@ Left sides used:
 | B | One constant multivector s = sigma + v for all primes | `qed_vector_s.py` B | n^-s splits in two: n^-(sigma + \|v\|) on (1 + v^)/2 and n^-(sigma - \|v\|) on (1 - v^)/2 when v^2 > 0; a complex power when v^2 < 0. One electron line has the same two-piece form. Ruled out as the whole answer: every term commutes and points along v, and the terms of Z/Z0 need vectors in different directions |
 | C | s = 1 + D/mu, where D = m - (k - eA) is the electron's operator (the electron line is 1/D) and mu is a large scale | `qed_vector_s.py` C | the sum of n^-s is mu/D + 0.5772 + terms that shrink as mu grows: the electron line with all its photons is the pole of the sum at s = 1. The product over ordinary primes converges to it. p^-s = (1/p) exp(-ln p D/mu), one step of size ln p, with every grade present. Open: closing the line and averaging over the photon |
 | D | The vector in the label instead of in s: in a periodic box the momentum is a whole-number vector n; electron line n^-1 (a vector), photon line n^-2 (a number) | `qed_vector_s.py` D | each term of the e^2 sum reduces to squares alone, because k.p = (k^2 + p^2 - (p - k)^2)/2; so the e^2 term is a product of two single sums, and gives -5/288. The e^3 term is the n = 0 term of the photon's sum, 0.0051049. Open: the e^4 term |
+
+Pairs of primes (13 December). Set-up: v_p = p^-s is a vector with v_p^2 = p^(-2 sigma); the factor at p is
+E_p = (1 + v_p)/(1 - v_p^2); L = 1 + (terms with one prime) + (terms with two primes) + ... Reference: in continuous
+space the one-photon term is exactly -6 A^2 in four dimensions, A the same integral for one electron. Test: scalar part
+of the two-prime sum against -6 times the square of the scalar part of the one-prime sum.
+
+| # | Choice of sigma and directions | Result |
+|---|---|---|
+| E | sigma = 1/2, bivector part of s the x-y plane at every prime (so every v_p along g0) | s = 1/2 - (pi / 2 ln p) g1g2 (1 - g0); L splits into zeta(sigma) on (1 + g0)/2 and zeta(2 sigma)/zeta(sigma) on (1 - g0)/2. Ratio depends on the largest prime kept (1.3, 11, 211 for primes to 10, 10^3, 10^5). Not -6 |
+| F | Grade: L must be a scalar; v_p and -v_p together at each prime | factor 1/(1 - v_p^2), L = zeta(2 sigma). Ratio is positive for every sigma (0.40 at 0.6, 0.08 at 3). Ruled out |
+| G | Grade: one vector per prime, vector parts summing to zero over the primes | ratio = -6 at sigma = 1.966. A fit, nothing left to test. The vector at p = 2 (0.274) is longer than all the others together (0.215), so they cannot sum to zero unless squares of both signs are allowed. The bivector part and the vector part at second order were not imposed |
+
+Primes 2 and 3 with one shared s (13 December). The line with any number of A's is exactly two-sided:
+R = sqrt(G), Y = -e R (A/m) R, G A G = R Y R, G A G A G = R Y^2 R, whole line = R (1 - Y)^-1 R (checked to 1e-15).
+
+| # | Choice | Result |
+|---|---|---|
+| H | 2^-s = Y, the same s at every prime | 4^-s = Y^2 and 8^-s = Y^3 are the terms with A twice and three times. 3^-s = Y^1.585 carries the charge to the power 1.585, 6^-s to 2.585, 9^-s to 3.170: not terms of the expansion. Ruled out: whatever sits in a shared s appears at n to the power log n, so charge and A cannot be in s. They go in the coefficient a_p |
+
+A geometric s, last tries (13 December):
+
+| # | What was put in s | Result |
+|---|---|---|
+| I | The generator of a step, from the electron's equation: p^-s = exp(-s ln p), s where the generator sits, ln p the size of the step | a.nabla psi = (m a psi t + e a A psi) P^-1 - (a ^ nabla) psi for any step direction a (t the time direction, P the spin plane); checked on a wave in a constant field. On a wave s = (a.k) P, with no number part. The direction a is a choice the equation does not need, and there was no value to test against |
+| J | The angle of the count: s_p = 1/2 - (theta_p / ln p) P, cos theta_p = a_p / (2 p^(3/2)), 4D field without mass | equal to the plain factor at every prime below 2 x 10^6, and (3/pi^2) L(2) = 0.15493339023106 = the closed-path sum. But it is only the coefficient a_p moved into the exponent: s_p differs at every prime, so it is not one s. The bare product of the factors wanders between 0.33 and 0.36 for primes up to 2 x 10^6, against L(2) = 0.5097 |
+| K | One multivector s shared by all primes | sum of n^-s done directly: 3 + 0.7 P (P^2 = -1) gives zeta(3 + 0.7 i); 3 + t (t^2 = +1) gives zeta(4) on one half and zeta(2) on the other; 3 + N (N^2 = 0) gives zeta(3) + zeta'(3) N. Always the ordinary function at ordinary numbers, because everything built from one s commutes |
+
+What the whole line came to:
+
+- **A shared s cannot hold e or A** (row H), and a multivector s adds nothing a complex one lacks (rows B, K).
+- **A different s at each prime is a rewriting** of the coefficient (row J). The turn at each prime is real and is
+  fixed by the count; it belongs in the coefficient.
+- **Arithmetic and geometry were being mixed.** The i of a complex s, and of the angle at a prime, is not known to
+  be a plane of spacetime. Writing it as the spin plane was a conflation.
+- **Gauge symmetry.** A on an edge is not real; only its turn round a closed path is. So A itself cannot sit in s.
+  The gauge turns have a count of their own modulo p: p - 1 or p + 1 according to whether x^2 + 1 = 0 has a
+  solution (4, 4, 8, 12, 12 for p = 3, 5, 7, 11, 13).
 
 Notes on the rows:
 
@@ -133,7 +175,10 @@ against a count modulo p; a product whose prime sizes are p, p^2, p^3 (counting 
 
 - Prime counting for interacting gauge fields (only Monte Carlo, as a check).
 - Loops with outside momentum; electroweak diagrams beyond the zero-momentum loop.
-- Codes: how many errors the stacked codes survive.
+- Two-loop integrals for QED by counting modulo primes (the direction from 13 December on).
+- The user's guess (13 December): QED and the electroweak theory match some algebraic variety, and choices of s
+  tell about gauge choices that relate families of solutions. One fact that fits: a piece of a count multiplied
+  by p is the same function read at s - 1 (the "3 p times the curve" piece of the 4D count).
 
 ## Pattern so far
 
