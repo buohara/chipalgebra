@@ -95,7 +95,7 @@ One line per script, from its docstring. Results: [NOTES.md](NOTES.md); status: 
 
 | Script | What it does |
 |---|---|
-| [qed_primes.py](qed_primes.py) | QED on the 4D mesh as a product over prime closed paths. |
-| [qed_e2.py](qed_e2.py) | The e^2 term on the 4D mesh: direct expansion against the prime closed paths. |
-| [qed_balance.py](qed_balance.py) | Checks for the note qed_primes.tex: determinant, one and two prime paths, sampled photon field. |
-| [qed_vector_s.py](qed_vector_s.py) | Where the STA vectors can sit in an Euler product: four placements, each expanded and checked. |
+| [qed_e2.py](qed_e2.py) | The e^2 term on the 4D mesh (electron loop with one photon), by direct expansion: a reference for two-loop counts. |
+| [two_loop_count.py](two_loop_count.py) | Two-loop diagram (electron loop with one photon) counted modulo primes; modulo p it is the diagram with every line cut off at p steps. |
+| [one_line_counts.py](one_line_counts.py) | The photon and electron lines of that diagram, one time direction: counts split into a polynomial and the numbers per prime; the photon line's closed loop as (3/pi^2) L(g, 2), g of level 12. |
+| [two_loop_split.py](two_loop_split.py) | The two-loop count with everything built from fewer lines taken away; size of the leftover, whole and for the part the integrand can see. |

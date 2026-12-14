@@ -91,10 +91,6 @@ truly do not commute: quarter turns (after scaling), and the 24 unit quaternions
    row of that determinant needs a second independent function pair on the curve, and none is
    known here. PARI is available through `cypari` (installed 2026-12-05).
 2. Electron in a turning field (the electroweak-shaped case): norm in the product algebra.
-3. Storage codes (dropped from the article 2026-12-05; the target is quantum codes). The
-   solutions of a constraint mod p as symbol positions: built and measured in
-   `experiments/codes/storage` (results.txt, results_grouped.txt): same strength as the standard
-   codes, 9 to 12% longer.
 
 ## Paths and checks, modulo p: `paths_mod_p.py`, `projector_mod_p.py` (measured)
 
@@ -119,13 +115,6 @@ mesh with p - 1 sites per side, mod p:
     turning:   K Kbar = M^2 - 2M S + 2 (double steps) + 2 D.
 - Turning field: the constraint has 5 inner points, so the non-wrapping sum is one entry of a
   5 x 5 array, not a_p or b_p. Which paths give which piece of the count is open.
-- Codes. Checks [A | B] and [B^T | -A^T] for any two operators built from steps. Protected
-  systems = 2 x (common solutions of A = B = 0). Mesh code A = X - 1, B = Y - 1: 2 (p = 2, 3,
-  5, 7). Stack, A = constraint in a layer, B = Z - 1: 2 N_p (p = 7, 11, 13; free and electron).
-  Four dimensions, A = K(X, Y), B = K(Z, W): 2 N_p^2 = 32 of 2592 at p = 7.
-- Fewest nonzero sites of a free field mod 7 on the 6 x 6 mesh: 16 of 36 (all 7^4 listed).
-  Estimate, not measured: by the usual rule for product codes the four-dimensional code at
-  p = 7 would have distance 16, and the stack distance at most p - 1.
 
 ## Second draft: every kind of cell, steps in any direction, steps of size p (measured, 2026-12-05)
 
@@ -791,3 +780,63 @@ p ≡ 1 mod N: N-th roots of unity exist mod p; constant flux splits K into N^4 
   corrections n1 + n2 (-1)^k + n3 q + n4 (-q)^k + nY Y (|n| <= 4), at p = 5, 11, 13. One fit at p = 7 (degree 8),
   likely a bad prime (7 | 161 = f(-4)). Trial-and-error fitting dropped.
 - Next: redo the derivation of the massive-field correction formula with x^2 - 8 in place of x.
+
+## Two-loop count: an electron loop with one photon across it (2026-12-13, `two_loop_count.py`)
+
+- Set-up: 4D mesh, one time direction (+, -, -, -). X and X' are the step factors of the two electron lines.
+  Electron line: u0 - u1 - u2 - u3 + 4 = m^2 (m^2 = 1), at X and at X'. Photon line: u0 - u1 - u2 - u3 + 4 = 0
+  at X/X'. T_p = number of (X, X') modulo p satisfying all three; N_E, N_Ph = the counts for one line alone.
+- N_E = 57, 188, 729, 1632, 4112, 5232 and N_Ph = 36, 188, 892, 1524, 3732, 5660 at p = 5, 7, 11, 13, 17, 19.
+- T_p = 789, 6586, 50777, 205728, 976208, 1497444, 4553172, 15874756, 22718680, 54978972, 93985860, 122316508
+  at p = 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43. Two routes agree for p up to 13.
+- Modulo p the count is the diagram drawn on the mesh of p - 1 sites per side, each line cut off at p steps:
+  T_p = N_E^2 N_Ph - sum over sites c != 0 of g_E(c) g_E(-c) g_Ph(c), g(c) = paths of fewer than p steps from 0
+  to c, a path of j steps counting 1/M'^j. Holds at every prime 5 to 31.
+- T_p (p - 1)^4 / (N_E^2 N_Ph) = 1.73, 1.28, 1.07, 1.05, 1.014 at p = 5, 7, 11, 13, 17 and 1.006 at p = 43.
+- Not done: the split of T_p into pieces and its L-function; the numerators of the lines (the electron's k + m,
+  the photon's sum over directions); a direct sum to compare a value with (`qed_e2.py` has one for another
+  form of the electron).
+- Literature (three searches): counts modulo p for the polynomials of continuum phi^4 diagrams are known, and
+  modular forms appear (Brown and Schnetz). Nothing found for QED diagrams or for diagrams on a mesh.
+
+## The one-line counts of the two-loop diagram, split (2026-12-13, `one_line_counts.py`)
+
+Changing the sign of the step factor along time turns each line's equation into u1 + u2 + u3 + u4 = M: photon
+M = 4, electron (m^2 = 1) M = 3.
+
+- Photon line. N_p = p^3 - 4 p^2 + 4 p - 7 - a_p(g) - 4 chi(p) p at every prime 5 to 59. g is the weight-4 form of
+  level 12 (q + 3q^3 - 18q^5 + 8q^7 + 9q^9 + 36q^11 - 10q^13 ...); chi(p) = +1 or -1 as x^2 + 1 = 0 has or has not
+  a solution modulo p. Counts over p, p^2, p^3, p^4 fit the factor (1 - a_p T + p^3 T^2)(1 - chi(p) p T) at
+  p = 5, 7, 11, 13. Two numbers per prime: M = 4 is the second special value of the family (M^2 = 16); the first
+  is the Euclidean M = 8, with the form of level 6.
+- A value. The photon line's closed loop, the average over all waves of 1/(4 + u0 - u1 - u2 - u3) with the waves
+  that satisfy the equation passed on one side: real part 0.28403574251834516734 = (3/pi^2) L(g, 2) (difference
+  3e-25 at 30 digits). Imaginary part -0.17867832160721513197 (minus pi times the density of waves on the
+  equation): not matched by L(g,1)/pi, L(g,3)/pi^3 or the twists by -3, 8, -8, 12 at s = 1, 2, 3 (quick tries).
+- Electron line. Four numbers per prime, by the law of `wzh_lfunction.py`:
+  N_q = q^3 - 4 q^2 + 4 q - 7 - t_q - 3 q a_q(E_3), E_3 the plane curve u + v = 3.
+  (p, t_p, e_p, a_p(E_3)) = (13, 12, 3406, -2), (17, 12, -1802, -6), (19, 24, -4826, 4), (23, -24, -2162, 0),
+  (29, 12, 15022, -2), (31, -400, 83390, 0), (37, -292, 100862, 6), (41, -52, -20090, 2), (43, 312, 125302, -4).
+  All four roots have size p^(3/2); the counts over p^3 fit at p = 13, 17, 19.
+  Whole L-function (`mass_family.build(3)`): factors at 5, 7, 11 from counts ([1, -11, 155, -625],
+  [1, -1, 287, 2401], [1, -23, 1463, -14641]), at 2 and 3 by search ([1, 1, -2, 8, 64], [1, 1, 15, -81]);
+  conductor 1155 = 3 x 5 x 7 x 11, sign +1, functional equation to 191 bits with 20000 coefficients. No value yet.
+- Literature (one search, on the 4D lattice sums at their special values): nothing found on the level-12 value.
+
+## The two-loop count with the one-line pieces taken away (2026-12-13, `two_loop_split.py`)
+
+- Leftover, defined without fitting: regard T_p as a function of the three constants of the three lines and take
+  away every part that depends on only one or two of them (counts with fewer lines). What remains depends on all
+  three lines at once. T_p by the new route (a convolution over p^3 entries) equals `two_loop_count.py` for p up
+  to 43; primes 13 to 199 used below.
+- Whole count: leftover = p^3 x (about 3 or 11, as p is not or is a square modulo 7; 7 = 16 - M^2 for the electron
+  line) + a part of size p^2.5 x (rms 10, largest 25).
+- The part the diagram's integrand can see (each point of the cubic u^2 + u'^2 + w^2 - u u' w = 4 counted once,
+  i.e. unchanged when X and X' are both inverted in one direction): leftover = 3.8 p^3, no dependence on p modulo
+  7, + a part of size p^2.5 x (rms 4, largest 8).
+- Neither is built from the one-line numbers: adding p t_p, p a_p(g), p^2 a_p(E_3) to a fit on the first half of
+  the primes does not reduce what is left on the second half (10.4 -> 10.7 and 3.8 -> 4.0).
+- One L-function with two numbers per prime allows at most 2 p^2.5. So the leftover holds many numbers per prime
+  (at least eight in the reduced part). Its factor at each prime cannot be found by counting over p, p^2, ... alone.
+- Not done: the count modulo p (the diagram cut off at p steps) against small L-functions; the remaining
+  symmetries (swap of the two electron lines, permutations of the space directions).

@@ -131,6 +131,9 @@ Every system goes as far as an equation on the mesh. 2D and 4D without mass go a
 | free massive field, M = 32 (symmetry sign +) | cross-product of two loop integrals | degree 4: −(π²/32) × cross-product = L(2), 114 digits. An instance of Deligne's conjecture (known phenomenon); this family's identity not found in the literature | direct sum |
 | free massive field, M = 18, 21 (sign −) | loop integrals | degree 4; **no value yet** | direct sum |
 | one-loop bubble | loop value | no L-function yet; mesh sum approaches the standard value | [LoopTools](https://arxiv.org/abs/hep-ph/9807565) |
+| field without mass, one time direction | closed loop of one line, real part | modular form g of level 12: (3/π²) L(g, 2) = 0.284035743 | direct integral, 24 digits |
+| plain mass equation, m² = 1, one time direction | counts of solutions | degree 4, conductor 1155; **no value yet** | functional equation, 191 bits |
+| two-loop diagram from plain equations | counts of solutions | modulo p: the diagram cut off at p steps; beyond that many numbers per prime, **no L-function** | two counting routes |
 | electron (Dirac, Hestenes form) | counts of solutions | partly: some pieces are elliptic curves, two pieces unknown | — |
 
 **In progress: electron and electromagnetism in 4D.** Where each piece sits on the mesh
@@ -166,24 +169,32 @@ p = 7: 843 = 120·7 + 3; Fermat's trick), so under prime refinement the mass is 
 needs roots of x, and only special masses stay whole numbers. Open: the same for the 4D mass term, for charge
 (edge rotor R → R^N), and for renormalization in other theories.
 
+**A two-loop count with plain equations (13 December).** A first count of a diagram with two loops: an electron
+loop with one photon across it. Each line was put on the plain equation, the mesh's second difference with one
+time direction, u₀ − u₁ − u₂ − u₃ + 4 = m² (m = 0 for the photon), and the lines were tied by "the photon carries
+X/X′", X and X′ the step factors of the two electron lines. These are scalar equations standing in for the
+electron. The electron of the note above (ψ even, turns on edges) is not in them, and its counts differ.
+
+| What was counted | Found |
+|---|---|
+| the diagram, modulo p | the count equals the diagram drawn on the mesh with every line cut off at p steps (primes 5 to 31); this holds whatever the equations are |
+| the photon's line alone | two numbers per prime, a modular form of level 12; gives the value in the table above |
+| the plain mass line alone | four numbers per prime; a whole L-function, no value yet |
+| the three lines together, with everything built from one or two lines taken away | large and irregular: many numbers per prime, at least eight; not built from the one-line numbers |
+
+So single lines follow small rules and the tied diagram does not, for these equations. Scripts:
+[two_loop_count.py](experiments/mesh_lfunction/two_loop_count.py),
+[one_line_counts.py](experiments/mesh_lfunction/one_line_counts.py),
+[two_loop_split.py](experiments/mesh_lfunction/two_loop_split.py). Set aside the same day: QED as an Euler product
+with the geometry inside s ([TRIED.md](experiments/mesh_lfunction/TRIED.md)).
+
 **Next.**
 
-1. QED: add A to the electron equation (U(1) turns on edges).
-2. Electroweak: the same with SU(2) turns.
-3. In 4D each prime carries two numbers where the plane carries one; what turns them into physical values is open.
-
-### QED from the Euler Product Side
-
-Working note: [QED as a Product over Primes](docs/lfunction/qed_primes.pdf) · what was tried: [TRIED.md](experiments/mesh_lfunction/TRIED.md).
-
-- The mesh work above reaches the L-function by counting solutions modulo each prime.
-- This note approaches it from the other side, the Euler product: a sum over all whole numbers written as a
-  product with one factor for each prime. Every L-function above is such a product.
-- The count of solutions on the mesh is analogous to a partition function, the sum over everything a system can do.
-- The question: can the partition function be treated as a sum that equals an Euler product? That would tie the
-  three together: Euler product, mesh count, partition function.
-- So far the note expands the QED partition function and the product side by side, and puts the spacetime vectors
-  k and A into p⁻ˢ = (k − eA)/m. Which prime that factor belongs to is open.
+1. Make the equations consistent before counting further: the electron with ψ even, A as turns on edges, the
+   photon's own equation and the way the lines meet, all on one mesh.
+2. QED: count with those equations.
+3. Electroweak: the same with SU(2) turns.
+4. In 4D each prime carries two numbers where the plane carries one; what turns them into physical values is open.
 
 ## Transforms and Sampling with Whole-Number Rotors
 
