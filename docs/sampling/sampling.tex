@@ -65,7 +65,7 @@ X_k = \sum_j x_j\, w^{jk} \pmod p ,
 \]
 and the usual fast algorithm and the usual inverse carry over unchanged.
 
-\paragraph{A worked example.} The transform turns a \emph{convolution}, the sum $c_n = \sum_j a_j\, b_{n-j}$ that
+\paragraph{A Worked Example.} The transform turns a \emph{convolution}, the sum $c_n = \sum_j a_j\, b_{n-j}$ that
 gives the coefficients of a product of polynomials, into a product of single numbers. Take $a = (1,2,3)$ and
 $b = (2,1)$, padded with zeros to length 8:
 \begin{center}
@@ -107,7 +107,7 @@ everything the samples can tell apart. Nothing is lost when the spectrum fits in
 not, copies overlap and high frequencies pass for low ones (\emph{aliasing}). This is the Nyquist condition. In
 more dimensions the same holds with the dual lattice in place of $2\pi/a$.
 
-\paragraph{Coprime sampling.} An array of sensors, for antennas, microphones or ultrasound, measures the
+\paragraph{Coprime Sampling.} An array of sensors, for antennas, microphones or ultrasound, measures the
 correlation between each pair of sensors. That correlation depends only on the difference of the two positions, so
 an array samples it at all \emph{differences} of its positions. Two sparse rows with coprime spacings cover many
 differences with few sensors. Six sensors spaced 4 apart and four spaced 3 apart:
@@ -136,7 +136,7 @@ parts and $|R|^2 = a^2 + b^2 + c^2 + d^2$ is the \emph{size} of $R$. When $a, b,
 rotation has rational entries with denominator $|R|^2$. Sizes multiply: the product of two rotors of size 5 has
 size 25.
 
-\paragraph{An example.} $R = 1 + 2e_{12}$ has size 5 and turns the 1--2 plane:
+\paragraph{An Example.} $R = 1 + 2e_{12}$ has size 5 and turns the 1--2 plane:
 \[
 \frac15\begin{pmatrix} -3 & -4 & 0 \\ 4 & -3 & 0 \\ 0 & 0 & 5 \end{pmatrix},
 \qquad \cos\theta = -\tfrac35,\quad \theta = 126.87^\circ .
@@ -148,7 +148,7 @@ is
 \]
 still exact, with no trigonometry and no drift from rounding.
 
-\paragraph{Rotors of prime size.} A trick of Jacobi's counts the ways to write a number as a sum of four squares:
+\paragraph{Rotors of Prime Size.} A trick of Jacobi's counts the ways to write a number as a sum of four squares:
 for a prime $p$ there are $8(p + 1)$. When $p$ leaves remainder 1 on division by 4, fixing $a$ odd and positive
 and $b, c, d$ even leaves exactly $p + 1$ rotors. For $p = 5$ they are
 \[
@@ -202,12 +202,12 @@ random & 0.738 & 0.683 & 0.807 & 0.766 & 0.622 & 0.615 & 0.714 & 0.649 & 0.702 &
 \end{center}
 The rotors stay below 0.7454 at every degree; the random rotations go above it at $\ell = 3$ and $4$.
 
-\paragraph{Where the bound comes from.} Count the rotors of size $n$, each weighted by the value of a harmonic at
+\paragraph{Where the Bound Comes From.} Count the rotors of size $n$, each weighted by the value of a harmonic at
 its rotation. These weighted counts, one for each $n$, are the coefficients of a modular form, the same kind of
 object whose per-prime numbers build the L-functions of the mesh article. Deligne's bound on those per-prime
 numbers is what gives $2\sqrt p$. The quality of the sampling is a statement about primes.
 
-\paragraph{Integrating on the sphere.} The rotations can be turned into points by applying them to one direction.
+\paragraph{Integrating on the Sphere.} The rotations can be turned into points by applying them to one direction.
 The worst error in averaging harmonics of degree 1 to $L$ over these points, against random points and against the
 Fibonacci spiral, a standard even spread of points:
 \begin{center}

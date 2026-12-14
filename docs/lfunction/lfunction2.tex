@@ -177,7 +177,7 @@ Take $m = 1$, so $c = 3$. Equation~\eqref{eq:K1} gives each voltage from the two
 These are every second Fibonacci number. The ratios $8/3$, $21/8$, $55/21$ close in on $2.618$, which is the larger solution of $x + 1/x = 3$. The smaller is $0.382$: hold one end of the wire at a fixed voltage and the voltage falls by that factor at every vertex.
 \end{example}
 
-\paragraph{Solving Constraints By Prime Refinements}
+\paragraph{Solving Constraints by Prime Refinements}
 The quantities we want are physical ones, computed on the mesh, and a finer mesh gives them more accurately. So we refine: subdivide every cell $p$ times, with $p$ a prime. If only remainders after division by $p$ are kept, the refined mesh obeys the same constraint as the original, as we show below, and results from number theory then apply. So we study the constraint in that arithmetic, called arithmetic \emph{modulo} $p$.
 
 The first thing to do is count the solutions. Write $u = x + 1/x$ for the left side of the constraint, so that the constraint is $u = 3$. There are $p - 1$ nonzero values of $x$ to try. Let $N_p$ be the number of them that give $u = 3$.
@@ -553,7 +553,7 @@ Each constraint has again left a factor: along the first direction the interior 
 Make the mesh a network of wires, with the same resistance on every edge and the same leak $m^2$ at every vertex as on the line. The voltages obey~\eqref{eq:K}. Take $m = 1$, $c = 5$, and hold one whole row at a fixed voltage. Nothing varies along the rows, so $x = 1$ and the equation leaves $y + 1/y = 3$. That is the wire of the last section. The voltage falls by $0.382$ with every row. In particle physics the same decay is the short range of a force carried by a particle with mass.
 \end{example}
 
-\paragraph{Solving Constraints By Prime Refinements}
+\paragraph{Solving Constraints by Prime Refinements}
 Take $c = 5$ and count the pairs $(x, y)$ that solve~\eqref{eq:constraint} modulo $p$. Modulo 11 there are a hundred pairs to try, and twelve work. Two of them are the solutions $y = 5$ and $y = 9$ at $x = 1$ that we found on the line.
 
 \begin{center}
@@ -831,7 +831,7 @@ u_1 + u_2 + u_3 + u_4 = c , \qquad c = m^2 + 8 .
 \end{equation}
 Take no leak, $c = 8$. This is the field with no mass, and also the network of wires with no leak, in four dimensions.
 
-\paragraph{Solving Constraints By Prime Refinements}
+\paragraph{Solving Constraints by Prime Refinements}
 Count the sets of four nonzero numbers $(x_1, x_2, x_3, x_4)$ that solve~\eqref{eq:four} modulo $p$. There are about $p^3$ of them.
 
 \begin{center}

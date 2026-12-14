@@ -15,9 +15,9 @@ This note follows one example from start to finish: a massive field on a four-di
 comes out of counting whole-number solutions modulo primes. The numbers are computed by
 \texttt{mass\_limit4d.py} in \texttt{experiments/mesh\_lfunction}.
 
-\section{The equation}
+\section{The Equation}
 
-\paragraph{The physics.} A field with mass obeys
+\paragraph{The Physics.} A field with mass obeys
 \begin{equation}
 \nabla^2 \phi = m^2 \phi ,
 \label{eq:kg}
@@ -35,7 +35,7 @@ We use the form for space in all four directions, where solutions die off. In sp
 opposite sign and solutions oscillate along it instead; the counts modulo primes are the same in both
 forms (flipping that sign turns a step factor $y_0$ into $-y_0$).
 
-\paragraph{On the mesh.} Put one number $v$ on every vertex of a four-dimensional square mesh with step $a$. Each
+\paragraph{On the Mesh.} Put one number $v$ on every vertex of a four-dimensional square mesh with step $a$. Each
 vertex has eight neighbours, two along each direction. The picture shows two of the four directions:
 \begin{center}
 \begin{tikzpicture}[scale=1.3]
@@ -73,7 +73,7 @@ at every vertex $n$. Gather the $v(n)$ terms on the right:
 The 8 counts the edges at a vertex, and $(ma)^2$ is the mass measured in steps. With $M = 8$ a constant value
 solves it: no mass. In this note $M = 12$, so $ma = 2$.
 
-\section{Along one axis}
+\section{Along One Axis}
 
 Look for a pattern that changes along one axis only and is constant across the other three. Then the six
 neighbours across all equal $v$, and only the two along the axis differ:
@@ -113,7 +113,7 @@ The rate of this fall, per step, is the mass on the mesh:
 \]
 It is slightly less than $ma = 2$. The two agree when the steps are small: exactly, $2\sinh(\mu/2) = ma$.
 
-\section{The mass as a limit of ratios}
+\section{The Mass as a Limit of Ratios}
 
 The number $x$ can be reached by whole numbers alone. Along the axis the constraint~\eqref{eq:axis} says
 $v_{n+1} = 6v_n - v_{n-1}$. Start from $0$ and $1$:
@@ -142,7 +142,7 @@ $G(r)/G(r+1)$ & 10.17 & 8.54 & 6.435 & 5.968 & 5.863
 The approach is slower than on a line: in four dimensions the field also thins out as it spreads, which adds about
 $x \cdot 3/(2r)$ to each ratio.
 
-\section{Counting modulo primes}
+\section{Counting Modulo Primes}
 
 Now count. Take a prime $p$ and ask how many step factors $y$ among $1, 2, \ldots, p-1$ satisfy
 $y + 1/y = 6$, which is $y^2 - 6y + 1 = 0$, on division by $p$. Write $a_p$ for the count less one:
@@ -161,7 +161,7 @@ The counts depend only on the remainder of $p$ on division by 8: $+1$ for remain
 The reason is short. The equation is $(y-3)^2 = 8$, so it has solutions exactly when 8, and so 2, has a square
 root modulo $p$; and whether 2 has one depends only on $p$ modulo 8.
 
-\section{The series from prime refinements}
+\section{The Series from Prime Refinements}
 
 Each prime $p$ stands for one refinement: split every step into $p$. As in the article, the counts on the
 refinements by $p, p^2, p^3, \ldots$ are $a_p, a_p^2, a_p^3, \ldots$ Tag the $k$-th one with $1/p^k$ and add:
@@ -203,7 +203,7 @@ The same holds at the other masses we tried. At $M = 32$ the counts repeat every
 at $M = 18$ every 140, and $\mu = \sqrt{140}\,L(1)/4$. The extra factor is a whole number that also comes out of the
 counts.
 
-\section{Changing the step}
+\section{Changing the Step}
 
 Join $N$ steps along the axis into one. The step factor becomes $x^N$, and the constant in~\eqref{eq:axis} that
 produces it is $x^N + x^{-N}$:
@@ -221,7 +221,7 @@ When $N$ is a prime, the new constant leaves the same remainder as $6$ on divisi
 $198 = 66 \cdot 3$ and $6 = 2 \cdot 3$; $6726 = 1345 \cdot 5 + 1$ and $6 = 5 + 1$; for $N = 7$ the constant is
 $228486 = 32640 \cdot 7 + 6$. Refining by a prime and counting modulo that prime leaves the mass where it was.
 
-\section{What is checked, what is open}
+\section{What Is Checked, What Is Open}
 
 Checked: on the axis of the four-dimensional mesh the mass is the logarithm of a limit of whole-number ratios, and
 the counts modulo primes give it through $L(1)$, at $M = 12$, $18$ and $32$.
@@ -230,7 +230,7 @@ Open: this is a field without interaction, where the mass only rescales with the
 for the joined steps of the full four-dimensional mesh, for the mass of an interacting field, and for the strength
 of a charge, is not known.
 
-\paragraph{One level up.} The counts above are of one equation in one unknown, $y$, and give one sign per prime.
+\paragraph{One Level Up.} The counts above are of one equation in one unknown, $y$, and give one sign per prime.
 Counting the full four-dimensional constraint, with a step factor in each direction, gives two numbers per prime
 and a larger L-function. Its value at $s = 2$ is, at $M = 16$, $32$ and $64$, a simple fraction times $\pi^2$ times
 a product of two loop integrals of the mesh, with fractions $-1/64$, $-1/32$ and $-3/128$. At $M = 128$ the

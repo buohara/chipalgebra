@@ -17,7 +17,7 @@
 Computed with the mesh library; the scripts are \texttt{slides.py}, \texttt{trivector\_mass.py} and two more named below, in
 \begin{center}\texttt{experiments/mesh\_lfunction}\end{center}
 
-\section{The equation}
+\section{The Equation}
 
 Hestenes' form of the Dirac equation is
 \begin{equation}
@@ -28,7 +28,7 @@ $\psi$ is an even multivector, eight numbers. $A$ is a vector. On the right of $
 time direction and $I\sigma_3 = \gamma_2\gamma_1$ is a fixed plane, the spin plane. This note treats the free
 electron, $A = 0$.
 
-\paragraph{The trivector $T$.}
+\paragraph{The Trivector $T$.}
 A product of perpendicular unit directions is the unit piece of space they span: $\gamma_1\gamma_2$ is a unit
 square in the 1--2 plane, and
 \begin{equation}
@@ -65,7 +65,7 @@ $\gamma_0\,\gamma_1\gamma_2 = T$ stands on the right, and the equation is
 \end{equation}
 The two fixed pieces, $\gamma_0$ and the spin plane, have become the one box $T$.
 
-\section{The derivative on the mesh}
+\section{The Derivative on the Mesh}
 
 The mesh is cubic with directions $0,1,2,3$; direction 0 is time, so the squares $\sigma_i$ of the $\gamma_i$
 are $+1,-1,-1,-1$. Each site carries 16 cells, one for each basis $k$-vector. A cell reaches from its site one
@@ -103,7 +103,7 @@ and
 \label{eq:nabla2}
 \end{equation}
 
-\section{Multiplying on the right}
+\section{Multiplying on the Right}
 
 Multiplying a cell on the right by $\gamma_j$ adds direction $j$ to the cell if it lacks it, and removes it if
 it has it. Either way the centre moves half a step along $j$:
@@ -125,7 +125,7 @@ it has it. Either way the centre moves half a step along $j$:
 
 With values taken at the centres, this is the plain product $\psi\,\gamma_j$, with no step factor.
 
-\section{Where each piece sits}
+\section{Where Each Piece Sits}
 
 \begin{center}
 \begin{tabular}{ll}
@@ -171,7 +171,7 @@ at the middle of each edge, half a step from the values it uses. Right: multiply
 vertex to the centre of the box along directions 0, 1 and 2, half a step along each. In the same way a face
 goes to an edge or a 3-volume, and the 4-volume to the 3-volume across the spin axis.
 
-\section{The constraint}
+\section{The Constraint}
 
 On the mesh, \eqref{eq:trivector} is
 \begin{equation}
@@ -187,13 +187,13 @@ For a slowly varying wave, $x_i = e^{\mathrm{i}k_i}$ with small $k_i$, this is
 $k_0^2 = k_1^2 + k_2^2 + k_3^2 + m^2$. It is the same constraint as that of the equation on the whole
 multivector, $(\nabla + m)\psi = 0$.
 
-\paragraph{Corner labels.}
+\paragraph{Corner Labels.}
 If the value on a cell is taken at its corner site, with a factor $x_i$ per whole step, the same equation
 picks up a leftover factor on the mass: $-m^2/(x_0x_1x_2)$ in place of $-m^2$, or $-m^2 x_1x_2/x_0$ in the
 form~\eqref{eq:hestenes}. Right multiplication is then a slide $S_j$ with $S_j^2 = \sigma_j/x_j$, and the two
 sides of the equation take $\psi$ from different places. Centre labels remove this.
 
-\section{Checked and open}
+\section{Checked and Open}
 
 Checked, on patterns of the four-dimensional cubic mesh with one time direction:
 \begin{itemize}
