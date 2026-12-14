@@ -840,3 +840,18 @@ M = 4, electron (m^2 = 1) M = 3.
   (at least eight in the reduced part). Its factor at each prime cannot be found by counting over p, p^2, ... alone.
 - Not done: the count modulo p (the diagram cut off at p steps) against small L-functions; the remaining
   symmetries (swap of the two electron lines, permutations of the space directions).
+
+## Are the two-loop equations the mesh's own? (2026-12-13, `consistency.py`)
+
+- Sign of the mass: `two_loop_count.py` and `one_line_counts.py` put the electron on sum sig (u - 2) = +m^2
+  (counts 57, 188, 729 at p = 5, 7, 11). Energy^2 = mass^2 + momentum^2 needs -m^2 (counts 70, 176, 1056; M = 5 in
+  u1 + u2 + u3 + u4 = M, not M = 3). With +m^2 a wave at rest grows or decays in time. So the electron line's
+  L-function (conductor 1155) and the three-line leftover are for the wrong sign. The photon line is not affected.
+- Photon from the DSTA paper (F on faces, interior sum 0 on volumes, boundary sum 0 on edges): the patterns with a
+  nonzero F are exactly the solutions of the plain equation with c = 0 (36, 188, 892), two independent F on each
+  and six on the constant pattern. So the photon line is the mesh's own.
+- Electron: the DSTA paper puts psi on the mesh and on its dual in the spin plane and ties each cell to its
+  partner at the same place. The repo has three other forms (corner labels, slides, centre labels) and none is
+  this one. Not reproduced yet.
+- Meeting point: the DSTA paper leaves e A psi open. In the repo the gauge test passes for the 16-part field with
+  turns on edges; it has not been run for psi even. A current J built from psi is nowhere.

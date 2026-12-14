@@ -132,7 +132,7 @@ Every system goes as far as an equation on the mesh. 2D and 4D without mass go a
 | free massive field, M = 18, 21 (sign −) | loop integrals | degree 4; **no value yet** | direct sum |
 | one-loop bubble | loop value | no L-function yet; mesh sum approaches the standard value | [LoopTools](https://arxiv.org/abs/hep-ph/9807565) |
 | field without mass, one time direction | closed loop of one line, real part | modular form g of level 12: (3/π²) L(g, 2) = 0.284035743 | direct integral, 24 digits |
-| plain mass equation, m² = 1, one time direction | counts of solutions | degree 4, conductor 1155; **no value yet** | functional equation, 191 bits |
+| plain mass equation with +m², m² = 1, one time direction (not an electron's sign) | counts of solutions | degree 4, conductor 1155; **no value yet** | functional equation, 191 bits |
 | two-loop diagram from plain equations | counts of solutions | modulo p: the diagram cut off at p steps; beyond that many numbers per prime, **no L-function** | two counting routes |
 | electron (Dirac, Hestenes form) | counts of solutions | partly: some pieces are elliptic curves, two pieces unknown | — |
 
@@ -173,7 +173,10 @@ needs roots of x, and only special masses stay whole numbers. Open: the same for
 loop with one photon across it. Each line was put on the plain equation, the mesh's second difference with one
 time direction, u₀ − u₁ − u₂ − u₃ + 4 = m² (m = 0 for the photon), and the lines were tied by "the photon carries
 X/X′", X and X′ the step factors of the two electron lines. These are scalar equations standing in for the
-electron. The electron of the note above (ψ even, turns on edges) is not in them, and its counts differ.
+electron. The electron of the note above (ψ even, turns on edges) is not in them, and its counts differ. The mass
+was also entered with the wrong sign (+m² where energy² = mass² + momentum² needs −m²), so the mass-line and
+three-line rows below are for that equation; the photon row is not affected
+([consistency.py](experiments/mesh_lfunction/consistency.py)).
 
 | What was counted | Found |
 |---|---|
