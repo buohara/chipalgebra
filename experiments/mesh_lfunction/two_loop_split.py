@@ -3,7 +3,7 @@
 One direction of the mesh contributes a point (u, u', w): u and u' for the two electron lines, w for the photon,
     u = X + 1/X,   u' = X' + 1/X',   w = X/X' + X'/X,      always on the cubic  u^2 + u'^2 + w^2 - u u' w = 4.
 T_p = number of ways to choose one such point in each of the four directions with the three signed sums equal to
-the three constants (m^2 - 4, m^2 - 4, -4). This is a convolution over p^3 entries, so large p is cheap.
+the three constants (-m^2 - 4, -m^2 - 4, -4), m^2 = 1. This is a convolution over p^3 entries, so large p is cheap.
 
 The leftover. Regard the count as a function of the three constants. Take away every part that depends on only
 one or two of them (those are counts with one or two of the three equations, i.e. fewer lines):
@@ -63,40 +63,38 @@ def split(table, p, c):
 
 if __name__ == "__main__":
     top = int(sys.argv[1]) if len(sys.argv) > 1 else 200
-    known = {13: 205728, 17: 976208, 19: 1497444, 23: 4553172, 29: 15874756, 31: 22718680, 37: 54978972,
-             41: 93985860, 43: 122316508}
-    ps = primes(13, top + 1)
+    known = {7: 4180, 11: 107872, 17: 834532, 19: 1520596, 23: 4624932, 29: 15809596, 31: 22009276, 37: 58253292,
+             41: 90682528, 43: 120040384}
+    ps = [p for p in primes(7, top + 1) if p != 13]              # 13 is a bad prime of the electron line (M = 5)
     print("A, B.  leftover / p^3 for the whole count and for the cubic's points counted once")
-    print("    p              T_p   whole   once   p a square modulo 7")
+    print("    p              T_p   whole   once")
     data, same = [], True
     for p in ps:
-        c = ((1 - 4) % p, (1 - 4) % p, (-4) % p)
+        c = ((-1 - 4) % p, (-1 - 4) % p, (-4) % p)
         W, S = tables(p)
         T, C = split(W, p, c)
         _, CS = split(S, p, c)
         same &= known.get(p, T) == T
-        sq7 = pow(p, 3, 7) == 1
-        data.append((p, C / p ** 3, CS / p ** 3, 1 if sq7 else -1))
-        print(f"   {p:3d} {T:16d} {C / p ** 6:7.2f} {CS / p ** 6:6.2f}   {'yes' if sq7 else 'no'}")
+        data.append((p, C / p ** 3, CS / p ** 3))
+        print(f"   {p:3d} {T:16d} {C / p ** 6:7.2f} {CS / p ** 6:6.2f}")
     print(f"   T_p equal to two_loop_count.py for p up to 43: {same}")
 
     print("C.  the leftover against the one-line numbers: fit on the first half of the primes, test on the second")
     import cypari
     co = [int(x) for x in cypari.pari(f"mfcoefs(mfeigenbasis(mfinit([12,4],0))[1], {top})")]
     P = np.array([d[0] for d in data], float)
-    c7 = np.array([d[3] for d in data], float)
-    tt = np.array([t(p, 1, 3) for p in ps], float)
+    tt = np.array([t(p, 1, 5) for p in ps], float)
     aa = np.array([co[p] for p in ps], float)
-    EE = np.array([-1 - sums(p, 1, 3)[0] for p in ps], float)
+    EE = np.array([-1 - sums(p, 1, 5)[0] for p in ps], float)
     half = len(ps) // 2
     for name, col in (("whole count", 1), ("cubic's points counted once", 2)):
         D = np.array([d[col] for d in data])
-        for label, cols in (("p^3, p^2 with and without the square-modulo-7 sign", [P ** 3, P ** 3 * c7, P ** 2, P ** 2 * c7]),
-                            ("the same plus p t_p, p a_p(g), p^2 a_p(E_3)", [P ** 3, P ** 3 * c7, P ** 2, P ** 2 * c7, P * tt, P * aa, P ** 2 * EE])):
+        for label, cols in (("p^3 and p^2", [P ** 3, P ** 2]),
+                            ("the same plus p t_p, p a_p(g), p^2 a_p(E_5)", [P ** 3, P ** 2, P * tt, P * aa, P ** 2 * EE])):
             X = np.array(cols).T
             w = P ** -2.5
             coef, *_ = np.linalg.lstsq(X[:half] * w[:half, None], D[:half] * w[:half], rcond=None)
             res = (D - X @ coef) * w
-            print(f"   {name}; {label}: p^3 coefficients {coef[0]:.2f}, {coef[1]:.2f};"
+            print(f"   {name}; {label}: p^3 coefficient {coef[0]:.2f};"
                   f" what is left / p^2.5: rms {np.sqrt((res[:half] ** 2).mean()):.1f} on the fitted primes,"
                   f" {np.sqrt((res[half:] ** 2).mean()):.1f} on the later ones, largest {abs(res[half:]).max():.1f}")

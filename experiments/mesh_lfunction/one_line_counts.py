@@ -3,16 +3,16 @@ that vary from prime to prime. One time direction, signature (+, -, -, -).
 
 Changing the sign of the step factor along time turns each line's equation into u1 + u2 + u3 + u4 = M:
     photon line     u0 - u1 - u2 - u3 + 4 = 0          M = 4
-    electron line   u0 - u1 - u2 - u3 + 4 = m^2 = 1    M = 3
+    electron line   u0 - u1 - u2 - u3 + 4 = -m^2 = -1  M = 5
 
 A. Photon line. M = 4 is a special value of the family (M^2 = 16), like the Euclidean M = 8. Found:
        N_p = p^3 - 4 p^2 + 4 p - 7 - a_p(g) - 4 chi(p) p,
    chi(p) = +1 or -1 as x^2 + 1 = 0 has or has not a solution modulo p, g the weight-4 form of level 12
    (found by search). Three of the four chi(p) p come from the plane equation u + v = 4, one from the 4D piece.
-B. Electron line. M = 3 is a general value: four numbers per prime, by the law of wzh_lfunction.py,
-       N_q = q^3 - 4 q^2 + 4 q - 7 - t_q - 3 q a_q(E_3),     E_3 the plane curve u + v = 3,
+B. Electron line. M = 5 is a general value: four numbers per prime, by the law of wzh_lfunction.py,
+       N_q = q^3 - 4 q^2 + 4 q - 7 - t_q - 3 q a_q(E_5),     E_5 the plane curve u + v = 5,
    t_q the power sums of the four roots of 1 - t_p T + e_p T^2 - p^3 t_p T^3 + p^6 T^4.
-   Good primes: not 2, 3, 5, 7, 11.
+   Good primes: not 2, 3, 5, 13.
 C. A value for the photon line. Its closed loop is the average over all waves of 1/(4 + u0 - u1 - u2 - u3), with
    the waves that satisfy the equation passed on one side. Found: the real part equals (3/pi^2) L(g, 2).
    (Euclidean, M = 8: (3/pi^2) L(f, 2) with f of level 6, mesh4d.py.) The imaginary part is not matched.
@@ -113,16 +113,16 @@ if __name__ == "__main__":
         print(f"   real part {mp.nstr(loop4.real, 20)};  (3/pi^2) L(g,2) = {mp.nstr(3 * L2 / mp.pi ** 2, 20)};  difference {mp.nstr(loop4.real - 3 * L2 / mp.pi ** 2, 3)}")
         print(f"   imaginary part {mp.nstr(loop4.imag, 20)} (not matched)")
 
-    print("B. electron line, M = 3 (good primes from 13)")
-    print("    p      t_p        e_p   a_p(E_3)   four roots of size p^(3/2)   count from the law   counts over p^3")
-    for p in primes(13, 44):
-        t1, t2 = t(p, 1, 3), t(p, 2, 3)
+    print("B. electron line, M = 5 (good primes: not 2, 3, 5, 13)")
+    print("    p      t_p        e_p   a_p(E_5)   four roots of size p^(3/2)   count from the law   counts over p^3")
+    for p in [q for q in primes(7, 44) if q != 13]:
+        t1, t2 = t(p, 1, 5), t(p, 2, 5)
         e2 = Fraction(t1 * t1 - t2, 2)
         poly = [1, -t1, e2, -p ** 3 * t1, p ** 6]
         r = np.roots([float(x) for x in poly])
         size = e2.denominator == 1 and bool(np.allclose(abs(r), p ** 1.5))
-        aE = -1 - sums(p, 1, 3)[0]
+        aE = -1 - sums(p, 1, 5)[0]
         law = p ** 3 - 4 * p ** 2 + 4 * p - 7 - t1 - 3 * p * aE
-        same = (law == int(indicator(p, 1).sum())) if p <= 31 else "-"
-        k3 = (abs(np.sum(r ** 3).real - t(p, 3, 3)) < 1e-6 * p ** 4.5) if p <= 19 else "-"
+        same = (law == int(indicator(p, -1).sum())) if p <= 31 else "-"
+        k3 = (abs(np.sum(r ** 3).real - t(p, 3, 5)) < 1e-6 * p ** 4.5) if p <= 19 else "-"
         print(f"   {p:3d} {t1:8d} {int(e2):10d} {aE:8d} {str(size):>18s} {str(same):>26s} {str(k3):>18s}")

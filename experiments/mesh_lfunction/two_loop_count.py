@@ -3,7 +3,7 @@ time direction (signature +, -, -, -).
 
 Three lines, so three equations, in the step factors X and X' of the two electron lines (u_i = X_i + 1/X_i):
 
-    electron      E(X)     = u0 - u1 - u2 - u3 + 4 - m^2 = 0          (the plain equation of electron4d.py)
+    electron      E(X)     = u0 - u1 - u2 - u3 + 4 + m^2 = 0          (energy^2 = mass^2 + momentum^2; consistency.py)
     electron      E(X')    = 0
     photon        Ph(X/X') = u0 - u1 - u2 - u3 + 4 = 0  at X/X'       (what one line gives up, the photon carries)
 
@@ -76,13 +76,13 @@ if __name__ == "__main__":
     print("   p      N_E     N_Ph              T_p   pairs  T_p mod p   N_E^2 N_Ph - sum g g g (mod p)   T_p (p-1)^4 / (N_E^2 N_Ph)")
     rows = []
     for p in primes(5, top):
-        indE, indPh = indicator(p, m2), indicator(p, 0)
+        indE, indPh = indicator(p, -m2), indicator(p, 0)
         NE, NPh = int(indE.sum()), int(indPh.sum())
         T, err = triple_by_correlation(indE, indPh)
         assert err < 1e-3, err
         chk = "same" if p <= 13 and triple_by_pairs(indE, indPh) == T else ("DIFFER" if p <= 13 else "-")
-        if p <= 31:
-            gE, gPh = line(p, m2), line(p, 0)
+        if p <= 31 and (4 + m2) % p:                       # the paths need 1/M', M' = 4 + m^2 for the electron
+            gE, gPh = line(p, -m2), line(p, 0)
             gEm = gE[tuple(np.ix_(*[(-np.arange(p - 1)) % (p - 1)] * 4))]
             ggg = int((gE * gEm % p * gPh % p).sum() % p)
             ggg0 = int(gE[0, 0, 0, 0] ** 2 * gPh[0, 0, 0, 0] % p)

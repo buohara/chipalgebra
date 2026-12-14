@@ -1,7 +1,7 @@
 """Are the equations of the two-loop count the ones the mesh gives? Two checks, 4D, signs + - - -.
 
 A. Sign of the mass. Plain equation sum_i sig_i (u_i - 2) = c. An electron needs c = -m^2 (energy^2 = mass^2 +
-   momentum^2 for slow waves); two_loop_count.py used c = +m^2.
+   momentum^2 for slow waves); two_loop_count.py at first used c = +m^2.
 B. The photon after the DSTA paper: F one number per face, interior sum = 0 on every volume, boundary sum = 0 on
    every edge. Patterns with a nonzero F against the plain equation with c = 0.
 
@@ -18,7 +18,7 @@ print("A. sign of the mass in the plain equation, sum sig (u - 2) = c")
 for p in primes(5, 12):
     X, Xi = all_patterns(4, p)
     lhs = sum(s * (X[:, i] + Xi[:, i] - 2) for i, s in enumerate(SIG)) % p
-    print(f"   p = {p}: c = +1 (used in the two-loop count): {int((lhs == 1).sum())};  c = -1 (energy^2 = mass^2 + momentum^2): {int((lhs == p - 1).sum())};  c = 0: {int((lhs == 0).sum())}")
+    print(f"   p = {p}: c = +1 (first used in the two-loop count): {int((lhs == 1).sum())};  c = -1 (energy^2 = mass^2 + momentum^2): {int((lhs == p - 1).sum())};  c = 0: {int((lhs == 0).sum())}")
 print("B. DSTA's photon: F on faces, interior sum = 0 on volumes, boundary sum = 0 on edges; patterns with a nonzero F")
 for p in primes(5, 12):
     X, Xi = all_patterns(4, p)

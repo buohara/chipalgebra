@@ -132,8 +132,8 @@ Every system goes as far as an equation on the mesh. 2D and 4D without mass go a
 | free massive field, M = 18, 21 (sign −) | loop integrals | degree 4; **no value yet** | direct sum |
 | one-loop bubble | loop value | no L-function yet; mesh sum approaches the standard value | [LoopTools](https://arxiv.org/abs/hep-ph/9807565) |
 | field without mass, one time direction | closed loop of one line, real part | modular form g of level 12: (3/π²) L(g, 2) = 0.284035743 | direct integral, 24 digits |
-| plain mass equation with +m², m² = 1, one time direction (not an electron's sign) | counts of solutions | degree 4, conductor 1155; **no value yet** | functional equation, 191 bits |
-| two-loop diagram from plain equations | counts of solutions | modulo p: the diagram cut off at p steps; beyond that many numbers per prime, **no L-function** | two counting routes |
+| plain mass equation, m² = 1, one time direction | counts of solutions | four numbers per prime at good primes; factors at 2 and 5 not found, **no L-function yet** | counts over p³ |
+| two-loop diagram from plain equations | counts of solutions | modulo p: the diagram cut off at p steps. Cut into slices at fixed photon wave: along an axis each slice is a plane curve plus a 3D part with four numbers per prime | two counting routes; slices add up to the whole |
 | electron (Dirac, Hestenes form) | counts of solutions | partly: some pieces are elliptic curves, two pieces unknown | — |
 
 **In progress: electron and electromagnetism in 4D.** Where each piece sits on the mesh
@@ -170,34 +170,40 @@ needs roots of x, and only special masses stay whole numbers. Open: the same for
 (edge rotor R → R^N), and for renormalization in other theories.
 
 **A two-loop count with plain equations (13 December).** A first count of a diagram with two loops: an electron
-loop with one photon across it. Each line was put on the plain equation, the mesh's second difference with one
-time direction, u₀ − u₁ − u₂ − u₃ + 4 = m² (m = 0 for the photon), and the lines were tied by "the photon carries
-X/X′", X and X′ the step factors of the two electron lines. These are scalar equations standing in for the
-electron. The electron of the note above (ψ even, turns on edges) is not in them, and its counts differ. The mass
-was also entered with the wrong sign (+m² where energy² = mass² + momentum² needs −m²), so the mass-line and
-three-line rows below are for that equation; the photon row is not affected
+loop with one photon across it. Each line is on the plain equation, the mesh's second difference with one time
+direction, u₀ − u₁ − u₂ − u₃ + 4 = −m² (m = 0 for the photon), and the lines are tied by "the photon carries
+X/X′", X and X′ the step factors of the two electron lines. These are scalar equations. By Feynman's rules the
+diagram is 2m² × (the three lines together) plus products of one-line loops, so in the continuum they are the
+right ones; the mesh's own meeting point for ψ even is not settled. The photon's equation is the mesh's own
+(F on faces). The first run had the sign of m² wrong; the numbers here are the corrected ones
 ([consistency.py](experiments/mesh_lfunction/consistency.py)).
 
 | What was counted | Found |
 |---|---|
-| the diagram, modulo p | the count equals the diagram drawn on the mesh with every line cut off at p steps (primes 5 to 31); this holds whatever the equations are |
+| the diagram, modulo p | the count equals the diagram drawn on the mesh with every line cut off at p steps (primes 7 to 31); this holds whatever the equations are |
 | the photon's line alone | two numbers per prime, a modular form of level 12; gives the value in the table above |
-| the plain mass line alone | four numbers per prime; a whole L-function, no value yet |
-| the three lines together, with everything built from one or two lines taken away | large and irregular: many numbers per prime, at least eight; not built from the one-line numbers |
+| the electron's line alone | four numbers per prime at good primes; no whole L-function yet |
+| the three lines together, with everything built from one or two lines taken away | large and irregular: many numbers per prime |
+| the three lines, cut into slices at fixed photon wave (the electron in one fixed wave of A) | photon along an axis: a plane curve (the plane with the electron's mass) plus a 3D part fixed by four numbers per prime, checked exactly at p = 7, 11, 17, 19. General photon waves: each slice varies by about 1.4 p; not pinned down |
 
-So single lines follow small rules and the tied diagram does not, for these equations. Scripts:
-[two_loop_count.py](experiments/mesh_lfunction/two_loop_count.py),
+So the many numbers of the tied diagram are, where checked, a family of small rules, one for each photon wave.
+Along an axis the family has one counting rule; two square roots, √(25 − 4l) and √((4l − 1)(4l − 81)) with
+l = z + 2 + 1/z for the photon's step factor z, decide the shape of the four numbers at each prime. The three
+equations also have exact solutions in fractions, for instance electrons (t, t, 2, 2) and (t/z, t/z, 2, 2) with
+photon (z, z, 1, 1) for any t and z ([slice_family.py](experiments/mesh_lfunction/slice_family.py)).
+Scripts: [two_loop_count.py](experiments/mesh_lfunction/two_loop_count.py),
 [one_line_counts.py](experiments/mesh_lfunction/one_line_counts.py),
-[two_loop_split.py](experiments/mesh_lfunction/two_loop_split.py). Set aside the same day: QED as an Euler product
-with the geometry inside s ([TRIED.md](experiments/mesh_lfunction/TRIED.md)).
+[two_loop_split.py](experiments/mesh_lfunction/two_loop_split.py),
+[two_loop_slices.py](experiments/mesh_lfunction/two_loop_slices.py). Set aside the same day: QED as an Euler
+product with the geometry inside s ([TRIED.md](experiments/mesh_lfunction/TRIED.md)).
 
 **Next.**
 
-1. Make the equations consistent before counting further: the electron with ψ even, A as turns on edges, the
-   photon's own equation and the way the lines meet, all on one mesh.
-2. QED: count with those equations.
-3. Electroweak: the same with SU(2) turns.
-4. In 4D each prime carries two numbers where the plane carries one; what turns them into physical values is open.
+1. The curve behind a slice's four numbers, and the whole L-function of one slice; photon waves off the axes.
+2. A direct sum of the three-line diagram on the mesh, for the L-functions to hit.
+3. The mesh's own meeting point: the electron with ψ even in a fixed A, with quarter turns.
+4. Electroweak: the same with SU(2) turns.
+5. In 4D each prime carries two numbers where the plane carries one; what turns them into physical values is open.
 
 ## Transforms and Sampling with Whole-Number Rotors
 

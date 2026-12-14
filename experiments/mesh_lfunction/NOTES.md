@@ -783,26 +783,33 @@ p ≡ 1 mod N: N-th roots of unity exist mod p; constant flux splits K into N^4 
 
 ## Two-loop count: an electron loop with one photon across it (2026-12-13, `two_loop_count.py`)
 
+Numbers below are for the right sign of the mass (redone the same day; see the consistency section).
+
 - Set-up: 4D mesh, one time direction (+, -, -, -). X and X' are the step factors of the two electron lines.
-  Electron line: u0 - u1 - u2 - u3 + 4 = m^2 (m^2 = 1), at X and at X'. Photon line: u0 - u1 - u2 - u3 + 4 = 0
+  Electron line: u0 - u1 - u2 - u3 + 4 = -m^2 (m^2 = 1), at X and at X'. Photon line: u0 - u1 - u2 - u3 + 4 = 0
   at X/X'. T_p = number of (X, X') modulo p satisfying all three; N_E, N_Ph = the counts for one line alone.
-- N_E = 57, 188, 729, 1632, 4112, 5232 and N_Ph = 36, 188, 892, 1524, 3732, 5660 at p = 5, 7, 11, 13, 17, 19.
-- T_p = 789, 6586, 50777, 205728, 976208, 1497444, 4553172, 15874756, 22718680, 54978972, 93985860, 122316508
+- N_E = 70, 176, 1056, 1593, 3760, 5248 and N_Ph = 36, 188, 892, 1524, 3732, 5660 at p = 5, 7, 11, 13, 17, 19.
+- T_p = 1090, 4180, 107872, 203441, 834532, 1520596, 4624932, 15809596, 22009276, 58253292, 90682528, 120040384
   at p = 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43. Two routes agree for p up to 13.
 - Modulo p the count is the diagram drawn on the mesh of p - 1 sites per side, each line cut off at p steps:
   T_p = N_E^2 N_Ph - sum over sites c != 0 of g_E(c) g_E(-c) g_Ph(c), g(c) = paths of fewer than p steps from 0
-  to c, a path of j steps counting 1/M'^j. Holds at every prime 5 to 31.
-- T_p (p - 1)^4 / (N_E^2 N_Ph) = 1.73, 1.28, 1.07, 1.05, 1.014 at p = 5, 7, 11, 13, 17 and 1.006 at p = 43.
-- Not done: the split of T_p into pieces and its L-function; the numerators of the lines (the electron's k + m,
-  the photon's sum over directions); a direct sum to compare a value with (`qed_e2.py` has one for another
-  form of the electron).
+  to c, a path of j steps counting 1/M'^j (M' = 5 for the electron, 4 for the photon). Holds at every prime 7 to 31
+  (p = 5 divides M').
+- T_p (p - 1)^4 / (N_E^2 N_Ph) = 1.58, 0.93, 1.08, 1.09, 1.037 at p = 5, 7, 11, 13, 17 and 1.004 at p = 43.
+- The diagram by Feynman's rules (continuum), with the geometric product: the two meeting points give the scalar
+  part of sum_a a (k + m) a (k' + m) = 4 m^2 - 2 k.k' = 2 m^2 - E - E' + Ph, with E = k^2 - m^2, E' = k'^2 - m^2,
+  Ph = (k - k')^2 (checked with meshga's product). So
+      diagram = 2 m^2 [three lines together] - 2 [electron loop][photon loop] + [electron loop]^2,
+  up to an overall constant. On the mesh the photon's k comes from X/X' and is not k - k'; the mesh's own meeting
+  point enters there.
+- Not done: a direct sum to compare a value with (`qed_e2.py` has one for another form of the electron).
 - Literature (three searches): counts modulo p for the polynomials of continuum phi^4 diagrams are known, and
   modular forms appear (Brown and Schnetz). Nothing found for QED diagrams or for diagrams on a mesh.
 
 ## The one-line counts of the two-loop diagram, split (2026-12-13, `one_line_counts.py`)
 
 Changing the sign of the step factor along time turns each line's equation into u1 + u2 + u3 + u4 = M: photon
-M = 4, electron (m^2 = 1) M = 3.
+M = 4, electron (m^2 = 1) M = 5.
 
 - Photon line. N_p = p^3 - 4 p^2 + 4 p - 7 - a_p(g) - 4 chi(p) p at every prime 5 to 59. g is the weight-4 form of
   level 12 (q + 3q^3 - 18q^5 + 8q^7 + 9q^9 + 36q^11 - 10q^13 ...); chi(p) = +1 or -1 as x^2 + 1 = 0 has or has not
@@ -814,13 +821,14 @@ M = 4, electron (m^2 = 1) M = 3.
   3e-25 at 30 digits). Imaginary part -0.17867832160721513197 (minus pi times the density of waves on the
   equation): not matched by L(g,1)/pi, L(g,3)/pi^3 or the twists by -3, 8, -8, 12 at s = 1, 2, 3 (quick tries).
 - Electron line. Four numbers per prime, by the law of `wzh_lfunction.py`:
-  N_q = q^3 - 4 q^2 + 4 q - 7 - t_q - 3 q a_q(E_3), E_3 the plane curve u + v = 3.
-  (p, t_p, e_p, a_p(E_3)) = (13, 12, 3406, -2), (17, 12, -1802, -6), (19, 24, -4826, 4), (23, -24, -2162, 0),
-  (29, 12, 15022, -2), (31, -400, 83390, 0), (37, -292, 100862, 6), (41, -52, -20090, 2), (43, 312, 125302, -4).
-  All four roots have size p^(3/2); the counts over p^3 fit at p = 13, 17, 19.
-  Whole L-function (`mass_family.build(3)`): factors at 5, 7, 11 from counts ([1, -11, 155, -625],
-  [1, -1, 287, 2401], [1, -23, 1463, -14641]), at 2 and 3 by search ([1, 1, -2, 8, 64], [1, 1, 15, -81]);
-  conductor 1155 = 3 x 5 x 7 x 11, sign +1, functional equation to 191 bits with 20000 coefficients. No value yet.
+  N_q = q^3 - 4 q^2 + 4 q - 7 - t_q - 3 q a_q(E_5), E_5 the plane curve u + v = 5. Good primes: not 2, 3, 5, 13.
+  (p, t_p, e_p, a_p(E_5)) = (7, -8, -210, 0), (11, -40, 1078, -4), (17, -44, 7174, 2), (19, 8, 10982, 4),
+  (23, -72, -2162, 0), (29, 76, 26158, -2), (31, 144, 4030, 0), (37, 204, 2590, -10), (41, 180, 1558, 10),
+  (43, -112, 66134, 4). All four roots have size p^(3/2); law = direct count for p up to 31; the counts over p^3
+  fit at p = 7, 11, 17, 19.
+  Whole L-function (`mass_family.build(5)`): factors from counts at 3 ([1, 0, -9]) and 13
+  ([1, -51, 2691, -28561]); the search at 2 and 5 found nothing (best functional equation 12 bits). Not found.
+  (The first run, with the wrong sign, was M = 3: conductor 1155, sign +1, 191 bits. Not the electron.)
 - Literature (one search, on the 4D lattice sums at their special values): nothing found on the level-12 value.
 
 ## The two-loop count with the one-line pieces taken away (2026-12-13, `two_loop_split.py`)
@@ -828,25 +836,94 @@ M = 4, electron (m^2 = 1) M = 3.
 - Leftover, defined without fitting: regard T_p as a function of the three constants of the three lines and take
   away every part that depends on only one or two of them (counts with fewer lines). What remains depends on all
   three lines at once. T_p by the new route (a convolution over p^3 entries) equals `two_loop_count.py` for p up
-  to 43; primes 13 to 199 used below.
-- Whole count: leftover = p^3 x (about 3 or 11, as p is not or is a square modulo 7; 7 = 16 - M^2 for the electron
-  line) + a part of size p^2.5 x (rms 10, largest 25).
+  to 43; primes 7 to 199 except 13 used below.
+- Whole count: leftover = 10.3 p^3 + a part of size p^2.5 x (rms 8.5 on the first half of the primes, 11.2 on
+  the second, largest 26).
 - The part the diagram's integrand can see (each point of the cubic u^2 + u'^2 + w^2 - u u' w = 4 counted once,
-  i.e. unchanged when X and X' are both inverted in one direction): leftover = 3.8 p^3, no dependence on p modulo
-  7, + a part of size p^2.5 x (rms 4, largest 8).
-- Neither is built from the one-line numbers: adding p t_p, p a_p(g), p^2 a_p(E_3) to a fit on the first half of
-  the primes does not reduce what is left on the second half (10.4 -> 10.7 and 3.8 -> 4.0).
-- One L-function with two numbers per prime allows at most 2 p^2.5. So the leftover holds many numbers per prime
-  (at least eight in the reduced part). Its factor at each prime cannot be found by counting over p, p^2, ... alone.
-- Not done: the count modulo p (the diagram cut off at p steps) against small L-functions; the remaining
-  symmetries (swap of the two electron lines, permutations of the space directions).
+  i.e. unchanged when X and X' are both inverted in one direction): leftover = 3.85 p^3 + a part of size
+  p^2.5 x (rms 2.9 and 4.6, largest 10).
+- One-line numbers explain a little of it: p^2 a_p(E_5) enters with coefficient -5.5 (whole) and -2.8 (counted
+  once) in a fit over the primes 11 to 109, lowering the rms from 9.2 to 7.4 and from 3.9 to 2.75. This is the
+  plane part of the slices below (six families of photon waves along an axis, each about p waves, each with
+  -(p - 1) a_p(E_5)). p t_p and p a_p(g) add nothing.
+- One L-function with two numbers per prime allows at most 2 p^2.5. So the leftover holds many numbers per prime.
+  Its factor at each prime cannot be found by counting over p, p^2, ... alone.
+- Not done: the remaining symmetries (swap of the two electron lines, permutations of the space directions).
+
+## The two-loop count cut into slices at fixed photon wave (2026-12-13, `two_loop_slices.py`)
+
+T_p = sum over photon waves Z of n(Z), n(Z) = number of electron waves X with X and X/Z both allowed: the electron
+in one fixed wave of A, to second order in e. Checked: the slices add up to T_p at p = 7, 11, 13.
+
+- Photon along one space direction, Z = (z, z, 1, 1) (on the photon's equation for every z). The difference of
+  the two electron equations factors, (x0 - x1)(x0 x1 + z) = 0, so the slice is two parts minus an overlap
+  (checked for every z at p = 7 to 19):
+    plane part  x1 = x0: x0 free and u2 + u3 = 5, the plane with mass m^2 = 1 (curve E_5), the same for every z;
+    3D part     x0 x1 = -z: L (s + 1/s) + u2 + u3 = 5, L = y + 1/y, y^2 = z, s = x0/y: a 3D mesh equation whose
+                step along the photon is weakened by L (L = 2 cos(half the photon's angle per step)).
+  At z = -1 (photon wave of period 2), L = 0 and the slice is the plane curve alone: n = 2 (p - 2) x plane count.
+- The 3D part follows a small rule. Over q = p^k elements, count = q^2 + N q + 5 + (k-th powers of four numbers of
+  size p, in pairs r, p^2/r), N a small whole number depending on the parity of k. Two counts fix the four
+  numbers; the others agree exactly, for every z: p = 7 (counts to p^7; 4 of 4 slices), 11 (to p^6; 8 of 8),
+  17 and 19 (to p^5; 14 of 14, 16 of 16). Of the four numbers, 0, 2 or 4 are not +-p, depending on p and z
+  (p = 19: two in every slice).
+- General photon waves (no step factor equal to 1): n(Z) = p^2 - 4 p + a part that varies from wave to wave by
+  about 1.2 to 1.45 p (p = 17, 23, 31); 99% of the waves lie within 4 p of the mean. How many numbers per prime
+  that is has not been pinned down (counts over p^k for a general slice cost q^2).
+- So the "many numbers per prime" of the three-line count is, along the axes exactly and elsewhere by size, a
+  family of small rules, one for each photon wave. Not done: how the rule changes with z (the family), a general
+  slice exactly, and the split by the remaining symmetries.
+
+## The family of slices along an axis (2026-12-13, `slice_family.py`)
+
+The 3D part of an axis slice depends on the photon's step factor z only through l = z + 2 + 1/z (= L^2;
+l = (2 cos(half the photon's angle per step))^2):  S_l: x0 + l/x0 + u2 + u3 = 5.
+
+- One rule for the family. Over q = p^k elements, count = q^2 + (-3 + c1^k) q + 5 + (k-th powers of four numbers
+  of size p), c1 = chi(25 - 4l). The four numbers come from four counts with no assumption and the later counts
+  agree (p = 7 to p^7, 11 to p^6, 13, 17, 19, 23 to p^5), for every l except l = 1/4, 25/4, 81/4, where it fails
+  at every prime. (z = 4 is l = 25/4. In L these are 2L = 1, 5, 9: where the constant 5 meets the 3D mesh's
+  special values 2L + 4, 2L, 2L - 4 ... up to signs.)
+- Two signs fix the shape, c1 = chi(25 - 4l) and c2 = chi((4l - 1)(4l - 81)); primes 7 to 59, every l, 375 cases,
+  no exception:
+    c1 c2 = -1 (205 cases):   p, -p and one pair r, p^2/r;
+    c1 = c2 = +1 (76):        products of two pairs with sums a1, a2, both whole numbers;
+    c1 = c2 = -1 (94):        the same with a1, a2 whole numbers times sqrt 2.
+  The product of the four is c1 c2 p^4. So each slice carries two square roots, sqrt(25 - 4l) and
+  sqrt((4l - 1)(4l - 81)), and at each prime the p-th power either keeps or swaps each of them.
+  Example, z = 2 (l = 9/2): p = 11: sqrt 2 x (4, 2); 13: sqrt 2 x (4, -2); 19: pair with sum -26; 23: sqrt 2 x (4, 0);
+  29: pair 10; 31: whole (8, 0); 37: pair -22; 41: pair 46; 43: pair -10.
+- Special waves. l = 0 (z = -1): the plane curve alone. l = 1 (z^3 = 1, the 3D mesh with equal steps) and
+  l = 9/4: a1 = +-a2 at every prime tested, so one number where the others have two (search over l = n/d,
+  |n| <= 40, d <= 8). l = 9/4 was not expected.
+- Exact solutions in fractions (checked in fractions):
+    plane part: X = (t, t, 2, 2), X' = (t/z, t/z, 2, 2), Z = (z, z, 1, 1) for any fractions t, z
+      (2 + 1/2 = 5/2, twice: 5 = 4 + m^2);
+    3D part, through plane curves u2 + u3 = c whose L-function vanishes at s = 1 (`plane_families.py`;
+      c = 10, 18): z = 4: X = (2, -2, -3/4, 12) and X = (10, -2/5, -4/5, 20). Each such curve gives infinitely
+      many by its combining rule.
+- Not done: which curve gives a1, a2 (they behave like one curve over the numbers with the two square roots);
+  the whole L-function of one slice; general photon waves; what l = 9/4 is.
+
+## The plane with mass: a zero at s = 1 against exact fraction waves (2026-12-13, `plane_families.py`)
+
+- Plane, X + 1/X + Y + 1/Y = c (c = 4 + m^2), c = 5 to 24. L(1) = 0 at c = 10, 11, 13, 15, 17, 18, 19, 21; waves
+  with fraction step factors (search up to 60) at exactly those c except 19 (none found yet), e.g. c = 13:
+  X = 5/2, Y = 10. L(1) not 0 at the other c: no fraction waves found, except c = 5, which has exactly four
+  (X, Y each 2 or 1/2).
+- c = 13: the curve's rule for combining points turns one exact wave into more: (1/10, 2/5), (35/528, -165/112),
+  (156818/1347965, 924169/228730), ... each obeys the equation exactly. So a zero at s = 1 goes with an infinite
+  family of exact waves, and s = 2 gives the free energy: different s read different facts about one equation.
+- The line, for comparison (worked by hand in the session): x + 1/x = 3; the sum over whole-number solutions of
+  1/Q^s, Q = a^2 - 3ab + b^2 kept along a solution, is zeta(s) L(s); at s = 1 the number of solutions with Q up
+  to N is N x mass / sqrt 5 (431 at N = 1000, against 430.4).
 
 ## Are the two-loop equations the mesh's own? (2026-12-13, `consistency.py`)
 
-- Sign of the mass: `two_loop_count.py` and `one_line_counts.py` put the electron on sum sig (u - 2) = +m^2
-  (counts 57, 188, 729 at p = 5, 7, 11). Energy^2 = mass^2 + momentum^2 needs -m^2 (counts 70, 176, 1056; M = 5 in
-  u1 + u2 + u3 + u4 = M, not M = 3). With +m^2 a wave at rest grows or decays in time. So the electron line's
-  L-function (conductor 1155) and the three-line leftover are for the wrong sign. The photon line is not affected.
+- Sign of the mass: `two_loop_count.py` and `one_line_counts.py` at first put the electron on
+  sum sig (u - 2) = +m^2 (counts 57, 188, 729 at p = 5, 7, 11); both now use -m^2. Energy^2 = mass^2 + momentum^2 needs -m^2 (counts 70, 176, 1056; M = 5 in
+  u1 + u2 + u3 + u4 = M, not M = 3). With +m^2 a wave at rest grows or decays in time. So the first electron-line
+  L-function (conductor 1155) and the first three-line leftover were for the wrong sign. The photon line is not affected.
 - Photon from the DSTA paper (F on faces, interior sum 0 on volumes, boundary sum 0 on edges): the patterns with a
   nonzero F are exactly the solutions of the plain equation with c = 0 (36, 188, 892), two independent F on each
   and six on the constant pattern. So the photon line is the mesh's own.
