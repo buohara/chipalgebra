@@ -1,0 +1,21 @@
+{
+ "id": "fzh-hopping",
+ "equation": "(-t^5 + 7*t^3 - 10*t) + (1) 1/X + (t^4 - 3*t^2 - 2) 1/Y + (t^4 - 3*t^2 - 2) Y + (1) X + (2*t) Y/X + (-2*t) 1/Y^2 + (-2*t) Y^2 + (2*t) X/Y + (1) Y^2/X + (1) X/Y^2 = 0",
+ "genus": 3,
+ "sublattice index": 1,
+ "standard form (a1, a2, a3, a4, a6 in t)": null,
+ "special values": [],
+ "special values, not rational": [],
+ "fibres": [],
+ "systems": [
+  {
+   "system": "semiconductor/fzh",
+   "map": "t = E"
+  }
+ ],
+ "shared": false,
+ "provenance": {
+  "written by": "python3 -m route build",
+  "date": "2026-12-18"
+ }
+}

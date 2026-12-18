@@ -1,0 +1,21 @@
+{
+ "id": "tdx-hopping",
+ "equation": "(-t^6 + 12*t^4 + 4*t^3 - 40*t^2 - 20*t + 16) + (t^2 + 4*t + 4) 1/X + (4*t^4 + 2*t^3 - 22*t^2 - 12*t + 12) 1/Y + (4*t^4 + 2*t^3 - 22*t^2 - 12*t + 12) Y + (t^2 + 4*t + 4) X + (t + 1) 1/(X Y) + (2*t^2 + 6*t + 6) Y/X + (-4*t^2 - 2*t + 5) 1/Y^2 + (-4*t^2 - 2*t + 5) Y^2 + (2*t^2 + 6*t + 6) X/Y + (t + 1) X Y + (t^2 + 4*t + 4) Y^2/X + (1) 1/Y^3 + (1) Y^3 + (t^2 + 4*t + 4) X/Y^2 + (t + 1) Y^3/X + (t + 1) X/Y^3 = 0",
+ "genus": 5,
+ "sublattice index": 1,
+ "standard form (a1, a2, a3, a4, a6 in t)": null,
+ "special values": [],
+ "special values, not rational": [],
+ "fibres": [],
+ "systems": [
+  {
+   "system": "semiconductor/tdx",
+   "map": "t = E"
+  }
+ ],
+ "shared": false,
+ "provenance": {
+  "written by": "python3 -m route build",
+  "date": "2026-12-18"
+ }
+}

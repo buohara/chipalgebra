@@ -1,0 +1,205 @@
+{
+ "id": "semiconductor/square-half-flux",
+ "area": "Semiconductor",
+ "title": "Electron on the square net in a magnetic field: square, half flux",
+ "net": {
+  "name": "square, half flux",
+  "source": "built in",
+  "vertices": 2,
+  "edges": 4,
+  "faces": 2,
+  "face sizes": [
+   4,
+   4
+  ],
+  "neighbours": [
+   4
+  ],
+  "cell (a, b, angle)": [
+   2,
+   1,
+   90
+  ]
+ },
+ "cells": {
+  "vertices": "the wave, one number per vertex",
+  "edges": "the fixed potential of the magnetic field: a sign on each edge, times the step factor",
+  "faces": "the flux: the product of the signs round a face is -1, half a unit"
+ },
+ "equation": "E psi(vertex) = sum over the neighbours of (sign of the edge) psi. The potential is fixed, not summed over.",
+ "parameter": {
+  "symbol": "E",
+  "meaning": "energy, in units of the hopping"
+ },
+ "checks before counting": {
+  "V - E + F = 0": true,
+  "boundary of a boundary is empty": null,
+  "product of the signs round every face is -1": true,
+  "largest E on the uniform wave": 2.8284271247,
+  "2 sqrt 2, the top of the band with half a unit of flux": 2.8284271247
+ },
+ "factors of the equation": [
+  {
+   "kind": "shared family",
+   "family": "square",
+   "map": "t = (E - 2)*(E + 2)",
+   "multiplicity": 1,
+   "sublattice index": 2,
+   "note": "the step factors enter only through a sublattice of index 2"
+  }
+ ],
+ "special values": [
+  {
+   "E": "-2.8284271247",
+   "t": "4",
+   "root of": "E^2 - 8",
+   "meaning": "band edge"
+  },
+  {
+   "E": "-2",
+   "t": "0",
+   "meaning": "saddle energy"
+  },
+  {
+   "E": "0",
+   "t": "-4",
+   "times": 2,
+   "meaning": "two bands touch"
+  },
+  {
+   "E": "2",
+   "t": "0",
+   "meaning": "saddle energy"
+  },
+  {
+   "E": "2.8284271247",
+   "t": "4",
+   "root of": "E^2 - 8",
+   "meaning": "band edge"
+  }
+ ],
+ "L-function at each value": [
+  {
+   "E": "-6",
+   "family": "square",
+   "t": "32",
+   "where": "outside the band",
+   "L-function": "42.a",
+   "label": "42.a1",
+   "conductor": 42,
+   "rank": 0
+  },
+  {
+   "E": "-5",
+   "family": "square",
+   "t": "21",
+   "where": "outside the band",
+   "L-function": "1785.e",
+   "label": "1785.e4",
+   "conductor": 1785,
+   "rank": 1
+  },
+  {
+   "E": "-4",
+   "family": "square",
+   "t": "12",
+   "where": "outside the band",
+   "L-function": "48.a",
+   "label": "48.a1",
+   "conductor": 48,
+   "rank": 0
+  },
+  {
+   "E": "-3",
+   "family": "square",
+   "t": "5",
+   "where": "outside the band",
+   "L-function": "15.a",
+   "label": "15.a6",
+   "conductor": 15,
+   "rank": 0
+  },
+  {
+   "E": "-2",
+   "family": "square",
+   "t": "0",
+   "where": "special value"
+  },
+  {
+   "E": "-1",
+   "family": "square",
+   "t": "-3",
+   "where": "inside the band",
+   "L-function": "21.a",
+   "label": "21.a6",
+   "conductor": 21,
+   "rank": 0
+  },
+  {
+   "E": "0",
+   "family": "square",
+   "t": "-4",
+   "where": "special value"
+  },
+  {
+   "E": "1",
+   "family": "square",
+   "t": "-3",
+   "where": "inside the band",
+   "L-function": "21.a",
+   "label": "21.a6",
+   "conductor": 21,
+   "rank": 0
+  },
+  {
+   "E": "2",
+   "family": "square",
+   "t": "0",
+   "where": "special value"
+  },
+  {
+   "E": "3",
+   "family": "square",
+   "t": "5",
+   "where": "outside the band",
+   "L-function": "15.a",
+   "label": "15.a6",
+   "conductor": 15,
+   "rank": 0
+  },
+  {
+   "E": "4",
+   "family": "square",
+   "t": "12",
+   "where": "outside the band",
+   "L-function": "48.a",
+   "label": "48.a1",
+   "conductor": 48,
+   "rank": 0
+  },
+  {
+   "E": "5",
+   "family": "square",
+   "t": "21",
+   "where": "outside the band",
+   "L-function": "1785.e",
+   "label": "1785.e4",
+   "conductor": 1785,
+   "rank": 1
+  },
+  {
+   "E": "6",
+   "family": "square",
+   "t": "32",
+   "where": "outside the band",
+   "L-function": "42.a",
+   "label": "42.a1",
+   "conductor": 42,
+   "rank": 0
+  }
+ ],
+ "provenance": {
+  "written by": "python3 -m route build",
+  "date": "2026-12-18"
+ }
+}

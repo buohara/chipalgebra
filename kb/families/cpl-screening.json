@@ -1,0 +1,21 @@
+{
+ "id": "cpl-screening",
+ "equation": "(-t^6 - 24*t^5 - 225*t^4 - 1038*t^3 - 2430*t^2 - 2634*t - 924) + (t + 4) 1/X + (2*t^3 + 27*t^2 + 114*t + 150) 1/Y + (2*t^3 + 27*t^2 + 114*t + 150) Y + (t + 4) X + (2*t^3 + 27*t^2 + 114*t + 150) Y/X + (2*t^3 + 27*t^2 + 114*t + 150) X/Y + (2*t^3 + 27*t^2 + 114*t + 150) Y^2/X + (2*t^3 + 27*t^2 + 114*t + 150) X/Y^2 + (t + 4) Y^3/X + (t + 4) X/Y^3 + (t + 4) Y^3/X^2 + (t + 4) X^2/Y^3 = 0",
+ "genus": 7,
+ "sublattice index": 1,
+ "standard form (a1, a2, a3, a4, a6 in t)": null,
+ "special values": [],
+ "special values, not rational": [],
+ "fibres": [],
+ "systems": [
+  {
+   "system": "plasmas/cpl",
+   "map": "t = K"
+  }
+ ],
+ "shared": false,
+ "provenance": {
+  "written by": "python3 -m route build",
+  "date": "2026-12-18"
+ }
+}

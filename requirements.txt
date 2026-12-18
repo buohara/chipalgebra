@@ -1,0 +1,6 @@
+numpy
+scipy
+mpmath
+sympy
+cypari
+psycopg2-binary

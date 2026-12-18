@@ -1,0 +1,21 @@
+{
+ "id": "krd-screening",
+ "equation": "(-t^3 - 16*t^2 - 86*t - 160) + (3*t^2 + 34*t + 93) 1/X + (2) 1/Y + (2) Y + (3*t^2 + 34*t + 93) X + (-3*t - 18) 1/X^2 + (1) 1/(X Y) + (1) Y/X + (1) X/Y + (1) X Y + (-3*t - 18) X^2 + (1) 1/X^3 + (1) X^3 = 0",
+ "genus": 5,
+ "sublattice index": 1,
+ "standard form (a1, a2, a3, a4, a6 in t)": null,
+ "special values": [],
+ "special values, not rational": [],
+ "fibres": [],
+ "systems": [
+  {
+   "system": "plasmas/krd",
+   "map": "t = K"
+  }
+ ],
+ "shared": false,
+ "provenance": {
+  "written by": "python3 -m route build",
+  "date": "2026-12-18"
+ }
+}

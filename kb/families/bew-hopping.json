@@ -1,0 +1,661 @@
+{
+ "id": "bew-hopping",
+ "equation": "(-t^3 + 6*t + 4) + (t + 2) 1/X + (2*t + 2) 1/Y + (2*t + 2) Y + (t + 2) X + (1) 1/(X Y) + (1) Y/X + (1) X/Y + (1) X Y = 0",
+ "genus": 1,
+ "sublattice index": 1,
+ "standard form (a1, a2, a3, a4, a6 in t)": "[-t^3 + 6*t + 4, -5*t^2 - 12*t - 10, -8*t^2 - 24*t - 16, 4*t^4 + 24*t^3 + 72*t^2 + 96*t + 44, -t^6 - 8*t^5 - 36*t^4 - 104*t^3 - 192*t^2 - 192*t - 72]",
+ "special values": [
+  {
+   "t": "-2",
+   "meaning": "flat point"
+  },
+  {
+   "t": "0",
+   "meaning": "flat point"
+  },
+  {
+   "t": "2",
+   "meaning": "saddle energy"
+  },
+  {
+   "t": "4",
+   "meaning": "band edge"
+  }
+ ],
+ "special values, not rational": [
+  {
+   "roots of": "t^2 - 8",
+   "real roots": [
+    -2.8284271247,
+    2.8284271247
+   ]
+  }
+ ],
+ "fibres": [
+  {
+   "t": "-6",
+   "curve": [
+    0,
+    1,
+    0,
+    -1120,
+    14060
+   ],
+   "conductor": 3360,
+   "where": "outside the band",
+   "L-function": "3360.y",
+   "cm": 0,
+   "label": "3360.y1",
+   "torsion": 2,
+   "primes of the conductor": [
+    2,
+    3,
+    5,
+    7
+   ],
+   "primes where t meets a special value": [
+    2,
+    3,
+    5,
+    7
+   ],
+   "the two sets of primes agree": true,
+   "a_p": {
+    "11": 4,
+    "13": 6,
+    "17": -6,
+    "19": 4,
+    "23": -8,
+    "29": 10,
+    "31": 4,
+    "37": -6,
+    "41": 6,
+    "43": 4,
+    "47": -12,
+    "53": 6,
+    "59": 4,
+    "61": -2,
+    "67": 4,
+    "71": 0,
+    "73": -2,
+    "79": -8,
+    "83": -12,
+    "89": 14,
+    "97": 6
+   },
+   "points at infinity": [
+    0,
+    4,
+    8
+   ],
+   "counts match": true,
+   "primes counted": 21,
+   "share of primes with a_p = 0": 0.0141,
+   "mean of a_p^2 / p": 1.0322,
+   "group": "SU(2)",
+   "rank": 0,
+   "L(1)": 2.861209534449,
+   "real period": 1.430604767225,
+   "imaginary period": 0.412603353628,
+   "L(1) / real period": "2",
+   "Green function at the origin": -0.55676370037,
+   "free energy": 5.21147897203,
+   "L'(0)": 103.617517792098,
+   "free energy / L'(0)": null
+  },
+  {
+   "t": "-5",
+   "curve": [
+    1,
+    -1,
+    0,
+    -3015,
+    64480
+   ],
+   "conductor": 5355,
+   "where": "outside the band",
+   "L-function": "5355.p",
+   "cm": 0,
+   "label": "5355.p3",
+   "torsion": 2,
+   "primes of the conductor": [
+    3,
+    5,
+    7,
+    17
+   ],
+   "primes where t meets a special value": [
+    3,
+    5,
+    7,
+    17
+   ],
+   "the two sets of primes agree": true,
+   "a_p": {
+    "11": -4,
+    "13": 2,
+    "19": 8,
+    "23": 4,
+    "29": -2,
+    "31": -8,
+    "37": 2,
+    "41": 6,
+    "43": 4,
+    "47": -4,
+    "53": -6,
+    "59": -12,
+    "61": -2,
+    "67": -12,
+    "71": 8,
+    "73": -14,
+    "79": 4,
+    "83": 0,
+    "89": -14,
+    "97": 2
+   },
+   "points at infinity": [
+    0,
+    4,
+    8
+   ],
+   "counts match": true,
+   "primes counted": 20,
+   "share of primes with a_p = 0": 0.0306,
+   "mean of a_p^2 / p": 1.0553,
+   "group": "SU(2)",
+   "rank": 1,
+   "L(1)": 0.0,
+   "real period": 0.993186344072,
+   "imaginary period": 0.322137347742,
+   "L(1) / real period": "0",
+   "Green function at the origin": -0.703652037784,
+   "free energy": 4.587556926254,
+   "L'(0)": 149.877669644437,
+   "free energy / L'(0)": null
+  },
+  {
+   "t": "-4",
+   "curve": [
+    0,
+    1,
+    0,
+    -257,
+    1503
+   ],
+   "conductor": 192,
+   "where": "outside the band",
+   "L-function": "192.d",
+   "cm": 0,
+   "label": "192.d2",
+   "torsion": 2,
+   "primes of the conductor": [
+    2,
+    3
+   ],
+   "primes where t meets a special value": [
+    2,
+    3
+   ],
+   "the two sets of primes agree": true,
+   "a_p": {
+    "5": 2,
+    "7": 0,
+    "11": -4,
+    "13": 2,
+    "17": 2,
+    "19": 4,
+    "23": -8,
+    "29": -6,
+    "31": 8,
+    "37": -6,
+    "41": -6,
+    "43": -4,
+    "47": 0,
+    "53": 2,
+    "59": -4,
+    "61": 2,
+    "67": 4,
+    "71": 8,
+    "73": 10,
+    "79": -8,
+    "83": 4,
+    "89": -6,
+    "97": 2
+   },
+   "points at infinity": null,
+   "counts match": null,
+   "primes counted": 0,
+   "points at infinity implied by a_p": [
+    2,
+    6
+   ],
+   "largest number the picture allows": 8,
+   "implied numbers within the bound": true,
+   "share of primes with a_p = 0": 0.021,
+   "mean of a_p^2 / p": 0.979,
+   "group": "SU(2)",
+   "rank": 0,
+   "L(1)": 1.524886838082,
+   "real period": 1.524886838082,
+   "imaginary period": 0.596002753638,
+   "L(1) / real period": "1",
+   "Green function at the origin": -0.981355659589,
+   "free energy": 3.762759866648,
+   "L'(0)": 5.762772559256,
+   "free energy / L'(0)": null
+  },
+  {
+   "t": "-3",
+   "curve": [
+    1,
+    0,
+    1,
+    -3,
+    1
+   ],
+   "conductor": 105,
+   "where": "outside the band",
+   "L-function": "105.a",
+   "cm": 0,
+   "label": "105.a3",
+   "torsion": 2,
+   "primes of the conductor": [
+    3,
+    5,
+    7
+   ],
+   "primes where t meets a special value": [
+    3,
+    5,
+    7
+   ],
+   "the two sets of primes agree": true,
+   "a_p": {
+    "11": 0,
+    "13": -6,
+    "17": 2,
+    "19": -8,
+    "23": 8,
+    "29": -2,
+    "31": 4,
+    "37": -2,
+    "41": -6,
+    "43": 4,
+    "47": 8,
+    "53": 10,
+    "59": 4,
+    "61": -2,
+    "67": 4,
+    "71": -12,
+    "73": -2,
+    "79": 8,
+    "83": -4,
+    "89": -6,
+    "97": -18
+   },
+   "points at infinity": [
+    0,
+    4,
+    8
+   ],
+   "counts match": true,
+   "primes counted": 21,
+   "share of primes with a_p = 0": 0.0329,
+   "mean of a_p^2 / p": 0.9612,
+   "group": "SU(2)",
+   "rank": 0,
+   "L(1)": 1.465863363419,
+   "real period": 2.931726726839,
+   "imaginary period": 1.901469681923,
+   "L(1) / real period": "1/2",
+   "Green function at the origin": -1.984001949988,
+   "free energy": 2.438672879109,
+   "L'(0)": 3.516573759364,
+   "free energy / L'(0)": null
+  },
+  {
+   "t": "-1",
+   "curve": [
+    1,
+    0,
+    1,
+    -3,
+    1
+   ],
+   "conductor": 105,
+   "where": "inside the band",
+   "L-function": "105.a",
+   "cm": 0,
+   "label": "105.a3",
+   "torsion": 2,
+   "primes of the conductor": [
+    3,
+    5,
+    7
+   ],
+   "primes where t meets a special value": [
+    3,
+    5,
+    7
+   ],
+   "the two sets of primes agree": true,
+   "a_p": {
+    "11": 0,
+    "13": -6,
+    "17": 2,
+    "19": -8,
+    "23": 8,
+    "29": -2,
+    "31": 4,
+    "37": -2,
+    "41": -6,
+    "43": 4,
+    "47": 8,
+    "53": 10,
+    "59": 4,
+    "61": -2,
+    "67": 4,
+    "71": -12,
+    "73": -2,
+    "79": 8,
+    "83": -4,
+    "89": -6,
+    "97": -18
+   },
+   "points at infinity": [
+    0,
+    4,
+    8
+   ],
+   "counts match": true,
+   "primes counted": 21,
+   "share of primes with a_p = 0": 0.0329,
+   "mean of a_p^2 / p": 0.9612,
+   "group": "SU(2)",
+   "rank": 0,
+   "L(1)": 1.465863363419,
+   "real period": 2.931726726839,
+   "imaginary period": 1.901469681923,
+   "L(1) / real period": "1/2"
+  },
+  {
+   "t": "1",
+   "curve": [
+    1,
+    -1,
+    0,
+    9,
+    0
+   ],
+   "conductor": 63,
+   "where": "inside the band",
+   "L-function": "63.a",
+   "cm": 0,
+   "label": "63.a6",
+   "torsion": 2,
+   "primes of the conductor": [
+    3,
+    7
+   ],
+   "primes where t meets a special value": [
+    3,
+    7
+   ],
+   "the two sets of primes agree": true,
+   "a_p": {
+    "5": 2,
+    "11": -4,
+    "13": -2,
+    "17": 6,
+    "19": 4,
+    "23": 0,
+    "29": 2,
+    "31": 0,
+    "37": 6,
+    "41": -2,
+    "43": -4,
+    "47": 0,
+    "53": -6,
+    "59": -12,
+    "61": -2,
+    "67": 4,
+    "71": 0,
+    "73": -6,
+    "79": -16,
+    "83": 12,
+    "89": 14,
+    "97": 18
+   },
+   "points at infinity": [
+    0,
+    4,
+    8
+   ],
+   "counts match": true,
+   "primes counted": 21,
+   "share of primes with a_p = 0": 0.0234,
+   "mean of a_p^2 / p": 0.9579,
+   "group": "SU(2)",
+   "rank": 0,
+   "L(1)": 1.103310464336,
+   "real period": 2.206620928671,
+   "imaginary period": 1.041806402947,
+   "L(1) / real period": "1/2"
+  },
+  {
+   "t": "3",
+   "curve": [
+    1,
+    0,
+    1,
+    -1,
+    23
+   ],
+   "conductor": 75,
+   "where": "inside the band",
+   "L-function": "75.b",
+   "cm": 0,
+   "label": "75.b7",
+   "torsion": 2,
+   "primes of the conductor": [
+    3,
+    5
+   ],
+   "primes where t meets a special value": [
+    3,
+    5
+   ],
+   "the two sets of primes agree": true,
+   "a_p": {
+    "7": 0,
+    "11": -4,
+    "13": 2,
+    "17": -2,
+    "19": 4,
+    "23": 0,
+    "29": -2,
+    "31": 0,
+    "37": 10,
+    "41": 10,
+    "43": -4,
+    "47": -8,
+    "53": 10,
+    "59": -4,
+    "61": -2,
+    "67": -12,
+    "71": -8,
+    "73": -10,
+    "79": 0,
+    "83": -12,
+    "89": -6,
+    "97": -2
+   },
+   "points at infinity": [
+    0,
+    4,
+    8
+   ],
+   "counts match": true,
+   "primes counted": 21,
+   "share of primes with a_p = 0": 0.0281,
+   "mean of a_p^2 / p": 0.9742,
+   "group": "SU(2)",
+   "rank": 0,
+   "L(1)": 1.252737444859,
+   "real period": 2.505474889719,
+   "imaginary period": 0.713861223448,
+   "L(1) / real period": "1/2"
+  },
+  {
+   "t": "5",
+   "curve": [
+    1,
+    0,
+    1,
+    -1839,
+    30181
+   ],
+   "conductor": 12495,
+   "where": "outside the band",
+   "L-function": "12495.m",
+   "cm": 0,
+   "label": "12495.m3",
+   "torsion": 2,
+   "primes of the conductor": [
+    3,
+    5,
+    7,
+    17
+   ],
+   "primes where t meets a special value": [
+    3,
+    5,
+    7,
+    17
+   ],
+   "the two sets of primes agree": true,
+   "a_p": {
+    "11": 4,
+    "13": 2,
+    "19": 0,
+    "23": -4,
+    "29": -2,
+    "31": -8,
+    "37": 2,
+    "41": -10,
+    "43": 0,
+    "47": 0,
+    "53": 2,
+    "59": 4,
+    "61": -10,
+    "67": 0,
+    "71": 8,
+    "73": -2,
+    "79": 8,
+    "83": -12,
+    "89": -6,
+    "97": -2
+   },
+   "points at infinity": [
+    0,
+    4,
+    8
+   ],
+   "counts match": true,
+   "primes counted": 20,
+   "share of primes with a_p = 0": 0.0235,
+   "mean of a_p^2 / p": 1.0202,
+   "group": "SU(2)",
+   "rank": 1,
+   "L(1)": 0.0,
+   "real period": 0.870357286961,
+   "imaginary period": 0.364552754364,
+   "L(1) / real period": "0",
+   "Green function at the origin": 0.791978311586,
+   "free energy": 4.484983808187,
+   "L'(0)": 397.311293376451,
+   "free energy / L'(0)": null
+  },
+  {
+   "t": "6",
+   "curve": [
+    0,
+    1,
+    0,
+    -897,
+    10047
+   ],
+   "conductor": 1344,
+   "where": "outside the band",
+   "L-function": "1344.r",
+   "cm": 0,
+   "label": "1344.r1",
+   "torsion": 2,
+   "primes of the conductor": [
+    2,
+    3,
+    7
+   ],
+   "primes where t meets a special value": [
+    2,
+    3,
+    7
+   ],
+   "the two sets of primes agree": true,
+   "a_p": {
+    "5": 2,
+    "11": -4,
+    "13": 6,
+    "17": -2,
+    "19": 4,
+    "23": 4,
+    "29": 2,
+    "31": -8,
+    "37": 10,
+    "41": -2,
+    "43": 8,
+    "47": 0,
+    "53": 10,
+    "59": -12,
+    "61": -10,
+    "67": -8,
+    "71": -12,
+    "73": 2,
+    "79": 0,
+    "83": 12,
+    "89": 6,
+    "97": 2
+   },
+   "points at infinity": [
+    0,
+    4,
+    8
+   ],
+   "counts match": true,
+   "primes counted": 21,
+   "share of primes with a_p = 0": 0.0304,
+   "mean of a_p^2 / p": 0.9365,
+   "group": "SU(2)",
+   "rank": 0,
+   "L(1)": 2.578082681908,
+   "real period": 1.289041340954,
+   "imaginary period": 0.436145437005,
+   "L(1) / real period": "2",
+   "Green function at the origin": 0.587566949424,
+   "free energy": 5.161698153115,
+   "L'(0)": 42.677641764185,
+   "free energy / L'(0)": null
+  }
+ ],
+ "systems": [
+  {
+   "system": "semiconductor/bew",
+   "map": "t = E"
+  }
+ ],
+ "shared": false,
+ "provenance": {
+  "written by": "python3 -m route build",
+  "date": "2026-12-18"
+ }
+}

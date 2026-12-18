@@ -947,3 +947,33 @@ l = (2 cos(half the photon's angle per step))^2):  S_l: x0 + l/x0 + u2 + u3 = 5.
   this one. Not reproduced yet.
 - Meeting point: the DSTA paper leaves e A psi open. In the repo the gauge test passes for the 16-part field with
   turns on edges; it has not been run for psi even. A current J built from psi is nowhere.
+
+## Free field on meshes of 2 to 5 dimensions: n numbers per prime (2026-12-18, `free_ladder.py`)
+
+- Equation: u_1 + ... + u_n = M, u_i = X_i + 1/X_i, M = 2n + m^2 (the second difference on every kind of cell,
+  `ga.py`). Limit checked: the uniform wave solves it at M = 2n. n = 4 is spacetime; n = 5 is the mesh whose 32
+  kinds of cell match the basis k-vectors of the conformal algebra.
+- Method: c(u) = number of X with X + 1/X = u over a field of q = p^k elements; a Fourier transform over u turns
+  the n-fold sum into an n-th power, which splits by size into the pieces of the meshes of n, n - 2, n - 4, ...
+  dimensions. The whole count for all M takes one transform, so fields up to 11^6 elements take seconds.
+- Checks: the pieces rebuild the direct count N_p(M) in 92 of 92 cases (p = 5, 7, 11; n = 2..5; every M). For
+  n = 4, M = 32 the first number is 24 at p = 11 and -92 at p = 13, as recorded for `wzh_lfunction.py`.
+- Result: the new piece in n dimensions consists of exactly n numbers per prime, each of size p^((n-1)/2). Cases
+  that pass with n numbers (whole coefficients, right sizes, next count predicted): n = 2: 74 of 74; n = 3: 48
+  of 48; n = 4: 16 of 16; n = 5: 6 of 6. With n - 1 numbers no case passes. A case is one prime and one M
+  modulo p, leaving out the special values M = 2n, 2n - 4, ..., -2n.
+- Examples at m^2 = 1: n = 4, p = 7: x^4 + 8x^3 - 210x^2 + 2744x + 117649 = 0; n = 5, p = 11:
+  x^5 + 41x^4 - 19602x^3 - 2371842x^2 + 72634001x + 25937424601 = 0.
+- Not done: the conductor and the functional equation in 5D; any gauge turn in this method.
+
+## The conjecture, and the conductor as a record of transitions (2026-12-18, `python3 -m route build`)
+
+- The user's picture: a periodic table of physical systems from L-function phase diagrams ("periodic table
+  meets standard model"). The parts of the conjecture and their state are in the README.
+- Conductor part, measured in the knowledge base: for a curve of a family at parameter t, the primes of the
+  conductor are the primes dividing a factor of the family's discriminant at t, which are the primes at which t
+  meets a special value. Square family (special values -4, 0, 4) at E = 5: distances 9, 5, 1, primes 3 and 5,
+  conductor 15. The counts of curves that pass are in `kb/INDEX.md`, written by the build.
+- The earlier 4D counts agree with it: for u1 + u2 + u3 + u4 = M the good primes were those not dividing
+  2M(M^2 - 16)(M^2 - 64), and the special values of that family are M = 0, +-4, +-8.
+- Group part (Claude's guess, untested): in 4D the gauge group appears in the group of the L-function.

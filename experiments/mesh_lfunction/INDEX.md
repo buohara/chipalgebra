@@ -73,6 +73,7 @@ One line per script, from its docstring. Results: [NOTES.md](NOTES.md); status: 
 | [scan4d_masses.py](scan4d_masses.py) | 4D: is there a mass where the counts of u1 + u2 + u3 + u4 = M become simple (vanish on a class of primes, or split |
 | [mirrored_pair.py](mirrored_pair.py) | Mirrored-pair test for the two angles per prime (W, Z, Higgs masses, 4D). |
 | [angles.py](angles.py) | Each prime acts on the solutions as one operation; its trace is the count. Pull out its angles. |
+| [free_ladder.py](free_ladder.py) | The free field on meshes of 2 to 5 dimensions: how many numbers each prime gives. |
 
 ## 4D: electron and gauge fields
 

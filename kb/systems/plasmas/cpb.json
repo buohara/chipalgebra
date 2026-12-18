@@ -1,0 +1,170 @@
+{
+ "id": "plasmas/cpb",
+ "area": "Plasmas",
+ "title": "Screened charge on the cpb net",
+ "net": {
+  "name": "cpb",
+  "source": "RCSR",
+  "vertices": 4,
+  "edges": 7,
+  "faces": 3,
+  "face sizes": [
+   3,
+   3,
+   8
+  ],
+  "neighbours": [
+   3,
+   4
+  ],
+  "cell (a, b, angle)": [
+   2.73205,
+   2.00001,
+   90.0
+  ],
+  "keywords": [
+   "circle packing"
+  ],
+  "plane group": "p2mm",
+  "checked against RCSR coordination sequences": true
+ },
+ "cells": {
+  "vertices": "the potential phi and the charge",
+  "edges": "the field, the difference of phi along the edge",
+  "faces": "nothing"
+ },
+ "equation": "(Laplace + K) phi = charge, with Laplace = (boundary sum) of (difference along edges). The equation of the system is where this operator has a wave with no charge.",
+ "parameter": {
+  "symbol": "K",
+  "meaning": "K = kappa^2, the inverse square of the screening length, in mesh units"
+ },
+ "checks before counting": {
+  "V - E + F = 0": true,
+  "boundary of a boundary is empty": true,
+  "constant potential: K = 0 solves the equation on the uniform wave": true,
+  "no solution with K > 0 on the uniform wave": true
+ },
+ "factors of the equation": [
+  {
+   "kind": "family of its own",
+   "family": "cpb-screening",
+   "genus (whole points inside the picture)": 1,
+   "terms": 9,
+   "multiplicity": 1
+  }
+ ],
+ "special values": [
+  {
+   "K": "-6",
+   "meaning": "flat point (outside the physical range of K)"
+  },
+  {
+   "K": "-5.2360679775",
+   "root of": "K^2 + 6*K + 4",
+   "meaning": "two bands touch (outside the physical range of K)"
+  },
+  {
+   "K": "-4",
+   "meaning": "flat point (outside the physical range of K)"
+  },
+  {
+   "K": "-2",
+   "meaning": "flat point (outside the physical range of K)"
+  },
+  {
+   "K": "-0.7639320225",
+   "root of": "K^2 + 6*K + 4",
+   "meaning": "saddle energy (outside the physical range of K)"
+  },
+  {
+   "K": "0",
+   "meaning": "band edge"
+  }
+ ],
+ "L-function at each value": [
+  {
+   "K": "1",
+   "family": "cpb-screening",
+   "t": "1",
+   "where": "outside the band",
+   "L-function": "24255.bn",
+   "label": "24255.bn4",
+   "conductor": 24255,
+   "rank": 0
+  },
+  {
+   "K": "2",
+   "family": "cpb-screening",
+   "t": "2",
+   "where": "outside the band",
+   "L-function": "960.j",
+   "label": "960.j1",
+   "conductor": 960,
+   "rank": 1
+  },
+  {
+   "K": "3",
+   "family": "cpb-screening",
+   "t": "3",
+   "where": "outside the band",
+   "L-function": "16275.x",
+   "label": "16275.x4",
+   "conductor": 16275,
+   "rank": 0
+  },
+  {
+   "K": "4",
+   "family": "cpb-screening",
+   "t": "4",
+   "where": "outside the band",
+   "L-function": "19800.x",
+   "label": "19800.x1",
+   "conductor": 19800,
+   "rank": 0
+  },
+  {
+   "K": "5",
+   "family": "cpb-screening",
+   "t": "5",
+   "where": "outside the band",
+   "L-function": null,
+   "conductor": 5247165,
+   "rank": 0,
+   "lookup": "conductor above 500000, outside the LMFDB"
+  },
+  {
+   "K": "6",
+   "family": "cpb-screening",
+   "t": "6",
+   "where": "outside the band",
+   "L-function": "54720.ec",
+   "label": "54720.ec1",
+   "conductor": 54720,
+   "rank": 0
+  },
+  {
+   "K": "7",
+   "family": "cpb-screening",
+   "t": "7",
+   "where": "outside the band",
+   "L-function": null,
+   "conductor": 3708705,
+   "rank": 1,
+   "lookup": "conductor above 500000, outside the LMFDB"
+  },
+  {
+   "K": "8",
+   "family": "cpb-screening",
+   "t": "8",
+   "where": "outside the band",
+   "L-function": null,
+   "conductor": 852600,
+   "rank": 0,
+   "lookup": "conductor above 500000, outside the LMFDB"
+  }
+ ],
+ "provenance": {
+  "written by": "python3 -m route build",
+  "date": "2026-12-18"
+ }
+}

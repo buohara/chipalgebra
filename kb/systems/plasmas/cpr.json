@@ -1,0 +1,64 @@
+{
+ "id": "plasmas/cpr",
+ "area": "Plasmas",
+ "title": "Screened charge on the cpr net",
+ "net": {
+  "name": "cpr",
+  "source": "RCSR",
+  "vertices": 6,
+  "edges": 10,
+  "faces": 4,
+  "face sizes": [
+   3,
+   3,
+   7,
+   7
+  ],
+  "neighbours": [
+   3,
+   4
+  ],
+  "cell (a, b, angle)": [
+   2.53232,
+   3.01939,
+   90.0
+  ],
+  "keywords": [
+   "circle packing"
+  ],
+  "plane group": "cm",
+  "checked against RCSR coordination sequences": true
+ },
+ "cells": {
+  "vertices": "the potential phi and the charge",
+  "edges": "the field, the difference of phi along the edge",
+  "faces": "nothing"
+ },
+ "equation": "(Laplace + K) phi = charge, with Laplace = (boundary sum) of (difference along edges). The equation of the system is where this operator has a wave with no charge.",
+ "parameter": {
+  "symbol": "K",
+  "meaning": "K = kappa^2, the inverse square of the screening length, in mesh units"
+ },
+ "checks before counting": {
+  "V - E + F = 0": true,
+  "boundary of a boundary is empty": true,
+  "constant potential: K = 0 solves the equation on the uniform wave": true,
+  "no solution with K > 0 on the uniform wave": true
+ },
+ "factors of the equation": [
+  {
+   "kind": "family of its own",
+   "family": "cpr-screening",
+   "genus (whole points inside the picture)": 3,
+   "terms": 11,
+   "multiplicity": 1,
+   "note": "a curve of genus 3 has a characteristic equation of degree 6 at each prime; not counted yet"
+  }
+ ],
+ "special values": [],
+ "L-function at each value": [],
+ "provenance": {
+  "written by": "python3 -m route build",
+  "date": "2026-12-18"
+ }
+}

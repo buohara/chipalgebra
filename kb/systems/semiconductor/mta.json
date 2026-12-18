@@ -1,0 +1,69 @@
+{
+ "id": "semiconductor/mta",
+ "area": "Semiconductor",
+ "title": "Electron hopping on the mta net",
+ "net": {
+  "name": "mta",
+  "source": "RCSR",
+  "vertices": 6,
+  "edges": 12,
+  "faces": 6,
+  "face sizes": [
+   4,
+   4,
+   4,
+   4,
+   4,
+   4
+  ],
+  "neighbours": [
+   3,
+   4,
+   6
+  ],
+  "cell (a, b, angle)": [
+   2.5359,
+   2.5359,
+   120.0
+  ],
+  "names": [
+   "htb-d"
+  ],
+  "keywords": [
+   "isohedral"
+  ],
+  "plane group": "p6mm",
+  "checked against RCSR coordination sequences": true
+ },
+ "cells": {
+  "vertices": "the wave, one number per vertex",
+  "edges": "one hop per edge, carrying the step factor of the cell it leads to",
+  "faces": "nothing: no flux"
+ },
+ "equation": "E psi(vertex) = sum of psi over the neighbours. With step factors X, Y this is the characteristic equation of the hopping array.",
+ "parameter": {
+  "symbol": "E",
+  "meaning": "energy, in units of the hopping"
+ },
+ "checks before counting": {
+  "V - E + F = 0": true,
+  "boundary of a boundary is empty": true,
+  "largest E on the uniform wave": 4.2426406871
+ },
+ "factors of the equation": [
+  {
+   "kind": "family of its own",
+   "family": "mta-hopping",
+   "genus (whole points inside the picture)": 7,
+   "terms": 19,
+   "multiplicity": 1,
+   "note": "a curve of genus 7 has a characteristic equation of degree 14 at each prime; not counted yet"
+  }
+ ],
+ "special values": [],
+ "L-function at each value": [],
+ "provenance": {
+  "written by": "python3 -m route build",
+  "date": "2026-12-18"
+ }
+}

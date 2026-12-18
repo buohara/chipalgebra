@@ -1,0 +1,75 @@
+{
+ "id": "plasmas/mcm",
+ "area": "Plasmas",
+ "title": "Screened charge on the mcm net",
+ "net": {
+  "name": "mcm",
+  "source": "RCSR",
+  "vertices": 6,
+  "edges": 10,
+  "faces": 4,
+  "face sizes": [
+   5,
+   5,
+   5,
+   5
+  ],
+  "neighbours": [
+   3,
+   4
+  ],
+  "cell (a, b, angle)": [
+   2.57794,
+   2.57794,
+   90.0
+  ],
+  "names": [
+   "Cairo tiling",
+   "tts-d",
+   "OKH18",
+   "sql-derived"
+  ],
+  "keywords": [
+   "isohedral",
+   "pentagon tiling",
+   "circle packing"
+  ],
+  "other symbols": [
+   "tts-d"
+  ],
+  "plane group": "p4gm",
+  "checked against RCSR coordination sequences": true
+ },
+ "cells": {
+  "vertices": "the potential phi and the charge",
+  "edges": "the field, the difference of phi along the edge",
+  "faces": "nothing"
+ },
+ "equation": "(Laplace + K) phi = charge, with Laplace = (boundary sum) of (difference along edges). The equation of the system is where this operator has a wave with no charge.",
+ "parameter": {
+  "symbol": "K",
+  "meaning": "K = kappa^2, the inverse square of the screening length, in mesh units"
+ },
+ "checks before counting": {
+  "V - E + F = 0": true,
+  "boundary of a boundary is empty": true,
+  "constant potential: K = 0 solves the equation on the uniform wave": true,
+  "no solution with K > 0 on the uniform wave": true
+ },
+ "factors of the equation": [
+  {
+   "kind": "family of its own",
+   "family": "mcm-screening",
+   "genus (whole points inside the picture)": 5,
+   "terms": 13,
+   "multiplicity": 1,
+   "note": "a curve of genus 5 has a characteristic equation of degree 10 at each prime; not counted yet"
+  }
+ ],
+ "special values": [],
+ "L-function at each value": [],
+ "provenance": {
+  "written by": "python3 -m route build",
+  "date": "2026-12-18"
+ }
+}

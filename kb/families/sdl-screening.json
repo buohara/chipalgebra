@@ -1,0 +1,21 @@
+{
+ "id": "sdl-screening",
+ "equation": "(-t^5 - 20*t^4 - 157*t^3 - 604*t^2 - 1136*t - 836) + (3*t^4 + 48*t^3 + 274*t^2 + 656*t + 558) 1/X + (2) 1/Y + (2) Y + (3*t^4 + 48*t^3 + 274*t^2 + 656*t + 558) X + (-3*t^3 - 36*t^2 - 136*t - 160) 1/X^2 + (1) 1/(X Y) + (1) Y/X + (1) X/Y + (1) X Y + (-3*t^3 - 36*t^2 - 136*t - 160) X^2 + (t^2 + 8*t + 16) 1/X^3 + (t^2 + 8*t + 16) X^3 = 0",
+ "genus": 5,
+ "sublattice index": 1,
+ "standard form (a1, a2, a3, a4, a6 in t)": null,
+ "special values": [],
+ "special values, not rational": [],
+ "fibres": [],
+ "systems": [
+  {
+   "system": "plasmas/sdl",
+   "map": "t = K"
+  }
+ ],
+ "shared": false,
+ "provenance": {
+  "written by": "python3 -m route build",
+  "date": "2026-12-18"
+ }
+}

@@ -1,0 +1,21 @@
+{
+ "id": "sdq-hopping",
+ "equation": "(-t^6 + 12*t^4 + 4*t^3 - 33*t^2 - 16*t + 10) + (3*t^4 + 2*t^3 - 15*t^2 - 10*t + 8) 1/X + (4*t^2 + 8*t) 1/Y + (4*t^2 + 8*t) Y + (3*t^4 + 2*t^3 - 15*t^2 - 10*t + 8) X + (-3*t^2 - 2*t + 4) 1/X^2 + (2*t^2 + 4*t) 1/(X Y) + (2*t^2 + 4*t) Y/X + (2*t^2 + 4*t) X/Y + (2*t^2 + 4*t) X Y + (-3*t^2 - 2*t + 4) X^2 + (1) 1/X^3 + (1) X^3 = 0",
+ "genus": 5,
+ "sublattice index": 1,
+ "standard form (a1, a2, a3, a4, a6 in t)": null,
+ "special values": [],
+ "special values, not rational": [],
+ "fibres": [],
+ "systems": [
+  {
+   "system": "semiconductor/sdq",
+   "map": "t = E"
+  }
+ ],
+ "shared": false,
+ "provenance": {
+  "written by": "python3 -m route build",
+  "date": "2026-12-18"
+ }
+}

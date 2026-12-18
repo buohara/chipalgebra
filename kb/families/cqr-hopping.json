@@ -1,0 +1,21 @@
+{
+ "id": "cqr-hopping",
+ "equation": "(-t^6 + 12*t^4 + 8*t^3 - 36*t^2 - 32*t + 12) + (2*t + 5) 1/X + (4*t + 8) 1/Y + (4*t + 8) Y + (2*t + 5) X + (4*t^4 + 4*t^3 - 20*t^2 - 20*t + 9) Y/X + (4*t^4 + 4*t^3 - 20*t^2 - 20*t + 9) X/Y + (1) Y/X^2 + (2*t + 5) Y^2/X + (2*t + 5) X/Y^2 + (1) X^2/Y + (-4*t^2 - 4*t + 4) Y^2/X^2 + (-4*t^2 - 4*t + 4) X^2/Y^2 + (1) Y^3/X^2 + (1) X^2/Y^3 + (1) Y^3/X^3 + (1) X^3/Y^3 = 0",
+ "genus": 5,
+ "sublattice index": 1,
+ "standard form (a1, a2, a3, a4, a6 in t)": null,
+ "special values": [],
+ "special values, not rational": [],
+ "fibres": [],
+ "systems": [
+  {
+   "system": "semiconductor/cqr",
+   "map": "t = E"
+  }
+ ],
+ "shared": false,
+ "provenance": {
+  "written by": "python3 -m route build",
+  "date": "2026-12-18"
+ }
+}

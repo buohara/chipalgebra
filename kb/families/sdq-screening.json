@@ -1,0 +1,21 @@
+{
+ "id": "sdq-screening",
+ "equation": "(-t^6 - 24*t^5 - 226*t^4 - 1056*t^3 - 2548*t^2 - 2976*t - 1298) + (3*t^4 + 50*t^3 + 291*t^2 + 686*t + 552) 1/X + (4*t^2 + 36*t + 72) 1/Y + (4*t^2 + 36*t + 72) Y + (3*t^4 + 50*t^3 + 291*t^2 + 686*t + 552) X + (-3*t^2 - 26*t - 48) 1/X^2 + (2*t^2 + 18*t + 36) 1/(X Y) + (2*t^2 + 18*t + 36) Y/X + (2*t^2 + 18*t + 36) X/Y + (2*t^2 + 18*t + 36) X Y + (-3*t^2 - 26*t - 48) X^2 + (1) 1/X^3 + (1) X^3 = 0",
+ "genus": 5,
+ "sublattice index": 1,
+ "standard form (a1, a2, a3, a4, a6 in t)": null,
+ "special values": [],
+ "special values, not rational": [],
+ "fibres": [],
+ "systems": [
+  {
+   "system": "plasmas/sdq",
+   "map": "t = K"
+  }
+ ],
+ "shared": false,
+ "provenance": {
+  "written by": "python3 -m route build",
+  "date": "2026-12-18"
+ }
+}

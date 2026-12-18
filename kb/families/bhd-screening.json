@@ -1,0 +1,21 @@
+{
+ "id": "bhd-screening",
+ "equation": "(t^4 + 16*t^3 + 86*t^2 + 180*t + 120) + (-2*t - 6) 1/X + (-4*t - 12) 1/Y + (-4*t - 12) Y + (-2*t - 6) X + (-3*t^2 - 22*t - 37) Y/X + (-3*t^2 - 22*t - 37) X/Y + (-2*t - 6) Y^2/X + (-2*t - 6) X/Y^2 + (1) Y^2/X^2 + (1) X^2/Y^2 = 0",
+ "genus": 3,
+ "sublattice index": 1,
+ "standard form (a1, a2, a3, a4, a6 in t)": null,
+ "special values": [],
+ "special values, not rational": [],
+ "fibres": [],
+ "systems": [
+  {
+   "system": "plasmas/bhd",
+   "map": "t = K"
+  }
+ ],
+ "shared": false,
+ "provenance": {
+  "written by": "python3 -m route build",
+  "date": "2026-12-18"
+ }
+}

@@ -1,0 +1,214 @@
+{
+ "id": "semiconductor/dha",
+ "area": "Semiconductor",
+ "title": "Electron hopping on the dha net",
+ "net": {
+  "name": "dha",
+  "source": "RCSR",
+  "vertices": 6,
+  "edges": 12,
+  "faces": 6,
+  "face sizes": [
+   3,
+   3,
+   3,
+   3,
+   4,
+   8
+  ],
+  "neighbours": [
+   4
+  ],
+  "cell (a, b, angle)": [
+   2.73363,
+   2.73363,
+   90.0
+  ],
+  "names": [
+   "mte-d"
+  ],
+  "keywords": [
+   "circle packing"
+  ],
+  "plane group": "p4mm",
+  "checked against RCSR coordination sequences": true
+ },
+ "cells": {
+  "vertices": "the wave, one number per vertex",
+  "edges": "one hop per edge, carrying the step factor of the cell it leads to",
+  "faces": "nothing: no flux"
+ },
+ "equation": "E psi(vertex) = sum of psi over the neighbours. With step factors X, Y this is the characteristic equation of the hopping array.",
+ "parameter": {
+  "symbol": "E",
+  "meaning": "energy, in units of the hopping"
+ },
+ "checks before counting": {
+  "V - E + F = 0": true,
+  "boundary of a boundary is empty": true,
+  "uniform wave: E = number of neighbours solves the equation": true,
+  "largest E on the uniform wave": 4.0
+ },
+ "factors of the equation": [
+  {
+   "kind": "flat band",
+   "equation": "E + 2 = 0",
+   "multiplicity": 2
+  },
+  {
+   "kind": "family of its own",
+   "family": "dha-hopping",
+   "genus (whole points inside the picture)": 1,
+   "terms": 9,
+   "multiplicity": 1
+  }
+ ],
+ "special values": [
+  {
+   "E": "-2",
+   "meaning": "band edge"
+  },
+  {
+   "E": "-1.2360679775",
+   "root of": "E^2 - 2*E - 4",
+   "meaning": "saddle energy (the density of states diverges)"
+  },
+  {
+   "E": "0",
+   "meaning": "flat point"
+  },
+  {
+   "E": "2",
+   "meaning": "flat point"
+  },
+  {
+   "E": "3.2360679775",
+   "root of": "E^2 - 2*E - 4",
+   "meaning": "saddle energy (the density of states diverges)"
+  },
+  {
+   "E": "4",
+   "meaning": "band edge"
+  }
+ ],
+ "L-function at each value": [
+  {
+   "E": "-6",
+   "family": "dha-hopping",
+   "t": "-6",
+   "where": "outside the band",
+   "L-function": "2640.g",
+   "label": "2640.g1",
+   "conductor": 2640,
+   "rank": 1
+  },
+  {
+   "E": "-5",
+   "family": "dha-hopping",
+   "t": "-5",
+   "where": "outside the band",
+   "L-function": "3255.c",
+   "label": "3255.c4",
+   "conductor": 3255,
+   "rank": 1
+  },
+  {
+   "E": "-4",
+   "family": "dha-hopping",
+   "t": "-4",
+   "where": "outside the band",
+   "L-function": "240.c",
+   "label": "240.c1",
+   "conductor": 240,
+   "rank": 0
+  },
+  {
+   "E": "-3",
+   "family": "dha-hopping",
+   "t": "-3",
+   "where": "outside the band",
+   "L-function": "1155.e",
+   "label": "1155.e4",
+   "conductor": 1155,
+   "rank": 1
+  },
+  {
+   "E": "-2",
+   "family": "dha-hopping",
+   "t": "-2",
+   "where": "special value"
+  },
+  {
+   "E": "-1",
+   "family": "dha-hopping",
+   "t": "-1",
+   "where": "inside the band",
+   "L-function": "15.a",
+   "label": "15.a7",
+   "conductor": 15,
+   "rank": 0
+  },
+  {
+   "E": "0",
+   "family": "dha-hopping",
+   "t": "0",
+   "where": "special value"
+  },
+  {
+   "E": "1",
+   "family": "dha-hopping",
+   "t": "1",
+   "where": "inside the band",
+   "L-function": "15.a",
+   "label": "15.a6",
+   "conductor": 15,
+   "rank": 0
+  },
+  {
+   "E": "2",
+   "family": "dha-hopping",
+   "t": "2",
+   "where": "special value"
+  },
+  {
+   "E": "3",
+   "family": "dha-hopping",
+   "t": "3",
+   "where": "inside the band",
+   "L-function": "15.a",
+   "label": "15.a7",
+   "conductor": 15,
+   "rank": 0
+  },
+  {
+   "E": "4",
+   "family": "dha-hopping",
+   "t": "4",
+   "where": "special value"
+  },
+  {
+   "E": "5",
+   "family": "dha-hopping",
+   "t": "5",
+   "where": "outside the band",
+   "L-function": "1155.e",
+   "label": "1155.e4",
+   "conductor": 1155,
+   "rank": 1
+  },
+  {
+   "E": "6",
+   "family": "dha-hopping",
+   "t": "6",
+   "where": "outside the band",
+   "L-function": "240.c",
+   "label": "240.c1",
+   "conductor": 240,
+   "rank": 0
+  }
+ ],
+ "provenance": {
+  "written by": "python3 -m route build",
+  "date": "2026-12-18"
+ }
+}

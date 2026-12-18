@@ -1,0 +1,21 @@
+{
+ "id": "krl-hopping",
+ "equation": "(t^6 + 22*t^4 + 16*t^3 + 12*t^2 + 16*t + 6) + (-6*t^5 - 2*t^4 - 28*t^3 - 28*t^2 - 2*t + 2) 1/X + (-2) 1/Y + (-2) Y + (-6*t^5 - 2*t^4 - 28*t^3 - 28*t^2 - 2*t + 2) X + (15*t^4 + 8*t^3 + 13*t^2 + 16*t + 3) 1/X^2 + (-1) 1/(X Y) + (-1) Y/X + (-1) X/Y + (-1) X Y + (15*t^4 + 8*t^3 + 13*t^2 + 16*t + 3) X^2 + (-20*t^3 - 12*t^2 - 2) 1/X^3 + (-20*t^3 - 12*t^2 - 2) X^3 + (15*t^2 + 8*t - 1) 1/X^4 + (15*t^2 + 8*t - 1) X^4 + (-6*t - 2) 1/X^5 + (-6*t - 2) X^5 + (1) 1/X^6 + (1) X^6 = 0",
+ "genus": 11,
+ "sublattice index": 1,
+ "standard form (a1, a2, a3, a4, a6 in t)": null,
+ "special values": [],
+ "special values, not rational": [],
+ "fibres": [],
+ "systems": [
+  {
+   "system": "semiconductor/krl",
+   "map": "t = E"
+  }
+ ],
+ "shared": false,
+ "provenance": {
+  "written by": "python3 -m route build",
+  "date": "2026-12-18"
+ }
+}

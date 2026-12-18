@@ -1,0 +1,21 @@
+{
+ "id": "cqx-screening",
+ "equation": "(t^6 + 20*t^5 + 156*t^4 + 596*t^3 + 1144*t^2 + 1008*t + 322) + (-t - 4) 1/X + (-t^2 - 8*t - 17) 1/Y + (-t^2 - 8*t - 17) Y + (-t - 4) X + (-2*t^4 - 28*t^3 - 136*t^2 - 262*t - 152) Y/X + (-2*t^4 - 28*t^3 - 136*t^2 - 262*t - 152) X/Y + (-t - 4) Y^2/X + (-t - 4) X/Y^2 + (t^2 + 8*t + 16) Y^2/X^2 + (t^2 + 8*t + 16) X^2/Y^2 = 0",
+ "genus": 3,
+ "sublattice index": 1,
+ "standard form (a1, a2, a3, a4, a6 in t)": null,
+ "special values": [],
+ "special values, not rational": [],
+ "fibres": [],
+ "systems": [
+  {
+   "system": "plasmas/cqx",
+   "map": "t = K"
+  }
+ ],
+ "shared": false,
+ "provenance": {
+  "written by": "python3 -m route build",
+  "date": "2026-12-18"
+ }
+}

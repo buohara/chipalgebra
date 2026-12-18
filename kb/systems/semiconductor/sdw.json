@@ -1,0 +1,65 @@
+{
+ "id": "semiconductor/sdw",
+ "area": "Semiconductor",
+ "title": "Electron hopping on the sdw net",
+ "net": {
+  "name": "sdw",
+  "source": "RCSR",
+  "vertices": 5,
+  "edges": 10,
+  "faces": 5,
+  "face sizes": [
+   3,
+   3,
+   4,
+   4,
+   6
+  ],
+  "neighbours": [
+   3,
+   4,
+   6
+  ],
+  "cell (a, b, angle)": [
+   1.73206,
+   2.64345,
+   108.9637
+  ],
+  "keywords": [
+   "self-dual"
+  ],
+  "plane group": "p2",
+  "checked against RCSR coordination sequences": true
+ },
+ "cells": {
+  "vertices": "the wave, one number per vertex",
+  "edges": "one hop per edge, carrying the step factor of the cell it leads to",
+  "faces": "nothing: no flux"
+ },
+ "equation": "E psi(vertex) = sum of psi over the neighbours. With step factors X, Y this is the characteristic equation of the hopping array.",
+ "parameter": {
+  "symbol": "E",
+  "meaning": "energy, in units of the hopping"
+ },
+ "checks before counting": {
+  "V - E + F = 0": true,
+  "boundary of a boundary is empty": true,
+  "largest E on the uniform wave": 4.2448169693
+ },
+ "factors of the equation": [
+  {
+   "kind": "family of its own",
+   "family": "sdw-hopping",
+   "genus (whole points inside the picture)": 3,
+   "terms": 11,
+   "multiplicity": 1,
+   "note": "a curve of genus 3 has a characteristic equation of degree 6 at each prime; not counted yet"
+  }
+ ],
+ "special values": [],
+ "L-function at each value": [],
+ "provenance": {
+  "written by": "python3 -m route build",
+  "date": "2026-12-18"
+ }
+}

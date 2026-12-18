@@ -1,0 +1,247 @@
+{
+ "id": "semiconductor/mtc",
+ "area": "Semiconductor",
+ "title": "Electron hopping on the mtc net",
+ "net": {
+  "name": "mtc",
+  "source": "RCSR",
+  "vertices": 5,
+  "edges": 9,
+  "faces": 4,
+  "face sizes": [
+   4,
+   4,
+   4,
+   6
+  ],
+  "neighbours": [
+   3,
+   6
+  ],
+  "cell (a, b, angle)": [
+   2.43541,
+   2.43541,
+   120.0
+  ],
+  "plane group": "p3m1",
+  "checked against RCSR coordination sequences": true
+ },
+ "cells": {
+  "vertices": "the wave, one number per vertex",
+  "edges": "one hop per edge, carrying the step factor of the cell it leads to",
+  "faces": "nothing: no flux"
+ },
+ "equation": "E psi(vertex) = sum of psi over the neighbours. With step factors X, Y this is the characteristic equation of the hopping array.",
+ "parameter": {
+  "symbol": "E",
+  "meaning": "energy, in units of the hopping"
+ },
+ "checks before counting": {
+  "V - E + F = 0": true,
+  "boundary of a boundary is empty": true,
+  "largest E on the uniform wave": 3.8729833462
+ },
+ "factors of the equation": [
+  {
+   "kind": "flat band",
+   "equation": "E = 0",
+   "multiplicity": 1
+  },
+  {
+   "kind": "shared family",
+   "family": "triangular",
+   "map": "t = (E^4 - 9*E^2 + 6)/(E^2 + 1)",
+   "multiplicity": 1
+  }
+ ],
+ "special values": [
+  {
+   "E": "-3.8729833462",
+   "t": "6",
+   "root of": "E^2 - 15",
+   "meaning": "band edge"
+  },
+  {
+   "E": "-2.3582944712",
+   "t": "-2",
+   "root of": "E^4 - 7*E^2 + 8",
+   "meaning": "saddle energy (the density of states diverges)"
+  },
+  {
+   "E": "-1.7320508076",
+   "t": "-3",
+   "root of": "E^2 - 3",
+   "times": 2,
+   "meaning": "two bands touch"
+  },
+  {
+   "E": "-1.1993528201",
+   "t": "-2",
+   "root of": "E^4 - 7*E^2 + 8",
+   "meaning": "saddle energy (the density of states diverges)"
+  },
+  {
+   "E": "0",
+   "t": "6",
+   "times": 2,
+   "meaning": "two bands touch"
+  },
+  {
+   "E": "1.1993528201",
+   "t": "-2",
+   "root of": "E^4 - 7*E^2 + 8",
+   "meaning": "saddle energy (the density of states diverges)"
+  },
+  {
+   "E": "1.7320508076",
+   "t": "-3",
+   "root of": "E^2 - 3",
+   "times": 2,
+   "meaning": "two bands touch"
+  },
+  {
+   "E": "2.3582944712",
+   "t": "-2",
+   "root of": "E^4 - 7*E^2 + 8",
+   "meaning": "saddle energy (the density of states diverges)"
+  },
+  {
+   "E": "3.8729833462",
+   "t": "6",
+   "root of": "E^2 - 15",
+   "meaning": "band edge"
+  }
+ ],
+ "L-function at each value": [
+  {
+   "E": "-6",
+   "family": "triangular",
+   "t": "978/37",
+   "where": "outside the band",
+   "L-function": null,
+   "conductor": 26974332,
+   "rank": 0,
+   "lookup": "conductor above 500000, outside the LMFDB"
+  },
+  {
+   "E": "-5",
+   "family": "triangular",
+   "t": "203/13",
+   "where": "outside the band",
+   "L-function": "327470.a",
+   "label": "327470.a4",
+   "conductor": 327470,
+   "rank": 1
+  },
+  {
+   "E": "-4",
+   "family": "triangular",
+   "t": "118/17",
+   "where": "outside the band",
+   "L-function": "8398.c",
+   "label": "8398.c3",
+   "conductor": 8398,
+   "rank": 0
+  },
+  {
+   "E": "-3",
+   "family": "triangular",
+   "t": "3/5",
+   "where": "inside the band",
+   "L-function": "1170.g",
+   "label": "1170.g4",
+   "conductor": 1170,
+   "rank": 0
+  },
+  {
+   "E": "-2",
+   "family": "triangular",
+   "t": "-14/5",
+   "where": "inside the band",
+   "L-function": "220.a",
+   "label": "220.a3",
+   "conductor": 220,
+   "rank": 1
+  },
+  {
+   "E": "-1",
+   "family": "triangular",
+   "t": "-1",
+   "where": "inside the band",
+   "L-function": "14.a",
+   "label": "14.a5",
+   "conductor": 14,
+   "rank": 0
+  },
+  {
+   "E": "0",
+   "family": "triangular",
+   "t": "6",
+   "where": "special value"
+  },
+  {
+   "E": "1",
+   "family": "triangular",
+   "t": "-1",
+   "where": "inside the band",
+   "L-function": "14.a",
+   "label": "14.a5",
+   "conductor": 14,
+   "rank": 0
+  },
+  {
+   "E": "2",
+   "family": "triangular",
+   "t": "-14/5",
+   "where": "inside the band",
+   "L-function": "220.a",
+   "label": "220.a3",
+   "conductor": 220,
+   "rank": 1
+  },
+  {
+   "E": "3",
+   "family": "triangular",
+   "t": "3/5",
+   "where": "inside the band",
+   "L-function": "1170.g",
+   "label": "1170.g4",
+   "conductor": 1170,
+   "rank": 0
+  },
+  {
+   "E": "4",
+   "family": "triangular",
+   "t": "118/17",
+   "where": "outside the band",
+   "L-function": "8398.c",
+   "label": "8398.c3",
+   "conductor": 8398,
+   "rank": 0
+  },
+  {
+   "E": "5",
+   "family": "triangular",
+   "t": "203/13",
+   "where": "outside the band",
+   "L-function": "327470.a",
+   "label": "327470.a4",
+   "conductor": 327470,
+   "rank": 1
+  },
+  {
+   "E": "6",
+   "family": "triangular",
+   "t": "978/37",
+   "where": "outside the band",
+   "L-function": null,
+   "conductor": 26974332,
+   "rank": 0,
+   "lookup": "conductor above 500000, outside the LMFDB"
+  }
+ ],
+ "provenance": {
+  "written by": "python3 -m route build",
+  "date": "2026-12-18"
+ }
+}

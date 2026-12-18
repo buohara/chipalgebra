@@ -1,0 +1,223 @@
+{
+ "id": "semiconductor/cpb",
+ "area": "Semiconductor",
+ "title": "Electron hopping on the cpb net",
+ "net": {
+  "name": "cpb",
+  "source": "RCSR",
+  "vertices": 4,
+  "edges": 7,
+  "faces": 3,
+  "face sizes": [
+   3,
+   3,
+   8
+  ],
+  "neighbours": [
+   3,
+   4
+  ],
+  "cell (a, b, angle)": [
+   2.73205,
+   2.00001,
+   90.0
+  ],
+  "keywords": [
+   "circle packing"
+  ],
+  "plane group": "p2mm",
+  "checked against RCSR coordination sequences": true
+ },
+ "cells": {
+  "vertices": "the wave, one number per vertex",
+  "edges": "one hop per edge, carrying the step factor of the cell it leads to",
+  "faces": "nothing: no flux"
+ },
+ "equation": "E psi(vertex) = sum of psi over the neighbours. With step factors X, Y this is the characteristic equation of the hopping array.",
+ "parameter": {
+  "symbol": "E",
+  "meaning": "energy, in units of the hopping"
+ },
+ "checks before counting": {
+  "V - E + F = 0": true,
+  "boundary of a boundary is empty": true,
+  "largest E on the uniform wave": 3.5615528128
+ },
+ "factors of the equation": [
+  {
+   "kind": "family of its own",
+   "family": "cpb-hopping",
+   "genus (whole points inside the picture)": 1,
+   "terms": 9,
+   "multiplicity": 1
+  }
+ ],
+ "special values": [
+  {
+   "E": "-2.5615528128",
+   "root of": "E^2 + E - 4",
+   "meaning": "band edge"
+  },
+  {
+   "E": "-2",
+   "meaning": "flat point"
+  },
+  {
+   "E": "-1.5615528128",
+   "root of": "E^2 - E - 4",
+   "meaning": "two bands touch"
+  },
+  {
+   "E": "-1",
+   "meaning": "flat point"
+  },
+  {
+   "E": "-0.5615528128",
+   "root of": "E^2 - 3*E - 2",
+   "meaning": "two bands touch"
+  },
+  {
+   "E": "0",
+   "meaning": "flat point"
+  },
+  {
+   "E": "1",
+   "meaning": "flat point"
+  },
+  {
+   "E": "1.5615528128",
+   "root of": "E^2 + E - 4",
+   "meaning": "band edge"
+  },
+  {
+   "E": "2.5615528128",
+   "root of": "E^2 - E - 4",
+   "meaning": "saddle energy (the density of states diverges)"
+  },
+  {
+   "E": "3",
+   "meaning": "saddle energy (the density of states diverges)"
+  },
+  {
+   "E": "3.5615528128",
+   "root of": "E^2 - 3*E - 2",
+   "meaning": "band edge"
+  }
+ ],
+ "L-function at each value": [
+  {
+   "E": "-6",
+   "family": "cpb-hopping",
+   "t": "-6",
+   "where": "outside the band",
+   "L-function": null,
+   "conductor": 87141600,
+   "rank": 1,
+   "lookup": "conductor above 500000, outside the LMFDB"
+  },
+  {
+   "E": "-5",
+   "family": "cpb-hopping",
+   "t": "-5",
+   "where": "outside the band",
+   "L-function": null,
+   "conductor": 1185600,
+   "rank": 1,
+   "lookup": "conductor above 500000, outside the LMFDB"
+  },
+  {
+   "E": "-4",
+   "family": "cpb-hopping",
+   "t": "-4",
+   "where": "outside the band",
+   "L-function": null,
+   "conductor": 1310400,
+   "rank": 2,
+   "lookup": "conductor above 500000, outside the LMFDB"
+  },
+  {
+   "E": "-3",
+   "family": "cpb-hopping",
+   "t": "-3",
+   "where": "outside the band",
+   "L-function": "576.h",
+   "label": "576.h1",
+   "conductor": 576,
+   "rank": 0
+  },
+  {
+   "E": "-2",
+   "family": "cpb-hopping",
+   "t": "-2",
+   "where": "special value"
+  },
+  {
+   "E": "-1",
+   "family": "cpb-hopping",
+   "t": "-1",
+   "where": "special value"
+  },
+  {
+   "E": "0",
+   "family": "cpb-hopping",
+   "t": "0",
+   "where": "special value"
+  },
+  {
+   "E": "1",
+   "family": "cpb-hopping",
+   "t": "1",
+   "where": "special value"
+  },
+  {
+   "E": "2",
+   "family": "cpb-hopping",
+   "t": "2",
+   "where": "inside the band",
+   "L-function": "288.d",
+   "label": "288.d4",
+   "conductor": 288,
+   "rank": 0
+  },
+  {
+   "E": "3",
+   "family": "cpb-hopping",
+   "t": "3",
+   "where": "special value"
+  },
+  {
+   "E": "4",
+   "family": "cpb-hopping",
+   "t": "4",
+   "where": "outside the band",
+   "L-function": "4800.co",
+   "label": "4800.co1",
+   "conductor": 4800,
+   "rank": 0
+  },
+  {
+   "E": "5",
+   "family": "cpb-hopping",
+   "t": "5",
+   "where": "outside the band",
+   "L-function": null,
+   "conductor": 9172800,
+   "rank": 1,
+   "lookup": "conductor above 500000, outside the LMFDB"
+  },
+  {
+   "E": "6",
+   "family": "cpb-hopping",
+   "t": "6",
+   "where": "outside the band",
+   "L-function": null,
+   "conductor": 87141600,
+   "rank": 2,
+   "lookup": "conductor above 500000, outside the LMFDB"
+  }
+ ],
+ "provenance": {
+  "written by": "python3 -m route build",
+  "date": "2026-12-18"
+ }
+}

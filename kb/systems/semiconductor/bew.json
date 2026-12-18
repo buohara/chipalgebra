@@ -1,0 +1,208 @@
+{
+ "id": "semiconductor/bew",
+ "area": "Semiconductor",
+ "title": "Electron hopping on the bew net",
+ "net": {
+  "name": "bew",
+  "source": "RCSR",
+  "vertices": 3,
+  "edges": 6,
+  "faces": 3,
+  "face sizes": [
+   3,
+   3,
+   6
+  ],
+  "neighbours": [
+   4
+  ],
+  "cell (a, b, angle)": [
+   2.0,
+   1.73205,
+   90.0
+  ],
+  "names": [
+   "beta-W net",
+   "OKH14"
+  ],
+  "keywords": [
+   "uniform",
+   "circle packing"
+  ],
+  "plane group": "p2mm",
+  "checked against RCSR coordination sequences": true
+ },
+ "cells": {
+  "vertices": "the wave, one number per vertex",
+  "edges": "one hop per edge, carrying the step factor of the cell it leads to",
+  "faces": "nothing: no flux"
+ },
+ "equation": "E psi(vertex) = sum of psi over the neighbours. With step factors X, Y this is the characteristic equation of the hopping array.",
+ "parameter": {
+  "symbol": "E",
+  "meaning": "energy, in units of the hopping"
+ },
+ "checks before counting": {
+  "V - E + F = 0": true,
+  "boundary of a boundary is empty": true,
+  "uniform wave: E = number of neighbours solves the equation": true,
+  "largest E on the uniform wave": 4.0
+ },
+ "factors of the equation": [
+  {
+   "kind": "family of its own",
+   "family": "bew-hopping",
+   "genus (whole points inside the picture)": 1,
+   "terms": 9,
+   "multiplicity": 1
+  }
+ ],
+ "special values": [
+  {
+   "E": "-2.8284271247",
+   "root of": "E^2 - 8",
+   "meaning": "band edge"
+  },
+  {
+   "E": "-2",
+   "meaning": "flat point"
+  },
+  {
+   "E": "0",
+   "meaning": "flat point"
+  },
+  {
+   "E": "2",
+   "meaning": "saddle energy (the density of states diverges)"
+  },
+  {
+   "E": "2.8284271247",
+   "root of": "E^2 - 8",
+   "meaning": "saddle energy (the density of states diverges)"
+  },
+  {
+   "E": "4",
+   "meaning": "band edge"
+  }
+ ],
+ "L-function at each value": [
+  {
+   "E": "-6",
+   "family": "bew-hopping",
+   "t": "-6",
+   "where": "outside the band",
+   "L-function": "3360.y",
+   "label": "3360.y1",
+   "conductor": 3360,
+   "rank": 0
+  },
+  {
+   "E": "-5",
+   "family": "bew-hopping",
+   "t": "-5",
+   "where": "outside the band",
+   "L-function": "5355.p",
+   "label": "5355.p3",
+   "conductor": 5355,
+   "rank": 1
+  },
+  {
+   "E": "-4",
+   "family": "bew-hopping",
+   "t": "-4",
+   "where": "outside the band",
+   "L-function": "192.d",
+   "label": "192.d2",
+   "conductor": 192,
+   "rank": 0
+  },
+  {
+   "E": "-3",
+   "family": "bew-hopping",
+   "t": "-3",
+   "where": "outside the band",
+   "L-function": "105.a",
+   "label": "105.a3",
+   "conductor": 105,
+   "rank": 0
+  },
+  {
+   "E": "-2",
+   "family": "bew-hopping",
+   "t": "-2",
+   "where": "special value"
+  },
+  {
+   "E": "-1",
+   "family": "bew-hopping",
+   "t": "-1",
+   "where": "inside the band",
+   "L-function": "105.a",
+   "label": "105.a3",
+   "conductor": 105,
+   "rank": 0
+  },
+  {
+   "E": "0",
+   "family": "bew-hopping",
+   "t": "0",
+   "where": "special value"
+  },
+  {
+   "E": "1",
+   "family": "bew-hopping",
+   "t": "1",
+   "where": "inside the band",
+   "L-function": "63.a",
+   "label": "63.a6",
+   "conductor": 63,
+   "rank": 0
+  },
+  {
+   "E": "2",
+   "family": "bew-hopping",
+   "t": "2",
+   "where": "special value"
+  },
+  {
+   "E": "3",
+   "family": "bew-hopping",
+   "t": "3",
+   "where": "inside the band",
+   "L-function": "75.b",
+   "label": "75.b7",
+   "conductor": 75,
+   "rank": 0
+  },
+  {
+   "E": "4",
+   "family": "bew-hopping",
+   "t": "4",
+   "where": "special value"
+  },
+  {
+   "E": "5",
+   "family": "bew-hopping",
+   "t": "5",
+   "where": "outside the band",
+   "L-function": "12495.m",
+   "label": "12495.m3",
+   "conductor": 12495,
+   "rank": 1
+  },
+  {
+   "E": "6",
+   "family": "bew-hopping",
+   "t": "6",
+   "where": "outside the band",
+   "L-function": "1344.r",
+   "label": "1344.r1",
+   "conductor": 1344,
+   "rank": 0
+  }
+ ],
+ "provenance": {
+  "written by": "python3 -m route build",
+  "date": "2026-12-18"
+ }
+}

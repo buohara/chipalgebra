@@ -1,0 +1,66 @@
+{
+ "id": "semiconductor/sdm",
+ "area": "Semiconductor",
+ "title": "Electron hopping on the sdm net",
+ "net": {
+  "name": "sdm",
+  "source": "RCSR",
+  "vertices": 6,
+  "edges": 12,
+  "faces": 6,
+  "face sizes": [
+   3,
+   3,
+   4,
+   4,
+   5,
+   5
+  ],
+  "neighbours": [
+   3,
+   4,
+   5
+  ],
+  "cell (a, b, angle)": [
+   1.00237,
+   5.72573,
+   90.0
+  ],
+  "keywords": [
+   "self-dual"
+  ],
+  "plane group": "p2mg",
+  "checked against RCSR coordination sequences": true
+ },
+ "cells": {
+  "vertices": "the wave, one number per vertex",
+  "edges": "one hop per edge, carrying the step factor of the cell it leads to",
+  "faces": "nothing: no flux"
+ },
+ "equation": "E psi(vertex) = sum of psi over the neighbours. With step factors X, Y this is the characteristic equation of the hopping array.",
+ "parameter": {
+  "symbol": "E",
+  "meaning": "energy, in units of the hopping"
+ },
+ "checks before counting": {
+  "V - E + F = 0": true,
+  "boundary of a boundary is empty": true,
+  "largest E on the uniform wave": 4.4811943041
+ },
+ "factors of the equation": [
+  {
+   "kind": "family of its own",
+   "family": "sdm-hopping",
+   "genus (whole points inside the picture)": 9,
+   "terms": 17,
+   "multiplicity": 1,
+   "note": "a curve of genus 9 has a characteristic equation of degree 18 at each prime; not counted yet"
+  }
+ ],
+ "special values": [],
+ "L-function at each value": [],
+ "provenance": {
+  "written by": "python3 -m route build",
+  "date": "2026-12-18"
+ }
+}

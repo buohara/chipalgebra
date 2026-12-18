@@ -1,0 +1,21 @@
+{
+ "id": "cem-hopping",
+ "equation": "(t^4 + 6*t^2 + 8*t + 1) + (-4*t^3 - 2*t^2 - 2) 1/X + (-2) 1/Y + (-2) Y + (-4*t^3 - 2*t^2 - 2) X + (6*t^2 + 4*t - 1) 1/X^2 + (-1) 1/(X Y) + (-1) Y/X + (-1) X/Y + (-1) X Y + (6*t^2 + 4*t - 1) X^2 + (-4*t - 2) 1/X^3 + (-4*t - 2) X^3 + (1) 1/X^4 + (1) X^4 = 0",
+ "genus": 7,
+ "sublattice index": 1,
+ "standard form (a1, a2, a3, a4, a6 in t)": null,
+ "special values": [],
+ "special values, not rational": [],
+ "fibres": [],
+ "systems": [
+  {
+   "system": "semiconductor/cem",
+   "map": "t = E"
+  }
+ ],
+ "shared": false,
+ "provenance": {
+  "written by": "python3 -m route build",
+  "date": "2026-12-18"
+ }
+}

@@ -1,0 +1,190 @@
+{
+ "id": "semiconductor/triangular",
+ "area": "Semiconductor",
+ "title": "Electron hopping on the triangular net",
+ "net": {
+  "name": "triangular",
+  "source": "built in",
+  "vertices": 1,
+  "edges": 3,
+  "faces": 2,
+  "face sizes": [
+   3,
+   3
+  ],
+  "neighbours": [
+   6
+  ],
+  "cell (a, b, angle)": [
+   1,
+   1,
+   120
+  ],
+  "RCSR symbol": "hxl"
+ },
+ "cells": {
+  "vertices": "the wave, one number per vertex",
+  "edges": "one hop per edge, carrying the step factor of the cell it leads to",
+  "faces": "nothing: no flux"
+ },
+ "equation": "E psi(vertex) = sum of psi over the neighbours. With step factors X, Y this is the characteristic equation of the hopping array.",
+ "parameter": {
+  "symbol": "E",
+  "meaning": "energy, in units of the hopping"
+ },
+ "checks before counting": {
+  "V - E + F = 0": true,
+  "boundary of a boundary is empty": true,
+  "uniform wave: E = number of neighbours solves the equation": true,
+  "largest E on the uniform wave": 6.0
+ },
+ "factors of the equation": [
+  {
+   "kind": "shared family",
+   "family": "triangular",
+   "map": "t = E",
+   "multiplicity": 1
+  }
+ ],
+ "special values": [
+  {
+   "E": "-3",
+   "t": "-3",
+   "meaning": "band edge"
+  },
+  {
+   "E": "-2",
+   "t": "-2",
+   "meaning": "saddle energy (the density of states diverges)"
+  },
+  {
+   "E": "6",
+   "t": "6",
+   "meaning": "band edge"
+  }
+ ],
+ "L-function at each value": [
+  {
+   "E": "-6",
+   "family": "triangular",
+   "t": "-6",
+   "where": "outside the band",
+   "L-function": "36.a",
+   "label": "36.a2",
+   "conductor": 36,
+   "rank": 0
+  },
+  {
+   "E": "-5",
+   "family": "triangular",
+   "t": "-5",
+   "where": "outside the band",
+   "L-function": "66.a",
+   "label": "66.a3",
+   "conductor": 66,
+   "rank": 0
+  },
+  {
+   "E": "-4",
+   "family": "triangular",
+   "t": "-4",
+   "where": "outside the band",
+   "L-function": "20.a",
+   "label": "20.a3",
+   "conductor": 20,
+   "rank": 0
+  },
+  {
+   "E": "-3",
+   "family": "triangular",
+   "t": "-3",
+   "where": "special value"
+  },
+  {
+   "E": "-2",
+   "family": "triangular",
+   "t": "-2",
+   "where": "special value"
+  },
+  {
+   "E": "-1",
+   "family": "triangular",
+   "t": "-1",
+   "where": "inside the band",
+   "L-function": "14.a",
+   "label": "14.a5",
+   "conductor": 14,
+   "rank": 0
+  },
+  {
+   "E": "0",
+   "family": "triangular",
+   "t": "0",
+   "where": "inside the band",
+   "L-function": "36.a",
+   "label": "36.a4",
+   "conductor": 36,
+   "rank": 0
+  },
+  {
+   "E": "1",
+   "family": "triangular",
+   "t": "1",
+   "where": "inside the band",
+   "L-function": "30.a",
+   "label": "30.a8",
+   "conductor": 30,
+   "rank": 0
+  },
+  {
+   "E": "2",
+   "family": "triangular",
+   "t": "2",
+   "where": "inside the band",
+   "L-function": "20.a",
+   "label": "20.a4",
+   "conductor": 20,
+   "rank": 0
+  },
+  {
+   "E": "3",
+   "family": "triangular",
+   "t": "3",
+   "where": "inside the band",
+   "L-function": "90.a",
+   "label": "90.a4",
+   "conductor": 90,
+   "rank": 0
+  },
+  {
+   "E": "4",
+   "family": "triangular",
+   "t": "4",
+   "where": "inside the band",
+   "L-function": "84.b",
+   "label": "84.b4",
+   "conductor": 84,
+   "rank": 0
+  },
+  {
+   "E": "5",
+   "family": "triangular",
+   "t": "5",
+   "where": "inside the band",
+   "L-function": "14.a",
+   "label": "14.a6",
+   "conductor": 14,
+   "rank": 0
+  },
+  {
+   "E": "6",
+   "family": "triangular",
+   "t": "6",
+   "where": "special value"
+  }
+ ],
+ "provenance": {
+  "written by": "python3 -m route build",
+  "date": "2026-12-18"
+ }
+}

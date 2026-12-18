@@ -1,0 +1,228 @@
+{
+ "id": "semiconductor/hnb",
+ "area": "Semiconductor",
+ "title": "Electron hopping on the hnb net",
+ "net": {
+  "name": "hnb",
+  "source": "RCSR",
+  "vertices": 4,
+  "edges": 6,
+  "faces": 2,
+  "face sizes": [
+   3,
+   9
+  ],
+  "neighbours": [
+   3
+  ],
+  "cell (a, b, angle)": [
+   2.73205,
+   2.73205,
+   120.0
+  ],
+  "names": [
+   "OKH27"
+  ],
+  "keywords": [
+   "circle packing"
+  ],
+  "plane group": "p3m1",
+  "checked against RCSR coordination sequences": true
+ },
+ "cells": {
+  "vertices": "the wave, one number per vertex",
+  "edges": "one hop per edge, carrying the step factor of the cell it leads to",
+  "faces": "nothing: no flux"
+ },
+ "equation": "E psi(vertex) = sum of psi over the neighbours. With step factors X, Y this is the characteristic equation of the hopping array.",
+ "parameter": {
+  "symbol": "E",
+  "meaning": "energy, in units of the hopping"
+ },
+ "checks before counting": {
+  "V - E + F = 0": true,
+  "boundary of a boundary is empty": true,
+  "uniform wave: E = number of neighbours solves the equation": true,
+  "largest E on the uniform wave": 3.0
+ },
+ "factors of the equation": [
+  {
+   "kind": "flat band",
+   "equation": "E + 1 = 0",
+   "multiplicity": 1
+  },
+  {
+   "kind": "shared family",
+   "family": "triangular",
+   "map": "t = E^3 - E^2 - 5*E + 3",
+   "multiplicity": 1
+  }
+ ],
+ "special values": [
+  {
+   "E": "-2.3027756377",
+   "t": "-3",
+   "root of": "E^2 + E - 3",
+   "meaning": "band edge"
+  },
+  {
+   "E": "-2.2360679775",
+   "t": "-2",
+   "root of": "E^2 - 5",
+   "meaning": "saddle energy (the density of states diverges)"
+  },
+  {
+   "E": "-1",
+   "t": "6",
+   "times": 2,
+   "meaning": "two bands touch"
+  },
+  {
+   "E": "1",
+   "t": "-2",
+   "meaning": "saddle energy (the density of states diverges)"
+  },
+  {
+   "E": "1.3027756377",
+   "t": "-3",
+   "root of": "E^2 + E - 3",
+   "meaning": "band edge"
+  },
+  {
+   "E": "2",
+   "t": "-3",
+   "meaning": "band edge"
+  },
+  {
+   "E": "2.2360679775",
+   "t": "-2",
+   "root of": "E^2 - 5",
+   "meaning": "saddle energy (the density of states diverges)"
+  },
+  {
+   "E": "3",
+   "t": "6",
+   "meaning": "band edge"
+  }
+ ],
+ "L-function at each value": [
+  {
+   "E": "-6",
+   "family": "triangular",
+   "t": "-219",
+   "where": "outside the band",
+   "L-function": "19530.l",
+   "label": "19530.l1",
+   "conductor": 19530,
+   "rank": 0
+  },
+  {
+   "E": "-5",
+   "family": "triangular",
+   "t": "-122",
+   "where": "outside the band",
+   "L-function": "3570.p",
+   "label": "3570.p2",
+   "conductor": 3570,
+   "rank": 0
+  },
+  {
+   "E": "-4",
+   "family": "triangular",
+   "t": "-57",
+   "where": "outside the band",
+   "L-function": "6930.p",
+   "label": "6930.p1",
+   "conductor": 6930,
+   "rank": 1
+  },
+  {
+   "E": "-3",
+   "family": "triangular",
+   "t": "-18",
+   "where": "outside the band",
+   "L-function": "90.b",
+   "label": "90.b2",
+   "conductor": 90,
+   "rank": 0
+  },
+  {
+   "E": "-2",
+   "family": "triangular",
+   "t": "1",
+   "where": "inside the band",
+   "L-function": "30.a",
+   "label": "30.a8",
+   "conductor": 30,
+   "rank": 0
+  },
+  {
+   "E": "-1",
+   "family": "triangular",
+   "t": "6",
+   "where": "special value"
+  },
+  {
+   "E": "0",
+   "family": "triangular",
+   "t": "3",
+   "where": "inside the band",
+   "L-function": "90.a",
+   "label": "90.a4",
+   "conductor": 90,
+   "rank": 0
+  },
+  {
+   "E": "1",
+   "family": "triangular",
+   "t": "-2",
+   "where": "special value"
+  },
+  {
+   "E": "2",
+   "family": "triangular",
+   "t": "-3",
+   "where": "special value"
+  },
+  {
+   "E": "3",
+   "family": "triangular",
+   "t": "6",
+   "where": "special value"
+  },
+  {
+   "E": "4",
+   "family": "triangular",
+   "t": "31",
+   "where": "outside the band",
+   "L-function": "5610.o",
+   "label": "5610.o4",
+   "conductor": 5610,
+   "rank": 1
+  },
+  {
+   "E": "5",
+   "family": "triangular",
+   "t": "78",
+   "where": "outside the band",
+   "L-function": "90.c",
+   "label": "90.c1",
+   "conductor": 90,
+   "rank": 0
+  },
+  {
+   "E": "6",
+   "family": "triangular",
+   "t": "153",
+   "where": "outside the band",
+   "L-function": "253890.cb",
+   "label": "253890.cb4",
+   "conductor": 253890,
+   "rank": 1
+  }
+ ],
+ "provenance": {
+  "written by": "python3 -m route build",
+  "date": "2026-12-18"
+ }
+}

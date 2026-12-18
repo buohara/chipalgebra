@@ -1,0 +1,21 @@
+{
+ "id": "cpr-screening",
+ "equation": "(t^6 + 20*t^5 + 156*t^4 + 596*t^3 + 1140*t^2 + 976*t + 262) + (-t^2 - 8*t - 16) 1/X + (-2*t^2 - 16*t - 32) 1/Y + (-2*t^2 - 16*t - 32) Y + (-t^2 - 8*t - 16) X + (-2*t^3 - 22*t^2 - 72*t - 68) Y/X + (-2*t^3 - 22*t^2 - 72*t - 68) X/Y + (-t^2 - 8*t - 16) Y^2/X + (-t^2 - 8*t - 16) X/Y^2 + (1) Y^2/X^2 + (1) X^2/Y^2 = 0",
+ "genus": 3,
+ "sublattice index": 1,
+ "standard form (a1, a2, a3, a4, a6 in t)": null,
+ "special values": [],
+ "special values, not rational": [],
+ "fibres": [],
+ "systems": [
+  {
+   "system": "plasmas/cpr",
+   "map": "t = K"
+  }
+ ],
+ "shared": false,
+ "provenance": {
+  "written by": "python3 -m route build",
+  "date": "2026-12-18"
+ }
+}

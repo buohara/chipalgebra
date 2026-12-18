@@ -1,0 +1,63 @@
+{
+ "id": "semiconductor/bhd",
+ "area": "Semiconductor",
+ "title": "Electron hopping on the bhd net",
+ "net": {
+  "name": "bhd",
+  "source": "RCSR",
+  "vertices": 4,
+  "edges": 8,
+  "faces": 4,
+  "face sizes": [
+   4,
+   4,
+   4,
+   4
+  ],
+  "neighbours": [
+   3,
+   5
+  ],
+  "cell (a, b, angle)": [
+   1.61035,
+   2.18641,
+   90.0
+  ],
+  "names": [
+   "dhb-d"
+  ],
+  "plane group": "p2mg",
+  "checked against RCSR coordination sequences": true
+ },
+ "cells": {
+  "vertices": "the wave, one number per vertex",
+  "edges": "one hop per edge, carrying the step factor of the cell it leads to",
+  "faces": "nothing: no flux"
+ },
+ "equation": "E psi(vertex) = sum of psi over the neighbours. With step factors X, Y this is the characteristic equation of the hopping array.",
+ "parameter": {
+  "symbol": "E",
+  "meaning": "energy, in units of the hopping"
+ },
+ "checks before counting": {
+  "V - E + F = 0": true,
+  "boundary of a boundary is empty": true,
+  "largest E on the uniform wave": 4.1622776602
+ },
+ "factors of the equation": [
+  {
+   "kind": "family of its own",
+   "family": "bhd-hopping",
+   "genus (whole points inside the picture)": 3,
+   "terms": 11,
+   "multiplicity": 1,
+   "note": "a curve of genus 3 has a characteristic equation of degree 6 at each prime; not counted yet"
+  }
+ ],
+ "special values": [],
+ "L-function at each value": [],
+ "provenance": {
+  "written by": "python3 -m route build",
+  "date": "2026-12-18"
+ }
+}

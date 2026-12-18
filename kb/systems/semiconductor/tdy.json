@@ -1,0 +1,236 @@
+{
+ "id": "semiconductor/tdy",
+ "area": "Semiconductor",
+ "title": "Electron hopping on the tdy net",
+ "net": {
+  "name": "tdy",
+  "source": "RCSR",
+  "vertices": 3,
+  "edges": 6,
+  "faces": 3,
+  "face sizes": [
+   3,
+   4,
+   5
+  ],
+  "neighbours": [
+   3,
+   4,
+   5
+  ],
+  "cell (a, b, angle)": [
+   1.7297,
+   1.73242,
+   119.8688
+  ],
+  "keywords": [
+   "self-dual"
+  ],
+  "plane group": "p1",
+  "checked against RCSR coordination sequences": true
+ },
+ "cells": {
+  "vertices": "the wave, one number per vertex",
+  "edges": "one hop per edge, carrying the step factor of the cell it leads to",
+  "faces": "nothing: no flux"
+ },
+ "equation": "E psi(vertex) = sum of psi over the neighbours. With step factors X, Y this is the characteristic equation of the hopping array.",
+ "parameter": {
+  "symbol": "E",
+  "meaning": "energy, in units of the hopping"
+ },
+ "checks before counting": {
+  "V - E + F = 0": true,
+  "boundary of a boundary is empty": true,
+  "largest E on the uniform wave": 4.1130905843
+ },
+ "factors of the equation": [
+  {
+   "kind": "family of its own",
+   "family": "tdy-hopping",
+   "genus (whole points inside the picture)": 1,
+   "terms": 9,
+   "multiplicity": 1
+  }
+ ],
+ "special values": [
+  {
+   "E": "-3.2360679775",
+   "root of": "E^2 + 2*E - 4",
+   "meaning": "no real wave degenerates here"
+  },
+  {
+   "E": "-3.2019117767",
+   "root of": "E^3 - 14*E - 12",
+   "meaning": "band edge"
+  },
+  {
+   "E": "-2.7320508076",
+   "root of": "E^2 + 2*E - 2",
+   "meaning": "saddle energy (the density of states diverges)"
+  },
+  {
+   "E": "-1.4142135624",
+   "root of": "E^2 - 2",
+   "meaning": "saddle energy (the density of states diverges)"
+  },
+  {
+   "E": "-1",
+   "meaning": "two bands touch"
+  },
+  {
+   "E": "-0.9111788076",
+   "root of": "E^3 - 14*E - 12",
+   "meaning": "saddle energy (the density of states diverges)"
+  },
+  {
+   "E": "0",
+   "meaning": "flat point"
+  },
+  {
+   "E": "0.7320508076",
+   "root of": "E^2 + 2*E - 2",
+   "meaning": "band edge"
+  },
+  {
+   "E": "1",
+   "meaning": "no real wave degenerates here"
+  },
+  {
+   "E": "1.2360679775",
+   "root of": "E^2 + 2*E - 4",
+   "meaning": "band edge"
+  },
+  {
+   "E": "1.4142135624",
+   "root of": "E^2 - 2",
+   "meaning": "saddle energy (the density of states diverges)"
+  },
+  {
+   "E": "2",
+   "meaning": "saddle energy (the density of states diverges)"
+  },
+  {
+   "E": "4.1130905843",
+   "root of": "E^3 - 14*E - 12",
+   "meaning": "band edge"
+  }
+ ],
+ "L-function at each value": [
+  {
+   "E": "-6",
+   "family": "tdy-hopping",
+   "t": "-6",
+   "where": "outside the band",
+   "L-function": "235620.g",
+   "label": "235620.g1",
+   "conductor": 235620,
+   "rank": 1
+  },
+  {
+   "E": "-5",
+   "family": "tdy-hopping",
+   "t": "-5",
+   "where": "outside the band",
+   "L-function": null,
+   "conductor": 231381150,
+   "lookup": "conductor above 500000, outside the LMFDB"
+  },
+  {
+   "E": "-4",
+   "family": "tdy-hopping",
+   "t": "-4",
+   "where": "outside the band",
+   "L-function": "100800.lo",
+   "label": "100800.lo1",
+   "conductor": 100800,
+   "rank": 2
+  },
+  {
+   "E": "-3",
+   "family": "tdy-hopping",
+   "t": "-3",
+   "where": "inside the band",
+   "L-function": "630.b",
+   "label": "630.b6",
+   "conductor": 630,
+   "rank": 1
+  },
+  {
+   "E": "-2",
+   "family": "tdy-hopping",
+   "t": "-2",
+   "where": "inside the band",
+   "L-function": "96.a",
+   "label": "96.a3",
+   "conductor": 96,
+   "rank": 0
+  },
+  {
+   "E": "-1",
+   "family": "tdy-hopping",
+   "t": "-1",
+   "where": "special value"
+  },
+  {
+   "E": "0",
+   "family": "tdy-hopping",
+   "t": "0",
+   "where": "special value"
+  },
+  {
+   "E": "1",
+   "family": "tdy-hopping",
+   "t": "1",
+   "where": "special value"
+  },
+  {
+   "E": "2",
+   "family": "tdy-hopping",
+   "t": "2",
+   "where": "special value"
+  },
+  {
+   "E": "3",
+   "family": "tdy-hopping",
+   "t": "3",
+   "where": "inside the band",
+   "L-function": "18018.q",
+   "label": "18018.q2",
+   "conductor": 18018,
+   "rank": 1
+  },
+  {
+   "E": "4",
+   "family": "tdy-hopping",
+   "t": "4",
+   "where": "inside the band",
+   "L-function": "73920.bd",
+   "label": "73920.bd2",
+   "conductor": 73920,
+   "rank": 1
+  },
+  {
+   "E": "5",
+   "family": "tdy-hopping",
+   "t": "5",
+   "where": "outside the band",
+   "L-function": null,
+   "conductor": 151762050,
+   "lookup": "conductor above 500000, outside the LMFDB"
+  },
+  {
+   "E": "6",
+   "family": "tdy-hopping",
+   "t": "6",
+   "where": "outside the band",
+   "L-function": null,
+   "conductor": 216770400,
+   "lookup": "conductor above 500000, outside the LMFDB"
+  }
+ ],
+ "provenance": {
+  "written by": "python3 -m route build",
+  "date": "2026-12-18"
+ }
+}

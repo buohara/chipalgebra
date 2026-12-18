@@ -1,0 +1,21 @@
+{
+ "id": "cpq-hopping",
+ "equation": "(t^6 - 9*t^4 + 16*t^2 - 2) + (-2*t) 1/X + (-2*t^2) 1/Y + (-2*t^2) Y + (-2*t) X + (-2*t^3 + 4*t) Y/X + (-2*t^3 + 4*t) X/Y + (-2*t) Y^2/X + (-2*t) X/Y^2 + (1) Y^2/X^2 + (1) X^2/Y^2 = 0",
+ "genus": 3,
+ "sublattice index": 1,
+ "standard form (a1, a2, a3, a4, a6 in t)": null,
+ "special values": [],
+ "special values, not rational": [],
+ "fibres": [],
+ "systems": [
+  {
+   "system": "semiconductor/cpq",
+   "map": "t = E"
+  }
+ ],
+ "shared": false,
+ "provenance": {
+  "written by": "python3 -m route build",
+  "date": "2026-12-18"
+ }
+}

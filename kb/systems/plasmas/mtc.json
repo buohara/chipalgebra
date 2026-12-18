@@ -1,0 +1,210 @@
+{
+ "id": "plasmas/mtc",
+ "area": "Plasmas",
+ "title": "Screened charge on the mtc net",
+ "net": {
+  "name": "mtc",
+  "source": "RCSR",
+  "vertices": 5,
+  "edges": 9,
+  "faces": 4,
+  "face sizes": [
+   4,
+   4,
+   4,
+   6
+  ],
+  "neighbours": [
+   3,
+   6
+  ],
+  "cell (a, b, angle)": [
+   2.43541,
+   2.43541,
+   120.0
+  ],
+  "plane group": "p3m1",
+  "checked against RCSR coordination sequences": true
+ },
+ "cells": {
+  "vertices": "the potential phi and the charge",
+  "edges": "the field, the difference of phi along the edge",
+  "faces": "nothing"
+ },
+ "equation": "(Laplace + K) phi = charge, with Laplace = (boundary sum) of (difference along edges). The equation of the system is where this operator has a wave with no charge.",
+ "parameter": {
+  "symbol": "K",
+  "meaning": "K = kappa^2, the inverse square of the screening length, in mesh units"
+ },
+ "checks before counting": {
+  "V - E + F = 0": true,
+  "boundary of a boundary is empty": true,
+  "constant potential: K = 0 solves the equation on the uniform wave": true,
+  "no solution with K > 0 on the uniform wave": true
+ },
+ "factors of the equation": [
+  {
+   "kind": "flat band",
+   "equation": "K + 3 = 0",
+   "multiplicity": 1
+  },
+  {
+   "kind": "shared family",
+   "family": "triangular",
+   "map": "t = (K^4 + 15*K^3 + 72*K^2 + 126*K + 60)/(K^2 + 6*K + 10)",
+   "multiplicity": 1
+  }
+ ],
+ "special values": [
+  {
+   "K": "-8.4494897428",
+   "t": "6",
+   "root of": "K^2 + 12*K + 30",
+   "meaning": "band edge (outside the physical range of K)"
+  },
+  {
+   "K": "-7.0586893094",
+   "t": "-2",
+   "root of": "K^4 + 15*K^3 + 74*K^2 + 138*K + 80",
+   "meaning": "saddle energy (outside the physical range of K)"
+  },
+  {
+   "K": "-6.7912878475",
+   "t": "-3",
+   "root of": "K^2 + 9*K + 15",
+   "meaning": "band edge (outside the physical range of K)"
+  },
+  {
+   "K": "-4.7320508076",
+   "t": "-3",
+   "root of": "K^2 + 6*K + 6",
+   "meaning": "band edge (outside the physical range of K)"
+  },
+  {
+   "K": "-4.5361855000",
+   "t": "-2",
+   "root of": "K^4 + 15*K^3 + 74*K^2 + 138*K + 80",
+   "meaning": "saddle energy (outside the physical range of K)"
+  },
+  {
+   "K": "-3.5505102572",
+   "t": "6",
+   "root of": "K^2 + 12*K + 30",
+   "meaning": "band edge (outside the physical range of K)"
+  },
+  {
+   "K": "-3",
+   "t": "6",
+   "meaning": "band edge (outside the physical range of K)"
+  },
+  {
+   "K": "-2.3352108236",
+   "t": "-2",
+   "root of": "K^4 + 15*K^3 + 74*K^2 + 138*K + 80",
+   "meaning": "saddle energy (outside the physical range of K)"
+  },
+  {
+   "K": "-2.2087121525",
+   "t": "-3",
+   "root of": "K^2 + 9*K + 15",
+   "meaning": "band edge (outside the physical range of K)"
+  },
+  {
+   "K": "-1.2679491924",
+   "t": "-3",
+   "root of": "K^2 + 6*K + 6",
+   "meaning": "band edge (outside the physical range of K)"
+  },
+  {
+   "K": "-1.0699143670",
+   "t": "-2",
+   "root of": "K^4 + 15*K^3 + 74*K^2 + 138*K + 80",
+   "meaning": "saddle energy (outside the physical range of K)"
+  },
+  {
+   "K": "0",
+   "t": "6",
+   "meaning": "band edge"
+  }
+ ],
+ "L-function at each value": [
+  {
+   "K": "1",
+   "family": "triangular",
+   "t": "274/17",
+   "where": "outside the band",
+   "L-function": null,
+   "conductor": 14634620,
+   "rank": 1,
+   "lookup": "conductor above 500000, outside the LMFDB"
+  },
+  {
+   "K": "2",
+   "family": "triangular",
+   "t": "368/13",
+   "where": "outside the band",
+   "L-function": null,
+   "conductor": 604549660,
+   "lookup": "conductor above 500000, outside the LMFDB"
+  },
+  {
+   "K": "3",
+   "family": "triangular",
+   "t": "1572/37",
+   "where": "outside the band",
+   "L-function": null,
+   "conductor": 1024980660,
+   "lookup": "conductor above 500000, outside the LMFDB"
+  },
+  {
+   "K": "4",
+   "family": "triangular",
+   "t": "1466/25",
+   "where": "outside the band",
+   "L-function": null,
+   "conductor": 3842976620,
+   "lookup": "conductor above 500000, outside the LMFDB"
+  },
+  {
+   "K": "5",
+   "family": "triangular",
+   "t": "998/13",
+   "where": "outside the band",
+   "L-function": null,
+   "conductor": 3100630,
+   "rank": 0,
+   "lookup": "conductor above 500000, outside the LMFDB"
+  },
+  {
+   "K": "6",
+   "family": "triangular",
+   "t": "3972/41",
+   "where": "outside the band",
+   "L-function": null,
+   "conductor": 31309731180,
+   "lookup": "conductor above 500000, outside the LMFDB"
+  },
+  {
+   "K": "7",
+   "family": "triangular",
+   "t": "12016/101",
+   "where": "outside the band",
+   "L-function": null,
+   "conductor": 173453310936220,
+   "lookup": "conductor above 500000, outside the LMFDB"
+  },
+  {
+   "K": "8",
+   "family": "triangular",
+   "t": "8726/61",
+   "where": "outside the band",
+   "L-function": null,
+   "conductor": 628102050730,
+   "lookup": "conductor above 500000, outside the LMFDB"
+  }
+ ],
+ "provenance": {
+  "written by": "python3 -m route build",
+  "date": "2026-12-18"
+ }
+}

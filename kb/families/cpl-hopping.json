@@ -1,0 +1,21 @@
+{
+ "id": "cpl-hopping",
+ "equation": "(-t^5 + t^4 + 11*t^3 - 3*t^2 - 18*t + 12) + (1) 1/X + (2*t^2 + 3*t - 3) 1/Y + (2*t^2 + 3*t - 3) Y + (1) X + (2*t^2 + 3*t - 3) Y/X + (2*t^2 + 3*t - 3) X/Y + (2*t^2 + 3*t - 3) Y^2/X + (2*t^2 + 3*t - 3) X/Y^2 + (1) Y^3/X + (1) X/Y^3 + (1) Y^3/X^2 + (1) X^2/Y^3 = 0",
+ "genus": 7,
+ "sublattice index": 1,
+ "standard form (a1, a2, a3, a4, a6 in t)": null,
+ "special values": [],
+ "special values, not rational": [],
+ "fibres": [],
+ "systems": [
+  {
+   "system": "semiconductor/cpl",
+   "map": "t = E"
+  }
+ ],
+ "shared": false,
+ "provenance": {
+  "written by": "python3 -m route build",
+  "date": "2026-12-18"
+ }
+}

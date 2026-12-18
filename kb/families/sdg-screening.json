@@ -1,0 +1,21 @@
+{
+ "id": "sdg-screening",
+ "equation": "(-t^5 - 20*t^4 - 148*t^3 - 496*t^2 - 732*t - 364) + (2*t^2 + 18*t + 38) 1/X + (2*t^3 + 26*t^2 + 102*t + 120) 1/Y + (2*t^3 + 26*t^2 + 102*t + 120) Y + (2*t^2 + 18*t + 38) X + (3*t + 12) 1/(X Y) + (3*t + 12) Y/X + (-2) 1/Y^2 + (-2) Y^2 + (3*t + 12) X/Y + (3*t + 12) X Y + (1) 1/(X Y^2) + (1) Y^2/X + (1) X/Y^2 + (1) X Y^2 = 0",
+ "genus": 3,
+ "sublattice index": 1,
+ "standard form (a1, a2, a3, a4, a6 in t)": null,
+ "special values": [],
+ "special values, not rational": [],
+ "fibres": [],
+ "systems": [
+  {
+   "system": "plasmas/sdg",
+   "map": "t = K"
+  }
+ ],
+ "shared": false,
+ "provenance": {
+  "written by": "python3 -m route build",
+  "date": "2026-12-18"
+ }
+}

@@ -1,0 +1,21 @@
+{
+ "id": "cem-d-screening",
+ "equation": "(t^6 + 20*t^5 + 160*t^4 + 656*t^3 + 1463*t^2 + 1700*t + 816) + (-2*t^5 - 34*t^4 - 220*t^3 - 676*t^2 - 988*t - 552) 1/X + (-2) 1/Y + (-2) Y + (-2*t^5 - 34*t^4 - 220*t^3 - 676*t^2 - 988*t - 552) X + (t^4 + 16*t^3 + 91*t^2 + 212*t + 169) 1/X^2 + (-1) 1/(X Y) + (-1) Y/X + (-1) X/Y + (-1) X Y + (t^4 + 16*t^3 + 91*t^2 + 212*t + 169) X^2 + (-2*t^2 - 14*t - 22) 1/X^3 + (-2*t^2 - 14*t - 22) X^3 + (1) 1/X^4 + (1) X^4 = 0",
+ "genus": 7,
+ "sublattice index": 1,
+ "standard form (a1, a2, a3, a4, a6 in t)": null,
+ "special values": [],
+ "special values, not rational": [],
+ "fibres": [],
+ "systems": [
+  {
+   "system": "plasmas/cem-d",
+   "map": "t = K"
+  }
+ ],
+ "shared": false,
+ "provenance": {
+  "written by": "python3 -m route build",
+  "date": "2026-12-18"
+ }
+}

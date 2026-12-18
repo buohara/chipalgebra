@@ -1,0 +1,62 @@
+{
+ "id": "semiconductor/fzh",
+ "area": "Semiconductor",
+ "title": "Electron hopping on the fzh net",
+ "net": {
+  "name": "fzh",
+  "source": "RCSR",
+  "vertices": 5,
+  "edges": 8,
+  "faces": 3,
+  "face sizes": [
+   4,
+   6,
+   6
+  ],
+  "neighbours": [
+   3,
+   4
+  ],
+  "cell (a, b, angle)": [
+   3.87598,
+   1.44724,
+   90.0
+  ],
+  "names": [
+   "Angew. Chem. 55, 860 (2016)"
+  ],
+  "plane group": "p2mm",
+  "checked against RCSR coordination sequences": true
+ },
+ "cells": {
+  "vertices": "the wave, one number per vertex",
+  "edges": "one hop per edge, carrying the step factor of the cell it leads to",
+  "faces": "nothing: no flux"
+ },
+ "equation": "E psi(vertex) = sum of psi over the neighbours. With step factors X, Y this is the characteristic equation of the hopping array.",
+ "parameter": {
+  "symbol": "E",
+  "meaning": "energy, in units of the hopping"
+ },
+ "checks before counting": {
+  "V - E + F = 0": true,
+  "boundary of a boundary is empty": true,
+  "largest E on the uniform wave": 3.2924015852
+ },
+ "factors of the equation": [
+  {
+   "kind": "family of its own",
+   "family": "fzh-hopping",
+   "genus (whole points inside the picture)": 3,
+   "terms": 11,
+   "multiplicity": 1,
+   "note": "a curve of genus 3 has a characteristic equation of degree 6 at each prime; not counted yet"
+  }
+ ],
+ "special values": [],
+ "L-function at each value": [],
+ "provenance": {
+  "written by": "python3 -m route build",
+  "date": "2026-12-18"
+ }
+}

@@ -1,0 +1,21 @@
+{
+ "id": "sdk-hopping",
+ "equation": "(-t^5 + 9*t^3 - 4*t^2 - 22*t + 8) + (4) 1/X + (6) 1/Y + (6) Y + (4) X + (t^4 + 4*t^3 - 5*t^2 - 14*t + 7) Y/X + (t^4 + 4*t^3 - 5*t^2 - 14*t + 7) X/Y + (1) Y/X^2 + (4) Y^2/X + (4) X/Y^2 + (1) X^2/Y + (-2*t^2 - 3*t + 4) Y^2/X^2 + (-2*t^2 - 3*t + 4) X^2/Y^2 + (1) Y^3/X^2 + (1) X^2/Y^3 + (1) Y^3/X^3 + (1) X^3/Y^3 = 0",
+ "genus": 5,
+ "sublattice index": 1,
+ "standard form (a1, a2, a3, a4, a6 in t)": null,
+ "special values": [],
+ "special values, not rational": [],
+ "fibres": [],
+ "systems": [
+  {
+   "system": "semiconductor/sdk",
+   "map": "t = E"
+  }
+ ],
+ "shared": false,
+ "provenance": {
+  "written by": "python3 -m route build",
+  "date": "2026-12-18"
+ }
+}

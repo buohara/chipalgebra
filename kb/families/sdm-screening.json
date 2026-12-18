@@ -1,0 +1,21 @@
+{
+ "id": "sdm-screening",
+ "equation": "(-t^6 - 24*t^5 - 242*t^4 - 1312*t^3 - 4007*t^2 - 6452*t - 4216) + (4*t^5 + 80*t^4 + 624*t^3 + 2367*t^2 + 4356*t + 3104) 1/X + (2) 1/Y + (2) Y + (4*t^5 + 80*t^4 + 624*t^3 + 2367*t^2 + 4356*t + 3104) X + (-6*t^4 - 96*t^3 - 556*t^2 - 1376*t - 1232) 1/X^2 + (1) 1/(X Y) + (1) Y/X + (1) X/Y + (1) X Y + (-6*t^4 - 96*t^3 - 556*t^2 - 1376*t - 1232) X^2 + (4*t^3 + 49*t^2 + 196*t + 257) 1/X^3 + (4*t^3 + 49*t^2 + 196*t + 257) X^3 + (-t^2 - 10*t - 26) 1/X^4 + (-t^2 - 10*t - 26) X^4 + (1) 1/X^5 + (1) X^5 = 0",
+ "genus": 9,
+ "sublattice index": 1,
+ "standard form (a1, a2, a3, a4, a6 in t)": null,
+ "special values": [],
+ "special values, not rational": [],
+ "fibres": [],
+ "systems": [
+  {
+   "system": "plasmas/sdm",
+   "map": "t = K"
+  }
+ ],
+ "shared": false,
+ "provenance": {
+  "written by": "python3 -m route build",
+  "date": "2026-12-18"
+ }
+}

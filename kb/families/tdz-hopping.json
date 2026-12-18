@@ -1,0 +1,21 @@
+{
+ "id": "tdz-hopping",
+ "equation": "(-t^6 + 12*t^4 + 4*t^3 - 40*t^2 - 20*t + 6) + (4*t^4 + 2*t^3 - 22*t^2 - 12*t + 4) 1/X + (2*t^2 + 6*t + 6) 1/Y + (2*t^2 + 6*t + 6) Y + (4*t^4 + 2*t^3 - 22*t^2 - 12*t + 4) X + (-4*t^2 - 2*t + 1) 1/X^2 + (t^2 + 4*t + 4) 1/(X Y) + (t^2 + 4*t + 4) Y/X + (t^2 + 4*t + 4) X/Y + (t^2 + 4*t + 4) X Y + (-4*t^2 - 2*t + 1) X^2 + (t + 1) 1/(X^2 Y) + (t + 1) Y/X^2 + (t + 1) X^2/Y + (t + 1) X^2 Y = 0",
+ "genus": 3,
+ "sublattice index": 1,
+ "standard form (a1, a2, a3, a4, a6 in t)": null,
+ "special values": [],
+ "special values, not rational": [],
+ "fibres": [],
+ "systems": [
+  {
+   "system": "semiconductor/tdz",
+   "map": "t = E"
+  }
+ ],
+ "shared": false,
+ "provenance": {
+  "written by": "python3 -m route build",
+  "date": "2026-12-18"
+ }
+}

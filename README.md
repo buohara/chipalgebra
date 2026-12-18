@@ -1,20 +1,20 @@
 # lfunctions
 
-[![tests](https://github.com/buohara/lfunctions/actions/workflows/tests.yml/badge.svg)](https://github.com/buohara/lfunctions/actions/workflows/tests.yml)
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24902116.svg)](https://doi.org/10.5281/zenodo.24902116)
 
 This repository studies L-functions as descriptions of physical systems. Zeta functions and L-functions are known
 to be the partition functions of several model systems, and the phases of those systems are read from the
 variable s. The goal of this project is to use numerical exploration of physical systems to find and classify
-L-functions, in order to assist materials research. The repository also holds work on hardware from algebras, on
-whole-number rotors and on a learning-cell chip.
+L-functions, in order to assist materials research. Earlier work on hardware from algebras, on whole-number rotors
+and on a learning-cell chip is kept in [archive](archive/).
 
-| Part | Writeup | Code |
-|---|---|---|
-| [L-Functions of Physical Systems](#l-functions-of-physical-systems) | [Meshes, Duals and Primes](docs/lfunction/lfunction2.pdf); working notes in [docs/lfunction](docs/lfunction/) | [experiments/mesh_lfunction](experiments/mesh_lfunction/) |
-| [Hardware from Algebras](#hardware-from-algebras) | [paper](docs/paper/chipalgebra.pdf) (the target design; the code implements parts of it) | [src/chipalgebra](src/chipalgebra/), [experiments](experiments/) (top-level scripts) |
-| [Transforms and Sampling](#transforms-and-sampling-with-whole-number-rotors) | [Transforms and Sampling with Whole-Number Rotors](docs/sampling/sampling.pdf) | [experiments/sampling](experiments/sampling/) |
-| Learning-cell chip | [docs/DROID.md](docs/DROID.md) | [experiments/learning_cell](experiments/learning_cell/) |
+| Folder | Contents |
+|---|---|
+| [kb](kb/) | the knowledge base: systems by physics area ([INDEX.md](kb/INDEX.md)) and by L-function ([LFUNCTIONS.md](kb/LFUNCTIONS.md)) |
+| [route](route/) | the code that takes a system from its cells to its L-function and writes the knowledge base |
+| [docs/lfunction](docs/lfunction/) | the article [Meshes, Duals and Primes](docs/lfunction/lfunction2.pdf) and working notes |
+| [experiments/mesh_lfunction](experiments/mesh_lfunction/) | scripts ([index](experiments/mesh_lfunction/INDEX.md)), measured results ([NOTES.md](experiments/mesh_lfunction/NOTES.md)), and what was tried and failed ([TRIED.md](experiments/mesh_lfunction/TRIED.md)) |
+| [archive](archive/) | earlier work: hardware from algebras, whole-number rotors, a learning-cell chip |
 
 ## L-Functions of Physical Systems
 
@@ -40,6 +40,110 @@ used to classify materials or their phases.
 L-functions, in order to assist materials research. Systems are worked through one at a time. For each system the
 L-function is found, and what each value of s reads is recorded. A value of s can read a phase boundary, a free
 energy, a loop value or a family of exact solutions.
+
+**The conjecture.** The project is guided by one conjecture. The L-functions of physical systems form a table
+that does for physical systems what the periodic table does for the elements and what the standard model does for
+the particles, and the phase diagram of each system is read from its L-functions.
+
+The reason to expect such a table is that all three are tables of representations. The periodic table sorts the
+elements by the representations of rotation symmetry, which are the shells. The standard model sorts the
+particles by the representations of its gauge groups. An L-function belongs to a representation as well: its
+degree is the dimension of the representation, and its group is the image.
+
+A row of the table is one system. It holds the degree, the group, and a strip along the system's parameter that
+shows the transitions and the L-function between them. The strip for the electron on the square net is the
+following.
+
+```
+energy E:    1      2      3      4      5      6       7       10
+           15.a   24.a   21.a   edge   15.a   120.b   231.a   840.d (rank 1)
+           └── inside the band ──┘      └────── outside the band ──────┘
+```
+
+The conjecture has parts. Each part is measured, or seen once, or open.
+
+| Part | Statement | State on 18 December 2026 |
+|---|---|---|
+| degree | The degree, which is how many numbers each prime gives, is the dimension of the mesh. | Measured for the free field on meshes of 2 to 5 dimensions. |
+| transitions | A transition of the system is a value of the parameter where its equation degenerates. | Measured for band edges, saddle energies, touching bands and the Ising critical temperatures. All of these were known before. |
+| conductor | The primes of the conductor are the primes at which the parameter meets a transition. | Measured at all 108 curves of the two shared families, and at 117 of the 132 curves that belong to one net. |
+| fingerprint | Two systems with the same L-function share their exact quantities up to simple fractions, and a duality appears as equal L-functions. | Measured: 15 L-functions occur in more than one area, and the dual temperatures of the triangular and honeycomb Ising magnets carry equal L-functions. |
+| values | The values at s = 1 and s = 2 are the density of states, the Green function and the free energy. | Measured in the two shared families. The free energy fails at fractional parameters, and all three fail for the 15 curves that belong to one net. |
+| rank | A zero at s = 1 goes with exact waves whose step factors are fractions. | Seen for the plane with mass. |
+| group | The group of the L-function is the symmetry of the system, and in 4D the gauge group appears in it. | Open. The first test is the count for a field in an SU(2) background. |
+| prediction | A row predicts a transition or a property that had not been computed or measured. | Not done. This is the test of the conjecture. |
+
+The conductor part can be checked by hand. The electron on the square net has transitions at E = −4, 0 and 4. At
+E = 5 the distances to them are 9, 5 and 1. The primes in those distances are 3 and 5, and the conductor is 15.
+
+A part that fails for some system is a result, and it is recorded with the system.
+
+**The route and the knowledge base.** Each system goes through six stages, and the result is an entry in
+[kb](kb/). The entries are written by `python3 -m route build` and are not edited by hand.
+
+| Stage | What happens |
+|---|---|
+| 1. Cells | The lattice is taken as vertices, edges and faces, from a dataset where one exists. |
+| 2. Equation | The field and the operator are placed on the cells. Step factors X, Y turn this into one whole-number equation with a parameter (energy, temperature or screening length). |
+| 3. Family | The equation is a curve for each value of the parameter. The values where the curve degenerates are found. |
+| 4. Frobenius | Solutions are counted modulo p and compared with the curve's number a_p at each prime. |
+| 5. Identify | The curve is looked up in the LMFDB, the public database of L-functions. |
+| 6. Read | Direct sums on the mesh are compared with the curve's periods and L-values. |
+
+The systems are classified by physics area. The table gives the state of the knowledge base on 18 December 2026.
+
+| Area | System | Entries | L-functions with an LMFDB label |
+|---|---|---|---|
+| QED | none yet: taken on the 4D mesh only | 0 | 0 |
+| Electroweak | none yet: taken on the 4D mesh only | 0 | 0 |
+| Strong | none yet | 0 | 0 |
+| Nuclear | none yet | 0 | 0 |
+| Ising models | the Ising magnet on the square, triangular, honeycomb and Lieb nets | 4 | 15 |
+| Semiconductor | an electron hopping on a plane net: five built-in nets, the square net in a magnetic field, and 57 nets from the RCSR database | 63 | 74 |
+| Plasmas | a screened charge on a plane net: five built-in nets and 42 RCSR nets | 47 | 56 |
+
+The route handles two step factors so far, which is a plane mesh. The 4D results further down this page were
+made before the route existed and are not entries yet.
+
+Two equations serve 21 of the 114 systems. The other 93 equations each belong to one net, and 15 of those are
+curves of genus one, which is the case the later stages handle.
+
+```
+square family        X + 1/X + Y + 1/Y = t                       special values t = -4, 0, 4
+triangular family    X + 1/X + Y + 1/Y + X Y + 1/(X Y) = t       special values t = -3, -2, 6
+```
+
+| System | Family | Map |
+|---|---|---|
+| electron on the square net | square | t = E |
+| electron on the honeycomb net (graphene) | triangular | t = E² − 3 |
+| electron on the kagome net | triangular | t = E² − 2E − 2, and a flat band at E = −2 |
+| electron on the square net with half a unit of flux per face | square | t = E² − 4 |
+| screened charge on the square net | square | t = K + 4, with K the inverse square of the screening length |
+| Ising magnet on the square net | square | t = (v² + 1)² / (v (1 − v²)), with v = tanh(J/kT) |
+
+The special values are the band edges and saddle energies of the electron, the point E = 0 where the two bands of
+graphene touch, and the critical temperature of the magnet. The magnet reaches t = 4 exactly at v = √2 − 1, and
+the same calculation gives 2 − √3 on the triangular net and 1/√3 on the honeycomb net. These three values are
+the known ones.
+
+The build computed the curve at 240 parameter values, which gave 200 different curves. The measured results are
+the following.
+
+| Check or reading | Result |
+|---|---|
+| direct count of solutions modulo p against a_p, primes below 100 | agrees at all 202 values where the points at infinity could be counted; at the other 38 those points were not counted independently |
+| LMFDB label | found at 179 values, which carry 128 different L-functions; at the other 61 the conductor is above the database's range |
+| one L-function in more than one physics area | 15 cases |
+| energy inside a band: density of states | a simple fraction times (real period)/4π², at all 17 curves of the two shared families |
+| energy outside the band: Green function at the origin | a simple fraction times (imaginary period)/2π, at all 79 curves |
+| energy outside the band: free energy | a simple fraction times L′(0), at all 54 whole-number t, and at none of the 25 fractional t |
+
+One curve can be followed by hand. The electron on the square net at E = 5 has the curve 15.a6 of the LMFDB. The
+average of 1/(5 − X − 1/X − Y − 1/Y) over the waves is 0.254049840024, which is the curve's imaginary period
+divided by 2π. The average of the logarithm is 1.50798260228, which is 6 L′(0). The same L-function, 15.a,
+belongs to the screened charge on the square net at K = 1 and to the electron in a magnetic field of half a unit
+of flux per face at E = ±3. [kb/README.md](kb/README.md) describes the entries.
 
 **The line, by hand** ([line_gas.py](experiments/mesh_lfunction/line_gas.py)). The wire's equation
 V(k+1) = 3V(k) − V(k−1) keeps Q = a² − 3ab + b² for neighbouring values a, b.
@@ -187,102 +291,49 @@ p = 7: 843 = 120·7 + 3; Fermat's trick), so under prime refinement the mass is 
 needs roots of x, and only special masses stay whole numbers. Open: the same for the 4D mass term, for charge
 (edge rotor R → R^N), and for renormalization in other theories.
 
-**A two-loop count with plain equations (13 December).** A first count of a diagram with two loops: an electron
-loop with one photon across it. Each line is on the plain equation, the mesh's second difference with one time
-direction, u₀ − u₁ − u₂ − u₃ + 4 = −m² (m = 0 for the photon), and the lines are tied by "the photon carries
-X/X′", X and X′ the step factors of the two electron lines. These are scalar equations. By Feynman's rules the
-diagram is 2m² × (the three lines together) plus products of one-line loops, so in the continuum they are the
-right ones; the mesh's own meeting point for ψ even is not settled. The photon's equation is the mesh's own
-(F on faces). The first run had the sign of m² wrong; the numbers here are the corrected ones
-([consistency.py](experiments/mesh_lfunction/consistency.py)).
-
-| What was counted | Found |
-|---|---|
-| the diagram, modulo p | the count equals the diagram drawn on the mesh with every line cut off at p steps (primes 7 to 31); this holds whatever the equations are |
-| the photon's line alone | two numbers per prime, a modular form of level 12; gives the value in the table above |
-| the electron's line alone | four numbers per prime at good primes; no whole L-function yet |
-| the three lines together, with everything built from one or two lines taken away | large and irregular: many numbers per prime |
-| the three lines, cut into slices at fixed photon wave (the electron in one fixed wave of A) | photon along an axis: a plane curve (the plane with the electron's mass) plus a 3D part fixed by four numbers per prime, checked exactly at p = 7, 11, 17, 19. General photon waves: each slice varies by about 1.4 p; not pinned down |
-
-So the many numbers of the tied diagram are, where checked, a family of small rules, one for each photon wave.
-Along an axis the family has one counting rule; two square roots, √(25 − 4l) and √((4l − 1)(4l − 81)) with
-l = z + 2 + 1/z for the photon's step factor z, decide the shape of the four numbers at each prime. The three
-equations also have exact solutions in fractions, for instance electrons (t, t, 2, 2) and (t/z, t/z, 2, 2) with
-photon (z, z, 1, 1) for any t and z ([slice_family.py](experiments/mesh_lfunction/slice_family.py)).
-Scripts: [two_loop_count.py](experiments/mesh_lfunction/two_loop_count.py),
+**A two-loop count (13 December, open).** A diagram with two loops, an electron loop with one photon across it,
+was counted modulo primes with each line on the plain mass equation. Modulo p the count equals the diagram with
+every line cut off at p steps. Cut into slices at a fixed photon wave, the count along an axis follows one rule
+for the whole family, with four numbers per prime, and the three equations have exact solutions in fractions.
+The details are in [NOTES.md](experiments/mesh_lfunction/NOTES.md). The scripts are
+[two_loop_count.py](experiments/mesh_lfunction/two_loop_count.py),
 [one_line_counts.py](experiments/mesh_lfunction/one_line_counts.py),
 [two_loop_split.py](experiments/mesh_lfunction/two_loop_split.py),
-[two_loop_slices.py](experiments/mesh_lfunction/two_loop_slices.py). Set aside the same day: QED as an Euler
-product with the geometry inside s ([TRIED.md](experiments/mesh_lfunction/TRIED.md)).
+[two_loop_slices.py](experiments/mesh_lfunction/two_loop_slices.py),
+[slice_family.py](experiments/mesh_lfunction/slice_family.py) and
+[consistency.py](experiments/mesh_lfunction/consistency.py). An earlier attempt, which read QED as an Euler
+product with the geometry inside s, was set aside the same day ([TRIED.md](experiments/mesh_lfunction/TRIED.md)).
+
+**From curves to higher dimensions** ([free_ladder.py](experiments/mesh_lfunction/free_ladder.py)). On a plane
+mesh the equation has two step factors and is a curve. On a mesh of n dimensions it has n step factors. The free
+field with mass has the equation u₁ + … + uₙ = M with uᵢ = Xᵢ + 1/Xᵢ, and the count over fields of p, p², p³, …
+elements shows how many numbers each prime gives.
+
+| Mesh | Shape of the equation | Numbers per prime | Size of each | Cases that pass |
+|---|---|---|---|---|
+| 2D, the plane | curve | 2 | √p | 74 of 74 |
+| 3D | surface | 3 | p | 48 of 48 |
+| 4D, spacetime | threefold | 4 | p√p | 16 of 16 |
+| 5D, the mesh of the conformal algebra | fourfold | 5 | p² | 6 of 6 |
+
+A case is one prime and one mass. It passes when the n numbers solve one equation with whole coefficients, all
+have the stated size, and predict the next count. No case passes with n − 1 numbers.
 
 **Next.**
 
-1. The plane models have not been read as partition functions. Their states, their energy and their phases in s
+1. The route is to be extended from two step factors to four, so that 4D QED, the electroweak theory and the
+   strong force can have entries. The earlier 4D counts (photon, W, Z, Higgs, a field in an SU(2) background, a
+   charged field with half a unit of flux) are the first systems to bring in. No SU(3) field is on the mesh yet.
+2. Made-up theories on the 5D mesh of the conformal algebra can use the same extension.
+3. Seventy-eight equations of the RCSR nets are curves of genus three or more. Their characteristic equations
+   have degree six or more at each prime and are not counted yet.
+4. The nets are not yet linked to materials. JARVIS-WTB and the OPTIMADE providers hold hopping models and
+   structures that can be matched to each net.
+5. The plane models have not been read as partition functions. Their states, their energy and their phases in s
    are still to be found.
-2. Further physical systems will be worked through one at a time and added to the tables.
-3. Several questions are open in 4D: the curve behind a slice's four numbers, the whole L-function of one slice,
-   a direct sum of the three-line diagram, the electron with ψ even in a fixed A, the electroweak case with SU(2)
-   turns, and what turns the two numbers per prime into physical values.
-
-## Hardware from Algebras
-
-An algebra is given by its elements, operations and laws; the tool generates FPGA hardware for it and proves at
-each step that the hardware has the algebra's properties. Not yet built: agents that propose designs, a
-specification language for new algebras, and one build command covering everything below.
-
-The main tool derives multiplication schemes for Clifford algebras. A term-by-term product in an n-dimensional
-algebra takes up to n² multiplications; the schemes take fewer. Each scheme is checked by an exact identity in
-whole numbers, turned into Verilog, and proved correct for every input on the synthesized netlist.
-
-| Algebra | Use | Term by term | Scheme |
-|---|---|---|---|
-| Cl(0,2) | quaternions | 16 | 8 |
-| Cl(3,0) | space | 64 | 21 |
-| Cl(3,0,1), even part | rigid motions | 48 | 24 |
-| Cl(4,1), even part | conformal motions | 256 | 56 |
-| Cl(4,1) | conformal geometry | 1024 | 147 |
-
-The smaller counts follow from the known structure of these algebras. The tool adds the checkable form, proofs
-down to the circuit, and measured hardware cost. The Cl(4,1) circuit uses a seventh of the multiplier blocks of
-the term-by-term version and about a third more logic.
-
-```sh
-PYTHONPATH=src python3 experiments/multiplication_counts.py     # thirteen algebras
-PYTHONPATH=src python3 experiments/scheme_hardware.py --synth   # Verilog, simulation, sizes
-```
-
-Whole cores are built from a small specification language in the style of Maude. Each stage is tested against
-the one before it; `--prove` proves what it can for every input.
-
-| Spec | Algebra | Core | Proven for every input |
-|---|---|---|---|
-| [gf256.calg](specs/gf256.calg) | the field GF(2^8) | one-cycle add, multiply, inverse | laws, circuit model and Verilog |
-| [ntt_12289.calg](specs/ntt_12289.calg) | length-1024 transform over Z/12289 | in-place transform with one butterfly | the modular multiplier |
-| [cga.calg](specs/cga.calg) | Cl(4,1) | register machine, 8 multipliers, 129 cycles per product | laws, circuit model, sign logic |
-
-## Transforms and Sampling with Whole-Number Rotors
-
-Note: [Transforms and Sampling with Whole-Number Rotors](docs/sampling/sampling.pdf) · scripts:
-[experiments/sampling](experiments/sampling/) (`worked_examples.py` recomputes every number in the note)
-
-A whole-number rotor R = a + b e₂₃ + c e₃₁ + d e₁₂ (a, b, c, d integers) is an exact rotation with denominator
-|R|² = a² + b² + c² + d². The note carries the number-theoretic transform and sampling theory over to rotations.
-
-```
-ordinary                                 with rotors
-NTT        ω^N = 1 (mod p), N | p − 1    R^N = 1 (mod p), N | p + 1
-Nyquist    samples on a mesh             rotations refined by the p + 1 rotors of size p
-coprime    spacings p, q                 a rotor and its reverse in the plane
-```
-
-| Result | Value | Status |
-|---|---|---|
-| spread of the 6 rotors of size 5 over the sphere | largest eigenvalue ≤ 0.714 for degrees 1–12, below 2√5/6 = 0.745 (random: up to 0.807) | known theorem (Lubotzky, Phillips, Sarnak 1986), measured |
-| quadrature on the sphere | rotor points beat random at low degree; the Fibonacci spiral is far better | measured |
-| algebra of space modulo 13 | splits into two 2 × 2 matrix halves: 64 → 16 multiplications (14 with Strassen) | checked on 200 random products |
-| rotor transform modulo 5 | length 6 with R = 3 + e₃₁ + e₁₂ (no scalar root of order 6 exists) | known (field with p² elements) |
-| sparse array in the plane, rotors 2 ± e₁₂ | 58 sensors cover a gap-free 21 × 21 block of differences; a full 8 × 8 array (64) covers 15 × 15 | measured; a case of Vaidyanathan and Pal (2011) |
-| rigid motions (motors) of prime size | — | next |
+6. Several questions are open in 4D: the curve behind a slice's four numbers, the whole L-function of one slice,
+   a direct sum of the three-line diagram, the electron with ψ even in a fixed A, and what turns the two numbers
+   per prime into physical values.
 
 ## License
 

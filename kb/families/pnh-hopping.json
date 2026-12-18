@@ -1,0 +1,21 @@
+{
+ "id": "pnh-hopping",
+ "equation": "(-t^4 + 9*t^2 + 4*t) + (1) 1/X + (t^2 + 4*t + 1) 1/Y + (t^2 + 4*t + 1) Y + (1) X + (t^2 + 4*t + 1) Y/X + (t^2 + 4*t + 1) X/Y + (t^2 + 4*t + 1) Y^2/X + (t^2 + 4*t + 1) X/Y^2 + (1) Y^3/X + (1) X/Y^3 + (1) Y^3/X^2 + (1) X^2/Y^3 = 0",
+ "genus": 7,
+ "sublattice index": 1,
+ "standard form (a1, a2, a3, a4, a6 in t)": null,
+ "special values": [],
+ "special values, not rational": [],
+ "fibres": [],
+ "systems": [
+  {
+   "system": "semiconductor/pnh",
+   "map": "t = E"
+  }
+ ],
+ "shared": false,
+ "provenance": {
+  "written by": "python3 -m route build",
+  "date": "2026-12-18"
+ }
+}

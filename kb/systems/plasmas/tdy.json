@@ -1,0 +1,205 @@
+{
+ "id": "plasmas/tdy",
+ "area": "Plasmas",
+ "title": "Screened charge on the tdy net",
+ "net": {
+  "name": "tdy",
+  "source": "RCSR",
+  "vertices": 3,
+  "edges": 6,
+  "faces": 3,
+  "face sizes": [
+   3,
+   4,
+   5
+  ],
+  "neighbours": [
+   3,
+   4,
+   5
+  ],
+  "cell (a, b, angle)": [
+   1.7297,
+   1.73242,
+   119.8688
+  ],
+  "keywords": [
+   "self-dual"
+  ],
+  "plane group": "p1",
+  "checked against RCSR coordination sequences": true
+ },
+ "cells": {
+  "vertices": "the potential phi and the charge",
+  "edges": "the field, the difference of phi along the edge",
+  "faces": "nothing"
+ },
+ "equation": "(Laplace + K) phi = charge, with Laplace = (boundary sum) of (difference along edges). The equation of the system is where this operator has a wave with no charge.",
+ "parameter": {
+  "symbol": "K",
+  "meaning": "K = kappa^2, the inverse square of the screening length, in mesh units"
+ },
+ "checks before counting": {
+  "V - E + F = 0": true,
+  "boundary of a boundary is empty": true,
+  "constant potential: K = 0 solves the equation on the uniform wave": true,
+  "no solution with K > 0 on the uniform wave": true
+ },
+ "factors of the equation": [
+  {
+   "kind": "family of its own",
+   "family": "tdy-screening",
+   "genus (whole points inside the picture)": 1,
+   "terms": 9,
+   "multiplicity": 1
+  }
+ ],
+ "special values": [
+  {
+   "K": "-8.0381843386",
+   "root of": "K^5 + 23*K^4 + 202*K^3 + 850*K^2 + 1717*K + 1331",
+   "meaning": "no real wave degenerates here (outside the physical range of K)"
+  },
+  {
+   "K": "-7.7320508076",
+   "root of": "K^2 + 12*K + 33",
+   "meaning": "band edge (outside the physical range of K)"
+  },
+  {
+   "K": "-6.8951065159",
+   "root of": "K^3 + 12*K^2 + 41*K + 40",
+   "meaning": "saddle energy (outside the physical range of K)"
+  },
+  {
+   "K": "-5.7320508076",
+   "root of": "K^2 + 8*K + 13",
+   "meaning": "saddle energy (outside the physical range of K)"
+  },
+  {
+   "K": "-5.2814535938",
+   "root of": "K^5 + 23*K^4 + 202*K^3 + 850*K^2 + 1717*K + 1331",
+   "meaning": "band edge (outside the physical range of K)"
+  },
+  {
+   "K": "-4.6180339887",
+   "root of": "K^2 + 7*K + 11",
+   "meaning": "band edge (outside the physical range of K)"
+  },
+  {
+   "K": "-4.2679491924",
+   "root of": "K^2 + 12*K + 33",
+   "meaning": "saddle energy (outside the physical range of K)"
+  },
+  {
+   "K": "-4",
+   "meaning": "saddle energy (outside the physical range of K)"
+  },
+  {
+   "K": "-3.3972950693",
+   "root of": "K^3 + 12*K^2 + 41*K + 40",
+   "meaning": "band edge (outside the physical range of K)"
+  },
+  {
+   "K": "-2.3819660113",
+   "root of": "K^2 + 7*K + 11",
+   "meaning": "no real wave degenerates here (outside the physical range of K)"
+  },
+  {
+   "K": "-2.2981109319",
+   "root of": "K^5 + 23*K^4 + 202*K^3 + 850*K^2 + 1717*K + 1331",
+   "meaning": "band edge (outside the physical range of K)"
+  },
+  {
+   "K": "-2.2679491924",
+   "root of": "K^2 + 8*K + 13",
+   "meaning": "saddle energy (outside the physical range of K)"
+  },
+  {
+   "K": "-1.7075984148",
+   "root of": "K^3 + 12*K^2 + 41*K + 40",
+   "meaning": "saddle energy (outside the physical range of K)"
+  },
+  {
+   "K": "0",
+   "meaning": "band edge"
+  }
+ ],
+ "L-function at each value": [
+  {
+   "K": "1",
+   "family": "tdy-screening",
+   "t": "1",
+   "where": "outside the band",
+   "L-function": null,
+   "conductor": 9317311960,
+   "lookup": "conductor above 500000, outside the LMFDB"
+  },
+  {
+   "K": "2",
+   "family": "tdy-screening",
+   "t": "2",
+   "where": "outside the band",
+   "L-function": null,
+   "conductor": 423167400744,
+   "lookup": "conductor above 500000, outside the LMFDB"
+  },
+  {
+   "K": "3",
+   "family": "tdy-screening",
+   "t": "3",
+   "where": "outside the band",
+   "L-function": null,
+   "conductor": 1664141302824,
+   "lookup": "conductor above 500000, outside the LMFDB"
+  },
+  {
+   "K": "4",
+   "family": "tdy-screening",
+   "t": "4",
+   "where": "outside the band",
+   "L-function": null,
+   "conductor": 12466724927800,
+   "lookup": "conductor above 500000, outside the LMFDB"
+  },
+  {
+   "K": "5",
+   "family": "tdy-screening",
+   "t": "5",
+   "where": "outside the band",
+   "L-function": null,
+   "conductor": 8090739660120,
+   "lookup": "conductor above 500000, outside the LMFDB"
+  },
+  {
+   "K": "6",
+   "family": "tdy-screening",
+   "t": "6",
+   "where": "outside the band",
+   "L-function": null,
+   "conductor": 2807018673351960,
+   "lookup": "conductor above 500000, outside the LMFDB"
+  },
+  {
+   "K": "7",
+   "family": "tdy-screening",
+   "t": "7",
+   "where": "outside the band",
+   "L-function": null,
+   "conductor": 10150411869840088,
+   "lookup": "conductor above 500000, outside the LMFDB"
+  },
+  {
+   "K": "8",
+   "family": "tdy-screening",
+   "t": "8",
+   "where": "outside the band",
+   "L-function": null,
+   "conductor": 1761706673500848,
+   "lookup": "conductor above 500000, outside the LMFDB"
+  }
+ ],
+ "provenance": {
+  "written by": "python3 -m route build",
+  "date": "2026-12-18"
+ }
+}

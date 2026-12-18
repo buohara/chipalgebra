@@ -1,0 +1,21 @@
+{
+ "id": "cpz-screening",
+ "equation": "(-t^5 - 17*t^4 - 105*t^3 - 287*t^2 - 332*t - 122) + (2) 1/X + (2*t^3 + 20*t^2 + 60*t + 50) 1/Y + (2*t^3 + 20*t^2 + 60*t + 50) Y + (2) X + (2*t + 10) Y/X + (-t - 3) 1/Y^2 + (-t - 3) Y^2 + (2*t + 10) X/Y + (2) Y^2/X + (2) X/Y^2 = 0",
+ "genus": 3,
+ "sublattice index": 1,
+ "standard form (a1, a2, a3, a4, a6 in t)": null,
+ "special values": [],
+ "special values, not rational": [],
+ "fibres": [],
+ "systems": [
+  {
+   "system": "plasmas/cpz",
+   "map": "t = K"
+  }
+ ],
+ "shared": false,
+ "provenance": {
+  "written by": "python3 -m route build",
+  "date": "2026-12-18"
+ }
+}

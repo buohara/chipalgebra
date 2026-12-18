@@ -1,0 +1,228 @@
+{
+ "id": "semiconductor/cpa",
+ "area": "Semiconductor",
+ "title": "Electron hopping on the cpa net",
+ "net": {
+  "name": "cpa",
+  "source": "RCSR",
+  "vertices": 5,
+  "edges": 8,
+  "faces": 3,
+  "face sizes": [
+   4,
+   6,
+   6
+  ],
+  "neighbours": [
+   3,
+   4
+  ],
+  "cell (a, b, angle)": [
+   2.41422,
+   2.41422,
+   90.0
+  ],
+  "keywords": [
+   "circle packing"
+  ],
+  "plane group": "p4mm",
+  "checked against RCSR coordination sequences": true
+ },
+ "cells": {
+  "vertices": "the wave, one number per vertex",
+  "edges": "one hop per edge, carrying the step factor of the cell it leads to",
+  "faces": "nothing: no flux"
+ },
+ "equation": "E psi(vertex) = sum of psi over the neighbours. With step factors X, Y this is the characteristic equation of the hopping array.",
+ "parameter": {
+  "symbol": "E",
+  "meaning": "energy, in units of the hopping"
+ },
+ "checks before counting": {
+  "V - E + F = 0": true,
+  "boundary of a boundary is empty": true,
+  "largest E on the uniform wave": 3.2360679775
+ },
+ "factors of the equation": [
+  {
+   "kind": "flat band",
+   "equation": "E = 0",
+   "multiplicity": 1
+  },
+  {
+   "kind": "family of its own",
+   "family": "cpa-hopping",
+   "genus (whole points inside the picture)": 1,
+   "terms": 9,
+   "multiplicity": 1
+  }
+ ],
+ "special values": [
+  {
+   "E": "-3.2360679775",
+   "root of": "E^2 + 2*E - 4",
+   "meaning": "band edge"
+  },
+  {
+   "E": "-2",
+   "meaning": "flat point"
+  },
+  {
+   "E": "-1.4142135624",
+   "root of": "E^2 - 2",
+   "meaning": "saddle energy (the density of states diverges)"
+  },
+  {
+   "E": "-1.2360679775",
+   "root of": "E^2 - 2*E - 4",
+   "meaning": "two bands touch"
+  },
+  {
+   "E": "0",
+   "meaning": "two bands touch"
+  },
+  {
+   "E": "1.2360679775",
+   "root of": "E^2 + 2*E - 4",
+   "meaning": "two bands touch"
+  },
+  {
+   "E": "1.4142135624",
+   "root of": "E^2 - 2",
+   "meaning": "saddle energy (the density of states diverges)"
+  },
+  {
+   "E": "2",
+   "meaning": "flat point"
+  },
+  {
+   "E": "3.2360679775",
+   "root of": "E^2 - 2*E - 4",
+   "meaning": "band edge"
+  }
+ ],
+ "L-function at each value": [
+  {
+   "E": "-6",
+   "family": "cpa-hopping",
+   "t": "-6",
+   "where": "outside the band",
+   "L-function": "179520.cb",
+   "label": "179520.cb1",
+   "conductor": 179520,
+   "rank": 1
+  },
+  {
+   "E": "-5",
+   "family": "cpa-hopping",
+   "t": "-5",
+   "where": "outside the band",
+   "L-function": null,
+   "conductor": 34587630,
+   "rank": 0,
+   "lookup": "conductor above 500000, outside the LMFDB"
+  },
+  {
+   "E": "-4",
+   "family": "cpa-hopping",
+   "t": "-4",
+   "where": "outside the band",
+   "L-function": "5040.bf",
+   "label": "5040.bf1",
+   "conductor": 5040,
+   "rank": 0
+  },
+  {
+   "E": "-3",
+   "family": "cpa-hopping",
+   "t": "-3",
+   "where": "inside the band",
+   "L-function": "11550.bw",
+   "label": "11550.bw4",
+   "conductor": 11550,
+   "rank": 1
+  },
+  {
+   "E": "-2",
+   "family": "cpa-hopping",
+   "t": "-2",
+   "where": "special value"
+  },
+  {
+   "E": "-1",
+   "family": "cpa-hopping",
+   "t": "-1",
+   "where": "inside the band",
+   "L-function": "90.c",
+   "label": "90.c8",
+   "conductor": 90,
+   "rank": 0
+  },
+  {
+   "E": "0",
+   "family": "cpa-hopping",
+   "t": "0",
+   "where": "special value"
+  },
+  {
+   "E": "1",
+   "family": "cpa-hopping",
+   "t": "1",
+   "where": "inside the band",
+   "L-function": "90.c",
+   "label": "90.c8",
+   "conductor": 90,
+   "rank": 0
+  },
+  {
+   "E": "2",
+   "family": "cpa-hopping",
+   "t": "2",
+   "where": "special value"
+  },
+  {
+   "E": "3",
+   "family": "cpa-hopping",
+   "t": "3",
+   "where": "inside the band",
+   "L-function": "11550.bw",
+   "label": "11550.bw4",
+   "conductor": 11550,
+   "rank": 1
+  },
+  {
+   "E": "4",
+   "family": "cpa-hopping",
+   "t": "4",
+   "where": "outside the band",
+   "L-function": "5040.bf",
+   "label": "5040.bf1",
+   "conductor": 5040,
+   "rank": 0
+  },
+  {
+   "E": "5",
+   "family": "cpa-hopping",
+   "t": "5",
+   "where": "outside the band",
+   "L-function": null,
+   "conductor": 34587630,
+   "rank": 0,
+   "lookup": "conductor above 500000, outside the LMFDB"
+  },
+  {
+   "E": "6",
+   "family": "cpa-hopping",
+   "t": "6",
+   "where": "outside the band",
+   "L-function": "179520.cb",
+   "label": "179520.cb1",
+   "conductor": 179520,
+   "rank": 1
+  }
+ ],
+ "provenance": {
+  "written by": "python3 -m route build",
+  "date": "2026-12-18"
+ }
+}

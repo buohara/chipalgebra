@@ -1,0 +1,21 @@
+{
+ "id": "tdv-screening",
+ "equation": "(-t^6 - 24*t^5 - 226*t^4 - 1056*t^3 - 2537*t^2 - 2892*t - 1184) + (2*t^4 + 34*t^3 + 206*t^2 + 518*t + 440) 1/X + (5*t^2 + 40*t + 81) 1/Y + (5*t^2 + 40*t + 81) Y + (2*t^4 + 34*t^3 + 206*t^2 + 518*t + 440) X + (-t^2 - 8*t - 17) 1/X^2 + (2*t^2 + 18*t + 40) 1/(X Y) + (2*t^2 + 18*t + 40) Y/X + (2*t^2 + 18*t + 40) X/Y + (2*t^2 + 18*t + 40) X Y + (-t^2 - 8*t - 17) X^2 + (t + 4) 1/(X^2 Y) + (t + 4) Y/X^2 + (t + 4) X^2/Y + (t + 4) X^2 Y = 0",
+ "genus": 3,
+ "sublattice index": 1,
+ "standard form (a1, a2, a3, a4, a6 in t)": null,
+ "special values": [],
+ "special values, not rational": [],
+ "fibres": [],
+ "systems": [
+  {
+   "system": "plasmas/tdv",
+   "map": "t = K"
+  }
+ ],
+ "shared": false,
+ "provenance": {
+  "written by": "python3 -m route build",
+  "date": "2026-12-18"
+ }
+}

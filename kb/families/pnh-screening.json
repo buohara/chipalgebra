@@ -1,0 +1,21 @@
+{
+ "id": "pnh-screening",
+ "equation": "(-t^4 - 18*t^3 - 111*t^2 - 268*t - 198) + (1) 1/X + (t^2 + 12*t + 32) 1/Y + (t^2 + 12*t + 32) Y + (1) X + (t^2 + 12*t + 32) Y/X + (t^2 + 12*t + 32) X/Y + (t^2 + 12*t + 32) Y^2/X + (t^2 + 12*t + 32) X/Y^2 + (1) Y^3/X + (1) X/Y^3 + (1) Y^3/X^2 + (1) X^2/Y^3 = 0",
+ "genus": 7,
+ "sublattice index": 1,
+ "standard form (a1, a2, a3, a4, a6 in t)": null,
+ "special values": [],
+ "special values, not rational": [],
+ "fibres": [],
+ "systems": [
+  {
+   "system": "plasmas/pnh",
+   "map": "t = K"
+  }
+ ],
+ "shared": false,
+ "provenance": {
+  "written by": "python3 -m route build",
+  "date": "2026-12-18"
+ }
+}

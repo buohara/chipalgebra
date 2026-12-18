@@ -1,0 +1,21 @@
+{
+ "id": "sdw-screening",
+ "equation": "(-t^5 - 20*t^4 - 147*t^3 - 488*t^2 - 709*t - 332) + (3*t^2 + 24*t + 44) 1/X + (2*t^2 + 17*t + 36) 1/Y + (2*t^2 + 17*t + 36) Y + (3*t^2 + 24*t + 44) X + (2*t^3 + 22*t^2 + 76*t + 84) 1/(X Y) + (1) Y/X + (1) X/Y + (2*t^3 + 22*t^2 + 76*t + 84) X Y + (1) 1/(X Y^2) + (1) X Y^2 = 0",
+ "genus": 3,
+ "sublattice index": 1,
+ "standard form (a1, a2, a3, a4, a6 in t)": null,
+ "special values": [],
+ "special values, not rational": [],
+ "fibres": [],
+ "systems": [
+  {
+   "system": "plasmas/sdw",
+   "map": "t = K"
+  }
+ ],
+ "shared": false,
+ "provenance": {
+  "written by": "python3 -m route build",
+  "date": "2026-12-18"
+ }
+}

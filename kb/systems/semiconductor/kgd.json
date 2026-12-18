@@ -1,0 +1,229 @@
+{
+ "id": "semiconductor/kgd",
+ "area": "Semiconductor",
+ "title": "Electron hopping on the kgd net",
+ "net": {
+  "name": "kgd",
+  "source": "RCSR",
+  "vertices": 3,
+  "edges": 6,
+  "faces": 3,
+  "face sizes": [
+   4,
+   4,
+   4
+  ],
+  "neighbours": [
+   3,
+   6
+  ],
+  "cell (a, b, angle)": [
+   1.73205,
+   1.73205,
+   120.0
+  ],
+  "names": [
+   "kagome dual"
+  ],
+  "keywords": [
+   "isohedral"
+  ],
+  "other symbols": [
+   "kgm-d"
+  ],
+  "plane group": "p6mm",
+  "checked against RCSR coordination sequences": true
+ },
+ "cells": {
+  "vertices": "the wave, one number per vertex",
+  "edges": "one hop per edge, carrying the step factor of the cell it leads to",
+  "faces": "nothing: no flux"
+ },
+ "equation": "E psi(vertex) = sum of psi over the neighbours. With step factors X, Y this is the characteristic equation of the hopping array.",
+ "parameter": {
+  "symbol": "E",
+  "meaning": "energy, in units of the hopping"
+ },
+ "checks before counting": {
+  "V - E + F = 0": true,
+  "boundary of a boundary is empty": true,
+  "largest E on the uniform wave": 4.2426406871
+ },
+ "factors of the equation": [
+  {
+   "kind": "flat band",
+   "equation": "E = 0",
+   "multiplicity": 1
+  },
+  {
+   "kind": "shared family",
+   "family": "triangular",
+   "map": "t = (E^2 - 6)/2",
+   "multiplicity": 1
+  }
+ ],
+ "special values": [
+  {
+   "E": "-4.2426406871",
+   "t": "6",
+   "root of": "E^2 - 18",
+   "meaning": "band edge"
+  },
+  {
+   "E": "-1.4142135624",
+   "t": "-2",
+   "root of": "E^2 - 2",
+   "meaning": "saddle energy (the density of states diverges)"
+  },
+  {
+   "E": "0",
+   "t": "-3",
+   "times": 2,
+   "meaning": "two bands touch"
+  },
+  {
+   "E": "1.4142135624",
+   "t": "-2",
+   "root of": "E^2 - 2",
+   "meaning": "saddle energy (the density of states diverges)"
+  },
+  {
+   "E": "4.2426406871",
+   "t": "6",
+   "root of": "E^2 - 18",
+   "meaning": "band edge"
+  }
+ ],
+ "L-function at each value": [
+  {
+   "E": "-6",
+   "family": "triangular",
+   "t": "15",
+   "where": "outside the band",
+   "L-function": "306.a",
+   "label": "306.a2",
+   "conductor": 306,
+   "rank": 1
+  },
+  {
+   "E": "-5",
+   "family": "triangular",
+   "t": "19/2",
+   "where": "outside the band",
+   "L-function": "1610.b",
+   "label": "1610.b4",
+   "conductor": 1610,
+   "rank": 0
+  },
+  {
+   "E": "-4",
+   "family": "triangular",
+   "t": "5",
+   "where": "inside the band",
+   "L-function": "14.a",
+   "label": "14.a6",
+   "conductor": 14,
+   "rank": 0
+  },
+  {
+   "E": "-3",
+   "family": "triangular",
+   "t": "3/2",
+   "where": "inside the band",
+   "L-function": "126.b",
+   "label": "126.b6",
+   "conductor": 126,
+   "rank": 0
+  },
+  {
+   "E": "-2",
+   "family": "triangular",
+   "t": "-1",
+   "where": "inside the band",
+   "L-function": "14.a",
+   "label": "14.a5",
+   "conductor": 14,
+   "rank": 0
+  },
+  {
+   "E": "-1",
+   "family": "triangular",
+   "t": "-5/2",
+   "where": "inside the band",
+   "L-function": "34.a",
+   "label": "34.a4",
+   "conductor": 34,
+   "rank": 0
+  },
+  {
+   "E": "0",
+   "family": "triangular",
+   "t": "-3",
+   "where": "special value"
+  },
+  {
+   "E": "1",
+   "family": "triangular",
+   "t": "-5/2",
+   "where": "inside the band",
+   "L-function": "34.a",
+   "label": "34.a4",
+   "conductor": 34,
+   "rank": 0
+  },
+  {
+   "E": "2",
+   "family": "triangular",
+   "t": "-1",
+   "where": "inside the band",
+   "L-function": "14.a",
+   "label": "14.a5",
+   "conductor": 14,
+   "rank": 0
+  },
+  {
+   "E": "3",
+   "family": "triangular",
+   "t": "3/2",
+   "where": "inside the band",
+   "L-function": "126.b",
+   "label": "126.b6",
+   "conductor": 126,
+   "rank": 0
+  },
+  {
+   "E": "4",
+   "family": "triangular",
+   "t": "5",
+   "where": "inside the band",
+   "L-function": "14.a",
+   "label": "14.a6",
+   "conductor": 14,
+   "rank": 0
+  },
+  {
+   "E": "5",
+   "family": "triangular",
+   "t": "19/2",
+   "where": "outside the band",
+   "L-function": "1610.b",
+   "label": "1610.b4",
+   "conductor": 1610,
+   "rank": 0
+  },
+  {
+   "E": "6",
+   "family": "triangular",
+   "t": "15",
+   "where": "outside the band",
+   "L-function": "306.a",
+   "label": "306.a2",
+   "conductor": 306,
+   "rank": 1
+  }
+ ],
+ "provenance": {
+  "written by": "python3 -m route build",
+  "date": "2026-12-18"
+ }
+}

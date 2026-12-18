@@ -1,0 +1,66 @@
+{
+ "id": "plasmas/cpl",
+ "area": "Plasmas",
+ "title": "Screened charge on the cpl net",
+ "net": {
+  "name": "cpl",
+  "source": "RCSR",
+  "vertices": 6,
+  "edges": 12,
+  "faces": 6,
+  "face sizes": [
+   3,
+   3,
+   3,
+   3,
+   6,
+   6
+  ],
+  "neighbours": [
+   3,
+   5
+  ],
+  "cell (a, b, angle)": [
+   2.73206,
+   2.73206,
+   120.0
+  ],
+  "keywords": [
+   "circle packing"
+  ],
+  "plane group": "p31m",
+  "checked against RCSR coordination sequences": true
+ },
+ "cells": {
+  "vertices": "the potential phi and the charge",
+  "edges": "the field, the difference of phi along the edge",
+  "faces": "nothing"
+ },
+ "equation": "(Laplace + K) phi = charge, with Laplace = (boundary sum) of (difference along edges). The equation of the system is where this operator has a wave with no charge.",
+ "parameter": {
+  "symbol": "K",
+  "meaning": "K = kappa^2, the inverse square of the screening length, in mesh units"
+ },
+ "checks before counting": {
+  "V - E + F = 0": true,
+  "boundary of a boundary is empty": true,
+  "constant potential: K = 0 solves the equation on the uniform wave": true,
+  "no solution with K > 0 on the uniform wave": true
+ },
+ "factors of the equation": [
+  {
+   "kind": "family of its own",
+   "family": "cpl-screening",
+   "genus (whole points inside the picture)": 7,
+   "terms": 13,
+   "multiplicity": 1,
+   "note": "a curve of genus 7 has a characteristic equation of degree 14 at each prime; not counted yet"
+  }
+ ],
+ "special values": [],
+ "L-function at each value": [],
+ "provenance": {
+  "written by": "python3 -m route build",
+  "date": "2026-12-18"
+ }
+}

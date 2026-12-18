@@ -1,0 +1,69 @@
+{
+ "id": "semiconductor/krv",
+ "area": "Semiconductor",
+ "title": "Electron hopping on the krv net",
+ "net": {
+  "name": "krv",
+  "source": "RCSR",
+  "vertices": 6,
+  "edges": 15,
+  "faces": 9,
+  "face sizes": [
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   4,
+   4,
+   4
+  ],
+  "neighbours": [
+   5
+  ],
+  "cell (a, b, angle)": [
+   1.93201,
+   3.63273,
+   127.0966
+  ],
+  "keywords": [
+   "uniform",
+   "circle packing"
+  ],
+  "plane group": "p2",
+  "checked against RCSR coordination sequences": true
+ },
+ "cells": {
+  "vertices": "the wave, one number per vertex",
+  "edges": "one hop per edge, carrying the step factor of the cell it leads to",
+  "faces": "nothing: no flux"
+ },
+ "equation": "E psi(vertex) = sum of psi over the neighbours. With step factors X, Y this is the characteristic equation of the hopping array.",
+ "parameter": {
+  "symbol": "E",
+  "meaning": "energy, in units of the hopping"
+ },
+ "checks before counting": {
+  "V - E + F = 0": true,
+  "boundary of a boundary is empty": true,
+  "uniform wave: E = number of neighbours solves the equation": true,
+  "largest E on the uniform wave": 5.0
+ },
+ "factors of the equation": [
+  {
+   "kind": "family of its own",
+   "family": "krv-hopping",
+   "genus (whole points inside the picture)": 11,
+   "terms": 19,
+   "multiplicity": 1,
+   "note": "a curve of genus 11 has a characteristic equation of degree 22 at each prime; not counted yet"
+  }
+ ],
+ "special values": [],
+ "L-function at each value": [],
+ "provenance": {
+  "written by": "python3 -m route build",
+  "date": "2026-12-18"
+ }
+}

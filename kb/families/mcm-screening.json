@@ -1,0 +1,21 @@
+{
+ "id": "mcm-screening",
+ "equation": "(t^6 + 20*t^5 + 156*t^4 + 600*t^3 + 1180*t^2 + 1088*t + 340) + (-t^2 - 8*t - 14) 1/X + (-2*t^3 - 22*t^2 - 72*t - 72) 1/Y + (-2*t^3 - 22*t^2 - 72*t - 72) Y + (-t^2 - 8*t - 14) X + (-2*t^3 - 22*t^2 - 72*t - 72) Y/X + (1) 1/Y^2 + (1) Y^2 + (-2*t^3 - 22*t^2 - 72*t - 72) X/Y + (-t^2 - 8*t - 14) Y^2/X + (-t^2 - 8*t - 14) X/Y^2 + (1) Y^2/X^2 + (1) X^2/Y^2 = 0",
+ "genus": 5,
+ "sublattice index": 1,
+ "standard form (a1, a2, a3, a4, a6 in t)": null,
+ "special values": [],
+ "special values, not rational": [],
+ "fibres": [],
+ "systems": [
+  {
+   "system": "plasmas/mcm",
+   "map": "t = K"
+  }
+ ],
+ "shared": false,
+ "provenance": {
+  "written by": "python3 -m route build",
+  "date": "2026-12-18"
+ }
+}

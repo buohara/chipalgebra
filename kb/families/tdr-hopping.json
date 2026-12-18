@@ -1,0 +1,21 @@
+{
+ "id": "tdr-hopping",
+ "equation": "(-t^6 + 12*t^4 + 4*t^3 - 23*t^2 - 4*t + 5) + (t^2 + 4*t + 1) 1/X + (2*t^3 + 5*t^2 - 2) 1/Y + (2*t^3 + 5*t^2 - 2) Y + (t^2 + 4*t + 1) X + (t^4 + 4*t^3 - t^2 - 8*t + 1) Y/X + (t^4 + 4*t^3 - t^2 - 8*t + 1) X/Y + (1) Y/X^2 + (4*t^2 + 4*t - 3) Y^2/X + (4*t^2 + 4*t - 3) X/Y^2 + (1) X^2/Y + (-2) Y^2/X^2 + (1) Y^3/X + (1) X/Y^3 + (-2) X^2/Y^2 + (1) Y^3/X^2 + (1) X^2/Y^3 = 0",
+ "genus": 9,
+ "sublattice index": 1,
+ "standard form (a1, a2, a3, a4, a6 in t)": null,
+ "special values": [],
+ "special values, not rational": [],
+ "fibres": [],
+ "systems": [
+  {
+   "system": "semiconductor/tdr",
+   "map": "t = E"
+  }
+ ],
+ "shared": false,
+ "provenance": {
+  "written by": "python3 -m route build",
+  "date": "2026-12-18"
+ }
+}

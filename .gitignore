@@ -4,14 +4,14 @@ __pycache__/
 .pytest_cache/
 
 # LaTeX build products (the PDF is kept)
-docs/paper/*.aux
-docs/paper/*.bbl
-docs/paper/*.blg
-docs/paper/*.log
-docs/paper/*.out
+archive/docs/paper/*.aux
+archive/docs/paper/*.bbl
+archive/docs/paper/*.blg
+archive/docs/paper/*.log
+archive/docs/paper/*.out
 
 # Fonts for the paper are not redistributed here; see "Building the paper" in the README
-docs/paper/fonts/
+archive/docs/paper/fonts/
 
 # The mesh and L-function note: same rules as the paper
 docs/lfunction/*.aux
@@ -22,7 +22,10 @@ docs/lfunction/*.out
 docs/lfunction/fonts/
 
 # The sampling note: same rules as the paper
-docs/sampling/*.aux
-docs/sampling/*.log
-docs/sampling/*.out
-docs/sampling/fonts
+archive/docs/sampling/*.aux
+archive/docs/sampling/*.log
+archive/docs/sampling/*.out
+archive/docs/sampling/fonts
+
+# Downloaded datasets: fetched by `python3 -m route fetch`
+data/

@@ -1,0 +1,21 @@
+{
+ "id": "sdo-screening",
+ "equation": "(t^6 + 24*t^5 + 242*t^4 + 1312*t^3 + 4011*t^2 + 6488*t + 4300) + (-4*t^5 - 80*t^4 - 624*t^3 - 2368*t^2 - 4368*t - 3138) 1/X + (-2) 1/Y + (-2) Y + (-4*t^5 - 80*t^4 - 624*t^3 - 2368*t^2 - 4368*t - 3138) X + (6*t^4 + 96*t^3 + 554*t^2 + 1360*t + 1200) 1/X^2 + (-1) 1/(X Y) + (-1) Y/X + (-1) X/Y + (-1) X Y + (6*t^4 + 96*t^3 + 554*t^2 + 1360*t + 1200) X^2 + (-4*t^3 - 48*t^2 - 184*t - 224) 1/X^3 + (-4*t^3 - 48*t^2 - 184*t - 224) X^3 + (t^2 + 8*t + 16) 1/X^4 + (t^2 + 8*t + 16) X^4 = 0",
+ "genus": 7,
+ "sublattice index": 1,
+ "standard form (a1, a2, a3, a4, a6 in t)": null,
+ "special values": [],
+ "special values, not rational": [],
+ "fibres": [],
+ "systems": [
+  {
+   "system": "plasmas/sdo",
+   "map": "t = K"
+  }
+ ],
+ "shared": false,
+ "provenance": {
+  "written by": "python3 -m route build",
+  "date": "2026-12-18"
+ }
+}

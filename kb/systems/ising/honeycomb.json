@@ -1,0 +1,161 @@
+{
+ "id": "ising/honeycomb",
+ "area": "Ising models",
+ "title": "Ising magnet on the honeycomb net",
+ "net": {
+  "name": "honeycomb",
+  "source": "built in",
+  "vertices": 2,
+  "edges": 3,
+  "faces": 1,
+  "face sizes": [
+   6
+  ],
+  "neighbours": [
+   3
+  ],
+  "cell (a, b, angle)": [
+   1,
+   1,
+   120
+  ],
+  "RCSR symbol": "hcb"
+ },
+ "cells": {
+  "vertices": "the spins, summed over",
+  "edges": "the coupling: a closed loop of edges weighs v per edge; v < 0 is the antiferromagnet",
+  "faces": "nothing"
+ },
+ "equation": "The partition function is a sum over closed loops. Its square is the product over waves of P(v; X, Y), the determinant of 1 - v K, where K steps along directed edges and turns by half the angle.",
+ "parameter": {
+  "symbol": "v",
+  "meaning": "v = tanh(J / kT): 0 is infinite temperature, 1 is zero temperature"
+ },
+ "checks before counting": {
+  "V - E + F = 0": true,
+  "boundary of a boundary is empty": true,
+  "smallest v in (0, 1) solving the equation on the uniform wave": 0.5773502692,
+  "known critical v": 0.5773502692,
+  "agree": true
+ },
+ "factors of the equation": [
+  {
+   "kind": "shared family",
+   "family": "triangular",
+   "map": "t = -(3*v^4 + 1)/(v^2*(v - 1)*(v + 1))",
+   "multiplicity": 1
+  }
+ ],
+ "special values": [
+  {
+   "v": "-0.5773502692",
+   "t": "6",
+   "root of": "3*v^2 - 1",
+   "times": 2,
+   "meaning": "critical temperature"
+  },
+  {
+   "v": "0.5773502692",
+   "t": "6",
+   "root of": "3*v^2 - 1",
+   "times": 2,
+   "meaning": "critical temperature"
+  }
+ ],
+ "L-function at each value": [
+  {
+   "v": "1/2",
+   "family": "triangular",
+   "t": "19/3",
+   "where": "outside the band",
+   "L-function": "210.b",
+   "label": "210.b6",
+   "conductor": 210,
+   "rank": 0
+  },
+  {
+   "v": "1/3",
+   "family": "triangular",
+   "t": "21/2",
+   "where": "outside the band",
+   "L-function": "90.c",
+   "label": "90.c3",
+   "conductor": 90,
+   "rank": 0
+  },
+  {
+   "v": "2/3",
+   "family": "triangular",
+   "t": "129/20",
+   "where": "outside the band",
+   "L-function": "8190.bx",
+   "label": "8190.bx4",
+   "conductor": 8190,
+   "rank": 0
+  },
+  {
+   "v": "1/4",
+   "family": "triangular",
+   "t": "259/15",
+   "where": "outside the band",
+   "L-function": "125970.w",
+   "label": "125970.w5",
+   "conductor": 125970,
+   "rank": 0
+  },
+  {
+   "v": "3/4",
+   "family": "triangular",
+   "t": "499/63",
+   "where": "outside the band",
+   "L-function": "99330.bg",
+   "label": "99330.bg6",
+   "conductor": 99330,
+   "rank": 1
+  },
+  {
+   "v": "1/5",
+   "family": "triangular",
+   "t": "157/6",
+   "where": "outside the band",
+   "L-function": "30030.bt",
+   "label": "30030.bt6",
+   "conductor": 30030,
+   "rank": 1
+  },
+  {
+   "v": "2/5",
+   "family": "triangular",
+   "t": "673/84",
+   "where": "outside the band",
+   "L-function": null,
+   "conductor": 2929290,
+   "rank": 1,
+   "lookup": "conductor above 500000, outside the LMFDB"
+  },
+  {
+   "v": "3/5",
+   "family": "triangular",
+   "t": "217/36",
+   "where": "outside the band",
+   "L-function": "6630.v",
+   "label": "6630.v6",
+   "conductor": 6630,
+   "rank": 1
+  },
+  {
+   "v": "4/5",
+   "family": "triangular",
+   "t": "1393/144",
+   "where": "outside the band",
+   "L-function": null,
+   "conductor": 2065170,
+   "rank": 1,
+   "lookup": "conductor above 500000, outside the LMFDB"
+  }
+ ],
+ "provenance": {
+  "written by": "python3 -m route build",
+  "date": "2026-12-18"
+ }
+}

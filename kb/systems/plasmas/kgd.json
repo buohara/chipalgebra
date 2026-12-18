@@ -1,0 +1,186 @@
+{
+ "id": "plasmas/kgd",
+ "area": "Plasmas",
+ "title": "Screened charge on the kgd net",
+ "net": {
+  "name": "kgd",
+  "source": "RCSR",
+  "vertices": 3,
+  "edges": 6,
+  "faces": 3,
+  "face sizes": [
+   4,
+   4,
+   4
+  ],
+  "neighbours": [
+   3,
+   6
+  ],
+  "cell (a, b, angle)": [
+   1.73205,
+   1.73205,
+   120.0
+  ],
+  "names": [
+   "kagome dual"
+  ],
+  "keywords": [
+   "isohedral"
+  ],
+  "other symbols": [
+   "kgm-d"
+  ],
+  "plane group": "p6mm",
+  "checked against RCSR coordination sequences": true
+ },
+ "cells": {
+  "vertices": "the potential phi and the charge",
+  "edges": "the field, the difference of phi along the edge",
+  "faces": "nothing"
+ },
+ "equation": "(Laplace + K) phi = charge, with Laplace = (boundary sum) of (difference along edges). The equation of the system is where this operator has a wave with no charge.",
+ "parameter": {
+  "symbol": "K",
+  "meaning": "K = kappa^2, the inverse square of the screening length, in mesh units"
+ },
+ "checks before counting": {
+  "V - E + F = 0": true,
+  "boundary of a boundary is empty": true,
+  "constant potential: K = 0 solves the equation on the uniform wave": true,
+  "no solution with K > 0 on the uniform wave": true
+ },
+ "factors of the equation": [
+  {
+   "kind": "flat band",
+   "equation": "K + 3 = 0",
+   "multiplicity": 1
+  },
+  {
+   "kind": "shared family",
+   "family": "triangular",
+   "map": "t = (K^2 + 9*K + 12)/2",
+   "multiplicity": 1
+  }
+ ],
+ "special values": [
+  {
+   "K": "-9",
+   "t": "6",
+   "meaning": "band edge (outside the physical range of K)"
+  },
+  {
+   "K": "-6.5615528128",
+   "t": "-2",
+   "root of": "K^2 + 9*K + 16",
+   "meaning": "saddle energy (outside the physical range of K)"
+  },
+  {
+   "K": "-6",
+   "t": "-3",
+   "meaning": "band edge (outside the physical range of K)"
+  },
+  {
+   "K": "-3",
+   "t": "-3",
+   "meaning": "band edge (outside the physical range of K)"
+  },
+  {
+   "K": "-2.4384471872",
+   "t": "-2",
+   "root of": "K^2 + 9*K + 16",
+   "meaning": "saddle energy (outside the physical range of K)"
+  },
+  {
+   "K": "0",
+   "t": "6",
+   "meaning": "band edge"
+  }
+ ],
+ "L-function at each value": [
+  {
+   "K": "1",
+   "family": "triangular",
+   "t": "11",
+   "where": "outside the band",
+   "L-function": "910.a",
+   "label": "910.a4",
+   "conductor": 910,
+   "rank": 1
+  },
+  {
+   "K": "2",
+   "family": "triangular",
+   "t": "17",
+   "where": "outside the band",
+   "L-function": "2090.c",
+   "label": "2090.c4",
+   "conductor": 2090,
+   "rank": 0
+  },
+  {
+   "K": "3",
+   "family": "triangular",
+   "t": "24",
+   "where": "outside the band",
+   "L-function": "468.c",
+   "label": "468.c2",
+   "conductor": 468,
+   "rank": 0
+  },
+  {
+   "K": "4",
+   "family": "triangular",
+   "t": "32",
+   "where": "outside the band",
+   "L-function": "30940.b",
+   "label": "30940.b4",
+   "conductor": 30940,
+   "rank": 1
+  },
+  {
+   "K": "5",
+   "family": "triangular",
+   "t": "41",
+   "where": "outside the band",
+   "L-function": "33110.b",
+   "label": "33110.b4",
+   "conductor": 33110,
+   "rank": 1
+  },
+  {
+   "K": "6",
+   "family": "triangular",
+   "t": "51",
+   "where": "outside the band",
+   "L-function": "4770.h",
+   "label": "4770.h2",
+   "conductor": 4770,
+   "rank": 1
+  },
+  {
+   "K": "7",
+   "family": "triangular",
+   "t": "62",
+   "where": "outside the band",
+   "L-function": "910.g",
+   "label": "910.g4",
+   "conductor": 910,
+   "rank": 0
+  },
+  {
+   "K": "8",
+   "family": "triangular",
+   "t": "74",
+   "where": "outside the band",
+   "L-function": "99484.d",
+   "label": "99484.d2",
+   "conductor": 99484,
+   "rank": 0
+  }
+ ],
+ "provenance": {
+  "written by": "python3 -m route build",
+  "date": "2026-12-18"
+ }
+}

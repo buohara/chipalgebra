@@ -1,0 +1,67 @@
+{
+ "id": "plasmas/sdo",
+ "area": "Plasmas",
+ "title": "Screened charge on the sdo net",
+ "net": {
+  "name": "sdo",
+  "source": "RCSR",
+  "vertices": 6,
+  "edges": 12,
+  "faces": 6,
+  "face sizes": [
+   3,
+   3,
+   4,
+   4,
+   5,
+   5
+  ],
+  "neighbours": [
+   3,
+   4,
+   5
+  ],
+  "cell (a, b, angle)": [
+   1.00235,
+   5.72574,
+   90.0
+  ],
+  "keywords": [
+   "self-dual"
+  ],
+  "plane group": "cm",
+  "checked against RCSR coordination sequences": true
+ },
+ "cells": {
+  "vertices": "the potential phi and the charge",
+  "edges": "the field, the difference of phi along the edge",
+  "faces": "nothing"
+ },
+ "equation": "(Laplace + K) phi = charge, with Laplace = (boundary sum) of (difference along edges). The equation of the system is where this operator has a wave with no charge.",
+ "parameter": {
+  "symbol": "K",
+  "meaning": "K = kappa^2, the inverse square of the screening length, in mesh units"
+ },
+ "checks before counting": {
+  "V - E + F = 0": true,
+  "boundary of a boundary is empty": true,
+  "constant potential: K = 0 solves the equation on the uniform wave": true,
+  "no solution with K > 0 on the uniform wave": true
+ },
+ "factors of the equation": [
+  {
+   "kind": "family of its own",
+   "family": "sdo-screening",
+   "genus (whole points inside the picture)": 7,
+   "terms": 15,
+   "multiplicity": 1,
+   "note": "a curve of genus 7 has a characteristic equation of degree 14 at each prime; not counted yet"
+  }
+ ],
+ "special values": [],
+ "L-function at each value": [],
+ "provenance": {
+  "written by": "python3 -m route build",
+  "date": "2026-12-18"
+ }
+}

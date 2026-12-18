@@ -1,0 +1,216 @@
+{
+ "id": "semiconductor/bex",
+ "area": "Semiconductor",
+ "title": "Electron hopping on the bex net",
+ "net": {
+  "name": "bex",
+  "source": "RCSR",
+  "vertices": 3,
+  "edges": 5,
+  "faces": 2,
+  "face sizes": [
+   4,
+   6
+  ],
+  "neighbours": [
+   3,
+   4
+  ],
+  "cell (a, b, angle)": [
+   2.18488,
+   1.61123,
+   90.0
+  ],
+  "names": [
+   "Cryst. Growth Des. 13, 1655 (2013)",
+   "sql-derived"
+  ],
+  "keywords": [
+   "circle packing"
+  ],
+  "plane group": "p2mm",
+  "checked against RCSR coordination sequences": true
+ },
+ "cells": {
+  "vertices": "the wave, one number per vertex",
+  "edges": "one hop per edge, carrying the step factor of the cell it leads to",
+  "faces": "nothing: no flux"
+ },
+ "equation": "E psi(vertex) = sum of psi over the neighbours. With step factors X, Y this is the characteristic equation of the hopping array.",
+ "parameter": {
+  "symbol": "E",
+  "meaning": "energy, in units of the hopping"
+ },
+ "checks before counting": {
+  "V - E + F = 0": true,
+  "boundary of a boundary is empty": true,
+  "largest E on the uniform wave": 3.3722813233
+ },
+ "factors of the equation": [
+  {
+   "kind": "family of its own",
+   "family": "bex-hopping",
+   "genus (whole points inside the picture)": 1,
+   "terms": 9,
+   "multiplicity": 1
+  }
+ ],
+ "special values": [
+  {
+   "E": "-3.3722813233",
+   "root of": "E^2 + E - 8",
+   "meaning": "band edge"
+  },
+  {
+   "E": "-2.3722813233",
+   "root of": "E^2 - E - 8",
+   "meaning": "saddle energy (the density of states diverges)"
+  },
+  {
+   "E": "-1",
+   "meaning": "flat point"
+  },
+  {
+   "E": "0",
+   "meaning": "flat point"
+  },
+  {
+   "E": "1",
+   "meaning": "flat point"
+  },
+  {
+   "E": "2.3722813233",
+   "root of": "E^2 + E - 8",
+   "meaning": "saddle energy (the density of states diverges)"
+  },
+  {
+   "E": "3.3722813233",
+   "root of": "E^2 - E - 8",
+   "meaning": "band edge"
+  }
+ ],
+ "L-function at each value": [
+  {
+   "E": "-6",
+   "family": "bex-hopping",
+   "t": "-6",
+   "where": "outside the band",
+   "L-function": null,
+   "conductor": 16493400,
+   "rank": 1,
+   "lookup": "conductor above 500000, outside the LMFDB"
+  },
+  {
+   "E": "-5",
+   "family": "bex-hopping",
+   "t": "-5",
+   "where": "outside the band",
+   "L-function": "79200.ci",
+   "label": "79200.ci1",
+   "conductor": 79200,
+   "rank": 0
+  },
+  {
+   "E": "-4",
+   "family": "bex-hopping",
+   "t": "-4",
+   "where": "outside the band",
+   "L-function": "3600.t",
+   "label": "3600.t5",
+   "conductor": 3600,
+   "rank": 0
+  },
+  {
+   "E": "-3",
+   "family": "bex-hopping",
+   "t": "-3",
+   "where": "inside the band",
+   "L-function": "288.d",
+   "label": "288.d4",
+   "conductor": 288,
+   "rank": 0
+  },
+  {
+   "E": "-2",
+   "family": "bex-hopping",
+   "t": "-2",
+   "where": "inside the band",
+   "L-function": "72.a",
+   "label": "72.a4",
+   "conductor": 72,
+   "rank": 0
+  },
+  {
+   "E": "-1",
+   "family": "bex-hopping",
+   "t": "-1",
+   "where": "special value"
+  },
+  {
+   "E": "0",
+   "family": "bex-hopping",
+   "t": "0",
+   "where": "special value"
+  },
+  {
+   "E": "1",
+   "family": "bex-hopping",
+   "t": "1",
+   "where": "special value"
+  },
+  {
+   "E": "2",
+   "family": "bex-hopping",
+   "t": "2",
+   "where": "inside the band",
+   "L-function": "72.a",
+   "label": "72.a4",
+   "conductor": 72,
+   "rank": 0
+  },
+  {
+   "E": "3",
+   "family": "bex-hopping",
+   "t": "3",
+   "where": "inside the band",
+   "L-function": "288.d",
+   "label": "288.d4",
+   "conductor": 288,
+   "rank": 0
+  },
+  {
+   "E": "4",
+   "family": "bex-hopping",
+   "t": "4",
+   "where": "outside the band",
+   "L-function": "3600.t",
+   "label": "3600.t5",
+   "conductor": 3600,
+   "rank": 0
+  },
+  {
+   "E": "5",
+   "family": "bex-hopping",
+   "t": "5",
+   "where": "outside the band",
+   "L-function": "79200.ci",
+   "label": "79200.ci1",
+   "conductor": 79200,
+   "rank": 0
+  },
+  {
+   "E": "6",
+   "family": "bex-hopping",
+   "t": "6",
+   "where": "outside the band",
+   "L-function": null,
+   "conductor": 16493400,
+   "rank": 1,
+   "lookup": "conductor above 500000, outside the LMFDB"
+  }
+ ],
+ "provenance": {
+  "written by": "python3 -m route build",
+  "date": "2026-12-18"
+ }
+}

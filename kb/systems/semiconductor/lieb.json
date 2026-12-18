@@ -1,0 +1,209 @@
+{
+ "id": "semiconductor/lieb",
+ "area": "Semiconductor",
+ "title": "Electron hopping on the lieb net",
+ "net": {
+  "name": "lieb",
+  "source": "built in",
+  "vertices": 3,
+  "edges": 4,
+  "faces": 1,
+  "face sizes": [
+   8
+  ],
+  "neighbours": [
+   2,
+   4
+  ],
+  "cell (a, b, angle)": [
+   1,
+   1,
+   90
+  ]
+ },
+ "cells": {
+  "vertices": "the wave, one number per vertex",
+  "edges": "one hop per edge, carrying the step factor of the cell it leads to",
+  "faces": "nothing: no flux"
+ },
+ "equation": "E psi(vertex) = sum of psi over the neighbours. With step factors X, Y this is the characteristic equation of the hopping array.",
+ "parameter": {
+  "symbol": "E",
+  "meaning": "energy, in units of the hopping"
+ },
+ "examples (general knowledge, not from a dataset)": [
+  "the CuO2 plane of the cuprates: copper on the corners, oxygen on the edges"
+ ],
+ "checks before counting": {
+  "V - E + F = 0": true,
+  "boundary of a boundary is empty": true,
+  "largest E on the uniform wave": 2.8284271247
+ },
+ "factors of the equation": [
+  {
+   "kind": "flat band",
+   "equation": "E = 0",
+   "multiplicity": 1
+  },
+  {
+   "kind": "shared family",
+   "family": "square",
+   "map": "t = (E - 2)*(E + 2)",
+   "multiplicity": 1
+  }
+ ],
+ "special values": [
+  {
+   "E": "-2.8284271247",
+   "t": "4",
+   "root of": "E^2 - 8",
+   "meaning": "band edge"
+  },
+  {
+   "E": "-2",
+   "t": "0",
+   "meaning": "saddle energy (the density of states diverges)"
+  },
+  {
+   "E": "0",
+   "t": "-4",
+   "times": 2,
+   "meaning": "two bands touch"
+  },
+  {
+   "E": "2",
+   "t": "0",
+   "meaning": "saddle energy (the density of states diverges)"
+  },
+  {
+   "E": "2.8284271247",
+   "t": "4",
+   "root of": "E^2 - 8",
+   "meaning": "band edge"
+  }
+ ],
+ "L-function at each value": [
+  {
+   "E": "-6",
+   "family": "square",
+   "t": "32",
+   "where": "outside the band",
+   "L-function": "42.a",
+   "label": "42.a1",
+   "conductor": 42,
+   "rank": 0
+  },
+  {
+   "E": "-5",
+   "family": "square",
+   "t": "21",
+   "where": "outside the band",
+   "L-function": "1785.e",
+   "label": "1785.e4",
+   "conductor": 1785,
+   "rank": 1
+  },
+  {
+   "E": "-4",
+   "family": "square",
+   "t": "12",
+   "where": "outside the band",
+   "L-function": "48.a",
+   "label": "48.a1",
+   "conductor": 48,
+   "rank": 0
+  },
+  {
+   "E": "-3",
+   "family": "square",
+   "t": "5",
+   "where": "outside the band",
+   "L-function": "15.a",
+   "label": "15.a6",
+   "conductor": 15,
+   "rank": 0
+  },
+  {
+   "E": "-2",
+   "family": "square",
+   "t": "0",
+   "where": "special value"
+  },
+  {
+   "E": "-1",
+   "family": "square",
+   "t": "-3",
+   "where": "inside the band",
+   "L-function": "21.a",
+   "label": "21.a6",
+   "conductor": 21,
+   "rank": 0
+  },
+  {
+   "E": "0",
+   "family": "square",
+   "t": "-4",
+   "where": "special value"
+  },
+  {
+   "E": "1",
+   "family": "square",
+   "t": "-3",
+   "where": "inside the band",
+   "L-function": "21.a",
+   "label": "21.a6",
+   "conductor": 21,
+   "rank": 0
+  },
+  {
+   "E": "2",
+   "family": "square",
+   "t": "0",
+   "where": "special value"
+  },
+  {
+   "E": "3",
+   "family": "square",
+   "t": "5",
+   "where": "outside the band",
+   "L-function": "15.a",
+   "label": "15.a6",
+   "conductor": 15,
+   "rank": 0
+  },
+  {
+   "E": "4",
+   "family": "square",
+   "t": "12",
+   "where": "outside the band",
+   "L-function": "48.a",
+   "label": "48.a1",
+   "conductor": 48,
+   "rank": 0
+  },
+  {
+   "E": "5",
+   "family": "square",
+   "t": "21",
+   "where": "outside the band",
+   "L-function": "1785.e",
+   "label": "1785.e4",
+   "conductor": 1785,
+   "rank": 1
+  },
+  {
+   "E": "6",
+   "family": "square",
+   "t": "32",
+   "where": "outside the band",
+   "L-function": "42.a",
+   "label": "42.a1",
+   "conductor": 42,
+   "rank": 0
+  }
+ ],
+ "provenance": {
+  "written by": "python3 -m route build",
+  "date": "2026-12-18"
+ }
+}

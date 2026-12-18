@@ -1,0 +1,216 @@
+{
+ "id": "semiconductor/sdb",
+ "area": "Semiconductor",
+ "title": "Electron hopping on the sdb net",
+ "net": {
+  "name": "sdb",
+  "source": "RCSR",
+  "vertices": 3,
+  "edges": 6,
+  "faces": 3,
+  "face sizes": [
+   3,
+   3,
+   6
+  ],
+  "neighbours": [
+   3,
+   6
+  ],
+  "cell (a, b, angle)": [
+   1.0,
+   2.73205,
+   90.0
+  ],
+  "names": [
+   "Ni2In layer"
+  ],
+  "keywords": [
+   "self-dual"
+  ],
+  "plane group": "p2mm",
+  "checked against RCSR coordination sequences": true
+ },
+ "cells": {
+  "vertices": "the wave, one number per vertex",
+  "edges": "one hop per edge, carrying the step factor of the cell it leads to",
+  "faces": "nothing: no flux"
+ },
+ "equation": "E psi(vertex) = sum of psi over the neighbours. With step factors X, Y this is the characteristic equation of the hopping array.",
+ "parameter": {
+  "symbol": "E",
+  "meaning": "energy, in units of the hopping"
+ },
+ "checks before counting": {
+  "V - E + F = 0": true,
+  "boundary of a boundary is empty": true,
+  "largest E on the uniform wave": 4.3722813233
+ },
+ "factors of the equation": [
+  {
+   "kind": "family of its own",
+   "family": "sdb-hopping",
+   "genus (whole points inside the picture)": 1,
+   "terms": 9,
+   "multiplicity": 1
+  }
+ ],
+ "special values": [
+  {
+   "E": "-2.7015621187",
+   "root of": "E^2 - E - 10",
+   "meaning": "band edge"
+  },
+  {
+   "E": "-2",
+   "meaning": "flat point"
+  },
+  {
+   "E": "-1.3722813233",
+   "root of": "E^2 - 3*E - 6",
+   "meaning": "band edge"
+  },
+  {
+   "E": "-1",
+   "meaning": "flat point"
+  },
+  {
+   "E": "1",
+   "meaning": "flat point"
+  },
+  {
+   "E": "3.7015621187",
+   "root of": "E^2 - E - 10",
+   "meaning": "saddle energy (the density of states diverges)"
+  },
+  {
+   "E": "4.3722813233",
+   "root of": "E^2 - 3*E - 6",
+   "meaning": "band edge"
+  }
+ ],
+ "L-function at each value": [
+  {
+   "E": "-6",
+   "family": "sdb-hopping",
+   "t": "-6",
+   "where": "outside the band",
+   "L-function": "117600.t",
+   "label": "117600.t1",
+   "conductor": 117600,
+   "rank": 0
+  },
+  {
+   "E": "-5",
+   "family": "sdb-hopping",
+   "t": "-5",
+   "where": "outside the band",
+   "L-function": "8160.n",
+   "label": "8160.n1",
+   "conductor": 8160,
+   "rank": 0
+  },
+  {
+   "E": "-4",
+   "family": "sdb-hopping",
+   "t": "-4",
+   "where": "outside the band",
+   "L-function": "39600.ev",
+   "label": "39600.ev3",
+   "conductor": 39600,
+   "rank": 0
+  },
+  {
+   "E": "-3",
+   "family": "sdb-hopping",
+   "t": "-3",
+   "where": "outside the band",
+   "L-function": "96.a",
+   "label": "96.a2",
+   "conductor": 96,
+   "rank": 0
+  },
+  {
+   "E": "-2",
+   "family": "sdb-hopping",
+   "t": "-2",
+   "where": "special value"
+  },
+  {
+   "E": "-1",
+   "family": "sdb-hopping",
+   "t": "-1",
+   "where": "special value"
+  },
+  {
+   "E": "0",
+   "family": "sdb-hopping",
+   "t": "0",
+   "where": "inside the band",
+   "L-function": "240.a",
+   "label": "240.a4",
+   "conductor": 240,
+   "rank": 1
+  },
+  {
+   "E": "1",
+   "family": "sdb-hopping",
+   "t": "1",
+   "where": "special value"
+  },
+  {
+   "E": "2",
+   "family": "sdb-hopping",
+   "t": "2",
+   "where": "inside the band",
+   "L-function": "576.h",
+   "label": "576.h3",
+   "conductor": 576,
+   "rank": 0
+  },
+  {
+   "E": "3",
+   "family": "sdb-hopping",
+   "t": "3",
+   "where": "inside the band",
+   "L-function": "2400.q",
+   "label": "2400.q2",
+   "conductor": 2400,
+   "rank": 0
+  },
+  {
+   "E": "4",
+   "family": "sdb-hopping",
+   "t": "4",
+   "where": "inside the band",
+   "L-function": "1200.r",
+   "label": "1200.r4",
+   "conductor": 1200,
+   "rank": 0
+  },
+  {
+   "E": "5",
+   "family": "sdb-hopping",
+   "t": "5",
+   "where": "outside the band",
+   "L-function": "70560.e",
+   "label": "70560.e1",
+   "conductor": 70560,
+   "rank": 2
+  },
+  {
+   "E": "6",
+   "family": "sdb-hopping",
+   "t": "6",
+   "where": "outside the band",
+   "L-function": "235200.cj",
+   "label": "235200.cj4",
+   "conductor": 235200,
+   "rank": 1
+  }
+ ],
+ "provenance": {
+  "written by": "python3 -m route build",
+  "date": "2026-12-18"
+ }
+}

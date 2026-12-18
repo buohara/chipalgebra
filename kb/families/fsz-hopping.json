@@ -1,0 +1,21 @@
+{
+ "id": "fsz-hopping",
+ "equation": "(t^6 - 15*t^4 - 16*t^3 + 27*t^2 + 24*t - 11) + (-4*t^3 - 12*t^2 - 6*t + 4) 1/X + (-4*t^3 - 12*t^2 - 6*t + 4) 1/Y + (-4*t^3 - 12*t^2 - 6*t + 4) Y + (-4*t^3 - 12*t^2 - 6*t + 4) X + (1) 1/X^2 + (-2*t - 4) 1/(X Y) + (-4*t^3 - 12*t^2 - 6*t + 4) Y/X + (1) 1/Y^2 + (1) Y^2 + (-4*t^3 - 12*t^2 - 6*t + 4) X/Y + (-2*t - 4) X Y + (1) X^2 + (-2*t - 4) Y/X^2 + (-2*t - 4) Y^2/X + (-2*t - 4) X/Y^2 + (-2*t - 4) X^2/Y + (1) Y^2/X^2 + (1) X^2/Y^2 = 0",
+ "genus": 7,
+ "sublattice index": 1,
+ "standard form (a1, a2, a3, a4, a6 in t)": null,
+ "special values": [],
+ "special values, not rational": [],
+ "fibres": [],
+ "systems": [
+  {
+   "system": "semiconductor/fsz",
+   "map": "t = E"
+  }
+ ],
+ "shared": false,
+ "provenance": {
+  "written by": "python3 -m route build",
+  "date": "2026-12-18"
+ }
+}
