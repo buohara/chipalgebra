@@ -918,6 +918,21 @@ l = (2 cos(half the photon's angle per step))^2):  S_l: x0 + l/x0 + u2 + u3 = 5.
   1/Q^s, Q = a^2 - 3ab + b^2 kept along a solution, is zeta(s) L(s); at s = 1 the number of solutions with Q up
   to N is N x mass / sqrt 5 (431 at N = 1000, against 430.4).
 
+## The line read as a gas: the L-function as a partition function (2026-12-18, `line_gas.py`)
+
+- The wire V(k+1) = 3V(k) - V(k-1) keeps Q = a^2 - 3ab + b^2. A whole-number solution with Q > 0 crosses zero
+  once; by the two values either side, -c and b (c >= 0, b >= 1), Q = c^2 + 3cb + b^2, each solution once.
+- State = one such solution; energy = log Q; s = inverse temperature. The number of states at each Q, counted
+  directly, equals the number of ways to make log Q from particles fixed by the solutions of x + 1/x = 3 modulo
+  p (two solutions: two kinds of energy log p; none: one kind of energy 2 log p; one, at p = 5: one kind), for
+  every Q up to 4000. Examples: Q = 11: 2 states; 121: 3; 7: 0; 49: 1; 5: 1; 25: 1.
+- So the partition function is zeta(s) L(s): sum over states of 1/Q^s = 1.161671 at s = 2 and 1.027548 at s = 3,
+  both equal to zeta(s) L(s) to the digits shown (states with Q up to 2,000,000).
+- States with Q up to N: 44, 431, 1717 at N = 100, 1000, 4000, against N x mass / sqrt 5 = 43.0, 430.4, 1721.6
+  (mass = log 2.618 = 0.9624). The sum is finite for s > 1 and infinite at s = 1: a hottest temperature.
+- Not done: the same reading for the plane and 4D models (the numbers at a prime carry signs there; the states
+  are not identified).
+
 ## Are the two-loop equations the mesh's own? (2026-12-13, `consistency.py`)
 
 - Sign of the mass: `two_loop_count.py` and `one_line_counts.py` at first put the electron on

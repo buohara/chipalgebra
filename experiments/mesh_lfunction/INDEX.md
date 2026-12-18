@@ -101,5 +101,6 @@ One line per script, from its docstring. Results: [NOTES.md](NOTES.md); status: 
 | [two_loop_split.py](two_loop_split.py) | The two-loop count with everything built from fewer lines taken away; size of the leftover, whole and for the part the integrand can see. |
 | [two_loop_slices.py](two_loop_slices.py) | The two-loop count cut into slices, one for each photon wave (the electron in a fixed wave of A); along an axis each slice is a plane curve plus a 3D part with four numbers per prime. |
 | [slice_family.py](slice_family.py) | How a slice's rule changes with the photon wave: one counting rule for the family, two signs that fix the shape of its four numbers, special waves, exact solutions in fractions. |
+| [line_gas.py](line_gas.py) | The line read as a gas: states are whole-number solutions, energy is log Q, the L-function zeta(s) L(s) is the partition function and s the inverse temperature. |
 | [plane_families.py](plane_families.py) | The plane with mass: where L(1) vanishes there are exact waves with fraction step factors, and one such wave generates more. |
 | [consistency.py](consistency.py) | Checks of the two-loop equations against the mesh's own: sign of the mass, and the photon from F on faces. |
