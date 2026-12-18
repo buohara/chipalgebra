@@ -1,21 +1,21 @@
 cff-version: 1.2.0
 message: "If you use the article or the code, please cite the article below."
-title: "chipalgebra"
+title: "lfunctions"
 type: software
 authors:
   - family-names: "O'Hara"
     given-names: "Ben"
-doi: 10.5281/zenodo.24902117
-repository-code: "https://github.com/buohara/chipalgebra"
+doi: 10.5281/zenodo.24902116
+repository-code: "https://github.com/buohara/lfunctions"
 license: MIT
-date-released: 2026-12-06
+date-released: 2026-12-18
 keywords:
   - L-functions
   - geometric algebra
   - lattice field theory
   - Mahler measure
   - lattice Green function
-  - quantum error-correcting codes
+  - partition functions
 preferred-citation:
   type: unpublished
   title: "Meshes, Duals and Primes"
@@ -24,10 +24,10 @@ preferred-citation:
       given-names: "Ben"
   year: 2026
   month: 12
-  doi: 10.5281/zenodo.24902117
-  url: "https://github.com/buohara/chipalgebra/blob/main/docs/lfunction/lfunction2.pdf"
+  doi: 10.5281/zenodo.24902116
+  url: "https://github.com/buohara/lfunctions/blob/main/docs/lfunction/lfunction2.pdf"
   abstract: >-
     Numbers on the cells of a mesh obey flux conservation, on the mesh and on its dual. The two
     constraints give one whole-number equation, whose solutions are counted modulo primes; the
     counts form an L-function whose values are physical quantities of the mesh. Worked on a line,
-    the plane and four dimensions, with forces, the Ising model and quantum codes.
+    the plane and four dimensions, with forces and the Ising model.

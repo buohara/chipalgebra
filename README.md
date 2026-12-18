@@ -1,7 +1,7 @@
-# chipalgebra
+# lfunctions
 
-[![tests](https://github.com/buohara/chipalgebra/actions/workflows/tests.yml/badge.svg)](https://github.com/buohara/chipalgebra/actions/workflows/tests.yml)
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24902117.svg)](https://doi.org/10.5281/zenodo.24902117)
+[![tests](https://github.com/buohara/lfunctions/actions/workflows/tests.yml/badge.svg)](https://github.com/buohara/lfunctions/actions/workflows/tests.yml)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24902116.svg)](https://doi.org/10.5281/zenodo.24902116)
 
 This repository studies L-functions as descriptions of physical systems. Zeta functions and L-functions are known
 to be the partition functions of several model systems, and the phases of those systems are read from the
@@ -18,7 +18,7 @@ whole-number rotors and on a learning-cell chip.
 
 ## L-Functions of Physical Systems
 
-Article: [Meshes, Duals and Primes](docs/lfunction/lfunction2.pdf) · DOI [10.5281/zenodo.24902117](https://doi.org/10.5281/zenodo.24902117) · citation: [CITATION.cff](CITATION.cff) · scripts: [experiments/mesh_lfunction](experiments/mesh_lfunction/) ([index](experiments/mesh_lfunction/INDEX.md)) · interactive picture: [waves.html](docs/lfunction/waves.html) (opens in a browser)
+Article: [Meshes, Duals and Primes](docs/lfunction/lfunction2.pdf) · DOI [10.5281/zenodo.24902116](https://doi.org/10.5281/zenodo.24902116) · citation: [CITATION.cff](CITATION.cff) · scripts: [experiments/mesh_lfunction](experiments/mesh_lfunction/) ([index](experiments/mesh_lfunction/INDEX.md)) · interactive picture: [waves.html](docs/lfunction/waves.html) (opens in a browser)
 
 **Background.** A statistical model has a partition function, which is the sum over its states of
 e^(−energy/temperature). The model changes phase where that function blows up or vanishes. For some model systems
