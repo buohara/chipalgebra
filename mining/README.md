@@ -1,0 +1,40 @@
+# Mining
+
+Each folder here holds the work of one agent on one model. The goal is the conjecture in the
+[README](../README.md): a table of physical systems read from L-functions. A folder is raw material. Results
+move into the knowledge base only through `route/`, after review.
+
+## What a folder holds
+
+| File | Contents |
+|---|---|
+| `FINDINGS.md` | the result, in the layout below |
+| `row.json` | the row of the table for this model, machine-readable |
+| `*.py` | scripts that reproduce every number in `FINDINGS.md`; each has a docstring with its run time |
+
+## Layout of FINDINGS.md
+
+1. **The model.** The cells and what sits on each. The equation, where it comes from, and a check of its sign and
+   one simple limit. This comes before any count.
+2. **The row.** Degree (numbers per prime), their size, conductor or bad primes, group, rank, and the strip
+   along the parameter with the transitions and what lies between them.
+3. **The parts of the conjecture.** For each of degree, transitions, conductor, fingerprint, values, rank, group
+   and prediction: supports, contradicts, or does not bear on it, with the number of cases that pass and the
+   number tried.
+4. **What failed.** Every route that was tried and did not work, in one line each.
+5. **Open.** What the next agent should do first.
+6. **Tricks.** Any counting technique that was new, or that failed for this model, with one checked example and
+   the measured saving. These go into [kb/COUNTING.md](../kb/COUNTING.md) after review.
+
+## Rules
+
+- Work only inside your own folder. Do not edit `route/`, `kb/`, `README.md`, `CLAUDE.md`, the notes, or another
+  agent's folder. Do not commit or push. Import `route.count`, `route.identify` and the earlier scripts freely.
+- Read [CLAUDE.md](../CLAUDE.md) and [kb/COUNTING.md](../kb/COUNTING.md) before starting.
+- QED, electroweak and strong models are set up on the 4D mesh with the real field (the multivector field or
+  the electron in Hestenes form, with turns on edges). Plane versions and scalar stand-ins are not accepted as
+  results for these areas. A simplification that is used as a check is named as such.
+- Report only measured numbers, each with the number of cases. A guess is marked once as a guess.
+- Write in plain declarative sentences. Explain with a worked case that can be checked by hand.
+- A part of the conjecture that fails is a result. Record it and do not explain it away.
+- If a tool in `route/count.py` is missing or wrong, write your own in your folder and say so under Open.

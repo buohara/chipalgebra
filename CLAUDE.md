@@ -11,6 +11,12 @@ table meets standard model from L function phase diagrams." The conjecture is th
 systems form such a table, and that the phase diagram of each system is read from its L-functions. The
 [README](README.md) lists the parts of the conjecture and the state of each.
 
+The purpose, in the user's words (2026-12-18): "We have a known periodic table of elements and standard model
+that's used for materials. If we expand into more exotic matter/energy regimes, can we discover new structures
+useful for a general chemistry?" The exotic regimes here are plasmas, nuclear matter, the electroweak and strong
+fields, and made-up theories on the 5D mesh. A row from one of them is compared with the rows of ordinary matter,
+and anything without a counterpart there is recorded as a candidate new structure.
+
 Every agent that works on a system serves this goal, and does three things for the system.
 
 | Task | What is recorded |
@@ -66,6 +72,8 @@ in a new direction, check the literature and report one-line verdicts.
 | Path | Contents |
 |---|---|
 | [route](route/) | the shared code, one module per stage: `nets` (1), `equation` (2), `family` (3), `frobenius` (4), `identify` (5), `read` (6); `systems` lists the systems by area, `kb` writes the entries, `report` writes the index pages |
+| [kb/COUNTING.md](kb/COUNTING.md), [route/count.py](route/count.py) | the counting techniques (ways to count modulo primes without plain enumeration) and the code for them; agents read the first before they count |
+| [mining](mining/) | one folder per agent and model: findings, the row of the table, scripts; `mining/README.md` holds the layout and the rules |
 | [kb](kb/) | the knowledge base: `INDEX.md` by physics area, `LFUNCTIONS.md` by L-function, one JSON entry per system and per family; `README.md` describes an entry |
 | [experiments/mesh_lfunction](experiments/mesh_lfunction/) | earlier scripts (`INDEX.md`), measured results (`NOTES.md`), what was tried and failed (`TRIED.md`) |
 | [docs/lfunction](docs/lfunction/) | the article and working notes; its own `CLAUDE.md` holds the article's rules |
@@ -74,7 +82,8 @@ in a new direction, check the literature and report one-line verdicts.
 Systems are classified by physics area (user, 2026-12-18): QED, electroweak, strong, nuclear, Ising models,
 semiconductor, plasmas. QED, electroweak and strong are taken on the 4D mesh only: no plane stand-ins. Made-up
 theories on the 5D mesh of the conformal algebra are also in scope. The route handles two step factors so far;
-on a mesh of n dimensions the equation is not a curve, and each prime gives n numbers (`free_ladder.py`).
+on a mesh of n dimensions the equation is not a curve, and for the free field each prime gives n numbers
+(`free_ladder.py`). A cell with more vertices raises that number: a plane curve of genus g gives 2g.
 A new system is added in `route/systems.py` and the knowledge base is rebuilt. Entries are never edited by hand.
 There are no unit tests. `python3 -m route check` recomputes every entry and reports what changed.
 

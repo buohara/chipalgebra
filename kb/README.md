@@ -2,8 +2,12 @@
 
 The knowledge base holds one entry for each physical system and one for each family of curves that the systems
 reach. [INDEX.md](INDEX.md) shows the entries by physics area, and [LFUNCTIONS.md](LFUNCTIONS.md) shows them by
-L-function. Both pages and every entry are written by `python3 -m route build`. Nothing here is edited by hand
-except this file.
+L-function. Both pages and every entry are written by `python3 -m route build`.
+
+[COUNTING.md](COUNTING.md) holds the counting techniques: the ways to count solutions modulo primes without
+plain enumeration, with the cost of each and the code that implements it. Agents read it before they count.
+
+Two files are written by hand: this one and COUNTING.md. Nothing else here is edited by hand.
 
 ## The areas
 
