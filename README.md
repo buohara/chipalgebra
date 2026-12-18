@@ -10,7 +10,7 @@ and on a learning-cell chip is kept in [archive](archive/).
 
 | Folder | Contents |
 |---|---|
-| [kb](kb/) | the knowledge base: systems by physics area ([INDEX.md](kb/INDEX.md)) and by L-function ([LFUNCTIONS.md](kb/LFUNCTIONS.md)) |
+| [kb](kb/) | the knowledge base: systems by physics area ([INDEX.md](kb/INDEX.md)) and by L-function ([LFUNCTIONS.md](kb/LFUNCTIONS.md)), and the counting techniques ([COUNTING.md](kb/COUNTING.md)) |
 | [route](route/) | the code that takes a system from its cells to its L-function and writes the knowledge base |
 | [docs/lfunction](docs/lfunction/) | the article [Meshes, Duals and Primes](docs/lfunction/lfunction2.pdf) and working notes |
 | [experiments/mesh_lfunction](experiments/mesh_lfunction/) | scripts ([index](experiments/mesh_lfunction/INDEX.md)), measured results ([NOTES.md](experiments/mesh_lfunction/NOTES.md)), and what was tried and failed ([TRIED.md](experiments/mesh_lfunction/TRIED.md)) |
@@ -45,6 +45,13 @@ energy, a loop value or a family of exact solutions.
 that does for physical systems what the periodic table does for the elements and what the standard model does for
 the particles, and the phase diagram of each system is read from its L-functions.
 
+The periodic table and the standard model are the tables that chemistry and materials research use today, and
+they describe ordinary matter. The conjecture is also a question about what lies beyond them. The same table can
+be extended to other regimes of matter and energy, which here are plasmas, nuclear matter, the electroweak and
+strong fields, and invented theories on the 5D mesh. The question is whether it shows structures there that
+neither known table contains, and whether those structures are useful for a general chemistry: one set of rules
+for which structures form and which phases they have, in any regime.
+
 The reason to expect such a table is that all three are tables of representations. The periodic table sorts the
 elements by the representations of rotation symmetry, which are the shells. The standard model sorts the
 particles by the representations of its gauge groups. An L-function belongs to a representation as well: its
@@ -64,7 +71,7 @@ The conjecture has parts. Each part is measured, or seen once, or open.
 
 | Part | Statement | State on 18 December 2026 |
 |---|---|---|
-| degree | The degree, which is how many numbers each prime gives, is the dimension of the mesh. | Measured for the free field on meshes of 2 to 5 dimensions. |
+| degree | The degree is how many numbers each prime gives. For the free field it is the dimension of the mesh. A cell with more vertices raises it, and gauge turns are expected to raise it. | Measured for the free field on meshes of 2 to 5 dimensions. A plane curve of genus g gives 2g numbers, so the nets with curves of genus 3 to 11 are expected to have degree 6 to 22. That is not counted yet. |
 | transitions | A transition of the system is a value of the parameter where its equation degenerates. | Measured for band edges, saddle energies, touching bands and the Ising critical temperatures. All of these were known before. |
 | conductor | The primes of the conductor are the primes at which the parameter meets a transition. | Measured at all 108 curves of the two shared families, and at 117 of the 132 curves that belong to one net. |
 | fingerprint | Two systems with the same L-function share their exact quantities up to simple fractions, and a duality appears as equal L-functions. | Measured: 15 L-functions occur in more than one area, and the dual temperatures of the triangular and honeycomb Ising magnets carry equal L-functions. |
@@ -77,6 +84,23 @@ The conductor part can be checked by hand. The electron on the square net has tr
 E = 5 the distances to them are 9, 5 and 1. The primes in those distances are 3 and 5, and the conductor is 15.
 
 A part that fails for some system is a result, and it is recorded with the system.
+
+**The table so far.** The rows are ordered by the dimension of the mesh and then by degree, which together play
+the part of the period. Within a row the systems are grouped by the family of their equation. A cell marked open
+has not been measured. The rows for 3D, spacetime and the 5D mesh are being worked on now.
+
+| Mesh | Degree | Family | Systems | Transitions | Group |
+|---|---|---|---|---|---|
+| plane | 2 | square: X + 1/X + Y + 1/Y = t | electron on the square and Lieb nets and on the square net in a magnetic field; screened charge on the square and Lieb nets; Ising magnet on the square and Lieb nets | t = −4, 0, 4 | SU(2) at all 38 curves |
+| plane | 2 | triangular: X + 1/X + Y + 1/Y + XY + 1/(XY) = t | electron on the triangular, honeycomb (graphene) and kagome nets and on four RCSR nets; screened charge on five nets; Ising magnet on the triangular and honeycomb nets | t = −3, −2, 6 | SU(2) at 68 curves; a smaller group, from extra symmetry, at t = 0 and t = −6 |
+| plane | 2 | 15 curves of genus 1, each from one net | electron and screened charge on nine RCSR nets | different for each net | SU(2) at 129 curves; the smaller group at 3 |
+| plane | 6 to 22, expected from the genus | 78 curves of genus 3 to 11, each from one net | electron and screened charge on RCSR nets | open | open |
+| 3D | 3 | free field: u₁ + u₂ + u₃ = M | simple cubic net | M = ±6, ±2 | open |
+| spacetime | 4 | free field: u₁ + u₂ + u₃ + u₄ = M | photon, W, Z and Higgs about the vacuum | M = 0, ±4, ±8 | open |
+| spacetime | open | fields with U(1), SU(2) and SU(3) turns on edges | QED, electroweak, strong | open | open |
+| 5D mesh of the conformal algebra | 5 | free field: u₁ + … + u₅ = M | made-up theories | M = ±10, ±6, ±2 | open |
+
+The strip of each plane system, with the L-function between its transitions, is in [kb/INDEX.md](kb/INDEX.md).
 
 **The route and the knowledge base.** Each system goes through six stages, and the result is an entry in
 [kb](kb/). The entries are written by `python3 -m route build` and are not edited by hand.
