@@ -107,5 +107,6 @@ One line per script, from its docstring. Results: [NOTES.md](NOTES.md); status: 
 | [lattice_constants.py](lattice_constants.py) | The three constants of one-loop perturbation theory on the 4D mesh, Z0, Z1 and F0, to 30 digits, and a search for whole-number relations with values of the card 6.4.a.a. |
 | [lattice_slopes.py](lattice_slopes.py) | The averages ⟨ln k²⟩ and ⟨k² ln k²⟩ on the 3D and 4D meshes to 60 digits, searched against the slopes of the cards at s = 0 and s = −1, with a control on the square net. |
 | [partner_test.py](partner_test.py) | Partner numbers: the values of φ at the source and at the diagonal neighbour with their twins, on the square net, the 3D mesh and the 4D mesh, searched for product relations; F0 searched with Euler's constant in every list. |
+| [twin_rule.py](twin_rule.py) | The rule behind the formula for F0: 96 P′ + 4 P at M = 8 for the four twins of Z0, searched against elementary numbers. |
 | [plane_families.py](plane_families.py) | The plane with mass: where L(1) vanishes there are exact waves with fraction step factors, and one such wave generates more. |
 | [consistency.py](consistency.py) | Checks of the two-loop equations against the mesh's own: sign of the mass, and the photon from F on faces. |

@@ -1137,3 +1137,27 @@ All numbers are computed to 70 digits, and relations are searched with whole coe
   with its coefficient and no constant beside it. Periods and partner numbers of forms of weight 4 with a product
   relation are known for other families of equations (Bönisch, Klemm, Scheidegger, Zagier). The 4D mesh was not
   found in either role. The relation for Z1 is known in kind, and the formula for F0 may be new.
+
+## The rule behind the formula for F0 (2026-12-19, `twin_rule.py`)
+
+The five integrals P_j(M) = ∫ e^(−Mt) I0(2t)^(4−j) K0(2t)^j dt, j = 0 to 4, are Z0 as a function of M and its four
+twins. At M = 8 the number 96 P_j′ + 4 P_j is elementary for each of them, 5 of 5. The cases j = 0 and 1 are from
+`partner_test.py` at 70 digits, and the cases j = 2, 3, 4 are computed here at 45 digits.
+
+| j | P_j at M = 8 | 96 P_j′ + 4 P_j at M = 8 |
+|---|---|---|
+| 0 | Z0 = 0.154933… | −(6/π²)(ln(16T) + γ) when the integral for P_0′ is cut at t = T. This is the formula for F0. |
+| 1 | 0.277029… = (5/4) L(6.4.a.a, 1) | −1 |
+| 2 | 0.764565… | 0, to 6 × 10^-49 |
+| 3 | 2.734175… | π²/2 |
+| 4 | 12.045579… | 28 ζ(3) |
+
+- In words: at M = 8 the rate of change of each integral is −1/24 of the integral, plus an elementary number. The
+  formula for F0 is the case j = 0 of this rule.
+- The equation that the five integrals satisfy in M does not give the rule. The density of solutions with all
+  |X_i| = 1 solves the same equation, is zero at M = 8 and has a slope there. Adding a multiple of it to an
+  integral keeps the value at M = 8 and changes the rate. The rule is a property of these five solutions.
+- A reading, which is a guess: the piece of the equation at M = 8 that carries 6.4.a.a has two numbers, the value
+  and its partner. One rate of change in M cannot reach the partner, and it returns the value and elementary
+  numbers. Two rates of change reach the partner, which is where Z1 and P1″ appear. Results of this kind are
+  proved for other families of equations. A proof for this mesh is not written.

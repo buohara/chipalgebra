@@ -9,6 +9,7 @@ parts were removed on 18 December 2026. They remain in the git history and under
 | [Hardware from Algebras](#hardware-from-algebras) | [paper](docs/paper/chipalgebra.pdf) (the target design; the code implements parts of it) | [src/chipalgebra](src/chipalgebra/), [experiments](experiments/) (top-level scripts) |
 | [Transforms and Sampling](#transforms-and-sampling-with-whole-number-rotors) | [Transforms and Sampling with Whole-Number Rotors](docs/sampling/sampling.pdf) | [experiments/sampling](experiments/sampling/) |
 | Learning-cell chip | [docs/DROID.md](docs/DROID.md) | [experiments/learning_cell](experiments/learning_cell/) |
+| Earlier threads of the L-function work | [docs/lfunction_threads.md](docs/lfunction_threads.md) | [experiments/mesh_lfunction](../experiments/mesh_lfunction/), which is not archived |
 
 Setup, from this folder: `pip install -e .` (Python 3.10 or later). The hardware checks need the OSS CAD Suite on
 `PATH` (Yosys, Icarus, Verilator, SymbiYosys, Bitwuzla).

@@ -84,7 +84,7 @@ names the file.
 - The L-function toolbox is Langlands, Galois groups, Frobenius, characteristic equations, and the stencils of
   geometric algebra and geometric calculus. Any of it is used, and a method from outside it is welcome when it
   gives a result.
-- The six-stage route, the layout, the parts of the conjecture and the picture in the README section "The search
-  for elements" are a starting point. A good idea that does not fit them is welcome. Say what it is, try it, and report it under its
+- The six-stage route, the layout, the parts of the conjecture and the picture in [docs/SEARCH.md](../docs/SEARCH.md)
+  are a starting point. A good idea that does not fit them is welcome. Say what it is, try it, and report it under its
   own heading.
 - If a tool in `route/count.py` is missing or wrong, write your own in your folder and say so under Open.

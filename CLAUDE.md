@@ -21,9 +21,14 @@ The search (user, 2026-12-18): "let's find L-functions for physical systems (I'm
 4D, possibly 5D CGA), try to identify new 'elements'. I'm guessing symmetry breaking by energy level splits
 regions. The normal periodic table is room temperature standard QM. Maybe really cold is like another region for
 superconductors with a different periodic table. Then really high energies get into exotic things like plasmas
-and gravity." The README section "The search for elements" holds the working picture: the pieces of L-functions
+and gravity." [docs/SEARCH.md](docs/SEARCH.md) holds the working picture: the axes of the table, the pieces of L-functions
 as candidate elements, three ways to attach an L-function to a model (by states, by equation, by value), the
-energy ladder, the card for each piece, and the method.
+energy scales as the places to look, the card for each piece, and the method.
+
+The axes of the table are the geometry of a system and its group (agreed with the user, 2026-12-19). Every
+regularity measured so far is geometric: the dimension of the mesh, odd or even, the special values, the group.
+The energy ladder is the list of places to look for systems. A rung is a label of how a system is read, and one
+equation can be read on several rungs.
 
 The task (user, 2026-12-18): "find L function and s patterns with the toolbox of Frobenius, Galois, characteristic
 equations, differential operator stencils from GA/GC, etc. along the energy ladder. Take a crack at gravity, 5D
@@ -115,6 +120,7 @@ in a new direction, check the literature and report one-line verdicts.
 | [mining/CARDS.md](mining/CARDS.md), `mining/cards.py` | the cards: every piece of an L-function found so far, one row each, written by the script |
 | [kb](kb/) | the knowledge base: `INDEX.md` by physics area, `LFUNCTIONS.md` by L-function, one JSON entry per system and per family; `README.md` describes an entry |
 | [experiments/mesh_lfunction](experiments/mesh_lfunction/) | earlier scripts (`INDEX.md`), measured results (`NOTES.md`), what was tried and failed (`TRIED.md`) |
+| [docs/SEARCH.md](docs/SEARCH.md), [docs/RESULTS.md](docs/RESULTS.md) | the plan of the search (the axes of the table, the cards, the directions, the mass gap) and the detailed tables of results; the README holds the short version of both |
 | [docs/lfunction](docs/lfunction/) | the article and working notes; its own `CLAUDE.md` holds the article's rules |
 | [archive](archive/) | earlier hardware, rotor and chip work, with its own `CLAUDE.md` |
 
