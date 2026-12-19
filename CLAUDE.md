@@ -79,6 +79,9 @@ explained away. A regularity counts as measured only with the number of cases th
   next targets (user, 2026-12-19). A failed check or a step that did not happen is still reported, plainly and
   once.
 - Headings are in title case (user, 2026-12-19).
+- Documents are written in formal language: complete sentences, no promotional phrases such as "the results are
+  in". The README states the conjectures, the results and the exploration directions under those headings, and its
+  example section is headed "Example" (user, 2026-12-19).
 - Plain, educated explanations. Assume graduate-level mathematical physics; do not assume
   specialist jargon without a one-line definition.
 - Explain with a worked case that can be checked by hand, not by pointing to papers.
