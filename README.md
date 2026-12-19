@@ -118,9 +118,17 @@ The task, in the user's words (18 December 2026): "find L function and s pattern
 Galois, characteristic equations, differential operator stencils from GA/GC, etc. along the energy ladder. Take a
 crack at gravity, 5D CGA if they want."
 
+The objective, in the user's words (18 December 2026): "the idea is to use system symmetries and the
+Langlands/Galois/Frobenius etc toolbox to discover a generalized periodic table." An agent names the symmetry
+group of its system and labels each piece of an L-function by how it transforms under that group. A piece with no
+counterpart among the pieces already found is a candidate new element.
+
+The tools below are called the L-function toolbox. Agents use any of it, and they are free to go outside it.
+
 | Tool | What it does here |
 |---|---|
 | stencils of differential operators, from geometric algebra and geometric calculus | They place the field and the operator on the cells of the mesh and give the model's whole-number equation. |
+| Langlands | It matches an L-function that comes from counting with one that comes from a function with many symmetries, such as a modular form. A label such as 6.4.a.a names such a function. |
 | Frobenius | The solutions are counted modulo p and over larger fields. The counts give the numbers at each prime. |
 | characteristic equations | Each prime has one equation whose roots are its numbers. Its degree, its sizes and its bad primes go on the card. |
 | Galois groups | They give the symmetry of the solutions: how an L-function splits into pieces, and the group of each piece. |
@@ -208,7 +216,7 @@ simple series.
 | Step | What is done |
 |---|---|
 | 1. Calibrate | The tables that physics already has are written in the format, as the atom and the oscillator are above. |
-| 2. Collect | Systems are run on every rung of the ladder with the toolbox above. Nuclear physics on the 4D mesh comes first, and gravity and the 5D mesh are open to agents that want them. |
+| 2. Collect | Systems are run on every rung of the ladder with the L-function toolbox. Nuclear physics on the 4D mesh comes first, and gravity and the 5D mesh are open to agents that want them. |
 | 3. Split | Each L-function is broken into pieces that do not break further. |
 | 4. Card | Each piece gets a card with a few numbers on it. |
 | 5. Sort | The cards are laid out in different orders until a repeat or a regular step shows. |

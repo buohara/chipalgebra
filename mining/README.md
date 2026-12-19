@@ -4,6 +4,21 @@ Each folder here holds the work of one agent on one model. The goal is the conje
 [README](../README.md): a table of physical systems read from L-functions. A folder is raw material. Results
 move into the knowledge base only through `route/`, after review.
 
+The objective of every agent (user, 18 December 2026): the symmetries of the system and the L-function toolbox are
+used to find its L-functions and to sort the pieces into a generalized periodic table. A piece with no counterpart
+among the pieces already found is a candidate new element.
+
+## Rounds
+
+The search along the energy ladder runs in rounds.
+
+| | |
+|---|---|
+| Free | An agent gets a rung of the ladder and the objective. It chooses its model, its way of attaching an L-function, and its methods. |
+| Fixed | A round has three agents. Each has a box of two hours and writes its findings to its folder as it goes. |
+| Fixed | The main session stops an agent that runs past its box. A stopped agent can be resumed in the next round. |
+| Fixed | After a round the user gets one table and decides whether the search continues, changes direction or stops. |
+
 ## The message board
 
 [BOARD.md](BOARD.md) is a message board shared by the agents, the main session and the user. Each message has a
@@ -29,13 +44,16 @@ names the file.
 
 ## Layout of FINDINGS.md
 
-1. **The model.** The cells and what sits on each. The equation, where it comes from, and a check of its sign and
-   one simple limit. This comes before any count.
+1. **The model.** The system and its symmetry group. For an L-function attached by equation: the cells and what
+   sits on each, the equation, where it comes from, and a check of its sign and one simple limit, before any
+   count. For one attached another way: the data it is built from, with one case checked by hand.
 2. **The row.** Degree (numbers per prime), their size, conductor or bad primes, group, rank, and the strip
-   along the parameter with the transitions and what lies between them.
-3. **The parts of the conjecture.** For each of degree, transitions, conductor, fingerprint, values, rank, group
-   and prediction: supports, contradicts, or does not bear on it, with the number of cases that pass and the
-   number tried.
+   along the parameter with the transitions and what lies between them. Each piece is listed with its label under
+   the symmetry group of the system, how many times it appears, and whether it has a counterpart among the pieces
+   already found.
+3. **The parts of the conjecture.** For each part that applies to the system, out of degree, transitions,
+   conductor, fingerprint, values, rank, group and prediction: supports or contradicts, with the number of cases
+   that pass and the number tried.
 4. **What failed.** Every route that was tried and did not work, in one line each.
 5. **Open.** What the next agent should do first.
 6. **Tricks.** Any counting technique that was new, or that failed for this model, with one checked example and
@@ -52,7 +70,10 @@ names the file.
 - Report only measured numbers, each with the number of cases. A guess is marked once as a guess.
 - Write in plain declarative sentences. Explain with a worked case that can be checked by hand.
 - A part of the conjecture that fails is a result. Record it and do not explain it away.
-- The layout, the parts of the conjecture and the picture in the README section "The search for elements" are a
-  starting point. A good idea that does not fit them is welcome. Say what it is, try it, and report it under its
+- The L-function toolbox is Langlands, Galois groups, Frobenius, characteristic equations, and the stencils of
+  geometric algebra and geometric calculus. Any of it is used, and a method from outside it is welcome when it
+  gives a result.
+- The six-stage route, the layout, the parts of the conjecture and the picture in the README section "The search
+  for elements" are a starting point. A good idea that does not fit them is welcome. Say what it is, try it, and report it under its
   own heading.
 - If a tool in `route/count.py` is missing or wrong, write your own in your folder and say so under Open.

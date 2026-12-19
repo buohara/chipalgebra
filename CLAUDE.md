@@ -31,6 +31,15 @@ CGA if they want." A pattern in s is a regularity along s as the rung changes: v
 the centre, the sign of the mirror symmetry, where the strip lies. Gravity and the 5D mesh are open to any agent
 that wants them, and no setup is prescribed for either.
 
+The objective (user, 2026-12-18): "the idea is to use system symmetries and the Langlands/Galois/Frobenius etc
+toolbox to discover a generalized periodic table." An agent names the symmetry group of its system, and each piece
+of an L-function is labelled by how it transforms under that group. A piece with no counterpart among the pieces
+already found is a candidate new element.
+
+The L-function toolbox (user, 2026-12-18) is the name for these tools taken together: Langlands, Galois groups,
+Frobenius, characteristic equations, and the stencils of geometric algebra and geometric calculus. Agents use any
+of it, and they are free to go outside it (user: "feel free to get creative if they find something good").
+
 That picture is a starting point and not a set of rules (user, 2026-12-18: "don't get too strict. If agents come
 up with good, clever ideas, let's be open to them"). An agent with a better attachment, card, ordering or model
 says so, tries it, and reports it with the same care as any other result.
@@ -40,7 +49,7 @@ Every agent that works on a system serves this goal, and does three things for t
 | Task | What is recorded |
 |---|---|
 | Fill the row | degree (numbers per prime), conductor, group, rank, and the strip along the parameter: the transitions and the L-function between them |
-| Test the parts | for each part of the conjecture (degree, transitions, conductor, fingerprint, values, rank, group, prediction): whether this system supports it, contradicts it, or does not bear on it |
+| Test the parts | for each part of the conjecture that applies to this system (degree, transitions, conductor, fingerprint, values, rank, group, prediction): whether the system supports it or contradicts it |
 | Look for a prediction | a transition or a property read from the row before it is computed or measured directly, then checked |
 
 A part that fails for a system is a result. It is recorded with the system and in `TRIED.md`, and it is not
@@ -71,6 +80,10 @@ explained away. A regularity counts as measured only with the number of cases th
 | 4. Frobenius | Solutions are counted modulo p. Each prime gives a characteristic equation, and the spread over primes gives the group. |
 | 5. Identify | The numbers are looked up in the LMFDB. An unknown L-function is recorded as new. |
 | 6. Read | Values at each s are compared with direct sums on the mesh: phases, free energies, exact solutions. |
+
+The route is one way to attach an L-function to a system, by its equation. It is not required. An agent that
+attaches one another way, for example from the energy levels and the number of states on each, reports its own
+stages.
 
 Roles (user, 2026-12-18). Geometric algebra is for stages 1 and 2: reasoning about vertices, edges, faces and
 volumes, and where the parts of differential operators and fields attach, to deduce the equation. The Langlands
