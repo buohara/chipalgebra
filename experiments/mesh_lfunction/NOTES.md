@@ -977,3 +977,125 @@ l = (2 cos(half the photon's angle per step))^2):  S_l: x0 + l/x0 + u2 + u3 = 5.
 - The earlier 4D counts agree with it: for u1 + u2 + u3 + u4 = M the good primes were those not dividing
   2M(M^2 - 16)(M^2 - 64), and the special values of that family are M = 0, +-4, +-8.
 - Group part (Claude's guess, untested): in 4D the gauge group appears in the group of the L-function.
+
+## The geometry of the system against the features of the card (2026-12-19, read from `mining/cards.json`)
+
+The system is u1 + u2 + ... + un = M with u_i = X_i + 1/X_i, on a mesh of n directions. Each geometric feature
+fixes one feature of the card. The rows are read from the deck after the round of 18 December (folders
+`crystals-3d`, `electroweak-vacuum`, `cga-5d`, `cga-5d-2`, `nuclear`, `gravity`). The mining rows are not reviewed.
+
+| Geometry | What it fixes on the card | Measured |
+|---|---|---|
+| the dimension n | n numbers per prime, each of size p^((n-1)/2) | n = 2, 3, 4, 5, 6, 8 |
+| n odd or even | the group is orthogonal for odd n and symplectic for even n | 3D, 5D against 2D, 4D, 8D |
+| the same parity | a zero at the centre occurs only for even n | 2D: 83 of 169 with a zero. 4D: sign − at 20 of 49. 5D: sign + and no zero at 32 of 32. 3D is not determined. |
+| the corners, where every X_i = ±1 | the special values M = 2(n − 2k); the number of corners at each is the number of basis k-vectors, C(n, k) | every n |
+| the distance from M to those values | the bad primes are the primes dividing M − 2(n − 2k) | 94 of 94 in 3D, 38 of 38 in 4D |
+| M at the top corner, M = 2n | the card has n − 1 numbers for odd n and n − 2 for even n, and its bad primes are exactly the primes up to n | n = 3, 4, 5, 6, 8: 5 of 5, with conductors 24, 6, 120, 1440, 10080 |
+| a curved mesh with a symmetry group | a level in a number field of degree d gives 2d numbers per prime | d = 1, 2 (178 of 178 counts), 3 (27 of 27) |
+| a pair of particles, 2n directions | the piece with 2n − 2k active directions enters C(2n, k) − C(2n, k−1) times | n = 4: 1, 7, 20, 28, 14; 1240 of 1240 counts |
+
+- The top-corner row was read on 19 December from the five cards 24.3.h.a, 6.4.a.a, the 5D card at M = 10, and
+  the 6D and 8D edge cards of the nuclear folder. The rule on the bad primes follows from the row above it, since
+  the distances from M = 2n to the other special values are 4, 8, ..., 4n.
+- The LMFDB sorts L-functions by degree, size, conductor, sign and group. Each of these has a geometric reading in
+  the table: dimension, dimension, distance to a corner, parity, parity.
+
+## The special values of a net as the special elements of a group (2026-12-19, by hand)
+
+- An element U of SU(2) has eigenvalues X and 1/X, so its trace is u = X + 1/X, the same u as a step on the mesh.
+  The corners X = ±1 are U = ±1, the centre of SU(2): the two elements that commute with every other. The free
+  field on the mesh of n directions, u1 + ... + un = M, is a sum of n traces of SU(2).
+- An element of SU(3) has eigenvalues X, Y and 1/(XY). Then
+  tr U + tr U^-1 = X + 1/X + Y + 1/Y + XY + 1/(XY), which is the equation of the triangular net. Its critical points
+  on the diagonal elements are six, and their values are the special values of the triangular family in the
+  knowledge base (−3, −2, 6):
+
+  | Element | Value | Points |
+  |---|---|---|
+  | U = 1 | 6 | 1 |
+  | U = ω and ω², with ω³ = 1: the rest of the centre | −3 | 2 |
+  | eigenvalues 1, −1, −1 in any order | −2 | 3 |
+
+  The fibre at each of these values has that many nodes. The fibre at infinity has 6, and 1 + 2 + 3 + 6 = 12.
+- At the value 6 the two numbers of the card are lost. The node at U = 1 has tangent directions a² + ab + b² = 0,
+  which exist modulo p when −3 is a square, so what is left is the character of Q(√−3), the field of ω. For the
+  square net the same step gives a² + b² = 0 and the character of Q(i).
+- The constant wave multiplies every edge of direction i by one element g_i. A face changes by
+  g1 g2 g1^-1 g2^-1, so the constant wave costs nothing when that product is 1. On the circle every element
+  commutes with every other, which gives a continuous family of constant waves and m = 0. In SU(3) only 1, ω and
+  ω² commute with every element. Of its 8 directions, 2 commute with each other (the diagonal ones, which carry
+  the triangular net) and 6 do not.
+- Claude's guess for the mass gap in this language: m = 0 means that M sits at the top special value, where the
+  card has lost numbers, and that needs a symmetry holding it there. The photon has one and SU(3) has none. Not
+  tested.
+
+## The first level of a group as a mesh, as the mesh is refined (2026-12-19, `group_gap.py`)
+
+The mesh {N,3} has three faces of N sides at each vertex and rotation group PSL(2, Z/N); N = 3, 4, 5 are the
+tetrahedron, cube and dodecahedron. The circle of N points has the commutative group Z/N. The first nonzero level
+of the mesh Laplacian is the smallest cost of a wave that is not constant.
+
+| N | Group order | Vertices | First level, mesh {N,3} | First level, circle of N points |
+|---|---|---|---|---|
+| 3 | 12 | 4 | 4.0000 | 3.0000 |
+| 4 | 24 | 8 | 2.0000 | 2.0000 |
+| 5 | 60 | 20 | 0.7639 | 1.3820 |
+| 7 | 168 | 56 | 0.5858 | 0.7530 |
+| 11 | 660 | 220 | 0.3820 | 0.3175 |
+| 13 | 1092 | 364 | 0.3249 | 0.2291 |
+| 17 | 2448 | 816 | 0.2907 | 0.1351 |
+| 23 | 6072 | 2024 | 0.2067 | 0.0742 |
+| 29 | 12180 | 4060 | 0.1822 | 0.0468 |
+| 37 | 25308 | 8436 | 0.1708 | 0.0288 |
+| 43 | 39732 | 13244 | 0.1662 | 0.0213 |
+| 53 | 74412 | 24804 | 0.1744 | 0.0140 |
+
+- The circle's first level is 2 − 2 cos(2π/N), which falls to 0 like 39.5/N². The first level of the mesh with the
+  non-commutative group stays above 0.16 at 12 of 12 values of N, and from N = 29 on it lies within 0.011 of
+  3 − 2√2 = 0.1716, the largest value possible in the limit for a mesh with three edges at a vertex.
+- The values at N = 3, 4, 5 are 4, 2 and 3 − √5, and at N = 7 the value is 2 − √2, as in `mining/gravity`.
+- A lower bound that holds for every N is a known theorem for these meshes. Its proof uses the size 2√p of
+  Kloosterman sums, which is the size column of a card. This is a gap that survives refinement for one copy of the
+  group. The step from one copy to a field on the 4D mesh is open.
+
+## The constants of one-loop perturbation theory on the 4D mesh (2026-12-19, `lattice_constants.py`)
+
+With k_i² = 2 − 2 cos(k_i) = 2 − u_i and averages over the four angles: Z0 = ⟨1/k²⟩, Z1 = ¼⟨k1² k2²/k²⟩, and F0 is
+the constant beside the logarithm in ⟨1/(k² + m²)²⟩ = (−ln m² − γ + F0)/16π² as m → 0.
+
+- Computed to 30 digits: Z0 = 0.154933390231060214084837208107, Z1 = 0.107781313539874001343391550284,
+  F0 = 4.36922523387475871800217674767. They agree with the published decimals to every published digit.
+- Z0 = 3 L(6.4.a.a, 2)/π², with difference 7 × 10^-46. This is the band-edge value of `mining/nuclear`.
+- Z1 and F0: no whole-number relation with L(1), L(2), L(3), L(4) of 6.4.a.a, their reciprocals, powers of π,
+  log 2, log 3 and ζ(3), in 9 searches (6 for Z1, 3 for F0) with coefficients up to 10^4.
+- By hand, and checked to 12 digits with ⟨ln k²⟩ = 1.99970764452 and ⟨k² ln k²⟩ = 17.1711642061:
+  12 Z1 = 1 − 2⟨ln k²⟩ + ¼⟨k² ln k²⟩. So Z1 is made of averages of a logarithm. On the square net at
+  t = 2 the average of the logarithm is the slope of the card 24.a at s = 0, so the next search is against the
+  slope of 6.4.a.a at s = 0 and at s = −1. Not run yet.
+- ⟨k1² k2²/(k²)²⟩ = Z0/3, found on the way (40 digits).
+
+## Averages of a logarithm on the mesh against the slopes of the cards (2026-12-19, `lattice_slopes.py`)
+
+⟨ln k²⟩ is the average of the logarithm of the mesh operator at its top special value, M = 2n. It is the growth
+rate of the number of spanning trees of the mesh, per vertex. All numbers are computed to 60 digits, and a relation
+is searched with whole coefficients up to 2000.
+
+| Quantity | Value | Result |
+|---|---|---|
+| control: ⟨ln(8 − u1 − u2)⟩ on the square net | 2.0456962682140148891… | = 4 L'(24.a, 0), to 60 digits |
+| ⟨ln k²⟩ on the 3D mesh | 1.673389302970196732283… | = 2 L'(24.3.h.a, 0), to 60 digits |
+| ⟨ln k²⟩ on the 4D mesh | 1.999707644517312559687… | = 12 L'(6.4.a.a, 0) + (14/3) ζ(3)/π², difference 3 × 10^-61 |
+| ⟨k² ln k²⟩ on the 4D mesh | 17.17116420605245254198… | no relation in 4 searches (3, 6, 8 and 11 numbers) |
+| ⟨k² ln k²⟩ on the 3D mesh | 11.29938598971896392947… | no relation in 2 searches |
+| Z1 | 0.107781313539874001343… | no relation in 4 further searches |
+| F0 | 4.369225233874758718002… | no relation in 4 further searches |
+
+- The 4D relation was found in a set of 8 numbers and again in a set of 11, with only these two coefficients
+  different from zero. The sets held 1, log 2, log 3, the slopes of 6.4.a.a at s = 0, −1, −2, the slopes of 24.a
+  at s = 0, −1, ζ(3)/π², Z0 and 1/π².
+- With it, Z1 = 1/12 − 2 L'(6.4.a.a, 0) − (7/9) ζ(3)/π² + ⟨k² ln k²⟩/48. One unknown average is left in Z1.
+- Literature, two searches: the 3D value is known (arXiv 1207.2815 gives closed forms for the spanning tree
+  constants of the 2D and 3D lattices). For 4D, a formula of the same shape is known for the product polynomial
+  (x + 1/x)(y + 1/y)(z + 1/z)(w + 1/w) − 16, as 8 L'(f, 0) − 28 ζ'(−2) (arXiv 1305.2143). The sum polynomial of the
+  mesh was not found.

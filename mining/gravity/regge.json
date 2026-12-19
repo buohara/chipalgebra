@@ -1,0 +1,32 @@
+{
+ "5-cell": {
+  "missing_angle_at_an_edge": 2.590307055157262,
+  "Lambda_l2_mesh": 14.65298947245645,
+  "Lambda_l2_round_sphere": 2.5,
+  "ratio": 5.861195788982581
+ },
+ "16-cell": {
+  "missing_angle_at_an_edge": 1.3593476378164873,
+  "Lambda_l2_mesh": 5.767223596139719,
+  "Lambda_l2_round_sphere": 2.0000000000000004,
+  "ratio": 2.8836117980698592
+ },
+ "8-cell": {
+  "missing_angle_at_an_edge": 1.5707963267948966,
+  "Lambda_l2_mesh": 2.0943951023931953,
+  "Lambda_l2_round_sphere": 1.0,
+  "ratio": 2.0943951023931953
+ },
+ "24-cell": {
+  "missing_angle_at_an_edge": 0.5512855984325302,
+  "Lambda_l2_mesh": 1.559271140088504,
+  "Lambda_l2_round_sphere": 1.0,
+  "ratio": 1.559271140088504
+ },
+ "600-cell": {
+  "missing_angle_at_an_edge": 0.12838822047571252,
+  "Lambda_l2_mesh": 0.43576407034967946,
+  "Lambda_l2_round_sphere": 0.38196601125010515,
+  "ratio": 1.1408451472514611
+ }
+}

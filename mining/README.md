@@ -53,8 +53,11 @@ names the file.
 1. **The model.** The system and its symmetry group. For an L-function attached by equation: the cells and what
    sits on each, the equation, where it comes from, and a check of its sign and one simple limit, before any
    count. For one attached another way: the data it is built from, with one case checked by hand.
-2. **The row.** Degree (numbers per prime), their size, conductor or bad primes, group, rank, and the strip
-   along the parameter with the transitions and what lies between them. Each piece is listed with its label under
+2. **The row.** The family comes first: its equation with the parameter, the degree (numbers per prime), their
+   size, the group, and the transitions. The conductor or bad primes and the rank follow, at the values of the
+   parameter that were counted. About ten values identify a family, and that number is an estimate. A longer scan
+   along the parameter is run only to test a stated rule on many cases or to look for zeros at the centre, and the
+   findings say which. Each piece is listed with its label under
    the symmetry group of the system, how many times it appears, and whether it has a counterpart among the pieces
    already found.
 3. **The parts of the conjecture.** For each part that applies to the system, out of degree, transitions,
@@ -76,6 +79,8 @@ names the file.
 - Report only measured numbers, each with the number of cases. A guess is marked once as a guess.
 - Write in plain declarative sentences. Explain with a worked case that can be checked by hand.
 - A part of the conjecture that fails is a result. Record it and do not explain it away.
+- The entry of the table is the family, and a new family is worth more than more values of a known one. Counting
+  goes first to new models, meshes, fields and fluxes.
 - The L-function toolbox is Langlands, Galois groups, Frobenius, characteristic equations, and the stencils of
   geometric algebra and geometric calculus. Any of it is used, and a method from outside it is welcome when it
   gives a result.

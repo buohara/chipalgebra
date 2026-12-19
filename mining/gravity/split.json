@@ -1,0 +1,362 @@
+{
+ "N = 5, dodecahedron: vertices at c = -3, faces at c = -5": {
+  "t_squared": 5,
+  "cards": [
+   {
+    "twist": 1,
+    "conductor": 55,
+    "sign": 1,
+    "order_of_zero": 0,
+    "card": "55.a",
+    "in_deck": false,
+    "coefficients": [
+     1,
+     -1,
+     0,
+     1,
+     0
+    ]
+   },
+   {
+    "twist": 5,
+    "conductor": 275,
+    "sign": -1,
+    "order_of_zero": 1,
+    "card": "275.a",
+    "in_deck": false,
+    "coefficients": [
+     1,
+     -1,
+     1,
+     20,
+     22
+    ]
+   }
+  ],
+  "counts_equal": "11 of 11"
+ },
+ "N = 7, Klein: vertices, shells 8 and 8 at c = -2, shells 6 and 6 at c = -3": {
+  "t_squared": 2,
+  "cards": [
+   {
+    "twist": 1,
+    "conductor": 448,
+    "sign": -1,
+    "order_of_zero": 1,
+    "card": "448.d",
+    "in_deck": false,
+    "coefficients": [
+     0,
+     0,
+     0,
+     4,
+     16
+    ]
+   },
+   {
+    "twist": 8,
+    "conductor": 56,
+    "sign": 1,
+    "order_of_zero": 0,
+    "card": "56.a",
+    "in_deck": false,
+    "coefficients": [
+     0,
+     0,
+     0,
+     1,
+     2
+    ]
+   }
+  ],
+  "counts_equal": "11 of 11"
+ },
+ "N = 7, Klein: faces at c = -7": {
+  "t_squared": 7,
+  "cards": [
+   {
+    "twist": 1,
+    "conductor": 336,
+    "sign": -1,
+    "order_of_zero": 1,
+    "card": "336.a",
+    "in_deck": false,
+    "coefficients": [
+     0,
+     -1,
+     0,
+     16,
+     0
+    ]
+   },
+   {
+    "twist": 28,
+    "conductor": 147,
+    "sign": 1,
+    "order_of_zero": 0,
+    "card": "147.a",
+    "in_deck": false,
+    "coefficients": [
+     1,
+     1,
+     1,
+     48,
+     48
+    ]
+   }
+  ],
+  "counts_equal": "11 of 11"
+ },
+ "N = 8: vertices 3 -+ sqrt 3 at c = -3": {
+  "t_squared": 3,
+  "cards": [
+   {
+    "twist": 1,
+    "conductor": 624,
+    "sign": 1,
+    "order_of_zero": 0,
+    "card": "624.i",
+    "in_deck": true,
+    "coefficients": [
+     0,
+     1,
+     0,
+     8,
+     20
+    ]
+   },
+   {
+    "twist": 12,
+    "conductor": 117,
+    "sign": -1,
+    "order_of_zero": 1,
+    "card": "117.a",
+    "in_deck": false,
+    "coefficients": [
+     1,
+     -1,
+     1,
+     4,
+     6
+    ]
+   }
+  ],
+  "counts_equal": "11 of 11"
+ },
+ "N = 8: faces 8 -+ sqrt 8 at c = -8": {
+  "t_squared": 8,
+  "cards": [
+   {
+    "twist": 1,
+    "conductor": 64,
+    "sign": 1,
+    "order_of_zero": 0,
+    "card": "64.a",
+    "in_deck": false,
+    "coefficients": [
+     0,
+     0,
+     0,
+     1,
+     0
+    ]
+   },
+   {
+    "twist": 8,
+    "conductor": 32,
+    "sign": 1,
+    "order_of_zero": 0,
+    "card": "32.a",
+    "in_deck": true,
+    "coefficients": [
+     0,
+     0,
+     0,
+     4,
+     0
+    ]
+   }
+  ],
+  "counts_equal": "12 of 12"
+ },
+ "N = 10: faces 10 -+ sqrt 20 at c = -10": {
+  "t_squared": 20,
+  "cards": [
+   {
+    "twist": 1,
+    "conductor": 40,
+    "sign": 1,
+    "order_of_zero": 0,
+    "card": "40.a",
+    "in_deck": true,
+    "coefficients": [
+     0,
+     0,
+     0,
+     -2,
+     1
+    ]
+   },
+   {
+    "twist": 5,
+    "conductor": 200,
+    "sign": 1,
+    "order_of_zero": 0,
+    "card": "200.c",
+    "in_deck": false,
+    "coefficients": [
+     0,
+     0,
+     0,
+     -50,
+     125
+    ]
+   }
+  ],
+  "counts_equal": "12 of 12"
+ },
+ "N = 11: faces 11 -+ sqrt 11 at c = -11": {
+  "t_squared": 11,
+  "cards": [
+   {
+    "twist": 1,
+    "conductor": 880,
+    "sign": 1,
+    "order_of_zero": 0,
+    "card": "880.h",
+    "in_deck": false,
+    "coefficients": [
+     0,
+     0,
+     0,
+     13,
+     -14
+    ]
+   },
+   {
+    "twist": 44,
+    "conductor": 605,
+    "sign": -1,
+    "order_of_zero": 1,
+    "card": "605.b",
+    "in_deck": false,
+    "coefficients": [
+     1,
+     -1,
+     1,
+     98,
+     -316
+    ]
+   }
+  ],
+  "counts_equal": "11 of 11"
+ },
+ "N = 12: faces 12 -+ sqrt 12 at c = -12": {
+  "t_squared": 12,
+  "cards": [
+   {
+    "twist": 1,
+    "conductor": 48,
+    "sign": 1,
+    "order_of_zero": 0,
+    "card": "48.a",
+    "in_deck": true,
+    "coefficients": [
+     0,
+     1,
+     0,
+     1,
+     0
+    ]
+   },
+   {
+    "twist": 12,
+    "conductor": 72,
+    "sign": 1,
+    "order_of_zero": 0,
+    "card": "72.a",
+    "in_deck": true,
+    "coefficients": [
+     0,
+     0,
+     0,
+     6,
+     -7
+    ]
+   }
+  ],
+  "counts_equal": "12 of 12"
+ },
+ "N = 12: vertices 3 -+ sqrt 6 at c = -3": {
+  "t_squared": 6,
+  "cards": [
+   {
+    "twist": 1,
+    "conductor": 960,
+    "sign": 1,
+    "order_of_zero": 0,
+    "card": "960.n",
+    "in_deck": false,
+    "coefficients": [
+     0,
+     1,
+     0,
+     15,
+     15
+    ]
+   },
+   {
+    "twist": 24,
+    "conductor": 360,
+    "sign": 1,
+    "order_of_zero": 0,
+    "card": "360.e",
+    "in_deck": false,
+    "coefficients": [
+     0,
+     0,
+     0,
+     33,
+     34
+    ]
+   }
+  ],
+  "counts_equal": "12 of 12"
+ },
+ "N = 13: faces 13 -+ sqrt 13 at c = -13 (39.a predicted from the line W = t^2 before this count)": {
+  "t_squared": 13,
+  "cards": [
+   {
+    "twist": 1,
+    "conductor": 39,
+    "sign": 1,
+    "order_of_zero": 0,
+    "card": "39.a",
+    "in_deck": false,
+    "coefficients": [
+     1,
+     1,
+     0,
+     1,
+     0
+    ]
+   },
+   {
+    "twist": 13,
+    "conductor": 507,
+    "sign": -1,
+    "order_of_zero": 1,
+    "card": "507.a",
+    "in_deck": false,
+    "coefficients": [
+     1,
+     1,
+     1,
+     81,
+     -564
+    ]
+   }
+  ],
+  "counts_equal": "11 of 11"
+ }
+}

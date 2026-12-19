@@ -1,0 +1,5 @@
+PARI stack size set to 4000000000 bytes, maximum size set to 4000002048
+p = 3: sums [-9, 243, -729, 19683]..., numbers: degree 3 (of 12 sums), equation (x - 9)*(x + 9)**2
+p = 5: sums [-40, 3100, 146000, -15327500]..., numbers: degree 4 (of 8 sums), equation (x - 25)**2*(x**2 + 90*x + 3125)
+traces for 2259 primes 23 s
+factors ready 23 s

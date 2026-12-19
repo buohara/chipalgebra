@@ -48,9 +48,16 @@ Every agent that works on a system serves this goal, and does three things for t
 
 | Task | What is recorded |
 |---|---|
-| Fill the row | degree (numbers per prime), conductor, group, rank, and the strip along the parameter: the transitions and the L-function between them |
+| Fill the row | the family first: its equation with the parameter, the degree (numbers per prime) and their size, the group, and the transitions; then the conductor and the rank at the values of the parameter that were counted |
 | Test the parts | for each part of the conjecture that applies to this system (degree, transitions, conductor, fingerprint, values, rank, group, prediction): whether the system supports it or contradicts it |
 | Look for a prediction | a transition or a property read from the row before it is computed or measured directly, then checked |
+
+The entry of the table is the family, which is the equation with its parameter (agreed with the user,
+2026-12-18). The L-function at one value of the parameter depends on the arithmetic of that value. The square net
+has conductor 15 at energy 5 and conductor 450,590,150,010 at energy 5.001, and the physics is the same at both.
+An agent therefore counts at about ten values of the parameter, which is an estimate of what identifies a family,
+and spends the rest of its counting on new models, meshes, fields and fluxes. A longer scan along the parameter
+is run for one of two stated purposes: to test a rule on many cases, or to look for zeros at the centre.
 
 A part that fails for a system is a result. It is recorded with the system and in `TRIED.md`, and it is not
 explained away. A regularity counts as measured only with the number of cases that pass and the number tried.

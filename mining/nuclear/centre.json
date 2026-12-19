@@ -1,0 +1,56 @@
+{
+ "5,4": {
+  "degree": 3,
+  "sums": 9,
+  "equation": "(x - 5)*(x**2 + 2*x + 125)",
+  "expected": "8.4.a.a would give x^2 - -2x + 125"
+ },
+ "5,6": {
+  "degree": 5,
+  "sums": 9,
+  "equation": "(x - 25)*(x**2 - 30*x + 3125)*(x**2 + 34*x + 3125)",
+  "expected": "p*6.4.a.a would give x^2 - 30x + 3125"
+ },
+ "5,8": {
+  "degree": 7,
+  "sums": 9,
+  "equation": "(x - 125)*(x**2 + 330*x + 78125)*(x**4 + 220*x**3 + 30350*x**2 + 17187500*x + 6103515625)",
+  "expected": "p*6.6.a.a would give x^2 - -330x + 78125"
+ },
+ "7,4": {
+  "degree": 3,
+  "sums": 8,
+  "equation": "(x - 7)*(x**2 - 24*x + 343)",
+  "expected": "8.4.a.a would give x^2 - 24x + 343"
+ },
+ "7,6": {
+  "degree": 5,
+  "sums": 8,
+  "equation": "(x - 49)*(x**2 + 112*x + 16807)*(x**2 + 240*x + 16807)",
+  "expected": "p*6.4.a.a would give x^2 - -112x + 16807"
+ },
+ "7,8": {
+  "degree": 7,
+  "sums": 8,
+  "equation": "(x - 343)*(x**2 - 1232*x + 823543)*(x**4 + 568*x**3 - 491666*x**2 + 467772424*x + 678223072849)",
+  "expected": "p*6.6.a.a would give x^2 - 1232x + 823543"
+ },
+ "11,4": {
+  "degree": 3,
+  "sums": 6,
+  "equation": "(x - 11)*(x**2 + 44*x + 1331)",
+  "expected": "8.4.a.a would give x^2 - -44x + 1331"
+ },
+ "11,6": {
+  "degree": 5,
+  "sums": 6,
+  "equation": "(x - 121)*(x**2 - 132*x + 161051)*(x**2 + 124*x + 161051)",
+  "expected": "p*6.4.a.a would give x^2 - 132x + 161051"
+ },
+ "11,8": {
+  "degree": 6,
+  "sums": 6,
+  "equation": "x**6 - 6159*x**5 + 52814861*x**4 - 255489029059*x**3 + 1161861662836259*x**2 - 3036638017308784141*x + 9840548197852750427599",
+  "expected": "p*6.6.a.a would give x^2 - -660x + 19487171"
+ }
+}

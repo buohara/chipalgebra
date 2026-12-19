@@ -1,0 +1,464 @@
+{
+ "N=4 vertices": {
+  "primes_where_eigenvalues_meet": [
+   3
+  ],
+  "primes_where_plain_count_differs": [],
+  "all_primes_of_the_discriminant": [
+   2,
+   3
+  ],
+  "equal": 98,
+  "differ": 0
+ },
+ "N=4 edges": {
+  "primes_where_eigenvalues_meet": [],
+  "primes_where_plain_count_differs": [],
+  "all_primes_of_the_discriminant": [
+   2
+  ],
+  "equal": 98,
+  "differ": 0
+ },
+ "N=4 faces": {
+  "primes_where_eigenvalues_meet": [
+   3
+  ],
+  "primes_where_plain_count_differs": [
+   3
+  ],
+  "all_primes_of_the_discriminant": [
+   2,
+   3
+  ],
+  "equal": 95,
+  "differ": 3
+ },
+ "N=5 vertices": {
+  "primes_where_eigenvalues_meet": [
+   3,
+   5
+  ],
+  "primes_where_plain_count_differs": [
+   3,
+   5
+  ],
+  "all_primes_of_the_discriminant": [
+   2,
+   3,
+   5
+  ],
+  "equal": 90,
+  "differ": 8
+ },
+ "N=5 edges": {
+  "primes_where_eigenvalues_meet": [
+   3,
+   5
+  ],
+  "primes_where_plain_count_differs": [
+   3,
+   5
+  ],
+  "all_primes_of_the_discriminant": [
+   2,
+   3,
+   5
+  ],
+  "equal": 90,
+  "differ": 8
+ },
+ "N=5 faces": {
+  "primes_where_eigenvalues_meet": [
+   3,
+   5
+  ],
+  "primes_where_plain_count_differs": [
+   3
+  ],
+  "all_primes_of_the_discriminant": [
+   2,
+   3,
+   5
+  ],
+  "equal": 95,
+  "differ": 3
+ },
+ "N=7 vertices": {
+  "primes_where_eigenvalues_meet": [
+   3,
+   5,
+   7,
+   17
+  ],
+  "primes_where_plain_count_differs": [
+   7
+  ],
+  "all_primes_of_the_discriminant": [
+   2,
+   3,
+   5,
+   7,
+   17
+  ],
+  "equal": 91,
+  "differ": 7
+ },
+ "N=7 edges": {
+  "primes_where_eigenvalues_meet": [
+   3,
+   5,
+   7,
+   17,
+   23
+  ],
+  "primes_where_plain_count_differs": [
+   3,
+   5,
+   7
+  ],
+  "all_primes_of_the_discriminant": [
+   2,
+   3,
+   5,
+   7,
+   17,
+   23,
+   59
+  ],
+  "equal": 83,
+  "differ": 15
+ },
+ "N=7 faces": {
+  "primes_where_eigenvalues_meet": [
+   3,
+   7
+  ],
+  "primes_where_plain_count_differs": [
+   3
+  ],
+  "all_primes_of_the_discriminant": [
+   2,
+   3,
+   7
+  ],
+  "equal": 95,
+  "differ": 3
+ },
+ "collision_rule": "4 of 9",
+ "even_powers": "an odd prime that meets a special value to an even power is bad in 25 of 25",
+ "values": {
+  "cases": 69,
+  "max_error": 3.552713678800501e-15,
+  "fractions": [
+   "1/8",
+   "1/4",
+   "1/2",
+   "1",
+   "2",
+   "4",
+   "8",
+   "12"
+  ],
+  "by_family": {
+   "dodecahedron vertices, shells T1 and T2": [
+    [
+     -12,
+     "4"
+    ],
+    [
+     -9,
+     "1"
+    ],
+    [
+     -8,
+     "2"
+    ],
+    [
+     -7,
+     "1"
+    ],
+    [
+     -5,
+     "1/8"
+    ],
+    [
+     -4,
+     "1/2"
+    ],
+    [
+     -2,
+     "1/2"
+    ],
+    [
+     -1,
+     "1/8"
+    ],
+    [
+     1,
+     "1"
+    ],
+    [
+     2,
+     "2"
+    ],
+    [
+     3,
+     "1"
+    ],
+    [
+     6,
+     "4"
+    ],
+    [
+     7,
+     "4"
+    ]
+   ],
+   "dodecahedron faces, shells T1 and T2": [
+    [
+     -11,
+     "1"
+    ],
+    [
+     -10,
+     "2"
+    ],
+    [
+     -9,
+     "1"
+    ],
+    [
+     -7,
+     "1/8"
+    ],
+    [
+     -6,
+     "1/2"
+    ],
+    [
+     -4,
+     "1/2"
+    ],
+    [
+     -3,
+     "1/8"
+    ],
+    [
+     -1,
+     "1"
+    ],
+    [
+     0,
+     "2"
+    ],
+    [
+     1,
+     "1"
+    ],
+    [
+     4,
+     "4"
+    ],
+    [
+     5,
+     "4"
+    ]
+   ],
+   "Klein vertices, shells 8 and 8": [
+    [
+     -12,
+     "8"
+    ],
+    [
+     -10,
+     "4"
+    ],
+    [
+     -9,
+     "2"
+    ],
+    [
+     -8,
+     "2"
+    ],
+    [
+     -6,
+     "2"
+    ],
+    [
+     -4,
+     "1/2"
+    ],
+    [
+     -3,
+     "1/4"
+    ],
+    [
+     -1,
+     "1/4"
+    ],
+    [
+     0,
+     "1/2"
+    ],
+    [
+     2,
+     "2"
+    ],
+    [
+     4,
+     "2"
+    ],
+    [
+     5,
+     "2"
+    ],
+    [
+     6,
+     "4"
+    ],
+    [
+     8,
+     "8"
+    ]
+   ],
+   "Klein vertices, shells 6 and 6": [
+    [
+     -11,
+     "4"
+    ],
+    [
+     -10,
+     "2"
+    ],
+    [
+     -9,
+     "2"
+    ],
+    [
+     -7,
+     "2"
+    ],
+    [
+     -5,
+     "1/2"
+    ],
+    [
+     -4,
+     "1/4"
+    ],
+    [
+     -2,
+     "1/4"
+    ],
+    [
+     -1,
+     "1/2"
+    ],
+    [
+     1,
+     "2"
+    ],
+    [
+     3,
+     "2"
+    ],
+    [
+     4,
+     "2"
+    ],
+    [
+     5,
+     "4"
+    ],
+    [
+     7,
+     "8"
+    ]
+   ],
+   "Klein vertices, shells 7 and 7": [
+    [
+     -11,
+     "2"
+    ],
+    [
+     -9,
+     "2"
+    ],
+    [
+     -7,
+     "1"
+    ],
+    [
+     -5,
+     "1/2"
+    ],
+    [
+     -4,
+     "1/2"
+    ],
+    [
+     -3,
+     "1/2"
+    ],
+    [
+     -2,
+     "1/2"
+    ],
+    [
+     0,
+     "1"
+    ],
+    [
+     2,
+     "2"
+    ],
+    [
+     4,
+     "2"
+    ],
+    [
+     8,
+     "12"
+    ],
+    [
+     12,
+     "4"
+    ]
+   ],
+   "Klein faces, shells 8 and 8": [
+    [
+     -9,
+     "1"
+    ],
+    [
+     -8,
+     "2"
+    ],
+    [
+     -6,
+     "2"
+    ],
+    [
+     -5,
+     "1"
+    ],
+    [
+     2,
+     "4"
+    ]
+   ]
+  }
+ },
+ "sign_and_zero": {
+  "sign_plus_no_zero": 69,
+  "sign_plus": 69,
+  "sign_minus_order_1": 47,
+  "sign_minus": 47
+ },
+ "shared": {
+  "dodecahedron faces at c = vertices at c + 2": "23 of 23",
+  "Klein shells 6 and 6 at c = shells 8 and 8 at c + 1": "24 of 24"
+ }
+}

@@ -1,0 +1,96 @@
+{
+ "rows": [
+  {
+   "p": 7,
+   "e1": 4,
+   "e2": 462,
+   "matching_residues": []
+  },
+  {
+   "p": 11,
+   "e1": -64,
+   "e2": 2134,
+   "matching_residues": []
+  },
+  {
+   "p": 13,
+   "e1": 16,
+   "e2": 1638,
+   "matching_residues": []
+  },
+  {
+   "p": 17,
+   "e1": 12,
+   "e2": -1802,
+   "matching_residues": [
+    [
+     3,
+     "same"
+    ],
+    [
+     14,
+     "same"
+    ]
+   ]
+  },
+  {
+   "p": 19,
+   "e1": -96,
+   "e2": 7942,
+   "matching_residues": [
+    [
+     2,
+     "same"
+    ],
+    [
+     17,
+     "same"
+    ]
+   ]
+  },
+  {
+   "p": 23,
+   "e1": 72,
+   "e2": 15502,
+   "matching_residues": []
+  },
+  {
+   "p": 29,
+   "e1": -68,
+   "e2": 9454,
+   "matching_residues": []
+  },
+  {
+   "p": 31,
+   "e1": 276,
+   "e2": 39742,
+   "matching_residues": []
+  },
+  {
+   "p": 37,
+   "e1": 40,
+   "e2": -57498,
+   "matching_residues": []
+  },
+  {
+   "p": 41,
+   "e1": -52,
+   "e2": 42886,
+   "matching_residues": []
+  },
+  {
+   "p": 43,
+   "e1": 160,
+   "e2": 19350,
+   "matching_residues": []
+  },
+  {
+   "p": 47,
+   "e1": -136,
+   "e2": 153502,
+   "matching_residues": []
+  }
+ ],
+ "primes_with_match": 2,
+ "primes": 12
+}

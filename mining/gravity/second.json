@@ -1,0 +1,51 @@
+{
+ "box": 60,
+ "dodecahedron vertices, c = 15": {
+  "order_of_zero": 2,
+  "waves_found": 14,
+  "that_never_return": 14,
+  "seconds": 9.1,
+  "least_wave": {
+   "X": "1/2 + (-1/2) sqrt(5)",
+   "height": 2.1834999359074314
+  },
+  "second_wave": {
+   "X": "53/6 + (43/10) sqrt(5)",
+   "Y": "120/11 + (-279/55) sqrt(5)",
+   "height": 7.452591309829861,
+   "regulator": 13.82559083390752
+  },
+  "fraction_times_regulator": 55.30236333563009,
+  "ratio": 4.000000000000001
+ },
+ "dodecahedron vertices, c = 44": {
+  "order_of_zero": 2,
+  "waves_found": 6,
+  "that_never_return": 6,
+  "seconds": 12.0,
+  "least_wave": {
+   "X": "1/2 + (-1/2) sqrt(5)",
+   "height": 2.902019059582388
+  },
+  "second_wave": {
+   "X": "643/458 + (-535/458) sqrt(5)",
+   "Y": "1009/22 + (9/22) sqrt(5)",
+   "height": 9.156580875688821,
+   "regulator": 26.05024705632527
+  },
+  "fraction_times_regulator": 833.6079058024087,
+  "ratio": 32.00000000000001
+ },
+ "Klein faces, c = -1": {
+  "order_of_zero": 1,
+  "waves_found": 4,
+  "that_never_return": 4,
+  "seconds": 10.3,
+  "least_wave": {
+   "X": "21/8 + (39/40) sqrt(7)",
+   "height": 8.055117704059466
+  },
+  "fraction_times_height": 4.027558852029734,
+  "ratio": 0.5000000000000001
+ }
+}

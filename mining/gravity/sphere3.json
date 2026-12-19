@@ -1,0 +1,1772 @@
+{
+ "5-cell": {
+  "vertices": 5,
+  "degree": 4,
+  "shells": [
+   {
+    "equation_of_mu": [
+     1,
+     0
+    ],
+    "multiplicity": 1
+   },
+   {
+    "equation_of_mu": [
+     1,
+     -5
+    ],
+    "multiplicity": 4
+   }
+  ],
+  "exact": true
+ },
+ "16-cell": {
+  "vertices": 8,
+  "degree": 6,
+  "shells": [
+   {
+    "equation_of_mu": [
+     1,
+     0
+    ],
+    "multiplicity": 1
+   },
+   {
+    "equation_of_mu": [
+     1,
+     -6
+    ],
+    "multiplicity": 4
+   },
+   {
+    "equation_of_mu": [
+     1,
+     -8
+    ],
+    "multiplicity": 3
+   }
+  ],
+  "exact": true
+ },
+ "8-cell": {
+  "vertices": 16,
+  "degree": 4,
+  "shells": [
+   {
+    "equation_of_mu": [
+     1,
+     0
+    ],
+    "multiplicity": 1
+   },
+   {
+    "equation_of_mu": [
+     1,
+     -2
+    ],
+    "multiplicity": 4
+   },
+   {
+    "equation_of_mu": [
+     1,
+     -4
+    ],
+    "multiplicity": 6
+   },
+   {
+    "equation_of_mu": [
+     1,
+     -6
+    ],
+    "multiplicity": 4
+   },
+   {
+    "equation_of_mu": [
+     1,
+     -8
+    ],
+    "multiplicity": 1
+   }
+  ],
+  "exact": true
+ },
+ "24-cell": {
+  "vertices": 24,
+  "degree": 8,
+  "shells": [
+   {
+    "equation_of_mu": [
+     1,
+     0
+    ],
+    "multiplicity": 1
+   },
+   {
+    "equation_of_mu": [
+     1,
+     -4
+    ],
+    "multiplicity": 4
+   },
+   {
+    "equation_of_mu": [
+     1,
+     -8
+    ],
+    "multiplicity": 9
+   },
+   {
+    "equation_of_mu": [
+     1,
+     -10
+    ],
+    "multiplicity": 8
+   },
+   {
+    "equation_of_mu": [
+     1,
+     -12
+    ],
+    "multiplicity": 2
+   }
+  ],
+  "exact": true
+ },
+ "600-cell": {
+  "vertices": 120,
+  "degree": 12,
+  "shells": [
+   {
+    "equation_of_mu": [
+     1,
+     0
+    ],
+    "multiplicity": 1
+   },
+   {
+    "equation_of_mu": [
+     1,
+     -18,
+     36
+    ],
+    "multiplicity": 4
+   },
+   {
+    "equation_of_mu": [
+     1,
+     -20,
+     80
+    ],
+    "multiplicity": 9
+   },
+   {
+    "equation_of_mu": [
+     1,
+     -9
+    ],
+    "multiplicity": 16
+   },
+   {
+    "equation_of_mu": [
+     1,
+     -12
+    ],
+    "multiplicity": 25
+   },
+   {
+    "equation_of_mu": [
+     1,
+     -14
+    ],
+    "multiplicity": 36
+   },
+   {
+    "equation_of_mu": [
+     1,
+     -15
+    ],
+    "multiplicity": 16
+   }
+  ],
+  "exact": true
+ },
+ "600-cell conjugate shells": {
+  "2 x 2 and 2' x 2' (4 + 4)": [
+   {
+    "c1": -9,
+    "conductor": 8405,
+    "real_embeddings": 4,
+    "kind": "even (both shells outside their bands)",
+    "factors": {
+     "7": [
+      1,
+      0,
+      -1
+     ],
+     "11": [
+      1,
+      2,
+      1
+     ],
+     "13": [
+      1,
+      0,
+      -1
+     ],
+     "17": [
+      1,
+      0,
+      -1
+     ],
+     "19": [
+      1,
+      2,
+      1
+     ],
+     "23": [
+      1,
+      0,
+      -1
+     ],
+     "29": [
+      1,
+      2,
+      1
+     ],
+     "31": [
+      1,
+      -2,
+      1
+     ]
+    },
+    "size_one": true,
+    "lmfdb": []
+   },
+   {
+    "c1": -8,
+    "conductor": 7920,
+    "real_embeddings": 4,
+    "kind": "even (both shells outside their bands)",
+    "factors": {
+     "7": [
+      1,
+      0,
+      -1
+     ],
+     "13": [
+      1,
+      0,
+      1
+     ],
+     "17": [
+      1,
+      0,
+      1
+     ],
+     "19": [
+      1,
+      -2,
+      1
+     ],
+     "23": [
+      1,
+      0,
+      1
+     ],
+     "29": [
+      1,
+      0,
+      -1
+     ],
+     "31": [
+      1,
+      0,
+      -1
+     ]
+    },
+    "size_one": true,
+    "lmfdb": []
+   },
+   {
+    "c1": -7,
+    "conductor": 6525,
+    "real_embeddings": 4,
+    "kind": "even (both shells outside their bands)",
+    "factors": {
+     "7": [
+      1,
+      0,
+      1
+     ],
+     "11": [
+      1,
+      0,
+      -1
+     ],
+     "13": [
+      1,
+      0,
+      1
+     ],
+     "17": [
+      1,
+      0,
+      -1
+     ],
+     "19": [
+      1,
+      0,
+      -1
+     ],
+     "23": [
+      1,
+      0,
+      1
+     ],
+     "31": [
+      1,
+      0,
+      -1
+     ]
+    },
+    "size_one": true,
+    "lmfdb": []
+   },
+   {
+    "c1": -6,
+    "conductor": 4400,
+    "real_embeddings": 4,
+    "kind": "even (both shells outside their bands)",
+    "factors": {
+     "7": [
+      1,
+      0,
+      1
+     ],
+     "13": [
+      1,
+      0,
+      -1
+     ],
+     "17": [
+      1,
+      0,
+      -1
+     ],
+     "19": [
+      1,
+      2,
+      1
+     ],
+     "23": [
+      1,
+      0,
+      -1
+     ],
+     "29": [
+      1,
+      0,
+      -1
+     ],
+     "31": [
+      1,
+      0,
+      -1
+     ]
+    },
+    "size_one": true,
+    "lmfdb": []
+   },
+   {
+    "c1": -5,
+    "conductor": 1845,
+    "real_embeddings": 4,
+    "kind": "even (both shells outside their bands)",
+    "factors": {
+     "7": [
+      1,
+      0,
+      1
+     ],
+     "11": [
+      1,
+      0,
+      -1
+     ],
+     "13": [
+      1,
+      0,
+      1
+     ],
+     "17": [
+      1,
+      0,
+      1
+     ],
+     "19": [
+      1,
+      0,
+      -1
+     ],
+     "23": [
+      1,
+      0,
+      -1
+     ],
+     "29": [
+      1,
+      0,
+      -1
+     ],
+     "31": [
+      1,
+      2,
+      1
+     ]
+    },
+    "size_one": true,
+    "lmfdb": []
+   },
+   {
+    "c1": -4,
+    "conductor": 720,
+    "real_embeddings": 2,
+    "kind": "odd: holomorphic, weight 1 (inside the band of one shell only)",
+    "factors": {
+     "7": [
+      1,
+      0,
+      1
+     ],
+     "11": [
+      1,
+      0,
+      -1
+     ],
+     "13": [
+      1,
+      0,
+      -1
+     ],
+     "17": [
+      1,
+      0,
+      -1
+     ],
+     "19": [
+      1,
+      0,
+      -1
+     ],
+     "23": [
+      1,
+      0,
+      1
+     ],
+     "29": [
+      1,
+      2,
+      1
+     ],
+     "31": [
+      1,
+      0,
+      -1
+     ]
+    },
+    "size_one": true,
+    "lmfdb": [
+     {
+      "label": "2-720-20.19-c0-0-0",
+      "conductor": 720,
+      "instances": [
+       "ModularForm/GL2/Q/holomorphic/720/1/j/a/559/1",
+       "ModularForm/GL2/Q/holomorphic/720/1/j/a",
+       "ArtinRepresentation/2.720.4t3.b.a",
+       "ArtinRepresentation/2.720.4t3.b"
+      ]
+     }
+    ]
+   },
+   {
+    "c1": -3,
+    "conductor": 2755,
+    "real_embeddings": 2,
+    "kind": "odd: holomorphic, weight 1 (inside the band of one shell only)",
+    "factors": {
+     "7": [
+      1,
+      0,
+      -1
+     ],
+     "11": [
+      1,
+      0,
+      -1
+     ],
+     "13": [
+      1,
+      0,
+      1
+     ],
+     "17": [
+      1,
+      0,
+      1
+     ],
+     "23": [
+      1,
+      0,
+      -1
+     ],
+     "31": [
+      1,
+      -2,
+      1
+     ]
+    },
+    "size_one": true,
+    "lmfdb": [
+     {
+      "label": "2-2755-2755.2754-c0-0-13",
+      "conductor": 2755,
+      "instances": [
+       "ModularForm/GL2/Q/holomorphic/2755/1/b/a/2754/1",
+       "ModularForm/GL2/Q/holomorphic/2755/1/b/a",
+       "ArtinRepresentation/2.2755.4t3.d.a",
+       "ArtinRepresentation/2.2755.4t3.d"
+      ]
+     },
+     {
+      "label": "2-2755-2755.2754-c0-0-14",
+      "conductor": 2755,
+      "instances": [
+       "ModularForm/GL2/Q/holomorphic/2755/1/b/b/2754/1",
+       "ModularForm/GL2/Q/holomorphic/2755/1/b/b",
+       "ArtinRepresentation/2.2755.4t3.c.a",
+       "ArtinRepresentation/2.2755.4t3.c"
+      ]
+     }
+    ]
+   },
+   {
+    "c1": -2,
+    "conductor": 3600,
+    "real_embeddings": 2,
+    "kind": "odd: holomorphic, weight 1 (inside the band of one shell only)",
+    "factors": {
+     "7": [
+      1,
+      0,
+      -1
+     ],
+     "11": [
+      1,
+      0,
+      -1
+     ],
+     "13": [
+      1,
+      0,
+      1
+     ],
+     "17": [
+      1,
+      0,
+      1
+     ],
+     "19": [
+      1,
+      0,
+      -1
+     ],
+     "23": [
+      1,
+      0,
+      -1
+     ],
+     "29": [
+      1,
+      -2,
+      1
+     ],
+     "31": [
+      1,
+      0,
+      -1
+     ]
+    },
+    "size_one": true,
+    "lmfdb": [
+     {
+      "label": "2-60e2-4.3-c0-0-2",
+      "conductor": 3600,
+      "instances": [
+       "ModularForm/GL2/Q/holomorphic/3600/1/e/a/3151/1",
+       "ModularForm/GL2/Q/holomorphic/3600/1/e/a",
+       "ArtinRepresentation/2.3600.4t3.a.a",
+       "ArtinRepresentation/2.3600.4t3.a"
+      ]
+     }
+    ]
+   },
+   {
+    "c1": -1,
+    "conductor": 2475,
+    "real_embeddings": 2,
+    "kind": "odd: holomorphic, weight 1 (inside the band of one shell only)",
+    "factors": {
+     "7": [
+      1,
+      0,
+      -1
+     ],
+     "13": [
+      1,
+      0,
+      -1
+     ],
+     "17": [
+      1,
+      0,
+      -1
+     ],
+     "19": [
+      1,
+      0,
+      -1
+     ],
+     "23": [
+      1,
+      0,
+      1
+     ],
+     "29": [
+      1,
+      0,
+      -1
+     ],
+     "31": [
+      1,
+      2,
+      1
+     ]
+    },
+    "size_one": true,
+    "lmfdb": [
+     {
+      "label": "2-2475-11.10-c0-0-2",
+      "conductor": 2475,
+      "instances": [
+       "ModularForm/GL2/Q/holomorphic/2475/1/b/a/901/1",
+       "ModularForm/GL2/Q/holomorphic/2475/1/b/a",
+       "ArtinRepresentation/2.2475.4t3.c.a",
+       "ArtinRepresentation/2.2475.4t3.c"
+      ]
+     }
+    ]
+   },
+   {
+    "c1": 0,
+    "conductor": 1520,
+    "real_embeddings": 4,
+    "kind": "even (both shells outside their bands)",
+    "factors": {
+     "7": [
+      1,
+      0,
+      1
+     ],
+     "11": [
+      1,
+      0,
+      -1
+     ],
+     "13": [
+      1,
+      0,
+      1
+     ],
+     "17": [
+      1,
+      0,
+      -1
+     ],
+     "23": [
+      1,
+      0,
+      1
+     ],
+     "29": [
+      1,
+      0,
+      -1
+     ],
+     "31": [
+      1,
+      2,
+      1
+     ]
+    },
+    "size_one": true,
+    "lmfdb": []
+   },
+   {
+    "c1": 1,
+    "conductor": 9405,
+    "real_embeddings": 4,
+    "kind": "even (both shells outside their bands)",
+    "factors": {
+     "7": [
+      1,
+      0,
+      1
+     ],
+     "13": [
+      1,
+      0,
+      -1
+     ],
+     "17": [
+      1,
+      0,
+      1
+     ],
+     "23": [
+      1,
+      0,
+      -1
+     ],
+     "29": [
+      1,
+      2,
+      1
+     ],
+     "31": [
+      1,
+      0,
+      -1
+     ]
+    },
+    "size_one": true,
+    "lmfdb": []
+   },
+   {
+    "c1": 2,
+    "conductor": 22320,
+    "real_embeddings": 4,
+    "kind": "even (both shells outside their bands)",
+    "factors": {
+     "7": [
+      1,
+      0,
+      1
+     ],
+     "11": [
+      1,
+      2,
+      1
+     ],
+     "13": [
+      1,
+      0,
+      1
+     ],
+     "17": [
+      1,
+      0,
+      1
+     ],
+     "19": [
+      1,
+      0,
+      -1
+     ],
+     "23": [
+      1,
+      0,
+      -1
+     ],
+     "29": [
+      1,
+      0,
+      -1
+     ]
+    },
+    "size_one": true,
+    "lmfdb": []
+   },
+   {
+    "c1": 3,
+    "conductor": 41525,
+    "real_embeddings": 4,
+    "kind": "even (both shells outside their bands)",
+    "factors": {
+     "7": [
+      1,
+      0,
+      1
+     ],
+     "13": [
+      1,
+      0,
+      1
+     ],
+     "17": [
+      1,
+      0,
+      -1
+     ],
+     "19": [
+      1,
+      0,
+      -1
+     ],
+     "23": [
+      1,
+      0,
+      -1
+     ],
+     "29": [
+      1,
+      0,
+      -1
+     ],
+     "31": [
+      1,
+      -2,
+      1
+     ]
+    },
+    "size_one": true,
+    "lmfdb": []
+   },
+   {
+    "c1": 4,
+    "conductor": 68400,
+    "real_embeddings": 4,
+    "kind": "even (both shells outside their bands)",
+    "factors": {
+     "7": [
+      1,
+      0,
+      -1
+     ],
+     "11": [
+      1,
+      0,
+      -1
+     ],
+     "13": [
+      1,
+      0,
+      -1
+     ],
+     "17": [
+      1,
+      0,
+      1
+     ],
+     "23": [
+      1,
+      0,
+      -1
+     ],
+     "29": [
+      1,
+      0,
+      -1
+     ],
+     "31": [
+      1,
+      2,
+      1
+     ]
+    },
+    "size_one": true,
+    "lmfdb": []
+   },
+   {
+    "c1": 5,
+    "conductor": 104445,
+    "real_embeddings": 4,
+    "kind": "even (both shells outside their bands)",
+    "factors": {
+     "7": [
+      1,
+      0,
+      -1
+     ],
+     "13": [
+      1,
+      0,
+      1
+     ],
+     "17": [
+      1,
+      0,
+      -1
+     ],
+     "19": [
+      1,
+      0,
+      -1
+     ],
+     "23": [
+      1,
+      0,
+      1
+     ],
+     "29": [
+      1,
+      -2,
+      1
+     ],
+     "31": [
+      1,
+      0,
+      -1
+     ]
+    },
+    "size_one": true,
+    "lmfdb": null
+   },
+   {
+    "c1": 6,
+    "conductor": 151280,
+    "real_embeddings": 4,
+    "kind": "even (both shells outside their bands)",
+    "factors": {
+     "7": [
+      1,
+      0,
+      -1
+     ],
+     "11": [
+      1,
+      0,
+      -1
+     ],
+     "13": [
+      1,
+      0,
+      1
+     ],
+     "17": [
+      1,
+      0,
+      -1
+     ],
+     "19": [
+      1,
+      0,
+      -1
+     ],
+     "23": [
+      1,
+      0,
+      1
+     ],
+     "29": [
+      1,
+      -2,
+      1
+     ]
+    },
+    "size_one": true,
+    "lmfdb": null
+   }
+  ],
+  "3 x 3 and 3' x 3' (9 + 9)": [
+   {
+    "c1": -9,
+    "conductor": 1045,
+    "real_embeddings": 4,
+    "kind": "even (both shells outside their bands)",
+    "factors": {
+     "7": [
+      1,
+      0,
+      1
+     ],
+     "13": [
+      1,
+      0,
+      -1
+     ],
+     "17": [
+      1,
+      0,
+      1
+     ],
+     "23": [
+      1,
+      0,
+      -1
+     ],
+     "29": [
+      1,
+      2,
+      1
+     ],
+     "31": [
+      1,
+      0,
+      -1
+     ]
+    },
+    "size_one": true,
+    "lmfdb": []
+   },
+   {
+    "c1": -8,
+    "conductor": 400,
+    "real_embeddings": 4,
+    "kind": "even (both shells outside their bands)",
+    "factors": {
+     "7": [
+      1,
+      0,
+      1
+     ],
+     "11": [
+      1,
+      2,
+      1
+     ],
+     "13": [
+      1,
+      0,
+      1
+     ],
+     "17": [
+      1,
+      0,
+      1
+     ],
+     "19": [
+      1,
+      -2,
+      1
+     ],
+     "23": [
+      1,
+      0,
+      1
+     ],
+     "29": [
+      1,
+      2,
+      1
+     ],
+     "31": [
+      1,
+      2,
+      1
+     ]
+    },
+    "size_one": true,
+    "lmfdb": []
+   },
+   {
+    "c1": -7,
+    "conductor": 475,
+    "real_embeddings": 2,
+    "kind": "odd: holomorphic, weight 1 (inside the band of one shell only)",
+    "factors": {
+     "7": [
+      1,
+      0,
+      1
+     ],
+     "11": [
+      1,
+      2,
+      1
+     ],
+     "13": [
+      1,
+      0,
+      -1
+     ],
+     "17": [
+      1,
+      0,
+      1
+     ],
+     "23": [
+      1,
+      0,
+      1
+     ],
+     "29": [
+      1,
+      0,
+      -1
+     ],
+     "31": [
+      1,
+      0,
+      -1
+     ]
+    },
+    "size_one": true,
+    "lmfdb": [
+     {
+      "label": "2-475-19.18-c0-0-1",
+      "conductor": 475,
+      "instances": [
+       "ModularForm/GL2/Q/holomorphic/475/1/c/a/151/1",
+       "ModularForm/GL2/Q/holomorphic/475/1/c/a",
+       "ArtinRepresentation/2.475.4t3.b.a",
+       "ArtinRepresentation/2.475.4t3.b"
+      ]
+     }
+    ]
+   },
+   {
+    "c1": -6,
+    "conductor": 80,
+    "real_embeddings": 2,
+    "kind": "odd: holomorphic, weight 1 (inside the band of one shell only)",
+    "factors": {
+     "7": [
+      1,
+      0,
+      1
+     ],
+     "11": [
+      1,
+      0,
+      -1
+     ],
+     "13": [
+      1,
+      0,
+      -1
+     ],
+     "17": [
+      1,
+      0,
+      -1
+     ],
+     "19": [
+      1,
+      0,
+      -1
+     ],
+     "23": [
+      1,
+      0,
+      1
+     ],
+     "29": [
+      1,
+      -2,
+      1
+     ],
+     "31": [
+      1,
+      0,
+      -1
+     ]
+    },
+    "size_one": true,
+    "lmfdb": [
+     {
+      "label": "2-80-20.19-c0-0-0",
+      "conductor": 80,
+      "instances": [
+       "ModularForm/GL2/Q/holomorphic/80/1/h/a/79/1",
+       "ModularForm/GL2/Q/holomorphic/80/1/h/a",
+       "ArtinRepresentation/2.80.4t3.a.a",
+       "ArtinRepresentation/2.80.4t3.a"
+      ]
+     }
+    ]
+   },
+   {
+    "c1": -5,
+    "conductor": 1595,
+    "real_embeddings": 2,
+    "kind": "odd: holomorphic, weight 1 (inside the band of one shell only)",
+    "factors": {
+     "7": [
+      1,
+      0,
+      1
+     ],
+     "13": [
+      1,
+      0,
+      1
+     ],
+     "17": [
+      1,
+      0,
+      -1
+     ],
+     "19": [
+      1,
+      2,
+      1
+     ],
+     "23": [
+      1,
+      0,
+      -1
+     ],
+     "31": [
+      1,
+      0,
+      -1
+     ]
+    },
+    "size_one": true,
+    "lmfdb": [
+     {
+      "label": "2-1595-1595.1594-c0-0-7",
+      "conductor": 1595,
+      "instances": [
+       "ModularForm/GL2/Q/holomorphic/1595/1/e/a/1594/1",
+       "ModularForm/GL2/Q/holomorphic/1595/1/e/a",
+       "ArtinRepresentation/2.1595.4t3.c.a",
+       "ArtinRepresentation/2.1595.4t3.c"
+      ]
+     },
+     {
+      "label": "2-1595-1595.1594-c0-0-9",
+      "conductor": 1595,
+      "instances": [
+       "ModularForm/GL2/Q/holomorphic/1595/1/e/b/1594/1",
+       "ModularForm/GL2/Q/holomorphic/1595/1/e/b",
+       "ArtinRepresentation/2.1595.4t3.d.a",
+       "ArtinRepresentation/2.1595.4t3.d"
+      ]
+     }
+    ]
+   },
+   {
+    "c1": -4,
+    "conductor": 880,
+    "real_embeddings": 2,
+    "kind": "odd: holomorphic, weight 1 (inside the band of one shell only)",
+    "factors": {
+     "7": [
+      1,
+      0,
+      1
+     ],
+     "13": [
+      1,
+      0,
+      1
+     ],
+     "17": [
+      1,
+      0,
+      1
+     ],
+     "19": [
+      1,
+      0,
+      -1
+     ],
+     "23": [
+      1,
+      0,
+      -1
+     ],
+     "29": [
+      1,
+      0,
+      -1
+     ],
+     "31": [
+      1,
+      -2,
+      1
+     ]
+    },
+    "size_one": true,
+    "lmfdb": [
+     {
+      "label": "2-880-55.54-c0-0-1",
+      "conductor": 880,
+      "instances": [
+       "ModularForm/GL2/Q/holomorphic/880/1/i/a/769/1",
+       "ModularForm/GL2/Q/holomorphic/880/1/i/a",
+       "ArtinRepresentation/2.880.4t3.f.a",
+       "ArtinRepresentation/2.880.4t3.f"
+      ]
+     }
+    ]
+   },
+   {
+    "c1": -3,
+    "conductor": 1525,
+    "real_embeddings": 4,
+    "kind": "even (both shells outside their bands)",
+    "factors": {
+     "7": [
+      1,
+      0,
+      -1
+     ],
+     "11": [
+      1,
+      0,
+      -1
+     ],
+     "13": [
+      1,
+      0,
+      1
+     ],
+     "17": [
+      1,
+      0,
+      -1
+     ],
+     "19": [
+      1,
+      2,
+      1
+     ],
+     "23": [
+      1,
+      0,
+      -1
+     ],
+     "29": [
+      1,
+      0,
+      -1
+     ],
+     "31": [
+      1,
+      0,
+      -1
+     ]
+    },
+    "size_one": true,
+    "lmfdb": []
+   },
+   {
+    "c1": -2,
+    "conductor": 400,
+    "real_embeddings": 4,
+    "kind": "even (both shells outside their bands)",
+    "factors": {
+     "7": [
+      1,
+      0,
+      1
+     ],
+     "11": [
+      1,
+      2,
+      1
+     ],
+     "13": [
+      1,
+      0,
+      1
+     ],
+     "17": [
+      1,
+      0,
+      1
+     ],
+     "19": [
+      1,
+      -2,
+      1
+     ],
+     "23": [
+      1,
+      0,
+      1
+     ],
+     "29": [
+      1,
+      2,
+      1
+     ],
+     "31": [
+      1,
+      2,
+      1
+     ]
+    },
+    "size_one": true,
+    "lmfdb": []
+   },
+   {
+    "c1": -1,
+    "conductor": 14645,
+    "real_embeddings": 4,
+    "kind": "even (both shells outside their bands)",
+    "factors": {
+     "7": [
+      1,
+      0,
+      1
+     ],
+     "11": [
+      1,
+      2,
+      1
+     ],
+     "13": [
+      1,
+      0,
+      -1
+     ],
+     "17": [
+      1,
+      0,
+      1
+     ],
+     "19": [
+      1,
+      0,
+      -1
+     ],
+     "23": [
+      1,
+      0,
+      -1
+     ],
+     "31": [
+      1,
+      0,
+      -1
+     ]
+    },
+    "size_one": true,
+    "lmfdb": []
+   },
+   {
+    "c1": 0,
+    "conductor": 27280,
+    "real_embeddings": 4,
+    "kind": "even (both shells outside their bands)",
+    "factors": {
+     "7": [
+      1,
+      0,
+      1
+     ],
+     "13": [
+      1,
+      0,
+      -1
+     ],
+     "17": [
+      1,
+      0,
+      -1
+     ],
+     "19": [
+      1,
+      0,
+      -1
+     ],
+     "23": [
+      1,
+      0,
+      1
+     ],
+     "29": [
+      1,
+      -2,
+      1
+     ]
+    },
+    "size_one": true,
+    "lmfdb": []
+   },
+   {
+    "c1": 1,
+    "conductor": 45445,
+    "real_embeddings": 4,
+    "kind": "even (both shells outside their bands)",
+    "factors": {
+     "7": [
+      1,
+      0,
+      1
+     ],
+     "11": [
+      1,
+      -2,
+      1
+     ],
+     "13": [
+      1,
+      0,
+      1
+     ],
+     "17": [
+      1,
+      0,
+      1
+     ],
+     "19": [
+      1,
+      -2,
+      1
+     ],
+     "23": [
+      1,
+      0,
+      -1
+     ],
+     "29": [
+      1,
+      0,
+      -1
+     ],
+     "31": [
+      1,
+      0,
+      -1
+     ]
+    },
+    "size_one": true,
+    "lmfdb": []
+   },
+   {
+    "c1": 2,
+    "conductor": 4400,
+    "real_embeddings": 4,
+    "kind": "even (both shells outside their bands)",
+    "factors": {
+     "7": [
+      1,
+      0,
+      1
+     ],
+     "13": [
+      1,
+      0,
+      -1
+     ],
+     "17": [
+      1,
+      0,
+      -1
+     ],
+     "19": [
+      1,
+      2,
+      1
+     ],
+     "23": [
+      1,
+      0,
+      -1
+     ],
+     "29": [
+      1,
+      0,
+      -1
+     ],
+     "31": [
+      1,
+      0,
+      -1
+     ]
+    },
+    "size_one": true,
+    "lmfdb": []
+   },
+   {
+    "c1": 3,
+    "conductor": 103525,
+    "real_embeddings": 4,
+    "kind": "even (both shells outside their bands)",
+    "factors": {
+     "7": [
+      1,
+      0,
+      1
+     ],
+     "11": [
+      1,
+      2,
+      1
+     ],
+     "13": [
+      1,
+      0,
+      -1
+     ],
+     "17": [
+      1,
+      0,
+      -1
+     ],
+     "19": [
+      1,
+      0,
+      -1
+     ],
+     "23": [
+      1,
+      0,
+      1
+     ],
+     "29": [
+      1,
+      2,
+      1
+     ],
+     "31": [
+      1,
+      -2,
+      1
+     ]
+    },
+    "size_one": true,
+    "lmfdb": null
+   },
+   {
+    "c1": 4,
+    "conductor": 146320,
+    "real_embeddings": 4,
+    "kind": "even (both shells outside their bands)",
+    "factors": {
+     "7": [
+      1,
+      0,
+      -1
+     ],
+     "11": [
+      1,
+      2,
+      1
+     ],
+     "13": [
+      1,
+      0,
+      -1
+     ],
+     "17": [
+      1,
+      0,
+      1
+     ],
+     "19": [
+      1,
+      2,
+      1
+     ],
+     "23": [
+      1,
+      0,
+      -1
+     ],
+     "29": [
+      1,
+      0,
+      -1
+     ]
+    },
+    "size_one": true,
+    "lmfdb": null
+   },
+   {
+    "c1": 5,
+    "conductor": 200405,
+    "real_embeddings": 4,
+    "kind": "even (both shells outside their bands)",
+    "factors": {
+     "7": [
+      1,
+      0,
+      1
+     ],
+     "11": [
+      1,
+      0,
+      -1
+     ],
+     "13": [
+      1,
+      0,
+      1
+     ],
+     "17": [
+      1,
+      0,
+      1
+     ],
+     "19": [
+      1,
+      0,
+      -1
+     ],
+     "23": [
+      1,
+      0,
+      1
+     ],
+     "29": [
+      1,
+      0,
+      -1
+     ],
+     "31": [
+      1,
+      0,
+      -1
+     ]
+    },
+    "size_one": true,
+    "lmfdb": null
+   },
+   {
+    "c1": 6,
+    "conductor": 1045,
+    "real_embeddings": 4,
+    "kind": "even (both shells outside their bands)",
+    "factors": {
+     "7": [
+      1,
+      0,
+      1
+     ],
+     "13": [
+      1,
+      0,
+      -1
+     ],
+     "17": [
+      1,
+      0,
+      1
+     ],
+     "23": [
+      1,
+      0,
+      -1
+     ],
+     "29": [
+      1,
+      2,
+      1
+     ],
+     "31": [
+      1,
+      0,
+      -1
+     ]
+    },
+    "size_one": true,
+    "lmfdb": []
+   }
+  ]
+ }
+}

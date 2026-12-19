@@ -1,0 +1,93 @@
+{
+ "rows": [
+  {
+   "k": 0,
+   "c": -1,
+   "lucas": 2,
+   "order_of_the_wave": 8,
+   "conductor_norm": 31,
+   "sign": 1
+  },
+  {
+   "k": 1,
+   "c": 0,
+   "lucas": 3,
+   "order_of_the_wave": 0,
+   "conductor_norm": 704,
+   "sign": -1
+  },
+  {
+   "k": 2,
+   "c": 4,
+   "lucas": 7,
+   "order_of_the_wave": 0,
+   "conductor_norm": 20416,
+   "sign": -1
+  },
+  {
+   "k": 3,
+   "c": 15,
+   "lucas": 18,
+   "order_of_the_wave": 0,
+   "conductor_norm": 29184991,
+   "sign": 1
+  },
+  {
+   "k": 4,
+   "c": 44,
+   "lucas": 47,
+   "order_of_the_wave": 0,
+   "conductor_norm": 10550600896,
+   "sign": 1
+  },
+  {
+   "k": 5,
+   "c": 120,
+   "lucas": 123,
+   "order_of_the_wave": 0,
+   "conductor_norm": 3452073326656,
+   "sign": 1
+  },
+  {
+   "k": 6,
+   "c": 319,
+   "lucas": 322,
+   "order_of_the_wave": 0,
+   "conductor_norm": 1114136322359071,
+   "sign": -1
+  },
+  {
+   "k": 7,
+   "c": 840,
+   "lucas": 843,
+   "order_of_the_wave": 0,
+   "conductor_norm": 358869644332657216,
+   "sign": 1
+  },
+  {
+   "k": 8,
+   "c": 2204,
+   "lucas": 2207,
+   "order_of_the_wave": 0,
+   "conductor_norm": 115560605394437722816,
+   "sign": 1
+  },
+  {
+   "k": 9,
+   "c": 5775,
+   "lucas": 5778,
+   "order_of_the_wave": 0,
+   "conductor_norm": 37210423568194050363871,
+   "sign": -1
+  },
+  {
+   "k": 10,
+   "c": 15124,
+   "lucas": 15127,
+   "order_of_the_wave": 0,
+   "conductor_norm": 11981653395207714519134656,
+   "sign": 1
+  }
+ ],
+ "sign_plus_for_k_at_least_3": "6 of 8"
+}

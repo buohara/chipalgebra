@@ -67,6 +67,13 @@ energy E:    1      2      3      4      5      6       7       10
            └── inside the band ──┘      └────── outside the band ──────┘
 ```
 
+The entry of the table is the family, which is the equation with its parameter. The L-function at a single value
+of the parameter depends on the arithmetic of that value. The square net has conductor 15 at energy 5 and
+conductor 450,590,150,010 at energy 5.001, and the metal is the same at both. The degree, the size of the numbers,
+the group and the transitions are the same along the whole family. The search therefore counts at about ten values
+of the parameter for each model. A longer scan is run only to test a rule on many cases or to look for zeros at
+the centre.
+
 The conjecture has parts. Each part is measured, or seen once, or open.
 
 | Part | Statement | State on 18 December 2026 |
@@ -288,6 +295,44 @@ The deck points to five directions for the search.
 5. No large card has been seen in two different 4D theories. The pieces of the SU(2) and SU(3) backgrounds were
    counted at few masses, and comparing them with the free field along the mass is the first test of a shared
    ingredient between forces.
+
+**Two directions (19 December 2026).** The round of 18 December and the deck led to two ideas. The measured numbers
+for both are in [NOTES.md](experiments/mesh_lfunction/NOTES.md), in the sections dated 19 December.
+
+*Closed forms for the lattice constants.* Every first-order correction for a massless field on the 4D mesh is a
+combination of three averages over the four angles of a wave. Here k_i² = 2 − u_i, and k² is their sum.
+
+```
+Z0 = ⟨ 1/k² ⟩                                      = 0.154933…
+Z1 = ¼ ⟨ k1² k2² / k² ⟩                            = 0.107781…
+⟨ 1/(k² + m²)² ⟩ = (−ln m² − γ + F0) / 16π²        F0 = 4.369225…   as m → 0
+```
+
+Papers quote the three as decimals. The first is a value of a card: Z0 = 3 L(6.4.a.a, 2)/π², to 46 digits. Z1 and
+F0 matched no combination of the values of that card inside its strip, in 9 searches. Z1 is made of averages of
+a logarithm, 12 Z1 = 1 − 2⟨ln k²⟩ + ¼⟨k² ln k²⟩. The first of these averages is now a closed form, found to
+60 digits: ⟨ln k²⟩ = 12 L'(6.4.a.a, 0) + (14/3) ζ(3)/π², where L' is the slope of the card at s = 0. It is the growth
+rate of the number of spanning trees of the 4D mesh. The second average, Z1 and F0 matched nothing in 4 further
+searches each ([lattice_constants.py](experiments/mesh_lfunction/lattice_constants.py),
+[lattice_slopes.py](experiments/mesh_lfunction/lattice_slopes.py)).
+
+*The mass gap in the language of the cards.* The equation of a field on the mesh of n directions is
+u₁ + … + uₙ = M with M = 2n + m². The table states the mass gap of a gauge field in these terms. The last row but
+one is a guess, and the rest is measured or done by hand.
+
+| Statement | In the language of the cards | State |
+|---|---|---|
+| The field is massless. | M = 2n. The constant wave, with every step factor equal to 1, solves the equation, and the card has lost numbers. | measured for n = 3, 4, 5, 6, 8 |
+| A step is a trace. | An element of SU(2) with eigenvalues X and 1/X has trace u = X + 1/X. For SU(3), tr U + tr U⁻¹ is the equation of the triangular net. | by hand |
+| The special values are the special elements. | The triangular family has the special values 6, −3 and −2. They are the values at U = 1, at the two other elements of the centre, and at the three elements with eigenvalues 1, −1, −1. | by hand |
+| m = 0 needs a continuous family of elements that commute with all others. | The constant wave changes a face by g₁g₂g₁⁻¹g₂⁻¹. On the circle every element commutes with every other. In SU(3) only three isolated elements do. | by hand |
+| Nothing holds a gauge field of SU(2) or SU(3) at M = 2n. | A card that has lost numbers needs a symmetry that keeps M at the special value. | a guess, not tested |
+| A gap survives refinement for one copy of the group. | The first level of a circle of N points falls to 0 as N grows. The first level of the mesh with group PSL(2, Z/N) stays above 0.16 at 12 of 12 values of N up to 53. | measured ([group_gap.py](experiments/mesh_lfunction/group_gap.py)); a lower bound for every N is a known theorem, whose proof uses the size 2√p of a card |
+
+The frame for this search is a table whose rows are groups. Each pair of a group and a representation gives a
+stencil, which is the trace of the representation written in the eigenvalues, and with it a net and a family of
+cards. SU(2) gives the mesh of this project and SU(3) gives the triangular net. Three steps are open: the same
+first level for SL(3, Z/N), two copies of a group joined by a face, and a gauge field on the 4D mesh.
 
 **The route and the knowledge base.** Each system goes through six stages, and the result is an entry in
 [kb](kb/). The entries are written by `python3 -m route build` and are not edited by hand.
@@ -531,6 +576,9 @@ A case is one prime and one mass. It passes when the n numbers solve one equatio
 have the stated size, and predict the next count. No case passes with n − 1 numbers.
 
 **Next.**
+
+The two directions of 19 December come first: the closed forms for Z1 and F0, and then the mass gap in the
+language of the cards.
 
 1. The search for elements continues from the cards with the five directions listed under "The cards so far" and
    with the calibration of the known tables. Nuclear physics on the 4D mesh and theories on the 5D mesh come first

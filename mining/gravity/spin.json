@@ -1,0 +1,551 @@
+{
+ "3": {
+  "s=0 equals the face operator": true,
+  "s=1": {
+   "hermitian_defect": 1.5700924586837752e-16,
+   "equal_to_scalar": false,
+   "shells": [
+    {
+     "equation": "x - 2",
+     "multiplicity": 3,
+     "degree": 1
+    },
+    {
+     "equation": "x - 6",
+     "multiplicity": 1,
+     "degree": 1
+    }
+   ],
+   "values": [
+    [
+     2.0,
+     3
+    ],
+    [
+     6.0,
+     1
+    ]
+   ]
+  },
+  "s=2": {
+   "hermitian_defect": 2.220446049250313e-16,
+   "equal_to_scalar": true,
+   "shells": [
+    {
+     "equation": "x",
+     "multiplicity": 1,
+     "degree": 1
+    },
+    {
+     "equation": "x - 4",
+     "multiplicity": 3,
+     "degree": 1
+    }
+   ],
+   "values": [
+    [
+     0.0,
+     1
+    ],
+    [
+     4.0,
+     3
+    ]
+   ]
+  },
+  "s=3": {
+   "hermitian_defect": 4.440892098500626e-16,
+   "equal_to_scalar": false,
+   "shells": [
+    {
+     "equation": "x - 2",
+     "multiplicity": 3,
+     "degree": 1
+    },
+    {
+     "equation": "x - 6",
+     "multiplicity": 1,
+     "degree": 1
+    }
+   ],
+   "values": [
+    [
+     2.0,
+     3
+    ],
+    [
+     6.0,
+     1
+    ]
+   ]
+  }
+ },
+ "4": {
+  "s=0 equals the face operator": true,
+  "s=1": {
+   "hermitian_defect": 0.0,
+   "equal_to_scalar": false,
+   "shells": [
+    {
+     "equation": "x - 2",
+     "multiplicity": 3,
+     "degree": 1
+    },
+    {
+     "equation": "x - 6",
+     "multiplicity": 3,
+     "degree": 1
+    }
+   ],
+   "values": [
+    [
+     2.0,
+     3
+    ],
+    [
+     6.0,
+     3
+    ]
+   ]
+  },
+  "s=2": {
+   "hermitian_defect": 0.0,
+   "equal_to_scalar": false,
+   "shells": [
+    {
+     "equation": "x - 2",
+     "multiplicity": 2,
+     "degree": 1
+    },
+    {
+     "equation": "x - 4",
+     "multiplicity": 3,
+     "degree": 1
+    },
+    {
+     "equation": "x - 8",
+     "multiplicity": 1,
+     "degree": 1
+    }
+   ],
+   "values": [
+    [
+     2.0,
+     2
+    ],
+    [
+     4.0,
+     3
+    ],
+    [
+     8.0,
+     1
+    ]
+   ]
+  },
+  "s=3": {
+   "hermitian_defect": 0.0,
+   "equal_to_scalar": false,
+   "shells": [
+    {
+     "equation": "x - 2",
+     "multiplicity": 3,
+     "degree": 1
+    },
+    {
+     "equation": "x - 6",
+     "multiplicity": 3,
+     "degree": 1
+    }
+   ],
+   "values": [
+    [
+     2.0,
+     3
+    ],
+    [
+     6.0,
+     3
+    ]
+   ]
+  }
+ },
+ "5": {
+  "s=0 equals the face operator": true,
+  "s=1": {
+   "hermitian_defect": 2.2887833992611187e-16,
+   "equal_to_scalar": false,
+   "shells": [
+    {
+     "equation": "x^2 - 5*x + 5",
+     "multiplicity": 3,
+     "degree": 2
+    },
+    {
+     "equation": "x^2 - 13*x + 41",
+     "multiplicity": 5,
+     "degree": 2
+    },
+    {
+     "equation": "x^2 - 10*x + 20",
+     "multiplicity": 4,
+     "degree": 2
+    }
+   ],
+   "values": [
+    [
+     1.381966011,
+     3
+    ],
+    [
+     5.381966011,
+     5
+    ],
+    [
+     7.236067977,
+     4
+    ]
+   ]
+  },
+  "s=2": {
+   "hermitian_defect": 3.510833468576701e-16,
+   "equal_to_scalar": false,
+   "shells": [
+    {
+     "equation": "x^2 - 7*x + 11",
+     "multiplicity": 5,
+     "degree": 2
+    },
+    {
+     "equation": "x^2 - 15*x + 55",
+     "multiplicity": 3,
+     "degree": 2
+    },
+    {
+     "equation": "x^2 - 10*x + 20",
+     "multiplicity": 4,
+     "degree": 2
+    }
+   ],
+   "values": [
+    [
+     2.381966011,
+     5
+    ],
+    [
+     6.381966011,
+     3
+    ],
+    [
+     7.236067977,
+     4
+    ]
+   ]
+  },
+  "s=3": {
+   "hermitian_defect": 3.510833468576701e-16,
+   "equal_to_scalar": false,
+   "shells": [
+    {
+     "equation": "x^2 - 10*x + 20",
+     "multiplicity": 4,
+     "degree": 2
+    },
+    {
+     "equation": "x^2 - 5*x + 5",
+     "multiplicity": 3,
+     "degree": 2
+    },
+    {
+     "equation": "x^2 - 13*x + 41",
+     "multiplicity": 5,
+     "degree": 2
+    }
+   ],
+   "values": [
+    [
+     2.763932023,
+     4
+    ],
+    [
+     3.618033989,
+     3
+    ],
+    [
+     7.618033989,
+     5
+    ]
+   ]
+  }
+ },
+ "6": {
+  "s=0 equals the face operator": true,
+  "s=1": {
+   "hermitian_defect": 4.0029660424867215e-16,
+   "equal_to_scalar": true,
+   "shells": [
+    {
+     "equation": "x",
+     "multiplicity": 1,
+     "degree": 1
+    },
+    {
+     "equation": "x - 5",
+     "multiplicity": 6,
+     "degree": 1
+    },
+    {
+     "equation": "x - 8",
+     "multiplicity": 3,
+     "degree": 1
+    },
+    {
+     "equation": "x - 9",
+     "multiplicity": 2,
+     "degree": 1
+    }
+   ],
+   "values": [
+    [
+     -0.0,
+     1
+    ],
+    [
+     5.0,
+     6
+    ],
+    [
+     8.0,
+     3
+    ],
+    [
+     9.0,
+     2
+    ]
+   ]
+  },
+  "s=2": {
+   "hermitian_defect": 5.23691153334427e-16,
+   "equal_to_scalar": true,
+   "shells": [
+    {
+     "equation": "x",
+     "multiplicity": 1,
+     "degree": 1
+    },
+    {
+     "equation": "x - 5",
+     "multiplicity": 6,
+     "degree": 1
+    },
+    {
+     "equation": "x - 8",
+     "multiplicity": 3,
+     "degree": 1
+    },
+    {
+     "equation": "x - 9",
+     "multiplicity": 2,
+     "degree": 1
+    }
+   ],
+   "values": [
+    [
+     -0.0,
+     1
+    ],
+    [
+     5.0,
+     6
+    ],
+    [
+     8.0,
+     3
+    ],
+    [
+     9.0,
+     2
+    ]
+   ]
+  },
+  "s=3": {
+   "hermitian_defect": 8.881784197001252e-16,
+   "equal_to_scalar": true,
+   "shells": [
+    {
+     "equation": "x",
+     "multiplicity": 1,
+     "degree": 1
+    },
+    {
+     "equation": "x - 5",
+     "multiplicity": 6,
+     "degree": 1
+    },
+    {
+     "equation": "x - 8",
+     "multiplicity": 3,
+     "degree": 1
+    },
+    {
+     "equation": "x - 9",
+     "multiplicity": 2,
+     "degree": 1
+    }
+   ],
+   "values": [
+    [
+     -0.0,
+     1
+    ],
+    [
+     5.0,
+     6
+    ],
+    [
+     8.0,
+     3
+    ],
+    [
+     9.0,
+     2
+    ]
+   ]
+  }
+ },
+ "7": {
+  "s=0 equals the face operator": true,
+  "s=1": {
+   "hermitian_defect": 7.947987303456223e-16,
+   "equal_to_scalar": false,
+   "shells": [
+    {
+     "equation": "x^3 - 14*x^2 + 49*x - 49",
+     "multiplicity": 3,
+     "degree": 3
+    },
+    {
+     "equation": "x^3 - 21*x^2 + 140*x - 301",
+     "multiplicity": 8,
+     "degree": 3
+    },
+    {
+     "equation": "x^3 - 18*x^2 + 101*x - 181",
+     "multiplicity": 7,
+     "degree": 3
+    },
+    {
+     "equation": "not recognised (9.445041868)",
+     "multiplicity": 6,
+     "degree": null
+    }
+   ],
+   "values": [
+    [
+     1.841166396,
+     3
+    ],
+    [
+     5.307978528,
+     8
+    ],
+    [
+     9.04891734,
+     7
+    ],
+    [
+     9.445041868,
+     6
+    ]
+   ]
+  },
+  "s=2": {
+   "hermitian_defect": 1.2174545926647187e-15,
+   "equal_to_scalar": false,
+   "shells": [
+    {
+     "equation": "x^3 - 14*x^2 + 63*x - 91",
+     "multiplicity": 6,
+     "degree": 3
+    },
+    {
+     "equation": "not recognised (4.704103057)",
+     "multiplicity": 3,
+     "degree": null
+    },
+    {
+     "equation": "x^3 - 21*x^2 + 140*x - 287",
+     "multiplicity": 8,
+     "degree": 3
+    },
+    {
+     "equation": "not recognised (9.692021472)",
+     "multiplicity": 7,
+     "degree": null
+    }
+   ],
+   "values": [
+    [
+     3.198062264,
+     6
+    ],
+    [
+     4.704103057,
+     3
+    ],
+    [
+     8.356895868,
+     8
+    ],
+    [
+     9.692021472,
+     7
+    ]
+   ]
+  },
+  "s=3": {
+   "hermitian_defect": 1.602148379482783e-15,
+   "equal_to_scalar": false,
+   "shells": [
+    {
+     "equation": "x^3 - 14*x^2 + 49*x - 49",
+     "multiplicity": 3,
+     "degree": 3
+    },
+    {
+     "equation": "x^3 - 18*x^2 + 101*x - 181",
+     "multiplicity": 7,
+     "degree": 3
+    },
+    {
+     "equation": "not recognised (7.753020396)",
+     "multiplicity": 6,
+     "degree": null
+    },
+    {
+     "equation": "x^3 - 21*x^2 + 140*x - 301",
+     "multiplicity": 8,
+     "degree": 3
+    }
+   ],
+   "values": [
+    [
+     2.86293666,
+     3
+    ],
+    [
+     4.643104132,
+     7
+    ],
+    [
+     7.753020396,
+     6
+    ],
+    [
+     10.04891734,
+     8
+    ]
+   ]
+  }
+ }
+}

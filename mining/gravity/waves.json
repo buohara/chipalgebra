@@ -1,0 +1,637 @@
+{
+ "dodecahedron vertices, shells T1 and T2": [
+  {
+   "c": -12,
+   "order_of_zero": 0,
+   "waves": 0,
+   "orders": [],
+   "first_that_never_returns": null
+  },
+  {
+   "c": -11,
+   "order_of_zero": 1,
+   "waves": 4,
+   "orders": [
+    0
+   ],
+   "first_that_never_returns": "1 + (1) sqrt(5)"
+  },
+  {
+   "c": -10,
+   "order_of_zero": 1,
+   "waves": 4,
+   "orders": [
+    0
+   ],
+   "first_that_never_returns": "1/2 + (-1/2) sqrt(5)"
+  },
+  {
+   "c": -9,
+   "order_of_zero": 0,
+   "waves": 0,
+   "orders": [],
+   "first_that_never_returns": null
+  },
+  {
+   "c": -8,
+   "order_of_zero": 0,
+   "waves": 0,
+   "orders": [],
+   "first_that_never_returns": null
+  },
+  {
+   "c": -7,
+   "order_of_zero": 0,
+   "waves": 0,
+   "orders": [],
+   "first_that_never_returns": null
+  },
+  {
+   "c": -6,
+   "order_of_zero": 1,
+   "waves": 8,
+   "orders": [
+    0
+   ],
+   "first_that_never_returns": "1/2 + (-1/2) sqrt(5)"
+  },
+  {
+   "c": -5,
+   "order_of_zero": 0,
+   "waves": 3,
+   "orders": [
+    8
+   ],
+   "first_that_never_returns": null
+  },
+  {
+   "c": -4,
+   "order_of_zero": 0,
+   "waves": 0,
+   "orders": [],
+   "first_that_never_returns": null
+  },
+  {
+   "c": -3,
+   "order_of_zero": 1,
+   "waves": 6,
+   "orders": [
+    0
+   ],
+   "first_that_never_returns": "1/2 + (1/2) sqrt(5)"
+  },
+  {
+   "c": -2,
+   "order_of_zero": 0,
+   "waves": 0,
+   "orders": [],
+   "first_that_never_returns": null
+  },
+  {
+   "c": -1,
+   "order_of_zero": 0,
+   "waves": 3,
+   "orders": [
+    8
+   ],
+   "first_that_never_returns": null
+  },
+  {
+   "c": 0,
+   "order_of_zero": 1,
+   "waves": 8,
+   "orders": [
+    0
+   ],
+   "first_that_never_returns": "1/2 + (-1/2) sqrt(5)"
+  },
+  {
+   "c": 1,
+   "order_of_zero": 0,
+   "waves": 0,
+   "orders": [],
+   "first_that_never_returns": null
+  },
+  {
+   "c": 2,
+   "order_of_zero": 0,
+   "waves": 0,
+   "orders": [],
+   "first_that_never_returns": null
+  },
+  {
+   "c": 3,
+   "order_of_zero": 0,
+   "waves": 0,
+   "orders": [],
+   "first_that_never_returns": null
+  },
+  {
+   "c": 4,
+   "order_of_zero": 1,
+   "waves": 4,
+   "orders": [
+    0
+   ],
+   "first_that_never_returns": "1/2 + (-1/2) sqrt(5)"
+  },
+  {
+   "c": 5,
+   "order_of_zero": 1,
+   "waves": 4,
+   "orders": [
+    0
+   ],
+   "first_that_never_returns": "-1 + (1) sqrt(5)"
+  },
+  {
+   "c": 6,
+   "order_of_zero": 0,
+   "waves": 0,
+   "orders": [],
+   "first_that_never_returns": null
+  },
+  {
+   "c": 7,
+   "order_of_zero": 0,
+   "waves": 0,
+   "orders": [],
+   "first_that_never_returns": null
+  },
+  {
+   "c": 8,
+   "order_of_zero": 1,
+   "waves": 0,
+   "orders": [],
+   "first_that_never_returns": null
+  }
+ ],
+ "Klein vertices, shells 8 and 8": [
+  {
+   "c": -12,
+   "order_of_zero": 0,
+   "waves": 0,
+   "orders": [],
+   "first_that_never_returns": null
+  },
+  {
+   "c": -11,
+   "order_of_zero": 1,
+   "waves": 2,
+   "orders": [
+    0
+   ],
+   "first_that_never_returns": "2/7 + (-13/14) sqrt(2)"
+  },
+  {
+   "c": -10,
+   "order_of_zero": 0,
+   "waves": 0,
+   "orders": [],
+   "first_that_never_returns": null
+  },
+  {
+   "c": -9,
+   "order_of_zero": 0,
+   "waves": 0,
+   "orders": [],
+   "first_that_never_returns": null
+  },
+  {
+   "c": -8,
+   "order_of_zero": 0,
+   "waves": 2,
+   "orders": [
+    2,
+    4
+   ],
+   "first_that_never_returns": null
+  },
+  {
+   "c": -7,
+   "order_of_zero": 1,
+   "waves": 4,
+   "orders": [
+    0
+   ],
+   "first_that_never_returns": "-1 + (-3/2) sqrt(2)"
+  },
+  {
+   "c": -6,
+   "order_of_zero": 0,
+   "waves": 0,
+   "orders": [],
+   "first_that_never_returns": null
+  },
+  {
+   "c": -5,
+   "order_of_zero": 1,
+   "waves": 8,
+   "orders": [
+    0
+   ],
+   "first_that_never_returns": "0 + (-1) sqrt(2)"
+  },
+  {
+   "c": -4,
+   "order_of_zero": 0,
+   "waves": 0,
+   "orders": [],
+   "first_that_never_returns": null
+  },
+  {
+   "c": -3,
+   "order_of_zero": 0,
+   "waves": 0,
+   "orders": [],
+   "first_that_never_returns": null
+  },
+  {
+   "c": -2,
+   "order_of_zero": 1,
+   "waves": 4,
+   "orders": [
+    0
+   ],
+   "first_that_never_returns": "1 + (1/2) sqrt(2)"
+  },
+  {
+   "c": -1,
+   "order_of_zero": 0,
+   "waves": 0,
+   "orders": [],
+   "first_that_never_returns": null
+  },
+  {
+   "c": 0,
+   "order_of_zero": 0,
+   "waves": 0,
+   "orders": [],
+   "first_that_never_returns": null
+  },
+  {
+   "c": 1,
+   "order_of_zero": 1,
+   "waves": 8,
+   "orders": [
+    0
+   ],
+   "first_that_never_returns": "0 + (-1) sqrt(2)"
+  },
+  {
+   "c": 2,
+   "order_of_zero": 0,
+   "waves": 0,
+   "orders": [],
+   "first_that_never_returns": null
+  },
+  {
+   "c": 3,
+   "order_of_zero": 1,
+   "waves": 4,
+   "orders": [
+    0
+   ],
+   "first_that_never_returns": "1 + (-3/2) sqrt(2)"
+  },
+  {
+   "c": 4,
+   "order_of_zero": 0,
+   "waves": 2,
+   "orders": [
+    2,
+    4
+   ],
+   "first_that_never_returns": null
+  },
+  {
+   "c": 5,
+   "order_of_zero": 0,
+   "waves": 0,
+   "orders": [],
+   "first_that_never_returns": null
+  },
+  {
+   "c": 6,
+   "order_of_zero": 0,
+   "waves": 0,
+   "orders": [],
+   "first_that_never_returns": null
+  },
+  {
+   "c": 7,
+   "order_of_zero": 1,
+   "waves": 2,
+   "orders": [
+    0
+   ],
+   "first_that_never_returns": "-2/7 + (-13/14) sqrt(2)"
+  },
+  {
+   "c": 8,
+   "order_of_zero": 0,
+   "waves": 0,
+   "orders": [],
+   "first_that_never_returns": null
+  }
+ ],
+ "Klein vertices, shells 7 and 7": [
+  {
+   "c": -12,
+   "order_of_zero": 1,
+   "waves": 6,
+   "orders": [
+    0
+   ],
+   "first_that_never_returns": "-1/2 + (1/2) sqrt(17)"
+  },
+  {
+   "c": -11,
+   "order_of_zero": 0,
+   "waves": 2,
+   "orders": [
+    2,
+    4
+   ],
+   "first_that_never_returns": null
+  },
+  {
+   "c": -10,
+   "order_of_zero": 1,
+   "waves": 4,
+   "orders": [
+    0
+   ],
+   "first_that_never_returns": "-1/4 + (-1/4) sqrt(17)"
+  },
+  {
+   "c": -9,
+   "order_of_zero": 0,
+   "waves": 0,
+   "orders": [],
+   "first_that_never_returns": null
+  },
+  {
+   "c": -8,
+   "order_of_zero": 1,
+   "waves": 8,
+   "orders": [
+    0
+   ],
+   "first_that_never_returns": "-1 + (1) sqrt(17)"
+  },
+  {
+   "c": -7,
+   "order_of_zero": 0,
+   "waves": 0,
+   "orders": [],
+   "first_that_never_returns": null
+  },
+  {
+   "c": -6,
+   "order_of_zero": 1,
+   "waves": 8,
+   "orders": [
+    0
+   ],
+   "first_that_never_returns": "-1/2 + (0) sqrt(17)"
+  },
+  {
+   "c": -5,
+   "order_of_zero": 0,
+   "waves": 0,
+   "orders": [],
+   "first_that_never_returns": null
+  },
+  {
+   "c": -4,
+   "order_of_zero": 0,
+   "waves": 0,
+   "orders": [],
+   "first_that_never_returns": null
+  },
+  {
+   "c": -3,
+   "order_of_zero": 0,
+   "waves": 0,
+   "orders": [],
+   "first_that_never_returns": null
+  },
+  {
+   "c": -2,
+   "order_of_zero": 0,
+   "waves": 0,
+   "orders": [],
+   "first_that_never_returns": null
+  },
+  {
+   "c": -1,
+   "order_of_zero": 1,
+   "waves": 8,
+   "orders": [
+    0
+   ],
+   "first_that_never_returns": "1/2 + (0) sqrt(17)"
+  },
+  {
+   "c": 0,
+   "order_of_zero": 0,
+   "waves": 0,
+   "orders": [],
+   "first_that_never_returns": null
+  },
+  {
+   "c": 1,
+   "order_of_zero": 1,
+   "waves": 8,
+   "orders": [
+    0
+   ],
+   "first_that_never_returns": "1 + (1) sqrt(17)"
+  },
+  {
+   "c": 2,
+   "order_of_zero": 0,
+   "waves": 0,
+   "orders": [],
+   "first_that_never_returns": null
+  },
+  {
+   "c": 3,
+   "order_of_zero": 1,
+   "waves": 4,
+   "orders": [
+    0
+   ],
+   "first_that_never_returns": "-1/4 + (-1/4) sqrt(17)"
+  },
+  {
+   "c": 4,
+   "order_of_zero": 0,
+   "waves": 2,
+   "orders": [
+    2,
+    4
+   ],
+   "first_that_never_returns": null
+  },
+  {
+   "c": 5,
+   "order_of_zero": 1,
+   "waves": 6,
+   "orders": [
+    0
+   ],
+   "first_that_never_returns": "1/2 + (1/2) sqrt(17)"
+  },
+  {
+   "c": 8,
+   "order_of_zero": 0,
+   "waves": 0,
+   "orders": [],
+   "first_that_never_returns": null
+  },
+  {
+   "c": 12,
+   "order_of_zero": 0,
+   "waves": 0,
+   "orders": [],
+   "first_that_never_returns": null
+  }
+ ],
+ "Klein faces, shells 8 and 8": [
+  {
+   "c": -12,
+   "order_of_zero": 1,
+   "waves": 4,
+   "orders": [
+    0
+   ],
+   "first_that_never_returns": "7/6 + (-1/6) sqrt(7)"
+  },
+  {
+   "c": -11,
+   "order_of_zero": 1,
+   "waves": 4,
+   "orders": [
+    0
+   ],
+   "first_that_never_returns": "1 + (1/2) sqrt(7)"
+  },
+  {
+   "c": -10,
+   "order_of_zero": 1,
+   "waves": 4,
+   "orders": [
+    0
+   ],
+   "first_that_never_returns": "-1 + (1/3) sqrt(7)"
+  },
+  {
+   "c": -9,
+   "order_of_zero": 0,
+   "waves": 0,
+   "orders": [],
+   "first_that_never_returns": null
+  },
+  {
+   "c": -8,
+   "order_of_zero": 0,
+   "waves": 0,
+   "orders": [],
+   "first_that_never_returns": null
+  },
+  {
+   "c": -7,
+   "order_of_zero": 1,
+   "waves": 8,
+   "orders": [
+    0
+   ],
+   "first_that_never_returns": "-3 + (-1) sqrt(7)"
+  },
+  {
+   "c": -6,
+   "order_of_zero": 0,
+   "waves": 0,
+   "orders": [],
+   "first_that_never_returns": null
+  },
+  {
+   "c": -5,
+   "order_of_zero": 0,
+   "waves": 0,
+   "orders": [],
+   "first_that_never_returns": null
+  },
+  {
+   "c": -4,
+   "order_of_zero": 1,
+   "waves": 4,
+   "orders": [
+    0
+   ],
+   "first_that_never_returns": "1 + (1/3) sqrt(7)"
+  },
+  {
+   "c": -3,
+   "order_of_zero": 1,
+   "waves": 4,
+   "orders": [
+    0
+   ],
+   "first_that_never_returns": "-1 + (1/2) sqrt(7)"
+  },
+  {
+   "c": -2,
+   "order_of_zero": 1,
+   "waves": 4,
+   "orders": [
+    0
+   ],
+   "first_that_never_returns": "7 + (-1) sqrt(7)"
+  },
+  {
+   "c": -1,
+   "order_of_zero": 1,
+   "waves": 0,
+   "orders": [],
+   "first_that_never_returns": null
+  },
+  {
+   "c": 0,
+   "order_of_zero": 1,
+   "waves": 4,
+   "orders": [
+    0
+   ],
+   "first_that_never_returns": "-5/3 + (1/3) sqrt(7)"
+  },
+  {
+   "c": 1,
+   "order_of_zero": 1,
+   "waves": 4,
+   "orders": [
+    0
+   ],
+   "first_that_never_returns": "1 + (1/3) sqrt(7)"
+  },
+  {
+   "c": 2,
+   "order_of_zero": 0,
+   "waves": 2,
+   "orders": [
+    2,
+    4
+   ],
+   "first_that_never_returns": null
+  }
+ ],
+ "tally": {
+  "zero, a wave that never returns": 31,
+  "zero, none found": 2,
+  "no zero, a wave that never returns": 0,
+  "no zero, torsion waves only": 7,
+  "no zero, no wave": 37
+ }
+}

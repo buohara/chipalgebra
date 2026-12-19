@@ -1,0 +1,104 @@
+{
+ "unit_waves": [
+  {
+   "k": 0,
+   "c": -1,
+   "X": "-1/phi",
+   "Y": "phi^0",
+   "t": "2 - sqrt5",
+   "order_of_the_wave": 8,
+   "conductor_norm": 31,
+   "sign": 1,
+   "predicted": false,
+   "order_of_zero": 0,
+   "leading_value": 0.3599289594980392,
+   "seconds": 0.0,
+   "L(1)": 0.3599289594980392
+  },
+  {
+   "k": 1,
+   "c": 0,
+   "X": "-1/phi",
+   "Y": "phi^2",
+   "t": "3 - sqrt5",
+   "order_of_the_wave": 0,
+   "conductor_norm": 704,
+   "sign": -1,
+   "predicted": false,
+   "order_of_zero": 1,
+   "leading_value": 1.27472228317901,
+   "seconds": 0.0,
+   "L(1)": 0.0,
+   "height": 0.681360001293371,
+   "slope_ratio": 1.0000000000000002
+  },
+  {
+   "k": 2,
+   "c": 4,
+   "X": "-1/phi",
+   "Y": "phi^4",
+   "t": "7 - sqrt5",
+   "order_of_the_wave": 0,
+   "conductor_norm": 20416,
+   "sign": -1,
+   "predicted": false,
+   "order_of_zero": 1,
+   "leading_value": 3.714758471110569,
+   "seconds": 0.1,
+   "L(1)": 0.0,
+   "height": 1.4597716262657507,
+   "slope_ratio": 4.0
+  },
+  {
+   "k": 3,
+   "c": 15,
+   "X": "-1/phi",
+   "Y": "phi^6",
+   "t": "18 - sqrt5",
+   "order_of_the_wave": 0,
+   "conductor_norm": 29184991,
+   "sign": 1,
+   "predicted": true,
+   "order_of_zero": 2,
+   "leading_value": 10.466570892677636,
+   "seconds": 3.8,
+   "L(1)": -1.4709829213797637e-16,
+   "waves_found": 4
+  },
+  {
+   "k": 4,
+   "c": 44,
+   "X": "-1/phi",
+   "Y": "phi^8",
+   "t": "47 - sqrt5",
+   "order_of_the_wave": 0,
+   "conductor_norm": 10550600896,
+   "sign": 1,
+   "predicted": true,
+   "order_of_zero": 2,
+   "leading_value": 40.19696211622182,
+   "seconds": 55.7,
+   "L(1)": -4.7907044210572964e-17,
+   "waves_found": 4
+  },
+  {
+   "k": 5,
+   "c": 120,
+   "X": "-1/phi",
+   "Y": "phi^10",
+   "t": "123 - sqrt5",
+   "order_of_the_wave": 0,
+   "conductor_norm": 3452073326656,
+   "sign": 1,
+   "predicted": true
+  }
+ ],
+ "summary": {
+  "zero_predicted_from_a_unit_wave": "2 of 2 computed (c = 15, 44); c = 120 has sign + and is not computed"
+ },
+ "klein_faces_c_-1": {
+  "fraction_times_height": 4.027558852029734,
+  "largest_height_found_elsewhere": 6.043395897089292,
+  "note": "fraction is 1/2, 1, 2, 4 or 8 in the 32 cases of slope.py"
+ }
+}

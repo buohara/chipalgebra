@@ -15,9 +15,11 @@ import os
 import re
 
 from sympy import primefactors
+from sympy.ntheory.factor_ import core
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-SIZES = ["√p", "p", "p^(3/2)", "p²", "not determined"]
+SIZES = ["1", "√p", "p", "p^(3/2)", "p²", "p^(5/2)", "p^(7/2)", "not determined"]
+LADDER = ["very cold", "room temperature", "hot", "nuclear", "hadronic", "electroweak", "gravity", "5D mesh"]
 RUNG = {"Ising models": "room temperature", "Semiconductor": "room temperature", "Plasmas": "hot"}
 CURVE = re.compile(r"^\d+\.[a-z]+$")                 # an elliptic curve up to isogeny, such as 15.a
 FORM = re.compile(r"^(\d+)\.(\d+)\.[a-z]+\.[a-z]+$")   # a modular form, such as 6.4.a.a (level 6, weight 4)
@@ -34,7 +36,7 @@ def from_label(label):
     m = FORM.match(label)
     if m:
         n, k = int(m.group(1)), int(m.group(2))
-        return dict(count=2, size={2: "√p", 3: "p", 4: "p^(3/2)"}[k], conductor=n, bad=primefactors(n))
+        return dict(count=2, size={1: "1", 2: "√p", 3: "p", 4: "p^(3/2)", 5: "p²", 6: "p^(5/2)"}[k], conductor=n, bad=primefactors(n))
     m = GENUS2.match(label)
     if m:
         n = int(m.group(1))
@@ -260,6 +262,142 @@ def from_5d():
         seen(c, "5D cells with the null direction", f"M = {m}", "5D mesh", "mining/cga-5d", part="branch (ii)")
 
 
+# ---- the round of 18 December 2026: 5D mesh (second agent), nuclear, gravity ---------------------------------
+def put(c, **kw):
+    """Replace fields of a card by later and fuller values."""
+    for k, v in kw.items():
+        if v is not None:
+            c[k] = v
+
+
+def seen_once(c, system, at, rung, source, times=1, part=None):
+    if not any(s["system"] == system and s["at"] == at for s in c["seen"]):
+        seen(c, system, at, rung, source, times, part)
+
+
+def _centre(order, sign):
+    parts = []
+    if order is not None:
+        parts.append("no zero" if order == 0 else f"zero of order {order}")
+    if sign in (1, -1):
+        parts.append("sign +" if sign == 1 else "sign −")
+    return ", ".join(parts) or None
+
+
+def from_5d2():
+    x, src = row("cga-5d-2"), "mining/cga-5d-2"
+    for d in x["cards"]:
+        name = d["id"]
+        if name == "free 5D field at M = 0":
+            continue                # it splits there: its cards are 15.3.d.b and 60.3.b.a, from cga-5d
+        if d.get("lmfdb"):
+            seen(labelled(d["lmfdb"]), "free field on the 3D mesh", "M = 2, the saddle", "room temperature", src)
+            continue
+        c = card(name, d["count"], d["size"], None, d["bad_primes"], d["conductor"],
+                 "O(5)" if d["count"] == 5 else None, d["centre"],
+                 "odd count: not in the LMFDB" if d["count"] == 5 else None)
+        put(c, bad_primes=d["bad_primes"], conductor=d["conductor"], centre=d["centre"])
+        if d.get("guess"):
+            c["notes"].append("guess: " + d["guess"])
+        seen_once(c, "free field on the 5D mesh", "M = " + name.split("M = ")[1].split(" ")[0], "5D mesh", src)
+
+
+def from_nuclear():
+    x, src, rung = row("nuclear"), "mining/nuclear", "nuclear"
+    free, bound = "two free particles on the 4D mesh", "two particles with a contact attraction"
+    for d in x["pieces"]:
+        name, lab, times = d["L"], d.get("lmfdb"), d.get("times", 1)
+        part = ", ".join(w for w in ("by " + d["way"] if d.get("way") else None,
+                                     "enters times " + d["with"] if d.get("with") else None,
+                                     "kind " + d["label"] if d.get("label") else None) if w)
+        if lab:
+            seen(labelled(lab, centre=d.get("centre")), bound, d["at"], rung, src, times, part)
+        elif name.startswith("free 4D field"):
+            if "free 4D field at M = 2" in cards:
+                seen(cards["free 4D field at M = 2"], free, "every E, shown at E = 2", rung, src, times, part)
+        elif name.startswith("plane curve"):
+            seen(labelled("24.a"), free, "every E, shown at E = 2", rung, src, times, part)
+        else:
+            n = d.get("conductor")
+            centre = d.get("centre")
+            if centre and d.get("sign") in (1, -1):
+                centre += ", sign +" if d["sign"] == 1 else ", sign −"
+            c = card(name, d["count"], d["size"], None, d.get("bad_primes") or (primefactors(n) if n else None), n,
+                     None, centre, "not in the LMFDB")
+            if d.get("values"):
+                c["notes"].append("values: " + d["values"])
+            seen(c, free if "free" in name and "band" not in name else bound, d.get("at") or "every E", rung, src,
+                 times, part)
+
+
+def from_gravity():
+    x, src, rung = row("gravity"), "mining/gravity", "gravity"
+    P = x["pieces"]
+
+    def system(key):
+        m = re.match(r"N = (\d+)", key)
+        mesh = ("dodecahedron" if "dodecahedron" in key else "Klein's surface" if "Klein" in key
+                else "cube" if "cube" in key else "{%s,3}" % m.group(1))
+        return f"curved mesh ({mesh}) × square net"
+
+    def mult(key):
+        m = re.search(r"\(x(\d+)", key) or re.search(r"shells (\d+) and", key)
+        return int(m.group(1)) if m else (3 if "T1 and T2" in key else 1)
+
+    for a, fam in P["whole_shells"].items():                         # whole shells: cards of the square net
+        for key, d in fam.items():
+            if isinstance(d, dict) and d.get("card") and CURVE.match(d["card"]):
+                seen(labelled(d["card"]), system(a), f"{a.split()[-1]}, {key.split(' (x')[0]}", rung, src, mult(key),
+                     "whole shell")
+    for c0, shells in P["spin_2"]["cube spin 2"].items():
+        for key, lab in shells.items():
+            if CURVE.match(lab):
+                seen(labelled(lab), system("cube"), f"spin 2, c = {c0}, shell {key.split(' (x')[0]}", rung, src,
+                     mult(key), "whole shell, spin 2")
+
+    def over_field(a, fam, disc, field, count, group, part):         # conjugate shells: a curve over a larger field
+        for st in fam["strip"]:
+            norm, labs = st["conductor_norm"], st.get("lmfdb")
+            labs = labs if isinstance(labs, list) and labs else None
+            name = labs[0] if labs else f"curve over {field} of conductor norm {norm} ({a.split(' (x')[0]}, c = {st['c']})"
+            c = card(name, count, "√p", labs[0] if labs else None,
+                     sorted(set(primefactors(norm)) | set(primefactors(disc))), norm * disc ** 2, group,
+                     _centre(st.get("order_of_zero"), st.get("sign")),
+                     f"a curve over {field} with conductor of norm {norm}" + ("" if labs else "; no label in the LMFDB"))
+            seen(c, system(a), f"{a.split(' (x')[0]}, c = {st['c']}", rung, src, mult(a), part)
+
+    for grp in ("pairs_of_conjugate_shells", "spin_2"):
+        for a, fam in P[grp].items():
+            if "strip" in fam:
+                disc = int(fam["family"]["field"].split(".")[2])
+                over_field(a, fam, disc, f"Q(√{core(disc)})", 4, "SU(2) × SU(2) with the swap",
+                           "pair of conjugate shells" + (", spin 2" if grp == "spin_2" else ""))
+    for a, fam in P["three_conjugate_shells"].items():
+        over_field(a, fam, fam["field_disc"], f"the cubic field of discriminant {fam['field_disc']}", 6, None,
+                   "three conjugate shells")
+
+    for a, d in P["at_the_centre_of_a_pair"].items():                # the centre of a pair: two cards over Q
+        at = a.split(": ", 1)[-1].split(" (")[0]
+        for k in d["cards"]:
+            if k.get("card") and CURVE.match(k["card"]):
+                seen(labelled(k["card"], centre=_centre(k.get("order_of_zero"), k.get("sign"))), system(a), at, rung,
+                     src, part="centre of a pair of shells, where the four numbers split in two")
+
+    for pair, rows in P["three_sphere"]["600-cell conjugate shells"].items():     # three curved directions
+        for e in rows:
+            labs = []
+            for l in e.get("lmfdb") or []:                 # one entry per L-function, with the pages that show it
+                forms = [re.search(r"holomorphic/(\d+)/(\d+)/([a-z]+)/([a-z]+)$", i) for i in l["instances"]]
+                labs += [".".join(m.groups()) for m in forms if m][:1]
+            at = f"shells {pair.split(' (')[0]}, c1 = {e['c1']}"
+            if len(labs) == 1:
+                c = labelled(labs[0])
+            else:
+                c = card(f"600-cell × time, {at}", 2, "1", None, primefactors(e["conductor"]), e["conductor"], None,
+                         None, ("one of " + ", ".join(labs)) if labs else f"{e['kind']}; not in the LMFDB")
+            seen(c, "curved mesh (600-cell) × time", at, rung, src, part="pair of conjugate shells")
+
+
 # ---- the page ----------------------------------------------------------------------------------------------
 
 def esc(s):
@@ -306,7 +444,8 @@ HEAD = "| Piece | Count | Size | Bad primes | Group | Centre | Rung | Seen in |\
 
 def main():
     missed = from_kb()
-    for f in (from_crystals, from_electroweak, from_qed, from_su2, from_strong, from_5d):
+    for f in (from_crystals, from_electroweak, from_qed, from_su2, from_strong, from_5d, from_5d2, from_nuclear,
+              from_gravity):
         f()
     deck = sorted(cards.values(), key=order)
     for c in deck:
@@ -327,7 +466,8 @@ def main():
            "| centre | whether the L-function has a zero at the centre of its strip, and its sign where it was found |",
            "| rung | the rung of the energy ladder where the piece was seen |",
            "| seen in | the systems that contain it; ×n is the number of times it enters one system |", "",
-           "Every piece so far was attached by equation. The same list is in [cards.json](cards.json) with every value",
+           "Most pieces were attached by equation, and the nuclear rows also attach by value. The same list is in",
+           "[cards.json](cards.json) with every value",
            "of the parameter. An agent that finds a piece compares it with this list, and a piece with no counterpart",
            "here is a candidate new element.", ""]
 
@@ -346,7 +486,8 @@ def main():
     by_rung = collections.Counter(r for c in deck for r in c["rungs"])
     out += ["| Rung | Cards seen there |", "|---|---|"]
     out += [f"| {r} | {n} |" for r, n in by_rung.most_common()]
-    out += ["| very cold, nuclear, gravity | 0 |", ""]
+    empty = [r for r in LADDER if r not in by_rung]
+    out += ([f"| {', '.join(empty)} | 0 |"] if empty else []) + [""]
 
     cross = sorted((c for c in deck if len(c["rungs"]) > 1), key=lambda c: (-len(c["rungs"]), -len(c["systems"]), order(c)))
     out += ["## Pieces seen on more than one rung", "",

@@ -1,0 +1,10421 @@
+{
+ "model": "gravity: a field on (a mesh of constant curvature) x (a flat mesh); the curvature is a fixed background",
+ "folder": "mining/gravity",
+ "area": "gravity",
+ "rung": "gravity",
+ "way": "by equation; the values at the centre by value",
+ "symmetry_group": "rotation group of the curved mesh {N,3}: PSL(2, Z/N) (tetrahedron 12, cube 24, dodecahedron 60, Klein 168); 600-cell: (binary icosahedral group x itself) / +-1; times the symmetries of the flat part",
+ "parameter": "c = 4 + m^2 on (curved 2D) x (square net); c1 = 2 + m^2 on (curved 3D) x (line)",
+ "notation": "u = X + 1/X for a flat step factor X; mu = eigenvalue ('shell') of (grad + div)^2 on the cells of the curved mesh; t = c + mu",
+ "equations": {
+  "two_curved_two_flat": "u3 + u4 = c + mu      (every shell mu gives the square-net curve X + 1/X + Y + 1/Y = t at t = c + mu)",
+  "three_curved_one_flat": "u4 = c1 + mu",
+  "source": "README, field with mass: sum over edges e at n of [phi(end of e) - phi(n)] = m^2 phi(n), on the product mesh",
+  "checks": "constant field, m = 0: mu = 0, u3 = u4 = 2, c = 4. Flat limit: N = 6 is a torus of hexagons, whole shells only, and a field with spin has the spectrum of the scalar there (3 of 3 spins). Sum of the missing angles = 2 pi x Euler number for N = 3..13 (11 of 11). Plain count of fields modulo p = sum of the pieces in 835 of 882 cases; every difference is at a prime where two shells agree modulo p",
+  "worked_cases": [
+   {
+    "N": 4,
+    "c": 8,
+    "p": 11,
+    "plain_count": 80,
+    "from_pieces": 80,
+    "parts": [
+     {
+      "shell": [
+       1,
+       -6
+      ],
+      "multiplicity": 1,
+      "t_mod_p": 3,
+      "a": 4
+     },
+     {
+      "shell": [
+       1,
+       0
+      ],
+      "multiplicity": 1,
+      "t_mod_p": 8,
+      "a": 4
+     },
+     {
+      "shell": [
+       1,
+       -4
+      ],
+      "multiplicity": 3,
+      "t_mod_p": 1,
+      "a": -4
+     },
+     {
+      "shell": [
+       1,
+       -2
+      ],
+      "multiplicity": 3,
+      "t_mod_p": 10,
+      "a": -4
+     }
+    ]
+   },
+   {
+    "N": 5,
+    "c": 5,
+    "p": 19,
+    "plain_count": 328,
+    "from_pieces": 328,
+    "parts": [
+     {
+      "shell": [
+       1,
+       0
+      ],
+      "multiplicity": 1,
+      "t_mod_p": 5,
+      "a": 4
+     },
+     {
+      "shell": [
+       1,
+       -5
+      ],
+      "multiplicity": 4,
+      "t_mod_p": 10,
+      "a": -4
+     },
+     {
+      "shell": [
+       1,
+       -3
+      ],
+      "multiplicity": 4,
+      "t_mod_p": 8,
+      "a": -4
+     },
+     {
+      "shell": [
+       1,
+       -2
+      ],
+      "multiplicity": 5,
+      "t_mod_p": 7,
+      "a": 4
+     },
+     {
+      "shell": [
+       1,
+       -6,
+       4
+      ],
+      "multiplicity": 3,
+      "t_mod_p": 18,
+      "a": 4
+     },
+     {
+      "shell": [
+       1,
+       -6,
+       4
+      ],
+      "multiplicity": 3,
+      "t_mod_p": 17,
+      "a": -4
+     }
+    ]
+   }
+  ]
+ },
+ "free_spin_2_on_the_flat_mesh": {
+  "pure_turn_solves_massless": "20 of 20",
+  "massless_off_shell_independent_fields": [
+   4
+  ],
+  "massless_on_the_free_field_equation": [
+   6
+  ],
+  "m^2 = 1": {
+   "off_the_free_field_equation": [
+    0
+   ],
+   "on_it": [
+    5
+   ]
+  },
+  "m^2 = 2": {
+   "off_the_free_field_equation": [
+    0
+   ],
+   "on_it": [
+    5
+   ]
+  },
+  "m^2 = 5": {
+   "off_the_free_field_equation": [
+    0
+   ],
+   "on_it": [
+    5
+   ]
+  },
+  "result": "with mass: 5 x the free-field card at M = 8 + m^2; without mass 4 pure turns of the frame off the equation and 6 = 4 + 2 on it; no new piece"
+ },
+ "degree": {
+  "whole shell": "2 numbers of size sqrt p (a card of the square net), times the dimension of the representation",
+  "pair of conjugate shells in Q(sqrt d)": "4 numbers of size sqrt p (a curve over Q(sqrt d))",
+  "three conjugate shells": "6 numbers of size sqrt p (a curve over a cubic field): 15 of 15; 12 of 12",
+  "shells of degree 4 and 6": "8 and 12 numbers expected (N = 11, 12, 13); not counted",
+  "three curved directions": "1 number of size 1 for a whole shell, 2 numbers of size 1 for a pair",
+  "note": "each curved plane removes two step factors; the size falls from p^(3/2) to sqrt p to 1"
+ },
+ "shells": {
+  "3": {
+   "vertices": [
+    [
+     "x",
+     1,
+     1
+    ],
+    [
+     "x - 4",
+     1,
+     3
+    ]
+   ],
+   "edges": [
+    [
+     "x - 4",
+     1,
+     6
+    ]
+   ],
+   "faces": [
+    [
+     "x",
+     1,
+     1
+    ],
+    [
+     "x - 4",
+     1,
+     3
+    ]
+   ]
+  },
+  "4": {
+   "vertices": [
+    [
+     "x",
+     1,
+     1
+    ],
+    [
+     "x - 2",
+     1,
+     3
+    ],
+    [
+     "x - 4",
+     1,
+     3
+    ],
+    [
+     "x - 6",
+     1,
+     1
+    ]
+   ],
+   "edges": [
+    [
+     "x - 2",
+     1,
+     3
+    ],
+    [
+     "x - 4",
+     1,
+     6
+    ],
+    [
+     "x - 6",
+     1,
+     3
+    ]
+   ],
+   "faces": [
+    [
+     "x",
+     1,
+     1
+    ],
+    [
+     "x - 4",
+     1,
+     3
+    ],
+    [
+     "x - 6",
+     1,
+     2
+    ]
+   ]
+  },
+  "5": {
+   "vertices": [
+    [
+     "x",
+     1,
+     1
+    ],
+    [
+     "x - 2",
+     1,
+     5
+    ],
+    [
+     "x - 3",
+     1,
+     4
+    ],
+    [
+     "x - 5",
+     1,
+     4
+    ],
+    [
+     "x**2 - 6*x + 4",
+     2,
+     3
+    ]
+   ],
+   "edges": [
+    [
+     "x - 2",
+     1,
+     5
+    ],
+    [
+     "x - 3",
+     1,
+     4
+    ],
+    [
+     "x - 5",
+     1,
+     4
+    ],
+    [
+     "x - 6",
+     1,
+     5
+    ],
+    [
+     "x**2 - 10*x + 20",
+     2,
+     3
+    ],
+    [
+     "x**2 - 6*x + 4",
+     2,
+     3
+    ]
+   ],
+   "faces": [
+    [
+     "x",
+     1,
+     1
+    ],
+    [
+     "x - 6",
+     1,
+     5
+    ],
+    [
+     "x**2 - 10*x + 20",
+     2,
+     3
+    ]
+   ]
+  },
+  "6": {
+   "vertices": [
+    [
+     "x",
+     1,
+     1
+    ],
+    [
+     "x - 1",
+     1,
+     6
+    ],
+    [
+     "x - 2",
+     1,
+     3
+    ],
+    [
+     "x - 3",
+     1,
+     4
+    ],
+    [
+     "x - 4",
+     1,
+     3
+    ],
+    [
+     "x - 5",
+     1,
+     6
+    ],
+    [
+     "x - 6",
+     1,
+     1
+    ]
+   ],
+   "edges": [
+    [
+     "x",
+     1,
+     2
+    ],
+    [
+     "x - 1",
+     1,
+     6
+    ],
+    [
+     "x - 2",
+     1,
+     3
+    ],
+    [
+     "x - 3",
+     1,
+     4
+    ],
+    [
+     "x - 4",
+     1,
+     3
+    ],
+    [
+     "x - 5",
+     1,
+     12
+    ],
+    [
+     "x - 6",
+     1,
+     1
+    ],
+    [
+     "x - 8",
+     1,
+     3
+    ],
+    [
+     "x - 9",
+     1,
+     2
+    ]
+   ],
+   "faces": [
+    [
+     "x",
+     1,
+     1
+    ],
+    [
+     "x - 5",
+     1,
+     6
+    ],
+    [
+     "x - 8",
+     1,
+     3
+    ],
+    [
+     "x - 9",
+     1,
+     2
+    ]
+   ]
+  },
+  "7": {
+   "vertices": [
+    [
+     "x",
+     1,
+     1
+    ],
+    [
+     "x - 3",
+     1,
+     7
+    ],
+    [
+     "x - 5",
+     1,
+     6
+    ],
+    [
+     "x**2 - 4*x + 2",
+     2,
+     8
+    ],
+    [
+     "x**2 - 6*x + 7",
+     2,
+     6
+    ],
+    [
+     "x**2 - 7*x + 8",
+     2,
+     7
+    ]
+   ],
+   "edges": [
+    [
+     "x",
+     1,
+     6
+    ],
+    [
+     "x - 3",
+     1,
+     7
+    ],
+    [
+     "x - 5",
+     1,
+     6
+    ],
+    [
+     "x - 8",
+     1,
+     7
+    ],
+    [
+     "x**2 - 14*x + 42",
+     2,
+     8
+    ],
+    [
+     "x**2 - 4*x + 2",
+     2,
+     8
+    ],
+    [
+     "x**2 - 6*x + 7",
+     2,
+     6
+    ],
+    [
+     "x**2 - 7*x + 8",
+     2,
+     7
+    ]
+   ],
+   "faces": [
+    [
+     "x",
+     1,
+     1
+    ],
+    [
+     "x - 8",
+     1,
+     7
+    ],
+    [
+     "x**2 - 14*x + 42",
+     2,
+     8
+    ]
+   ]
+  },
+  "8": {
+   "vertices": [
+    [
+     "x",
+     1,
+     1
+    ],
+    [
+     "x - 2",
+     1,
+     9
+    ],
+    [
+     "x - 4",
+     1,
+     9
+    ],
+    [
+     "x - 6",
+     1,
+     1
+    ],
+    [
+     "x**2 - 4*x + 2",
+     2,
+     6
+    ],
+    [
+     "x**2 - 6*x + 4",
+     2,
+     6
+    ],
+    [
+     "x**2 - 6*x + 6",
+     2,
+     4
+    ],
+    [
+     "x**2 - 8*x + 14",
+     2,
+     6
+    ]
+   ],
+   "edges": [
+    [
+     "x",
+     1,
+     10
+    ],
+    [
+     "x - 12",
+     1,
+     2
+    ],
+    [
+     "x - 2",
+     1,
+     9
+    ],
+    [
+     "x - 4",
+     1,
+     9
+    ],
+    [
+     "x - 6",
+     1,
+     1
+    ],
+    [
+     "x - 8",
+     1,
+     9
+    ],
+    [
+     "x**2 - 16*x + 56",
+     2,
+     6
+    ],
+    [
+     "x**2 - 4*x + 2",
+     2,
+     6
+    ],
+    [
+     "x**2 - 6*x + 4",
+     2,
+     6
+    ],
+    [
+     "x**2 - 6*x + 6",
+     2,
+     4
+    ],
+    [
+     "x**2 - 8*x + 14",
+     2,
+     6
+    ]
+   ],
+   "faces": [
+    [
+     "x",
+     1,
+     1
+    ],
+    [
+     "x - 12",
+     1,
+     2
+    ],
+    [
+     "x - 8",
+     1,
+     9
+    ],
+    [
+     "x**2 - 16*x + 56",
+     2,
+     6
+    ]
+   ]
+  }
+ },
+ "fields_by_N": {
+  "3": [],
+  "4": [],
+  "5": [
+   [
+    2,
+    5
+   ]
+  ],
+  "6": [],
+  "7": [
+   [
+    2,
+    8
+   ],
+   [
+    2,
+    17
+   ],
+   [
+    2,
+    28
+   ]
+  ],
+  "8": [
+   [
+    2,
+    5
+   ],
+   [
+    2,
+    8
+   ],
+   [
+    2,
+    12
+   ]
+  ],
+  "9": [
+   [
+    2,
+    12
+   ],
+   [
+    2,
+    13
+   ],
+   [
+    3,
+    564
+   ]
+  ],
+  "10": [
+   [
+    2,
+    5
+   ],
+   [
+    2,
+    13
+   ]
+  ],
+  "11": [
+   [
+    2,
+    5
+   ],
+   [
+    2,
+    12
+   ],
+   [
+    2,
+    44
+   ],
+   [
+    4,
+    4400
+   ],
+   [
+    4,
+    13824
+   ]
+  ],
+  "12": [
+   [
+    2,
+    8
+   ],
+   [
+    2,
+    12
+   ],
+   [
+    2,
+    17
+   ],
+   [
+    2,
+    24
+   ],
+   [
+    4,
+    17424
+   ]
+  ],
+  "13": [
+   [
+    2,
+    13
+   ],
+   [
+    3,
+    148
+   ],
+   [
+    3,
+    229
+   ],
+   [
+    3,
+    564
+   ],
+   [
+    4,
+    25857
+   ],
+   [
+    6,
+    434581
+   ],
+   [
+    6,
+    703493
+   ]
+  ]
+ },
+ "pieces": {
+  "whole_shells": {
+   "dodecahedron vertices": {
+    "c=4, mu=0, A (x1)": "transition",
+    "c=4, mu=2, H (x5)": {
+     "t": 6,
+     "conductor": 120,
+     "sign": 1,
+     "card": "120.b"
+    },
+    "c=4, mu=3, G (x4)": {
+     "t": 7,
+     "conductor": 231,
+     "sign": 1,
+     "card": "231.a"
+    },
+    "c=4, mu=5, G (x4)": {
+     "t": 9,
+     "conductor": 195,
+     "sign": 1,
+     "card": "195.a"
+    },
+    "c=5, mu=0, A (x1)": {
+     "t": 5,
+     "conductor": 15,
+     "sign": 1,
+     "card": "15.a"
+    },
+    "c=5, mu=2, H (x5)": {
+     "t": 7,
+     "conductor": 231,
+     "sign": 1,
+     "card": "231.a"
+    },
+    "c=5, mu=3, G (x4)": {
+     "t": 8,
+     "conductor": 24,
+     "sign": 1,
+     "card": "24.a"
+    },
+    "c=5, mu=5, G (x4)": {
+     "t": 10,
+     "conductor": 840,
+     "sign": -1,
+     "card": "840.d"
+    },
+    "c=6, mu=0, A (x1)": {
+     "t": 6,
+     "conductor": 120,
+     "sign": 1,
+     "card": "120.b"
+    },
+    "c=6, mu=2, H (x5)": {
+     "t": 8,
+     "conductor": 24,
+     "sign": 1,
+     "card": "24.a"
+    },
+    "c=6, mu=3, G (x4)": {
+     "t": 9,
+     "conductor": 195,
+     "sign": 1,
+     "card": "195.a"
+    },
+    "c=6, mu=5, G (x4)": {
+     "t": 11,
+     "conductor": 1155,
+     "sign": -1,
+     "card": "1155.e"
+    },
+    "c=7, mu=0, A (x1)": {
+     "t": 7,
+     "conductor": 231,
+     "sign": 1,
+     "card": "231.a"
+    },
+    "c=7, mu=2, H (x5)": {
+     "t": 9,
+     "conductor": 195,
+     "sign": 1,
+     "card": "195.a"
+    },
+    "c=7, mu=3, G (x4)": {
+     "t": 10,
+     "conductor": 840,
+     "sign": -1,
+     "card": "840.d"
+    },
+    "c=7, mu=5, G (x4)": {
+     "t": 12,
+     "conductor": 48,
+     "sign": 1,
+     "card": "48.a"
+    },
+    "c=8, mu=0, A (x1)": {
+     "t": 8,
+     "conductor": 24,
+     "sign": 1,
+     "card": "24.a"
+    },
+    "c=8, mu=2, H (x5)": {
+     "t": 10,
+     "conductor": 840,
+     "sign": -1,
+     "card": "840.d"
+    },
+    "c=8, mu=3, G (x4)": {
+     "t": 11,
+     "conductor": 1155,
+     "sign": -1,
+     "card": "1155.e"
+    },
+    "c=8, mu=5, G (x4)": {
+     "t": 13,
+     "conductor": 663,
+     "sign": -1,
+     "card": "663.a"
+    },
+    "c=9, mu=0, A (x1)": {
+     "t": 9,
+     "conductor": 195,
+     "sign": 1,
+     "card": "195.a"
+    },
+    "c=9, mu=2, H (x5)": {
+     "t": 11,
+     "conductor": 1155,
+     "sign": -1,
+     "card": "1155.e"
+    },
+    "c=9, mu=3, G (x4)": {
+     "t": 12,
+     "conductor": 48,
+     "sign": 1,
+     "card": "48.a"
+    },
+    "c=9, mu=5, G (x4)": {
+     "t": 14,
+     "conductor": 840,
+     "sign": 1,
+     "card": "840.f"
+    },
+    "c=10, mu=0, A (x1)": {
+     "t": 10,
+     "conductor": 840,
+     "sign": -1,
+     "card": "840.d"
+    },
+    "c=10, mu=2, H (x5)": {
+     "t": 12,
+     "conductor": 48,
+     "sign": 1,
+     "card": "48.a"
+    },
+    "c=10, mu=3, G (x4)": {
+     "t": 13,
+     "conductor": 663,
+     "sign": -1,
+     "card": "663.a"
+    },
+    "c=10, mu=5, G (x4)": {
+     "t": 15,
+     "conductor": 3135,
+     "sign": -1,
+     "card": "3135.e"
+    },
+    "c=11, mu=0, A (x1)": {
+     "t": 11,
+     "conductor": 1155,
+     "sign": -1,
+     "card": "1155.e"
+    },
+    "c=11, mu=2, H (x5)": {
+     "t": 13,
+     "conductor": 663,
+     "sign": -1,
+     "card": "663.a"
+    },
+    "c=11, mu=3, G (x4)": {
+     "t": 14,
+     "conductor": 840,
+     "sign": 1,
+     "card": "840.f"
+    },
+    "c=11, mu=5, G (x4)": {
+     "t": 16,
+     "conductor": 15,
+     "sign": 1,
+     "card": "15.a"
+    },
+    "c=12, mu=0, A (x1)": {
+     "t": 12,
+     "conductor": 48,
+     "sign": 1,
+     "card": "48.a"
+    },
+    "c=12, mu=2, H (x5)": {
+     "t": 14,
+     "conductor": 840,
+     "sign": 1,
+     "card": "840.f"
+    },
+    "c=12, mu=3, G (x4)": {
+     "t": 15,
+     "conductor": 3135,
+     "sign": -1,
+     "card": "3135.e"
+    },
+    "c=12, mu=5, G (x4)": {
+     "t": 17,
+     "conductor": 4641,
+     "sign": -1,
+     "card": "4641.b"
+    }
+   },
+   "dodecahedron faces": {
+    "c=4, mu=0, A (x1)": "transition",
+    "c=4, mu=6, H (x5)": {
+     "t": 10,
+     "conductor": 840,
+     "sign": -1,
+     "card": "840.d"
+    },
+    "c=5, mu=0, A (x1)": {
+     "t": 5,
+     "conductor": 15,
+     "sign": 1,
+     "card": "15.a"
+    },
+    "c=5, mu=6, H (x5)": {
+     "t": 11,
+     "conductor": 1155,
+     "sign": -1,
+     "card": "1155.e"
+    },
+    "c=6, mu=0, A (x1)": {
+     "t": 6,
+     "conductor": 120,
+     "sign": 1,
+     "card": "120.b"
+    },
+    "c=6, mu=6, H (x5)": {
+     "t": 12,
+     "conductor": 48,
+     "sign": 1,
+     "card": "48.a"
+    },
+    "c=7, mu=0, A (x1)": {
+     "t": 7,
+     "conductor": 231,
+     "sign": 1,
+     "card": "231.a"
+    },
+    "c=7, mu=6, H (x5)": {
+     "t": 13,
+     "conductor": 663,
+     "sign": -1,
+     "card": "663.a"
+    },
+    "c=8, mu=0, A (x1)": {
+     "t": 8,
+     "conductor": 24,
+     "sign": 1,
+     "card": "24.a"
+    },
+    "c=8, mu=6, H (x5)": {
+     "t": 14,
+     "conductor": 840,
+     "sign": 1,
+     "card": "840.f"
+    },
+    "c=9, mu=0, A (x1)": {
+     "t": 9,
+     "conductor": 195,
+     "sign": 1,
+     "card": "195.a"
+    },
+    "c=9, mu=6, H (x5)": {
+     "t": 15,
+     "conductor": 3135,
+     "sign": -1,
+     "card": "3135.e"
+    },
+    "c=10, mu=0, A (x1)": {
+     "t": 10,
+     "conductor": 840,
+     "sign": -1,
+     "card": "840.d"
+    },
+    "c=10, mu=6, H (x5)": {
+     "t": 16,
+     "conductor": 15,
+     "sign": 1,
+     "card": "15.a"
+    },
+    "c=11, mu=0, A (x1)": {
+     "t": 11,
+     "conductor": 1155,
+     "sign": -1,
+     "card": "1155.e"
+    },
+    "c=11, mu=6, H (x5)": {
+     "t": 17,
+     "conductor": 4641,
+     "sign": -1,
+     "card": "4641.b"
+    },
+    "c=12, mu=0, A (x1)": {
+     "t": 12,
+     "conductor": 48,
+     "sign": 1,
+     "card": "48.a"
+    },
+    "c=12, mu=6, H (x5)": {
+     "t": 18,
+     "conductor": 1848,
+     "sign": -1,
+     "card": "1848.g"
+    }
+   },
+   "cube vertices": {
+    "c=4, mu=0, A1 (x1)": "transition",
+    "c=4, mu=2, T1 (x3)": {
+     "t": 6,
+     "conductor": 120,
+     "sign": 1,
+     "card": "120.b"
+    },
+    "c=4, mu=4, T2 (x3)": {
+     "t": 8,
+     "conductor": 24,
+     "sign": 1,
+     "card": "24.a"
+    },
+    "c=4, mu=6, A2 (x1)": {
+     "t": 10,
+     "conductor": 840,
+     "sign": -1,
+     "card": "840.d"
+    },
+    "c=5, mu=0, A1 (x1)": {
+     "t": 5,
+     "conductor": 15,
+     "sign": 1,
+     "card": "15.a"
+    },
+    "c=5, mu=2, T1 (x3)": {
+     "t": 7,
+     "conductor": 231,
+     "sign": 1,
+     "card": "231.a"
+    },
+    "c=5, mu=4, T2 (x3)": {
+     "t": 9,
+     "conductor": 195,
+     "sign": 1,
+     "card": "195.a"
+    },
+    "c=5, mu=6, A2 (x1)": {
+     "t": 11,
+     "conductor": 1155,
+     "sign": -1,
+     "card": "1155.e"
+    },
+    "c=6, mu=0, A1 (x1)": {
+     "t": 6,
+     "conductor": 120,
+     "sign": 1,
+     "card": "120.b"
+    },
+    "c=6, mu=2, T1 (x3)": {
+     "t": 8,
+     "conductor": 24,
+     "sign": 1,
+     "card": "24.a"
+    },
+    "c=6, mu=4, T2 (x3)": {
+     "t": 10,
+     "conductor": 840,
+     "sign": -1,
+     "card": "840.d"
+    },
+    "c=6, mu=6, A2 (x1)": {
+     "t": 12,
+     "conductor": 48,
+     "sign": 1,
+     "card": "48.a"
+    },
+    "c=7, mu=0, A1 (x1)": {
+     "t": 7,
+     "conductor": 231,
+     "sign": 1,
+     "card": "231.a"
+    },
+    "c=7, mu=2, T1 (x3)": {
+     "t": 9,
+     "conductor": 195,
+     "sign": 1,
+     "card": "195.a"
+    },
+    "c=7, mu=4, T2 (x3)": {
+     "t": 11,
+     "conductor": 1155,
+     "sign": -1,
+     "card": "1155.e"
+    },
+    "c=7, mu=6, A2 (x1)": {
+     "t": 13,
+     "conductor": 663,
+     "sign": -1,
+     "card": "663.a"
+    },
+    "c=8, mu=0, A1 (x1)": {
+     "t": 8,
+     "conductor": 24,
+     "sign": 1,
+     "card": "24.a"
+    },
+    "c=8, mu=2, T1 (x3)": {
+     "t": 10,
+     "conductor": 840,
+     "sign": -1,
+     "card": "840.d"
+    },
+    "c=8, mu=4, T2 (x3)": {
+     "t": 12,
+     "conductor": 48,
+     "sign": 1,
+     "card": "48.a"
+    },
+    "c=8, mu=6, A2 (x1)": {
+     "t": 14,
+     "conductor": 840,
+     "sign": 1,
+     "card": "840.f"
+    },
+    "c=9, mu=0, A1 (x1)": {
+     "t": 9,
+     "conductor": 195,
+     "sign": 1,
+     "card": "195.a"
+    },
+    "c=9, mu=2, T1 (x3)": {
+     "t": 11,
+     "conductor": 1155,
+     "sign": -1,
+     "card": "1155.e"
+    },
+    "c=9, mu=4, T2 (x3)": {
+     "t": 13,
+     "conductor": 663,
+     "sign": -1,
+     "card": "663.a"
+    },
+    "c=9, mu=6, A2 (x1)": {
+     "t": 15,
+     "conductor": 3135,
+     "sign": -1,
+     "card": "3135.e"
+    },
+    "c=10, mu=0, A1 (x1)": {
+     "t": 10,
+     "conductor": 840,
+     "sign": -1,
+     "card": "840.d"
+    },
+    "c=10, mu=2, T1 (x3)": {
+     "t": 12,
+     "conductor": 48,
+     "sign": 1,
+     "card": "48.a"
+    },
+    "c=10, mu=4, T2 (x3)": {
+     "t": 14,
+     "conductor": 840,
+     "sign": 1,
+     "card": "840.f"
+    },
+    "c=10, mu=6, A2 (x1)": {
+     "t": 16,
+     "conductor": 15,
+     "sign": 1,
+     "card": "15.a"
+    },
+    "c=11, mu=0, A1 (x1)": {
+     "t": 11,
+     "conductor": 1155,
+     "sign": -1,
+     "card": "1155.e"
+    },
+    "c=11, mu=2, T1 (x3)": {
+     "t": 13,
+     "conductor": 663,
+     "sign": -1,
+     "card": "663.a"
+    },
+    "c=11, mu=4, T2 (x3)": {
+     "t": 15,
+     "conductor": 3135,
+     "sign": -1,
+     "card": "3135.e"
+    },
+    "c=11, mu=6, A2 (x1)": {
+     "t": 17,
+     "conductor": 4641,
+     "sign": -1,
+     "card": "4641.b"
+    },
+    "c=12, mu=0, A1 (x1)": {
+     "t": 12,
+     "conductor": 48,
+     "sign": 1,
+     "card": "48.a"
+    },
+    "c=12, mu=2, T1 (x3)": {
+     "t": 14,
+     "conductor": 840,
+     "sign": 1,
+     "card": "840.f"
+    },
+    "c=12, mu=4, T2 (x3)": {
+     "t": 16,
+     "conductor": 15,
+     "sign": 1,
+     "card": "15.a"
+    },
+    "c=12, mu=6, A2 (x1)": {
+     "t": 18,
+     "conductor": 1848,
+     "sign": -1,
+     "card": "1848.g"
+    }
+   },
+   "Klein vertices": {
+    "c=4, mu=0, 1 (x1)": "transition",
+    "c=4, mu=3, 7 (x7)": {
+     "t": 7,
+     "conductor": 231,
+     "sign": 1,
+     "card": "231.a"
+    },
+    "c=4, mu=5, 3 + 3bar (x6)": {
+     "t": 9,
+     "conductor": 195,
+     "sign": 1,
+     "card": "195.a"
+    },
+    "c=5, mu=0, 1 (x1)": {
+     "t": 5,
+     "conductor": 15,
+     "sign": 1,
+     "card": "15.a"
+    },
+    "c=5, mu=3, 7 (x7)": {
+     "t": 8,
+     "conductor": 24,
+     "sign": 1,
+     "card": "24.a"
+    },
+    "c=5, mu=5, 3 + 3bar (x6)": {
+     "t": 10,
+     "conductor": 840,
+     "sign": -1,
+     "card": "840.d"
+    },
+    "c=6, mu=0, 1 (x1)": {
+     "t": 6,
+     "conductor": 120,
+     "sign": 1,
+     "card": "120.b"
+    },
+    "c=6, mu=3, 7 (x7)": {
+     "t": 9,
+     "conductor": 195,
+     "sign": 1,
+     "card": "195.a"
+    },
+    "c=6, mu=5, 3 + 3bar (x6)": {
+     "t": 11,
+     "conductor": 1155,
+     "sign": -1,
+     "card": "1155.e"
+    },
+    "c=7, mu=0, 1 (x1)": {
+     "t": 7,
+     "conductor": 231,
+     "sign": 1,
+     "card": "231.a"
+    },
+    "c=7, mu=3, 7 (x7)": {
+     "t": 10,
+     "conductor": 840,
+     "sign": -1,
+     "card": "840.d"
+    },
+    "c=7, mu=5, 3 + 3bar (x6)": {
+     "t": 12,
+     "conductor": 48,
+     "sign": 1,
+     "card": "48.a"
+    },
+    "c=8, mu=0, 1 (x1)": {
+     "t": 8,
+     "conductor": 24,
+     "sign": 1,
+     "card": "24.a"
+    },
+    "c=8, mu=3, 7 (x7)": {
+     "t": 11,
+     "conductor": 1155,
+     "sign": -1,
+     "card": "1155.e"
+    },
+    "c=8, mu=5, 3 + 3bar (x6)": {
+     "t": 13,
+     "conductor": 663,
+     "sign": -1,
+     "card": "663.a"
+    },
+    "c=9, mu=0, 1 (x1)": {
+     "t": 9,
+     "conductor": 195,
+     "sign": 1,
+     "card": "195.a"
+    },
+    "c=9, mu=3, 7 (x7)": {
+     "t": 12,
+     "conductor": 48,
+     "sign": 1,
+     "card": "48.a"
+    },
+    "c=9, mu=5, 3 + 3bar (x6)": {
+     "t": 14,
+     "conductor": 840,
+     "sign": 1,
+     "card": "840.f"
+    },
+    "c=10, mu=0, 1 (x1)": {
+     "t": 10,
+     "conductor": 840,
+     "sign": -1,
+     "card": "840.d"
+    },
+    "c=10, mu=3, 7 (x7)": {
+     "t": 13,
+     "conductor": 663,
+     "sign": -1,
+     "card": "663.a"
+    },
+    "c=10, mu=5, 3 + 3bar (x6)": {
+     "t": 15,
+     "conductor": 3135,
+     "sign": -1,
+     "card": "3135.e"
+    },
+    "c=11, mu=0, 1 (x1)": {
+     "t": 11,
+     "conductor": 1155,
+     "sign": -1,
+     "card": "1155.e"
+    },
+    "c=11, mu=3, 7 (x7)": {
+     "t": 14,
+     "conductor": 840,
+     "sign": 1,
+     "card": "840.f"
+    },
+    "c=11, mu=5, 3 + 3bar (x6)": {
+     "t": 16,
+     "conductor": 15,
+     "sign": 1,
+     "card": "15.a"
+    },
+    "c=12, mu=0, 1 (x1)": {
+     "t": 12,
+     "conductor": 48,
+     "sign": 1,
+     "card": "48.a"
+    },
+    "c=12, mu=3, 7 (x7)": {
+     "t": 15,
+     "conductor": 3135,
+     "sign": -1,
+     "card": "3135.e"
+    },
+    "c=12, mu=5, 3 + 3bar (x6)": {
+     "t": 17,
+     "conductor": 4641,
+     "sign": -1,
+     "card": "4641.b"
+    }
+   },
+   "Klein faces": {
+    "c=4, mu=0, 1 (x1)": "transition",
+    "c=4, mu=8, 7 (x7)": {
+     "t": 12,
+     "conductor": 48,
+     "sign": 1,
+     "card": "48.a"
+    },
+    "c=5, mu=0, 1 (x1)": {
+     "t": 5,
+     "conductor": 15,
+     "sign": 1,
+     "card": "15.a"
+    },
+    "c=5, mu=8, 7 (x7)": {
+     "t": 13,
+     "conductor": 663,
+     "sign": -1,
+     "card": "663.a"
+    },
+    "c=6, mu=0, 1 (x1)": {
+     "t": 6,
+     "conductor": 120,
+     "sign": 1,
+     "card": "120.b"
+    },
+    "c=6, mu=8, 7 (x7)": {
+     "t": 14,
+     "conductor": 840,
+     "sign": 1,
+     "card": "840.f"
+    },
+    "c=7, mu=0, 1 (x1)": {
+     "t": 7,
+     "conductor": 231,
+     "sign": 1,
+     "card": "231.a"
+    },
+    "c=7, mu=8, 7 (x7)": {
+     "t": 15,
+     "conductor": 3135,
+     "sign": -1,
+     "card": "3135.e"
+    },
+    "c=8, mu=0, 1 (x1)": {
+     "t": 8,
+     "conductor": 24,
+     "sign": 1,
+     "card": "24.a"
+    },
+    "c=8, mu=8, 7 (x7)": {
+     "t": 16,
+     "conductor": 15,
+     "sign": 1,
+     "card": "15.a"
+    },
+    "c=9, mu=0, 1 (x1)": {
+     "t": 9,
+     "conductor": 195,
+     "sign": 1,
+     "card": "195.a"
+    },
+    "c=9, mu=8, 7 (x7)": {
+     "t": 17,
+     "conductor": 4641,
+     "sign": -1,
+     "card": "4641.b"
+    },
+    "c=10, mu=0, 1 (x1)": {
+     "t": 10,
+     "conductor": 840,
+     "sign": -1,
+     "card": "840.d"
+    },
+    "c=10, mu=8, 7 (x7)": {
+     "t": 18,
+     "conductor": 1848,
+     "sign": -1,
+     "card": "1848.g"
+    },
+    "c=11, mu=0, 1 (x1)": {
+     "t": 11,
+     "conductor": 1155,
+     "sign": -1,
+     "card": "1155.e"
+    },
+    "c=11, mu=8, 7 (x7)": {
+     "t": 19,
+     "conductor": 6555,
+     "sign": -1,
+     "card": "6555.b"
+    },
+    "c=12, mu=0, 1 (x1)": {
+     "t": 12,
+     "conductor": 48,
+     "sign": 1,
+     "card": "48.a"
+    },
+    "c=12, mu=8, 7 (x7)": {
+     "t": 20,
+     "conductor": 240,
+     "sign": 1,
+     "card": "240.c"
+    }
+   }
+  },
+  "pairs_of_conjugate_shells": {
+   "dodecahedron vertices, shells T1 and T2": {
+    "family": {
+     "pol": "a^2-a-1",
+     "mu": "4-2*a",
+     "quad": [
+      1,
+      -6,
+      4
+     ],
+     "field": "2.2.5.1",
+     "root": "sqrt 5"
+    },
+    "count_equals_curve": "31 of 31",
+    "bad_primes_rule": "25 of 25",
+    "group": {
+     "primes": 2258,
+     "mean_x2": 1.0199516696678577,
+     "mean_x4": 5.004924918999389,
+     "mean_x2_split": 2.0599739446422394,
+     "mean_x4_split": 10.108336732648139,
+     "correlation_of_the_two_curves": 0.02952300048281757,
+     "share_with_zero_sum": 0.5128432240921169
+    },
+    "strip": [
+     {
+      "c": -12,
+      "conductor_norm": 249280,
+      "bad": [
+       [
+        2,
+        2,
+        3
+       ],
+       [
+        5,
+        1,
+        1
+       ],
+       [
+        19,
+        1,
+        1
+       ],
+       [
+        41,
+        1,
+        1
+       ]
+      ],
+      "sign": 1,
+      "order_of_zero": 0,
+      "L(1) sqrt(D) / (period x period)": "4"
+     },
+     {
+      "c": -11,
+      "conductor_norm": 90211,
+      "bad": [
+       [
+        11,
+        1,
+        1
+       ],
+       [
+        59,
+        1,
+        1
+       ],
+       [
+        139,
+        1,
+        1
+       ]
+      ],
+      "sign": -1,
+      "order_of_zero": 1
+     },
+     {
+      "c": -10,
+      "conductor_norm": 20416,
+      "bad": [
+       [
+        2,
+        2,
+        3
+       ],
+       [
+        11,
+        1,
+        1
+       ],
+       [
+        29,
+        1,
+        1
+       ]
+      ],
+      "sign": -1,
+      "order_of_zero": 1
+     },
+     {
+      "c": -9,
+      "conductor_norm": 2945,
+      "bad": [
+       [
+        5,
+        1,
+        1
+       ],
+       [
+        19,
+        1,
+        1
+       ],
+       [
+        31,
+        1,
+        1
+       ]
+      ],
+      "sign": 1,
+      "order_of_zero": 0,
+      "lmfdb": [
+       "2.2.5.1-2945.2-b",
+       "2.2.5.1-2945.3-b"
+      ],
+      "L(1) sqrt(D) / (period x period)": "1"
+     },
+     {
+      "c": -8,
+      "conductor_norm": 6080,
+      "bad": [
+       [
+        2,
+        2,
+        3
+       ],
+       [
+        5,
+        1,
+        1
+       ],
+       [
+        19,
+        1,
+        1
+       ]
+      ],
+      "sign": 1,
+      "order_of_zero": 0,
+      "L(1) sqrt(D) / (period x period)": "2"
+     },
+     {
+      "c": -7,
+      "conductor_norm": 3245,
+      "bad": [
+       [
+        5,
+        1,
+        1
+       ],
+       [
+        11,
+        1,
+        1
+       ],
+       [
+        59,
+        1,
+        1
+       ]
+      ],
+      "sign": 1,
+      "order_of_zero": 0,
+      "lmfdb": [
+       "2.2.5.1-3245.1-a",
+       "2.2.5.1-3245.4-a"
+      ],
+      "L(1) sqrt(D) / (period x period)": "1"
+     },
+     {
+      "c": -6,
+      "conductor_norm": 704,
+      "bad": [
+       [
+        2,
+        2,
+        3
+       ],
+       [
+        11,
+        1,
+        1
+       ]
+      ],
+      "sign": -1,
+      "order_of_zero": 1,
+      "lmfdb": [
+       "2.2.5.1-704.1-e",
+       "2.2.5.1-704.2-e"
+      ]
+     },
+     {
+      "c": -5,
+      "conductor_norm": 31,
+      "bad": [
+       [
+        31,
+        1,
+        1
+       ]
+      ],
+      "sign": 1,
+      "order_of_zero": 0,
+      "lmfdb": [
+       "2.2.5.1-31.1-a",
+       "2.2.5.1-31.2-a"
+      ],
+      "L(1) sqrt(D) / (period x period)": "1/8"
+     },
+     {
+      "c": -4,
+      "conductor_norm": 320,
+      "bad": [
+       [
+        2,
+        2,
+        3
+       ],
+       [
+        5,
+        1,
+        1
+       ]
+      ],
+      "sign": 1,
+      "order_of_zero": 0,
+      "lmfdb": [
+       "2.2.5.1-320.1-b",
+       "2.2.5.1-320.1-c"
+      ],
+      "L(1) sqrt(D) / (period x period)": "1/2"
+     },
+     {
+      "c": -3,
+      "conductor_norm": 605,
+      "bad": [
+       [
+        5,
+        1,
+        1
+       ],
+       [
+        11,
+        1,
+        1
+       ],
+       [
+        11,
+        1,
+        1
+       ]
+      ],
+      "sign": -1,
+      "order_of_zero": 1,
+      "lmfdb": [
+       "2.2.5.1-605.1-c"
+      ]
+     },
+     {
+      "c": -2,
+      "conductor_norm": 320,
+      "bad": [
+       [
+        2,
+        2,
+        3
+       ],
+       [
+        5,
+        1,
+        1
+       ]
+      ],
+      "sign": 1,
+      "order_of_zero": 0,
+      "lmfdb": [
+       "2.2.5.1-320.1-b",
+       "2.2.5.1-320.1-c"
+      ],
+      "L(1) sqrt(D) / (period x period)": "1/2"
+     },
+     {
+      "c": -1,
+      "conductor_norm": 31,
+      "bad": [
+       [
+        31,
+        1,
+        1
+       ]
+      ],
+      "sign": 1,
+      "order_of_zero": 0,
+      "lmfdb": [
+       "2.2.5.1-31.1-a",
+       "2.2.5.1-31.2-a"
+      ],
+      "L(1) sqrt(D) / (period x period)": "1/8"
+     },
+     {
+      "c": 0,
+      "conductor_norm": 704,
+      "bad": [
+       [
+        2,
+        2,
+        3
+       ],
+       [
+        11,
+        1,
+        1
+       ]
+      ],
+      "sign": -1,
+      "order_of_zero": 1,
+      "lmfdb": [
+       "2.2.5.1-704.1-e",
+       "2.2.5.1-704.2-e"
+      ]
+     },
+     {
+      "c": 1,
+      "conductor_norm": 3245,
+      "bad": [
+       [
+        5,
+        1,
+        1
+       ],
+       [
+        11,
+        1,
+        1
+       ],
+       [
+        59,
+        1,
+        1
+       ]
+      ],
+      "sign": 1,
+      "order_of_zero": 0,
+      "lmfdb": [
+       "2.2.5.1-3245.1-a",
+       "2.2.5.1-3245.4-a"
+      ],
+      "L(1) sqrt(D) / (period x period)": "1"
+     },
+     {
+      "c": 2,
+      "conductor_norm": 6080,
+      "bad": [
+       [
+        2,
+        2,
+        3
+       ],
+       [
+        5,
+        1,
+        1
+       ],
+       [
+        19,
+        1,
+        1
+       ]
+      ],
+      "sign": 1,
+      "order_of_zero": 0,
+      "L(1) sqrt(D) / (period x period)": "2"
+     },
+     {
+      "c": 3,
+      "conductor_norm": 2945,
+      "bad": [
+       [
+        5,
+        1,
+        1
+       ],
+       [
+        19,
+        1,
+        1
+       ],
+       [
+        31,
+        1,
+        1
+       ]
+      ],
+      "sign": 1,
+      "order_of_zero": 0,
+      "lmfdb": [
+       "2.2.5.1-2945.2-b",
+       "2.2.5.1-2945.3-b"
+      ],
+      "L(1) sqrt(D) / (period x period)": "1"
+     },
+     {
+      "c": 4,
+      "conductor_norm": 20416,
+      "bad": [
+       [
+        2,
+        2,
+        3
+       ],
+       [
+        11,
+        1,
+        1
+       ],
+       [
+        29,
+        1,
+        1
+       ]
+      ],
+      "sign": -1,
+      "order_of_zero": 1
+     },
+     {
+      "c": 5,
+      "conductor_norm": 90211,
+      "bad": [
+       [
+        11,
+        1,
+        1
+       ],
+       [
+        59,
+        1,
+        1
+       ],
+       [
+        139,
+        1,
+        1
+       ]
+      ],
+      "sign": -1,
+      "order_of_zero": 1
+     },
+     {
+      "c": 6,
+      "conductor_norm": 249280,
+      "bad": [
+       [
+        2,
+        2,
+        3
+       ],
+       [
+        5,
+        1,
+        1
+       ],
+       [
+        19,
+        1,
+        1
+       ],
+       [
+        41,
+        1,
+        1
+       ]
+      ],
+      "sign": 1,
+      "order_of_zero": 0,
+      "L(1) sqrt(D) / (period x period)": "4"
+     },
+     {
+      "c": 7,
+      "conductor_norm": 562495,
+      "bad": [
+       [
+        5,
+        1,
+        1
+       ],
+       [
+        19,
+        1,
+        1
+       ],
+       [
+        31,
+        1,
+        1
+       ],
+       [
+        191,
+        1,
+        1
+       ]
+      ],
+      "sign": 1,
+      "order_of_zero": 0,
+      "L(1) sqrt(D) / (period x period)": "4"
+     },
+     {
+      "c": 8,
+      "conductor_norm": 1122880,
+      "bad": [
+       [
+        2,
+        2,
+        3
+       ],
+       [
+        5,
+        1,
+        1
+       ],
+       [
+        11,
+        1,
+        1
+       ],
+       [
+        11,
+        1,
+        1
+       ],
+       [
+        29,
+        1,
+        1
+       ]
+      ],
+      "sign": -1,
+      "order_of_zero": 1
+     },
+     {
+      "c": 9,
+      "conductor_norm": 2058451,
+      "bad": [
+       [
+        59,
+        1,
+        1
+       ],
+       [
+        139,
+        1,
+        1
+       ],
+       [
+        251,
+        1,
+        1
+       ]
+      ],
+      "sign": -1
+     },
+     {
+      "c": 10,
+      "conductor_norm": 3539776,
+      "bad": [
+       [
+        2,
+        2,
+        3
+       ],
+       [
+        19,
+        1,
+        1
+       ],
+       [
+        41,
+        1,
+        1
+       ],
+       [
+        71,
+        1,
+        1
+       ]
+      ],
+      "sign": 1
+     },
+     {
+      "c": 11,
+      "conductor_norm": 5788255,
+      "bad": [
+       [
+        5,
+        1,
+        1
+       ],
+       [
+        11,
+        1,
+        1
+       ],
+       [
+        19,
+        1,
+        1
+       ],
+       [
+        29,
+        1,
+        1
+       ],
+       [
+        191,
+        1,
+        1
+       ]
+      ],
+      "sign": -1
+     },
+     {
+      "c": 12,
+      "conductor_norm": 9085120,
+      "bad": [
+       [
+        2,
+        2,
+        3
+       ],
+       [
+        5,
+        1,
+        1
+       ],
+       [
+        11,
+        1,
+        1
+       ],
+       [
+        29,
+        1,
+        1
+       ],
+       [
+        89,
+        1,
+        1
+       ]
+      ],
+      "sign": -1
+     }
+    ]
+   },
+   "dodecahedron faces, shells T1 and T2": {
+    "family": {
+     "pol": "a^2-a-1",
+     "mu": "6-2*a",
+     "quad": [
+      1,
+      -10,
+      20
+     ],
+     "field": "2.2.5.1",
+     "root": "sqrt 5"
+    },
+    "count_equals_curve": "30 of 30",
+    "bad_primes_rule": "25 of 25",
+    "group": {
+     "primes": 2258,
+     "mean_x2": 1.0153481652483147,
+     "mean_x4": 4.941949278960075,
+     "mean_x2_split": 2.0506763480596555,
+     "mean_x4_split": 9.981146218150133,
+     "correlation_of_the_two_curves": 0.01467588771240581,
+     "share_with_zero_sum": 0.5124003542958371
+    },
+    "strip": [
+     {
+      "c": -12,
+      "conductor_norm": 20416,
+      "bad": [
+       [
+        2,
+        2,
+        3
+       ],
+       [
+        11,
+        1,
+        1
+       ],
+       [
+        29,
+        1,
+        1
+       ]
+      ],
+      "sign": -1,
+      "order_of_zero": 1
+     },
+     {
+      "c": -11,
+      "conductor_norm": 2945,
+      "bad": [
+       [
+        5,
+        1,
+        1
+       ],
+       [
+        19,
+        1,
+        1
+       ],
+       [
+        31,
+        1,
+        1
+       ]
+      ],
+      "sign": 1,
+      "order_of_zero": 0,
+      "lmfdb": [
+       "2.2.5.1-2945.2-b",
+       "2.2.5.1-2945.3-b"
+      ],
+      "L(1) sqrt(D) / (period x period)": "1"
+     },
+     {
+      "c": -10,
+      "conductor_norm": 6080,
+      "bad": [
+       [
+        2,
+        2,
+        3
+       ],
+       [
+        5,
+        1,
+        1
+       ],
+       [
+        19,
+        1,
+        1
+       ]
+      ],
+      "sign": 1,
+      "order_of_zero": 0,
+      "L(1) sqrt(D) / (period x period)": "2"
+     },
+     {
+      "c": -9,
+      "conductor_norm": 3245,
+      "bad": [
+       [
+        5,
+        1,
+        1
+       ],
+       [
+        11,
+        1,
+        1
+       ],
+       [
+        59,
+        1,
+        1
+       ]
+      ],
+      "sign": 1,
+      "order_of_zero": 0,
+      "lmfdb": [
+       "2.2.5.1-3245.1-a",
+       "2.2.5.1-3245.4-a"
+      ],
+      "L(1) sqrt(D) / (period x period)": "1"
+     },
+     {
+      "c": -8,
+      "conductor_norm": 704,
+      "bad": [
+       [
+        2,
+        2,
+        3
+       ],
+       [
+        11,
+        1,
+        1
+       ]
+      ],
+      "sign": -1,
+      "order_of_zero": 1,
+      "lmfdb": [
+       "2.2.5.1-704.1-e",
+       "2.2.5.1-704.2-e"
+      ]
+     },
+     {
+      "c": -7,
+      "conductor_norm": 31,
+      "bad": [
+       [
+        31,
+        1,
+        1
+       ]
+      ],
+      "sign": 1,
+      "order_of_zero": 0,
+      "lmfdb": [
+       "2.2.5.1-31.1-a",
+       "2.2.5.1-31.2-a"
+      ],
+      "L(1) sqrt(D) / (period x period)": "1/8"
+     },
+     {
+      "c": -6,
+      "conductor_norm": 320,
+      "bad": [
+       [
+        2,
+        2,
+        3
+       ],
+       [
+        5,
+        1,
+        1
+       ]
+      ],
+      "sign": 1,
+      "order_of_zero": 0,
+      "lmfdb": [
+       "2.2.5.1-320.1-b",
+       "2.2.5.1-320.1-c"
+      ],
+      "L(1) sqrt(D) / (period x period)": "1/2"
+     },
+     {
+      "c": -5,
+      "conductor_norm": 605,
+      "bad": [
+       [
+        5,
+        1,
+        1
+       ],
+       [
+        11,
+        1,
+        1
+       ],
+       [
+        11,
+        1,
+        1
+       ]
+      ],
+      "sign": -1,
+      "order_of_zero": 1,
+      "lmfdb": [
+       "2.2.5.1-605.1-c"
+      ]
+     },
+     {
+      "c": -4,
+      "conductor_norm": 320,
+      "bad": [
+       [
+        2,
+        2,
+        3
+       ],
+       [
+        5,
+        1,
+        1
+       ]
+      ],
+      "sign": 1,
+      "order_of_zero": 0,
+      "lmfdb": [
+       "2.2.5.1-320.1-b",
+       "2.2.5.1-320.1-c"
+      ],
+      "L(1) sqrt(D) / (period x period)": "1/2"
+     },
+     {
+      "c": -3,
+      "conductor_norm": 31,
+      "bad": [
+       [
+        31,
+        1,
+        1
+       ]
+      ],
+      "sign": 1,
+      "order_of_zero": 0,
+      "lmfdb": [
+       "2.2.5.1-31.1-a",
+       "2.2.5.1-31.2-a"
+      ],
+      "L(1) sqrt(D) / (period x period)": "1/8"
+     },
+     {
+      "c": -2,
+      "conductor_norm": 704,
+      "bad": [
+       [
+        2,
+        2,
+        3
+       ],
+       [
+        11,
+        1,
+        1
+       ]
+      ],
+      "sign": -1,
+      "order_of_zero": 1,
+      "lmfdb": [
+       "2.2.5.1-704.1-e",
+       "2.2.5.1-704.2-e"
+      ]
+     },
+     {
+      "c": -1,
+      "conductor_norm": 3245,
+      "bad": [
+       [
+        5,
+        1,
+        1
+       ],
+       [
+        11,
+        1,
+        1
+       ],
+       [
+        59,
+        1,
+        1
+       ]
+      ],
+      "sign": 1,
+      "order_of_zero": 0,
+      "lmfdb": [
+       "2.2.5.1-3245.1-a",
+       "2.2.5.1-3245.4-a"
+      ],
+      "L(1) sqrt(D) / (period x period)": "1"
+     },
+     {
+      "c": 0,
+      "conductor_norm": 6080,
+      "bad": [
+       [
+        2,
+        2,
+        3
+       ],
+       [
+        5,
+        1,
+        1
+       ],
+       [
+        19,
+        1,
+        1
+       ]
+      ],
+      "sign": 1,
+      "order_of_zero": 0,
+      "L(1) sqrt(D) / (period x period)": "2"
+     },
+     {
+      "c": 1,
+      "conductor_norm": 2945,
+      "bad": [
+       [
+        5,
+        1,
+        1
+       ],
+       [
+        19,
+        1,
+        1
+       ],
+       [
+        31,
+        1,
+        1
+       ]
+      ],
+      "sign": 1,
+      "order_of_zero": 0,
+      "lmfdb": [
+       "2.2.5.1-2945.2-b",
+       "2.2.5.1-2945.3-b"
+      ],
+      "L(1) sqrt(D) / (period x period)": "1"
+     },
+     {
+      "c": 2,
+      "conductor_norm": 20416,
+      "bad": [
+       [
+        2,
+        2,
+        3
+       ],
+       [
+        11,
+        1,
+        1
+       ],
+       [
+        29,
+        1,
+        1
+       ]
+      ],
+      "sign": -1,
+      "order_of_zero": 1
+     },
+     {
+      "c": 3,
+      "conductor_norm": 90211,
+      "bad": [
+       [
+        11,
+        1,
+        1
+       ],
+       [
+        59,
+        1,
+        1
+       ],
+       [
+        139,
+        1,
+        1
+       ]
+      ],
+      "sign": -1,
+      "order_of_zero": 1
+     },
+     {
+      "c": 4,
+      "conductor_norm": 249280,
+      "bad": [
+       [
+        2,
+        2,
+        3
+       ],
+       [
+        5,
+        1,
+        1
+       ],
+       [
+        19,
+        1,
+        1
+       ],
+       [
+        41,
+        1,
+        1
+       ]
+      ],
+      "sign": 1,
+      "order_of_zero": 0,
+      "L(1) sqrt(D) / (period x period)": "4"
+     },
+     {
+      "c": 5,
+      "conductor_norm": 562495,
+      "bad": [
+       [
+        5,
+        1,
+        1
+       ],
+       [
+        19,
+        1,
+        1
+       ],
+       [
+        31,
+        1,
+        1
+       ],
+       [
+        191,
+        1,
+        1
+       ]
+      ],
+      "sign": 1,
+      "order_of_zero": 0,
+      "L(1) sqrt(D) / (period x period)": "4"
+     },
+     {
+      "c": 6,
+      "conductor_norm": 1122880,
+      "bad": [
+       [
+        2,
+        2,
+        3
+       ],
+       [
+        5,
+        1,
+        1
+       ],
+       [
+        11,
+        1,
+        1
+       ],
+       [
+        11,
+        1,
+        1
+       ],
+       [
+        29,
+        1,
+        1
+       ]
+      ],
+      "sign": -1,
+      "order_of_zero": 1
+     },
+     {
+      "c": 7,
+      "conductor_norm": 2058451,
+      "bad": [
+       [
+        59,
+        1,
+        1
+       ],
+       [
+        139,
+        1,
+        1
+       ],
+       [
+        251,
+        1,
+        1
+       ]
+      ],
+      "sign": -1
+     },
+     {
+      "c": 8,
+      "conductor_norm": 3539776,
+      "bad": [
+       [
+        2,
+        2,
+        3
+       ],
+       [
+        19,
+        1,
+        1
+       ],
+       [
+        41,
+        1,
+        1
+       ],
+       [
+        71,
+        1,
+        1
+       ]
+      ],
+      "sign": 1
+     },
+     {
+      "c": 9,
+      "conductor_norm": 5788255,
+      "bad": [
+       [
+        5,
+        1,
+        1
+       ],
+       [
+        11,
+        1,
+        1
+       ],
+       [
+        19,
+        1,
+        1
+       ],
+       [
+        29,
+        1,
+        1
+       ],
+       [
+        191,
+        1,
+        1
+       ]
+      ],
+      "sign": -1
+     },
+     {
+      "c": 10,
+      "conductor_norm": 9085120,
+      "bad": [
+       [
+        2,
+        2,
+        3
+       ],
+       [
+        5,
+        1,
+        1
+       ],
+       [
+        11,
+        1,
+        1
+       ],
+       [
+        29,
+        1,
+        1
+       ],
+       [
+        89,
+        1,
+        1
+       ]
+      ],
+      "sign": -1
+     },
+     {
+      "c": 11,
+      "conductor_norm": 13781155,
+      "bad": [
+       [
+        5,
+        1,
+        1
+       ],
+       [
+        79,
+        1,
+        1
+       ],
+       [
+        139,
+        1,
+        1
+       ],
+       [
+        251,
+        1,
+        1
+       ]
+      ],
+      "sign": 1
+     },
+     {
+      "c": 12,
+      "conductor_norm": 20307136,
+      "bad": [
+       [
+        2,
+        2,
+        3
+       ],
+       [
+        41,
+        1,
+        1
+       ],
+       [
+        71,
+        1,
+        1
+       ],
+       [
+        109,
+        1,
+        1
+       ]
+      ],
+      "sign": 1
+     }
+    ]
+   },
+   "Klein vertices, shells 8 and 8": {
+    "family": {
+     "pol": "a^2-2",
+     "mu": "2-a",
+     "quad": [
+      1,
+      -4,
+      2
+     ],
+     "field": "2.2.8.1",
+     "root": "sqrt 2"
+    },
+    "count_equals_curve": "29 of 29",
+    "bad_primes_rule": "25 of 25",
+    "group": {
+     "primes": 2259,
+     "mean_x2": 0.9606936381690193,
+     "mean_x4": 4.681549681588186,
+     "mean_x2_split": 1.9394163794672161,
+     "mean_x4_split": 9.45095686390323,
+     "correlation_of_the_two_curves": -0.022843612580701014,
+     "share_with_zero_sum": 0.5139442231075697
+    },
+    "strip": [
+     {
+      "c": -12,
+      "conductor_norm": 92344,
+      "bad": [
+       [
+        2,
+        1,
+        3
+       ],
+       [
+        7,
+        1,
+        1
+       ],
+       [
+        17,
+        1,
+        1
+       ],
+       [
+        97,
+        1,
+        1
+       ]
+      ],
+      "sign": 1,
+      "order_of_zero": 0,
+      "L(1) sqrt(D) / (period x period)": "8"
+     },
+     {
+      "c": -11,
+      "conductor_norm": 303439,
+      "bad": [
+       [
+        23,
+        1,
+        1
+       ],
+       [
+        79,
+        1,
+        1
+       ],
+       [
+        167,
+        1,
+        1
+       ]
+      ],
+      "sign": -1,
+      "order_of_zero": 1
+     },
+     {
+      "c": -10,
+      "conductor_norm": 123256,
+      "bad": [
+       [
+        2,
+        1,
+        3
+       ],
+       [
+        7,
+        1,
+        1
+       ],
+       [
+        31,
+        1,
+        1
+       ],
+       [
+        71,
+        1,
+        1
+       ]
+      ],
+      "sign": 1,
+      "order_of_zero": 0,
+      "L(1) sqrt(D) / (period x period)": "4"
+     },
+     {
+      "c": -9,
+      "conductor_norm": 39151,
+      "bad": [
+       [
+        7,
+        1,
+        1
+       ],
+       [
+        7,
+        1,
+        1
+       ],
+       [
+        17,
+        1,
+        1
+       ],
+       [
+        47,
+        1,
+        1
+       ]
+      ],
+      "sign": 1,
+      "order_of_zero": 0,
+      "L(1) sqrt(D) / (period x period)": "2"
+     },
+     {
+      "c": -8,
+      "conductor_norm": 952,
+      "bad": [
+       [
+        2,
+        1,
+        3
+       ],
+       [
+        7,
+        1,
+        1
+       ],
+       [
+        17,
+        1,
+        1
+       ]
+      ],
+      "sign": 1,
+      "order_of_zero": 0,
+      "lmfdb": [
+       "2.2.8.1-952.2-a",
+       "2.2.8.1-952.3-a"
+      ],
+      "L(1) sqrt(D) / (period x period)": "2"
+     },
+     {
+      "c": -7,
+      "conductor_norm": 1817,
+      "bad": [
+       [
+        23,
+        1,
+        1
+       ],
+       [
+        79,
+        1,
+        1
+       ]
+      ],
+      "sign": -1,
+      "order_of_zero": 1,
+      "lmfdb": [
+       "2.2.8.1-1817.1-b",
+       "2.2.8.1-1817.4-b"
+      ]
+     },
+     {
+      "c": -6,
+      "conductor_norm": 1736,
+      "bad": [
+       [
+        2,
+        1,
+        3
+       ],
+       [
+        7,
+        1,
+        1
+       ],
+       [
+        31,
+        1,
+        1
+       ]
+      ],
+      "sign": 1,
+      "order_of_zero": 0,
+      "lmfdb": [
+       "2.2.8.1-1736.2-d",
+       "2.2.8.1-1736.3-d"
+      ],
+      "L(1) sqrt(D) / (period x period)": "2"
+     },
+     {
+      "c": -5,
+      "conductor_norm": 329,
+      "bad": [
+       [
+        7,
+        1,
+        1
+       ],
+       [
+        47,
+        1,
+        1
+       ]
+      ],
+      "sign": -1,
+      "order_of_zero": 1,
+      "lmfdb": [
+       "2.2.8.1-329.2-a",
+       "2.2.8.1-329.3-a"
+      ]
+     },
+     {
+      "c": -4,
+      "conductor_norm": 136,
+      "bad": [
+       [
+        2,
+        1,
+        3
+       ],
+       [
+        17,
+        1,
+        1
+       ]
+      ],
+      "sign": 1,
+      "order_of_zero": 0,
+      "lmfdb": [
+       "2.2.8.1-136.1-b",
+       "2.2.8.1-136.2-b"
+      ],
+      "L(1) sqrt(D) / (period x period)": "1/2"
+     },
+     {
+      "c": -3,
+      "conductor_norm": 161,
+      "bad": [
+       [
+        7,
+        1,
+        1
+       ],
+       [
+        23,
+        1,
+        1
+       ]
+      ],
+      "sign": 1,
+      "order_of_zero": 0,
+      "lmfdb": [
+       "2.2.8.1-161.2-a",
+       "2.2.8.1-161.3-a"
+      ],
+      "L(1) sqrt(D) / (period x period)": "1/4"
+     },
+     {
+      "c": -2,
+      "conductor_norm": 392,
+      "bad": [
+       [
+        2,
+        1,
+        3
+       ],
+       [
+        7,
+        1,
+        1
+       ],
+       [
+        7,
+        1,
+        1
+       ]
+      ],
+      "sign": -1,
+      "order_of_zero": 1,
+      "lmfdb": [
+       "2.2.8.1-392.1-b"
+      ]
+     },
+     {
+      "c": -1,
+      "conductor_norm": 161,
+      "bad": [
+       [
+        7,
+        1,
+        1
+       ],
+       [
+        23,
+        1,
+        1
+       ]
+      ],
+      "sign": 1,
+      "order_of_zero": 0,
+      "lmfdb": [
+       "2.2.8.1-161.2-a",
+       "2.2.8.1-161.3-a"
+      ],
+      "L(1) sqrt(D) / (period x period)": "1/4"
+     },
+     {
+      "c": 0,
+      "conductor_norm": 136,
+      "bad": [
+       [
+        2,
+        1,
+        3
+       ],
+       [
+        17,
+        1,
+        1
+       ]
+      ],
+      "sign": 1,
+      "order_of_zero": 0,
+      "lmfdb": [
+       "2.2.8.1-136.1-b",
+       "2.2.8.1-136.2-b"
+      ],
+      "L(1) sqrt(D) / (period x period)": "1/2"
+     },
+     {
+      "c": 1,
+      "conductor_norm": 329,
+      "bad": [
+       [
+        7,
+        1,
+        1
+       ],
+       [
+        47,
+        1,
+        1
+       ]
+      ],
+      "sign": -1,
+      "order_of_zero": 1,
+      "lmfdb": [
+       "2.2.8.1-329.2-a",
+       "2.2.8.1-329.3-a"
+      ]
+     },
+     {
+      "c": 2,
+      "conductor_norm": 1736,
+      "bad": [
+       [
+        2,
+        1,
+        3
+       ],
+       [
+        7,
+        1,
+        1
+       ],
+       [
+        31,
+        1,
+        1
+       ]
+      ],
+      "sign": 1,
+      "order_of_zero": 0,
+      "lmfdb": [
+       "2.2.8.1-1736.2-d",
+       "2.2.8.1-1736.3-d"
+      ],
+      "L(1) sqrt(D) / (period x period)": "2"
+     },
+     {
+      "c": 3,
+      "conductor_norm": 1817,
+      "bad": [
+       [
+        23,
+        1,
+        1
+       ],
+       [
+        79,
+        1,
+        1
+       ]
+      ],
+      "sign": -1,
+      "order_of_zero": 1,
+      "lmfdb": [
+       "2.2.8.1-1817.1-b",
+       "2.2.8.1-1817.4-b"
+      ]
+     },
+     {
+      "c": 4,
+      "conductor_norm": 952,
+      "bad": [
+       [
+        2,
+        1,
+        3
+       ],
+       [
+        7,
+        1,
+        1
+       ],
+       [
+        17,
+        1,
+        1
+       ]
+      ],
+      "sign": 1,
+      "order_of_zero": 0,
+      "lmfdb": [
+       "2.2.8.1-952.2-a",
+       "2.2.8.1-952.3-a"
+      ],
+      "L(1) sqrt(D) / (period x period)": "2"
+     },
+     {
+      "c": 5,
+      "conductor_norm": 39151,
+      "bad": [
+       [
+        7,
+        1,
+        1
+       ],
+       [
+        7,
+        1,
+        1
+       ],
+       [
+        17,
+        1,
+        1
+       ],
+       [
+        47,
+        1,
+        1
+       ]
+      ],
+      "sign": 1,
+      "order_of_zero": 0,
+      "L(1) sqrt(D) / (period x period)": "2"
+     },
+     {
+      "c": 6,
+      "conductor_norm": 123256,
+      "bad": [
+       [
+        2,
+        1,
+        3
+       ],
+       [
+        7,
+        1,
+        1
+       ],
+       [
+        31,
+        1,
+        1
+       ],
+       [
+        71,
+        1,
+        1
+       ]
+      ],
+      "sign": 1,
+      "order_of_zero": 0,
+      "L(1) sqrt(D) / (period x period)": "4"
+     },
+     {
+      "c": 7,
+      "conductor_norm": 303439,
+      "bad": [
+       [
+        23,
+        1,
+        1
+       ],
+       [
+        79,
+        1,
+        1
+       ],
+       [
+        167,
+        1,
+        1
+       ]
+      ],
+      "sign": -1,
+      "order_of_zero": 1
+     },
+     {
+      "c": 8,
+      "conductor_norm": 92344,
+      "bad": [
+       [
+        2,
+        1,
+        3
+       ],
+       [
+        7,
+        1,
+        1
+       ],
+       [
+        17,
+        1,
+        1
+       ],
+       [
+        97,
+        1,
+        1
+       ]
+      ],
+      "sign": 1,
+      "order_of_zero": 0,
+      "L(1) sqrt(D) / (period x period)": "8"
+     },
+     {
+      "c": 9,
+      "conductor_norm": 1247239,
+      "bad": [
+       [
+        7,
+        1,
+        1
+       ],
+       [
+        17,
+        1,
+        1
+       ],
+       [
+        47,
+        1,
+        1
+       ],
+       [
+        223,
+        1,
+        1
+       ]
+      ],
+      "sign": 1
+     },
+     {
+      "c": 10,
+      "conductor_norm": 2236216,
+      "bad": [
+       [
+        2,
+        1,
+        3
+       ],
+       [
+        31,
+        1,
+        1
+       ],
+       [
+        71,
+        1,
+        1
+       ],
+       [
+        127,
+        1,
+        1
+       ]
+      ],
+      "sign": 1
+     },
+     {
+      "c": 11,
+      "conductor_norm": 3786391,
+      "bad": [
+       [
+        7,
+        1,
+        1
+       ],
+       [
+        41,
+        1,
+        1
+       ],
+       [
+        79,
+        1,
+        1
+       ],
+       [
+        167,
+        1,
+        1
+       ]
+      ],
+      "sign": 1
+     },
+     {
+      "c": 12,
+      "conductor_norm": 874552,
+      "bad": [
+       [
+        2,
+        1,
+        3
+       ],
+       [
+        7,
+        1,
+        1
+       ],
+       [
+        7,
+        1,
+        1
+       ],
+       [
+        23,
+        1,
+        1
+       ],
+       [
+        97,
+        1,
+        1
+       ]
+      ],
+      "sign": 1
+     }
+    ]
+   },
+   "Klein vertices, shells 6 and 6": {
+    "family": {
+     "pol": "a^2-2",
+     "mu": "3-a",
+     "quad": [
+      1,
+      -6,
+      7
+     ],
+     "field": "2.2.8.1",
+     "root": "sqrt 2"
+    },
+    "count_equals_curve": "30 of 30",
+    "bad_primes_rule": "25 of 25",
+    "group": {
+     "primes": 2258,
+     "mean_x2": 1.0089068874289024,
+     "mean_x4": 5.48239552000685,
+     "mean_x2_split": 2.0431495531968267,
+     "mean_x4_split": 11.10246554634571,
+     "correlation_of_the_two_curves": 0.02511954091787423,
+     "share_with_zero_sum": 0.5150575730735164
+    },
+    "strip": [
+     {
+      "c": -12,
+      "conductor_norm": 303439,
+      "bad": [
+       [
+        23,
+        1,
+        1
+       ],
+       [
+        79,
+        1,
+        1
+       ],
+       [
+        167,
+        1,
+        1
+       ]
+      ],
+      "sign": -1,
+      "order_of_zero": 1
+     },
+     {
+      "c": -11,
+      "conductor_norm": 123256,
+      "bad": [
+       [
+        2,
+        1,
+        3
+       ],
+       [
+        7,
+        1,
+        1
+       ],
+       [
+        31,
+        1,
+        1
+       ],
+       [
+        71,
+        1,
+        1
+       ]
+      ],
+      "sign": 1,
+      "order_of_zero": 0,
+      "L(1) sqrt(D) / (period x period)": "4"
+     },
+     {
+      "c": -10,
+      "conductor_norm": 39151,
+      "bad": [
+       [
+        7,
+        1,
+        1
+       ],
+       [
+        7,
+        1,
+        1
+       ],
+       [
+        17,
+        1,
+        1
+       ],
+       [
+        47,
+        1,
+        1
+       ]
+      ],
+      "sign": 1,
+      "order_of_zero": 0,
+      "L(1) sqrt(D) / (period x period)": "2"
+     },
+     {
+      "c": -9,
+      "conductor_norm": 952,
+      "bad": [
+       [
+        2,
+        1,
+        3
+       ],
+       [
+        7,
+        1,
+        1
+       ],
+       [
+        17,
+        1,
+        1
+       ]
+      ],
+      "sign": 1,
+      "order_of_zero": 0,
+      "lmfdb": [
+       "2.2.8.1-952.2-a",
+       "2.2.8.1-952.3-a"
+      ],
+      "L(1) sqrt(D) / (period x period)": "2"
+     },
+     {
+      "c": -8,
+      "conductor_norm": 1817,
+      "bad": [
+       [
+        23,
+        1,
+        1
+       ],
+       [
+        79,
+        1,
+        1
+       ]
+      ],
+      "sign": -1,
+      "order_of_zero": 1,
+      "lmfdb": [
+       "2.2.8.1-1817.1-b",
+       "2.2.8.1-1817.4-b"
+      ]
+     },
+     {
+      "c": -7,
+      "conductor_norm": 1736,
+      "bad": [
+       [
+        2,
+        1,
+        3
+       ],
+       [
+        7,
+        1,
+        1
+       ],
+       [
+        31,
+        1,
+        1
+       ]
+      ],
+      "sign": 1,
+      "order_of_zero": 0,
+      "lmfdb": [
+       "2.2.8.1-1736.2-d",
+       "2.2.8.1-1736.3-d"
+      ],
+      "L(1) sqrt(D) / (period x period)": "2"
+     },
+     {
+      "c": -6,
+      "conductor_norm": 329,
+      "bad": [
+       [
+        7,
+        1,
+        1
+       ],
+       [
+        47,
+        1,
+        1
+       ]
+      ],
+      "sign": -1,
+      "order_of_zero": 1,
+      "lmfdb": [
+       "2.2.8.1-329.2-a",
+       "2.2.8.1-329.3-a"
+      ]
+     },
+     {
+      "c": -5,
+      "conductor_norm": 136,
+      "bad": [
+       [
+        2,
+        1,
+        3
+       ],
+       [
+        17,
+        1,
+        1
+       ]
+      ],
+      "sign": 1,
+      "order_of_zero": 0,
+      "lmfdb": [
+       "2.2.8.1-136.1-b",
+       "2.2.8.1-136.2-b"
+      ],
+      "L(1) sqrt(D) / (period x period)": "1/2"
+     },
+     {
+      "c": -4,
+      "conductor_norm": 161,
+      "bad": [
+       [
+        7,
+        1,
+        1
+       ],
+       [
+        23,
+        1,
+        1
+       ]
+      ],
+      "sign": 1,
+      "order_of_zero": 0,
+      "lmfdb": [
+       "2.2.8.1-161.2-a",
+       "2.2.8.1-161.3-a"
+      ],
+      "L(1) sqrt(D) / (period x period)": "1/4"
+     },
+     {
+      "c": -3,
+      "conductor_norm": 392,
+      "bad": [
+       [
+        2,
+        1,
+        3
+       ],
+       [
+        7,
+        1,
+        1
+       ],
+       [
+        7,
+        1,
+        1
+       ]
+      ],
+      "sign": -1,
+      "order_of_zero": 1,
+      "lmfdb": [
+       "2.2.8.1-392.1-b"
+      ]
+     },
+     {
+      "c": -2,
+      "conductor_norm": 161,
+      "bad": [
+       [
+        7,
+        1,
+        1
+       ],
+       [
+        23,
+        1,
+        1
+       ]
+      ],
+      "sign": 1,
+      "order_of_zero": 0,
+      "lmfdb": [
+       "2.2.8.1-161.2-a",
+       "2.2.8.1-161.3-a"
+      ],
+      "L(1) sqrt(D) / (period x period)": "1/4"
+     },
+     {
+      "c": -1,
+      "conductor_norm": 136,
+      "bad": [
+       [
+        2,
+        1,
+        3
+       ],
+       [
+        17,
+        1,
+        1
+       ]
+      ],
+      "sign": 1,
+      "order_of_zero": 0,
+      "lmfdb": [
+       "2.2.8.1-136.1-b",
+       "2.2.8.1-136.2-b"
+      ],
+      "L(1) sqrt(D) / (period x period)": "1/2"
+     },
+     {
+      "c": 0,
+      "conductor_norm": 329,
+      "bad": [
+       [
+        7,
+        1,
+        1
+       ],
+       [
+        47,
+        1,
+        1
+       ]
+      ],
+      "sign": -1,
+      "order_of_zero": 1,
+      "lmfdb": [
+       "2.2.8.1-329.2-a",
+       "2.2.8.1-329.3-a"
+      ]
+     },
+     {
+      "c": 1,
+      "conductor_norm": 1736,
+      "bad": [
+       [
+        2,
+        1,
+        3
+       ],
+       [
+        7,
+        1,
+        1
+       ],
+       [
+        31,
+        1,
+        1
+       ]
+      ],
+      "sign": 1,
+      "order_of_zero": 0,
+      "lmfdb": [
+       "2.2.8.1-1736.2-d",
+       "2.2.8.1-1736.3-d"
+      ],
+      "L(1) sqrt(D) / (period x period)": "2"
+     },
+     {
+      "c": 2,
+      "conductor_norm": 1817,
+      "bad": [
+       [
+        23,
+        1,
+        1
+       ],
+       [
+        79,
+        1,
+        1
+       ]
+      ],
+      "sign": -1,
+      "order_of_zero": 1,
+      "lmfdb": [
+       "2.2.8.1-1817.1-b",
+       "2.2.8.1-1817.4-b"
+      ]
+     },
+     {
+      "c": 3,
+      "conductor_norm": 952,
+      "bad": [
+       [
+        2,
+        1,
+        3
+       ],
+       [
+        7,
+        1,
+        1
+       ],
+       [
+        17,
+        1,
+        1
+       ]
+      ],
+      "sign": 1,
+      "order_of_zero": 0,
+      "lmfdb": [
+       "2.2.8.1-952.2-a",
+       "2.2.8.1-952.3-a"
+      ],
+      "L(1) sqrt(D) / (period x period)": "2"
+     },
+     {
+      "c": 4,
+      "conductor_norm": 39151,
+      "bad": [
+       [
+        7,
+        1,
+        1
+       ],
+       [
+        7,
+        1,
+        1
+       ],
+       [
+        17,
+        1,
+        1
+       ],
+       [
+        47,
+        1,
+        1
+       ]
+      ],
+      "sign": 1,
+      "order_of_zero": 0,
+      "L(1) sqrt(D) / (period x period)": "2"
+     },
+     {
+      "c": 5,
+      "conductor_norm": 123256,
+      "bad": [
+       [
+        2,
+        1,
+        3
+       ],
+       [
+        7,
+        1,
+        1
+       ],
+       [
+        31,
+        1,
+        1
+       ],
+       [
+        71,
+        1,
+        1
+       ]
+      ],
+      "sign": 1,
+      "order_of_zero": 0,
+      "L(1) sqrt(D) / (period x period)": "4"
+     },
+     {
+      "c": 6,
+      "conductor_norm": 303439,
+      "bad": [
+       [
+        23,
+        1,
+        1
+       ],
+       [
+        79,
+        1,
+        1
+       ],
+       [
+        167,
+        1,
+        1
+       ]
+      ],
+      "sign": -1,
+      "order_of_zero": 1
+     },
+     {
+      "c": 7,
+      "conductor_norm": 92344,
+      "bad": [
+       [
+        2,
+        1,
+        3
+       ],
+       [
+        7,
+        1,
+        1
+       ],
+       [
+        17,
+        1,
+        1
+       ],
+       [
+        97,
+        1,
+        1
+       ]
+      ],
+      "sign": 1,
+      "order_of_zero": 0,
+      "L(1) sqrt(D) / (period x period)": "8"
+     },
+     {
+      "c": 8,
+      "conductor_norm": 1247239,
+      "bad": [
+       [
+        7,
+        1,
+        1
+       ],
+       [
+        17,
+        1,
+        1
+       ],
+       [
+        47,
+        1,
+        1
+       ],
+       [
+        223,
+        1,
+        1
+       ]
+      ],
+      "sign": 1
+     },
+     {
+      "c": 9,
+      "conductor_norm": 2236216,
+      "bad": [
+       [
+        2,
+        1,
+        3
+       ],
+       [
+        31,
+        1,
+        1
+       ],
+       [
+        71,
+        1,
+        1
+       ],
+       [
+        127,
+        1,
+        1
+       ]
+      ],
+      "sign": 1
+     },
+     {
+      "c": 10,
+      "conductor_norm": 3786391,
+      "bad": [
+       [
+        7,
+        1,
+        1
+       ],
+       [
+        41,
+        1,
+        1
+       ],
+       [
+        79,
+        1,
+        1
+       ],
+       [
+        167,
+        1,
+        1
+       ]
+      ],
+      "sign": 1
+     },
+     {
+      "c": 11,
+      "conductor_norm": 874552,
+      "bad": [
+       [
+        2,
+        1,
+        3
+       ],
+       [
+        7,
+        1,
+        1
+       ],
+       [
+        7,
+        1,
+        1
+       ],
+       [
+        23,
+        1,
+        1
+       ],
+       [
+        97,
+        1,
+        1
+       ]
+      ],
+      "sign": 1
+     },
+     {
+      "c": 12,
+      "conductor_norm": 9526783,
+      "bad": [
+       [
+        7,
+        1,
+        1
+       ],
+       [
+        17,
+        1,
+        1
+       ],
+       [
+        223,
+        1,
+        1
+       ],
+       [
+        359,
+        1,
+        1
+       ]
+      ],
+      "sign": 1
+     }
+    ]
+   },
+   "Klein vertices, shells 7 and 7": {
+    "family": {
+     "pol": "a^2-a-4",
+     "mu": "4-a",
+     "quad": [
+      1,
+      -7,
+      8
+     ],
+     "field": "2.2.17.1",
+     "root": "sqrt 17"
+    },
+    "count_equals_curve": "29 of 29",
+    "bad_primes_rule": "25 of 25",
+    "group": {
+     "primes": 2259,
+     "mean_x2": 0.9768988818271148,
+     "mean_x4": 4.787531232422585,
+     "mean_x2_split": 1.9633581619639253,
+     "mean_x4_split": 9.621915528507666,
+     "correlation_of_the_two_curves": -0.0291038983768075,
+     "share_with_zero_sum": 0.5081894643647632
+    },
+    "strip": [
+     {
+      "c": -12,
+      "conductor_norm": 5168,
+      "bad": [
+       [
+        2,
+        1,
+        4
+       ],
+       [
+        17,
+        1,
+        1
+       ],
+       [
+        19,
+        1,
+        1
+       ]
+      ],
+      "sign": -1,
+      "order_of_zero": 1
+     },
+     {
+      "c": -11,
+      "conductor_norm": 208,
+      "bad": [
+       [
+        2,
+        1,
+        4
+       ],
+       [
+        13,
+        1,
+        1
+       ]
+      ],
+      "sign": 1,
+      "order_of_zero": 0,
+      "lmfdb": [
+       "2.2.17.1-208.8-c",
+       "2.2.17.1-208.9-c"
+      ],
+      "L(1) sqrt(D) / (period x period)": "2"
+     },
+     {
+      "c": -10,
+      "conductor_norm": 8056,
+      "bad": [
+       [
+        2,
+        1,
+        3
+       ],
+       [
+        19,
+        1,
+        1
+       ],
+       [
+        53,
+        1,
+        1
+       ]
+      ],
+      "sign": -1,
+      "order_of_zero": 1
+     },
+     {
+      "c": -9,
+      "conductor_norm": 4472,
+      "bad": [
+       [
+        2,
+        1,
+        3
+       ],
+       [
+        13,
+        1,
+        1
+       ],
+       [
+        43,
+        1,
+        1
+       ]
+      ],
+      "sign": 1,
+      "order_of_zero": 0,
+      "lmfdb": "not in the LMFDB",
+      "L(1) sqrt(D) / (period x period)": "2"
+     },
+     {
+      "c": -8,
+      "conductor_norm": 17,
+      "bad": [
+       [
+        17,
+        1,
+        1
+       ]
+      ],
+      "sign": -1,
+      "order_of_zero": 1,
+      "lmfdb": [
+       "2.2.17.1-17.1-a"
+      ]
+     },
+     {
+      "c": -7,
+      "conductor_norm": 104,
+      "bad": [
+       [
+        2,
+        1,
+        3
+       ],
+       [
+        13,
+        1,
+        1
+       ]
+      ],
+      "sign": 1,
+      "order_of_zero": 0,
+      "lmfdb": [
+       "2.2.17.1-104.6-c",
+       "2.2.17.1-104.7-c"
+      ],
+      "L(1) sqrt(D) / (period x period)": "1"
+     },
+     {
+      "c": -6,
+      "conductor_norm": 152,
+      "bad": [
+       [
+        2,
+        1,
+        3
+       ],
+       [
+        19,
+        1,
+        1
+       ]
+      ],
+      "sign": -1,
+      "order_of_zero": 1,
+      "lmfdb": [
+       "2.2.17.1-152.6-b",
+       "2.2.17.1-152.7-b"
+      ]
+     },
+     {
+      "c": -5,
+      "conductor_norm": 104,
+      "bad": [
+       [
+        2,
+        1,
+        3
+       ],
+       [
+        13,
+        1,
+        1
+       ]
+      ],
+      "sign": 1,
+      "order_of_zero": 0,
+      "lmfdb": [
+       "2.2.17.1-104.5-a",
+       "2.2.17.1-104.8-a"
+      ],
+      "L(1) sqrt(D) / (period x period)": "1/2"
+     },
+     {
+      "c": -4,
+      "conductor_norm": 16,
+      "bad": [
+       [
+        2,
+        1,
+        4
+       ]
+      ],
+      "sign": 1,
+      "order_of_zero": 0,
+      "lmfdb": [
+       "2.2.17.1-16.4-a",
+       "2.2.17.1-16.5-a"
+      ],
+      "L(1) sqrt(D) / (period x period)": "1/2"
+     },
+     {
+      "c": -3,
+      "conductor_norm": 16,
+      "bad": [
+       [
+        2,
+        1,
+        4
+       ]
+      ],
+      "sign": 1,
+      "order_of_zero": 0,
+      "lmfdb": [
+       "2.2.17.1-16.4-a",
+       "2.2.17.1-16.5-a"
+      ],
+      "L(1) sqrt(D) / (period x period)": "1/2"
+     },
+     {
+      "c": -2,
+      "conductor_norm": 104,
+      "bad": [
+       [
+        2,
+        1,
+        3
+       ],
+       [
+        13,
+        1,
+        1
+       ]
+      ],
+      "sign": 1,
+      "order_of_zero": 0,
+      "lmfdb": [
+       "2.2.17.1-104.5-a",
+       "2.2.17.1-104.8-a"
+      ],
+      "L(1) sqrt(D) / (period x period)": "1/2"
+     },
+     {
+      "c": -1,
+      "conductor_norm": 152,
+      "bad": [
+       [
+        2,
+        1,
+        3
+       ],
+       [
+        19,
+        1,
+        1
+       ]
+      ],
+      "sign": -1,
+      "order_of_zero": 1,
+      "lmfdb": [
+       "2.2.17.1-152.6-b",
+       "2.2.17.1-152.7-b"
+      ]
+     },
+     {
+      "c": 0,
+      "conductor_norm": 104,
+      "bad": [
+       [
+        2,
+        1,
+        3
+       ],
+       [
+        13,
+        1,
+        1
+       ]
+      ],
+      "sign": 1,
+      "order_of_zero": 0,
+      "lmfdb": [
+       "2.2.17.1-104.6-c",
+       "2.2.17.1-104.7-c"
+      ],
+      "L(1) sqrt(D) / (period x period)": "1"
+     },
+     {
+      "c": 1,
+      "conductor_norm": 17,
+      "bad": [
+       [
+        17,
+        1,
+        1
+       ]
+      ],
+      "sign": -1,
+      "order_of_zero": 1,
+      "lmfdb": [
+       "2.2.17.1-17.1-a"
+      ]
+     },
+     {
+      "c": 2,
+      "conductor_norm": 4472,
+      "bad": [
+       [
+        2,
+        1,
+        3
+       ],
+       [
+        13,
+        1,
+        1
+       ],
+       [
+        43,
+        1,
+        1
+       ]
+      ],
+      "sign": 1,
+      "order_of_zero": 0,
+      "lmfdb": "not in the LMFDB",
+      "L(1) sqrt(D) / (period x period)": "2"
+     },
+     {
+      "c": 3,
+      "conductor_norm": 8056,
+      "bad": [
+       [
+        2,
+        1,
+        3
+       ],
+       [
+        19,
+        1,
+        1
+       ],
+       [
+        53,
+        1,
+        1
+       ]
+      ],
+      "sign": -1,
+      "order_of_zero": 1
+     },
+     {
+      "c": 4,
+      "conductor_norm": 208,
+      "bad": [
+       [
+        2,
+        1,
+        4
+       ],
+       [
+        13,
+        1,
+        1
+       ]
+      ],
+      "sign": 1,
+      "order_of_zero": 0,
+      "lmfdb": [
+       "2.2.17.1-208.8-c",
+       "2.2.17.1-208.9-c"
+      ],
+      "L(1) sqrt(D) / (period x period)": "2"
+     },
+     {
+      "c": 5,
+      "conductor_norm": 5168,
+      "bad": [
+       [
+        2,
+        1,
+        4
+       ],
+       [
+        17,
+        1,
+        1
+       ],
+       [
+        19,
+        1,
+        1
+       ]
+      ],
+      "sign": -1,
+      "order_of_zero": 1
+     },
+     {
+      "c": 6,
+      "conductor_norm": 398008,
+      "bad": [
+       [
+        2,
+        1,
+        3
+       ],
+       [
+        13,
+        1,
+        1
+       ],
+       [
+        43,
+        1,
+        1
+       ],
+       [
+        89,
+        1,
+        1
+       ]
+      ],
+      "sign": 1
+     },
+     {
+      "c": 7,
+      "conductor_norm": 829768,
+      "bad": [
+       [
+        2,
+        1,
+        3
+       ],
+       [
+        19,
+        1,
+        1
+       ],
+       [
+        53,
+        1,
+        1
+       ],
+       [
+        103,
+        1,
+        1
+       ]
+      ],
+      "sign": 1
+     },
+     {
+      "c": 8,
+      "conductor_norm": 1534,
+      "bad": [
+       [
+        2,
+        1,
+        1
+       ],
+       [
+        13,
+        1,
+        1
+       ],
+       [
+        59,
+        1,
+        1
+       ]
+      ],
+      "sign": 1,
+      "order_of_zero": 0,
+      "lmfdb": "not in the LMFDB",
+      "L(1) sqrt(D) / (period x period)": "12"
+     },
+     {
+      "c": 9,
+      "conductor_norm": 173128,
+      "bad": [
+       [
+        2,
+        1,
+        3
+       ],
+       [
+        17,
+        1,
+        1
+       ],
+       [
+        19,
+        1,
+        1
+       ],
+       [
+        67,
+        1,
+        1
+       ]
+      ],
+      "sign": -1
+     },
+     {
+      "c": 10,
+      "conductor_norm": 4623016,
+      "bad": [
+       [
+        2,
+        1,
+        3
+       ],
+       [
+        43,
+        1,
+        1
+       ],
+       [
+        89,
+        1,
+        1
+       ],
+       [
+        151,
+        1,
+        1
+       ]
+      ],
+      "sign": 1
+     },
+     {
+      "c": 11,
+      "conductor_norm": 567736,
+      "bad": [
+       [
+        2,
+        1,
+        3
+       ],
+       [
+        13,
+        1,
+        1
+       ],
+       [
+        53,
+        1,
+        1
+       ],
+       [
+        103,
+        1,
+        1
+       ]
+      ],
+      "sign": 1
+     },
+     {
+      "c": 12,
+      "conductor_norm": 44368,
+      "bad": [
+       [
+        2,
+        1,
+        4
+       ],
+       [
+        47,
+        1,
+        1
+       ],
+       [
+        59,
+        1,
+        1
+       ]
+      ],
+      "sign": 1,
+      "order_of_zero": 0,
+      "L(1) sqrt(D) / (period x period)": "4"
+     }
+    ]
+   },
+   "Klein faces, shells 8 and 8": {
+    "family": {
+     "pol": "a^2-7",
+     "mu": "7-a",
+     "quad": [
+      1,
+      -14,
+      42
+     ],
+     "field": "2.2.28.1",
+     "root": "sqrt 7"
+    },
+    "count_equals_curve": "29 of 29",
+    "bad_primes_rule": "25 of 25",
+    "group": {
+     "primes": 2257,
+     "mean_x2": 0.9363671162631462,
+     "mean_x4": 4.640160594823057,
+     "mean_x2_split": 1.90738319621473,
+     "mean_x4_split": 9.45202388313686,
+     "correlation_of_the_two_curves": -0.027683896489023467,
+     "share_with_zero_sum": 0.5192733717323881
+    },
+    "strip": [
+     {
+      "c": -12,
+      "conductor_norm": 2664,
+      "bad": [
+       [
+        2,
+        1,
+        3
+       ],
+       [
+        3,
+        1,
+        1
+       ],
+       [
+        3,
+        1,
+        1
+       ],
+       [
+        37,
+        1,
+        1
+       ]
+      ],
+      "sign": -1,
+      "order_of_zero": 1,
+      "lmfdb": "not in the LMFDB"
+     },
+     {
+      "c": -11,
+      "conductor_norm": 1197,
+      "bad": [
+       [
+        3,
+        1,
+        1
+       ],
+       [
+        3,
+        1,
+        1
+       ],
+       [
+        7,
+        1,
+        1
+       ],
+       [
+        19,
+        1,
+        1
+       ]
+      ],
+      "sign": -1,
+      "order_of_zero": 1,
+      "lmfdb": "not in the LMFDB"
+     },
+     {
+      "c": -10,
+      "conductor_norm": 504,
+      "bad": [
+       [
+        2,
+        1,
+        3
+       ],
+       [
+        3,
+        1,
+        1
+       ],
+       [
+        3,
+        1,
+        1
+       ],
+       [
+        7,
+        1,
+        1
+       ]
+      ],
+      "sign": -1,
+      "order_of_zero": 1,
+      "lmfdb": [
+       "2.2.28.1-504.1-j",
+       "2.2.28.1-504.1-l",
+       "2.2.28.1-504.1-q",
+       "2.2.28.1-504.1-r"
+      ]
+     },
+     {
+      "c": -9,
+      "conductor_norm": 261,
+      "bad": [
+       [
+        3,
+        1,
+        1
+       ],
+       [
+        3,
+        1,
+        1
+       ],
+       [
+        29,
+        1,
+        1
+       ]
+      ],
+      "sign": 1,
+      "order_of_zero": 0,
+      "lmfdb": [
+       "2.2.28.1-261.1-c",
+       "2.2.28.1-261.1-f",
+       "2.2.28.1-261.2-c",
+       "2.2.28.1-261.2-f"
+      ],
+      "L(1) sqrt(D) / (period x period)": "1"
+     },
+     {
+      "c": -8,
+      "conductor_norm": 72,
+      "bad": [
+       [
+        2,
+        1,
+        3
+       ],
+       [
+        3,
+        1,
+        1
+       ],
+       [
+        3,
+        1,
+        1
+       ]
+      ],
+      "sign": 1,
+      "order_of_zero": 0,
+      "lmfdb": [
+       "2.2.28.1-72.1-a",
+       "2.2.28.1-72.1-b"
+      ],
+      "L(1) sqrt(D) / (period x period)": "2"
+     },
+     {
+      "c": -7,
+      "conductor_norm": 63,
+      "bad": [
+       [
+        3,
+        1,
+        1
+       ],
+       [
+        3,
+        1,
+        1
+       ],
+       [
+        7,
+        1,
+        1
+       ]
+      ],
+      "sign": -1,
+      "order_of_zero": 1,
+      "lmfdb": [
+       "2.2.28.1-63.1-a",
+       "2.2.28.1-63.1-b"
+      ]
+     },
+     {
+      "c": -6,
+      "conductor_norm": 72,
+      "bad": [
+       [
+        2,
+        1,
+        3
+       ],
+       [
+        3,
+        1,
+        1
+       ],
+       [
+        3,
+        1,
+        1
+       ]
+      ],
+      "sign": 1,
+      "order_of_zero": 0,
+      "lmfdb": [
+       "2.2.28.1-72.1-a",
+       "2.2.28.1-72.1-b"
+      ],
+      "L(1) sqrt(D) / (period x period)": "2"
+     },
+     {
+      "c": -5,
+      "conductor_norm": 261,
+      "bad": [
+       [
+        3,
+        1,
+        1
+       ],
+       [
+        3,
+        1,
+        1
+       ],
+       [
+        29,
+        1,
+        1
+       ]
+      ],
+      "sign": 1,
+      "order_of_zero": 0,
+      "lmfdb": [
+       "2.2.28.1-261.1-c",
+       "2.2.28.1-261.1-f",
+       "2.2.28.1-261.2-c",
+       "2.2.28.1-261.2-f"
+      ],
+      "L(1) sqrt(D) / (period x period)": "1"
+     },
+     {
+      "c": -4,
+      "conductor_norm": 504,
+      "bad": [
+       [
+        2,
+        1,
+        3
+       ],
+       [
+        3,
+        1,
+        1
+       ],
+       [
+        3,
+        1,
+        1
+       ],
+       [
+        7,
+        1,
+        1
+       ]
+      ],
+      "sign": -1,
+      "order_of_zero": 1,
+      "lmfdb": [
+       "2.2.28.1-504.1-j",
+       "2.2.28.1-504.1-l",
+       "2.2.28.1-504.1-q",
+       "2.2.28.1-504.1-r"
+      ]
+     },
+     {
+      "c": -3,
+      "conductor_norm": 1197,
+      "bad": [
+       [
+        3,
+        1,
+        1
+       ],
+       [
+        3,
+        1,
+        1
+       ],
+       [
+        7,
+        1,
+        1
+       ],
+       [
+        19,
+        1,
+        1
+       ]
+      ],
+      "sign": -1,
+      "order_of_zero": 1,
+      "lmfdb": "not in the LMFDB"
+     },
+     {
+      "c": -2,
+      "conductor_norm": 2664,
+      "bad": [
+       [
+        2,
+        1,
+        3
+       ],
+       [
+        3,
+        1,
+        1
+       ],
+       [
+        3,
+        1,
+        1
+       ],
+       [
+        37,
+        1,
+        1
+       ]
+      ],
+      "sign": -1,
+      "order_of_zero": 1,
+      "lmfdb": "not in the LMFDB"
+     },
+     {
+      "c": -1,
+      "conductor_norm": 8091,
+      "bad": [
+       [
+        3,
+        1,
+        1
+       ],
+       [
+        3,
+        1,
+        1
+       ],
+       [
+        29,
+        1,
+        1
+       ],
+       [
+        31,
+        1,
+        1
+       ]
+      ],
+      "sign": -1,
+      "order_of_zero": 1
+     },
+     {
+      "c": 0,
+      "conductor_norm": 9576,
+      "bad": [
+       [
+        2,
+        1,
+        3
+       ],
+       [
+        3,
+        1,
+        1
+       ],
+       [
+        3,
+        1,
+        1
+       ],
+       [
+        7,
+        1,
+        1
+       ],
+       [
+        19,
+        1,
+        1
+       ]
+      ],
+      "sign": -1,
+      "order_of_zero": 1
+     },
+     {
+      "c": 1,
+      "conductor_norm": 23427,
+      "bad": [
+       [
+        3,
+        1,
+        1
+       ],
+       [
+        3,
+        1,
+        1
+       ],
+       [
+        19,
+        1,
+        1
+       ],
+       [
+        137,
+        1,
+        1
+       ]
+      ],
+      "sign": -1,
+      "order_of_zero": 1
+     },
+     {
+      "c": 2,
+      "conductor_norm": 2664,
+      "bad": [
+       [
+        2,
+        1,
+        3
+       ],
+       [
+        3,
+        1,
+        1
+       ],
+       [
+        3,
+        1,
+        1
+       ],
+       [
+        37,
+        1,
+        1
+       ]
+      ],
+      "sign": 1,
+      "order_of_zero": 0,
+      "lmfdb": "not in the LMFDB",
+      "L(1) sqrt(D) / (period x period)": "4"
+     },
+     {
+      "c": 3,
+      "conductor_norm": 56637,
+      "bad": [
+       [
+        3,
+        1,
+        1
+       ],
+       [
+        3,
+        1,
+        1
+       ],
+       [
+        7,
+        1,
+        1
+       ],
+       [
+        29,
+        1,
+        1
+       ],
+       [
+        31,
+        1,
+        1
+       ]
+      ],
+      "sign": -1
+     },
+     {
+      "c": 4,
+      "conductor_norm": 1043784,
+      "bad": [
+       [
+        2,
+        1,
+        3
+       ],
+       [
+        3,
+        1,
+        1
+       ],
+       [
+        3,
+        1,
+        1
+       ],
+       [
+        7,
+        1,
+        1
+       ],
+       [
+        19,
+        1,
+        1
+       ],
+       [
+        109,
+        1,
+        1
+       ]
+      ],
+      "sign": 1
+     },
+     {
+      "c": 5,
+      "conductor_norm": 1944441,
+      "bad": [
+       [
+        3,
+        1,
+        1
+       ],
+       [
+        3,
+        1,
+        1
+       ],
+       [
+        19,
+        1,
+        1
+       ],
+       [
+        83,
+        1,
+        1
+       ],
+       [
+        137,
+        1,
+        1
+       ]
+      ],
+      "sign": -1
+     },
+     {
+      "c": 6,
+      "conductor_norm": 125208,
+      "bad": [
+       [
+        2,
+        1,
+        3
+       ],
+       [
+        3,
+        1,
+        1
+       ],
+       [
+        3,
+        1,
+        1
+       ],
+       [
+        37,
+        1,
+        1
+       ],
+       [
+        47,
+        1,
+        1
+       ]
+      ],
+      "sign": -1
+     },
+     {
+      "c": 7,
+      "conductor_norm": 619101,
+      "bad": [
+       [
+        3,
+        1,
+        1
+       ],
+       [
+        3,
+        1,
+        1
+       ],
+       [
+        7,
+        1,
+        1
+       ],
+       [
+        31,
+        1,
+        1
+       ],
+       [
+        317,
+        1,
+        1
+       ]
+      ],
+      "sign": -1
+     },
+     {
+      "c": 8,
+      "conductor_norm": 8797608,
+      "bad": [
+       [
+        2,
+        1,
+        3
+       ],
+       [
+        3,
+        1,
+        1
+       ],
+       [
+        3,
+        1,
+        1
+       ],
+       [
+        19,
+        1,
+        1
+       ],
+       [
+        59,
+        1,
+        1
+       ],
+       [
+        109,
+        1,
+        1
+       ]
+      ],
+      "sign": 1
+     },
+     {
+      "c": 9,
+      "conductor_norm": 13406409,
+      "bad": [
+       [
+        3,
+        1,
+        1
+       ],
+       [
+        3,
+        1,
+        1
+       ],
+       [
+        83,
+        1,
+        1
+       ],
+       [
+        131,
+        1,
+        1
+       ],
+       [
+        137,
+        1,
+        1
+       ]
+      ],
+      "sign": -1
+     },
+     {
+      "c": 10,
+      "conductor_norm": 734328,
+      "bad": [
+       [
+        2,
+        1,
+        3
+       ],
+       [
+        3,
+        1,
+        1
+       ],
+       [
+        3,
+        1,
+        1
+       ],
+       [
+        7,
+        1,
+        1
+       ],
+       [
+        31,
+        1,
+        1
+       ],
+       [
+        47,
+        1,
+        1
+       ]
+      ],
+      "sign": -1
+     },
+     {
+      "c": 11,
+      "conductor_norm": 1058463,
+      "bad": [
+       [
+        3,
+        1,
+        1
+       ],
+       [
+        3,
+        1,
+        1
+       ],
+       [
+        7,
+        1,
+        1
+       ],
+       [
+        53,
+        1,
+        1
+       ],
+       [
+        317,
+        1,
+        1
+       ]
+      ],
+      "sign": 1
+     },
+     {
+      "c": 12,
+      "conductor_norm": 13427928,
+      "bad": [
+       [
+        2,
+        1,
+        3
+       ],
+       [
+        3,
+        1,
+        1
+       ],
+       [
+        3,
+        1,
+        1
+       ],
+       [
+        29,
+        1,
+        1
+       ],
+       [
+        59,
+        1,
+        1
+       ],
+       [
+        109,
+        1,
+        1
+       ]
+      ],
+      "sign": -1
+     }
+    ]
+   }
+  },
+  "at_the_centre_of_a_pair": {
+   "N = 5, dodecahedron: vertices at c = -3, faces at c = -5": {
+    "t_squared": 5,
+    "cards": [
+     {
+      "twist": 1,
+      "conductor": 55,
+      "sign": 1,
+      "order_of_zero": 0,
+      "card": "55.a",
+      "in_deck": false,
+      "coefficients": [
+       1,
+       -1,
+       0,
+       1,
+       0
+      ]
+     },
+     {
+      "twist": 5,
+      "conductor": 275,
+      "sign": -1,
+      "order_of_zero": 1,
+      "card": "275.a",
+      "in_deck": false,
+      "coefficients": [
+       1,
+       -1,
+       1,
+       20,
+       22
+      ]
+     }
+    ],
+    "counts_equal": "11 of 11"
+   },
+   "N = 7, Klein: vertices, shells 8 and 8 at c = -2, shells 6 and 6 at c = -3": {
+    "t_squared": 2,
+    "cards": [
+     {
+      "twist": 1,
+      "conductor": 448,
+      "sign": -1,
+      "order_of_zero": 1,
+      "card": "448.d",
+      "in_deck": false,
+      "coefficients": [
+       0,
+       0,
+       0,
+       4,
+       16
+      ]
+     },
+     {
+      "twist": 8,
+      "conductor": 56,
+      "sign": 1,
+      "order_of_zero": 0,
+      "card": "56.a",
+      "in_deck": false,
+      "coefficients": [
+       0,
+       0,
+       0,
+       1,
+       2
+      ]
+     }
+    ],
+    "counts_equal": "11 of 11"
+   },
+   "N = 7, Klein: faces at c = -7": {
+    "t_squared": 7,
+    "cards": [
+     {
+      "twist": 1,
+      "conductor": 336,
+      "sign": -1,
+      "order_of_zero": 1,
+      "card": "336.a",
+      "in_deck": false,
+      "coefficients": [
+       0,
+       -1,
+       0,
+       16,
+       0
+      ]
+     },
+     {
+      "twist": 28,
+      "conductor": 147,
+      "sign": 1,
+      "order_of_zero": 0,
+      "card": "147.a",
+      "in_deck": false,
+      "coefficients": [
+       1,
+       1,
+       1,
+       48,
+       48
+      ]
+     }
+    ],
+    "counts_equal": "11 of 11"
+   },
+   "N = 8: vertices 3 -+ sqrt 3 at c = -3": {
+    "t_squared": 3,
+    "cards": [
+     {
+      "twist": 1,
+      "conductor": 624,
+      "sign": 1,
+      "order_of_zero": 0,
+      "card": "624.i",
+      "in_deck": true,
+      "coefficients": [
+       0,
+       1,
+       0,
+       8,
+       20
+      ]
+     },
+     {
+      "twist": 12,
+      "conductor": 117,
+      "sign": -1,
+      "order_of_zero": 1,
+      "card": "117.a",
+      "in_deck": false,
+      "coefficients": [
+       1,
+       -1,
+       1,
+       4,
+       6
+      ]
+     }
+    ],
+    "counts_equal": "11 of 11"
+   },
+   "N = 8: faces 8 -+ sqrt 8 at c = -8": {
+    "t_squared": 8,
+    "cards": [
+     {
+      "twist": 1,
+      "conductor": 64,
+      "sign": 1,
+      "order_of_zero": 0,
+      "card": "64.a",
+      "in_deck": false,
+      "coefficients": [
+       0,
+       0,
+       0,
+       1,
+       0
+      ]
+     },
+     {
+      "twist": 8,
+      "conductor": 32,
+      "sign": 1,
+      "order_of_zero": 0,
+      "card": "32.a",
+      "in_deck": true,
+      "coefficients": [
+       0,
+       0,
+       0,
+       4,
+       0
+      ]
+     }
+    ],
+    "counts_equal": "12 of 12"
+   },
+   "N = 10: faces 10 -+ sqrt 20 at c = -10": {
+    "t_squared": 20,
+    "cards": [
+     {
+      "twist": 1,
+      "conductor": 40,
+      "sign": 1,
+      "order_of_zero": 0,
+      "card": "40.a",
+      "in_deck": true,
+      "coefficients": [
+       0,
+       0,
+       0,
+       -2,
+       1
+      ]
+     },
+     {
+      "twist": 5,
+      "conductor": 200,
+      "sign": 1,
+      "order_of_zero": 0,
+      "card": "200.c",
+      "in_deck": false,
+      "coefficients": [
+       0,
+       0,
+       0,
+       -50,
+       125
+      ]
+     }
+    ],
+    "counts_equal": "12 of 12"
+   },
+   "N = 11: faces 11 -+ sqrt 11 at c = -11": {
+    "t_squared": 11,
+    "cards": [
+     {
+      "twist": 1,
+      "conductor": 880,
+      "sign": 1,
+      "order_of_zero": 0,
+      "card": "880.h",
+      "in_deck": false,
+      "coefficients": [
+       0,
+       0,
+       0,
+       13,
+       -14
+      ]
+     },
+     {
+      "twist": 44,
+      "conductor": 605,
+      "sign": -1,
+      "order_of_zero": 1,
+      "card": "605.b",
+      "in_deck": false,
+      "coefficients": [
+       1,
+       -1,
+       1,
+       98,
+       -316
+      ]
+     }
+    ],
+    "counts_equal": "11 of 11"
+   },
+   "N = 12: faces 12 -+ sqrt 12 at c = -12": {
+    "t_squared": 12,
+    "cards": [
+     {
+      "twist": 1,
+      "conductor": 48,
+      "sign": 1,
+      "order_of_zero": 0,
+      "card": "48.a",
+      "in_deck": true,
+      "coefficients": [
+       0,
+       1,
+       0,
+       1,
+       0
+      ]
+     },
+     {
+      "twist": 12,
+      "conductor": 72,
+      "sign": 1,
+      "order_of_zero": 0,
+      "card": "72.a",
+      "in_deck": true,
+      "coefficients": [
+       0,
+       0,
+       0,
+       6,
+       -7
+      ]
+     }
+    ],
+    "counts_equal": "12 of 12"
+   },
+   "N = 12: vertices 3 -+ sqrt 6 at c = -3": {
+    "t_squared": 6,
+    "cards": [
+     {
+      "twist": 1,
+      "conductor": 960,
+      "sign": 1,
+      "order_of_zero": 0,
+      "card": "960.n",
+      "in_deck": false,
+      "coefficients": [
+       0,
+       1,
+       0,
+       15,
+       15
+      ]
+     },
+     {
+      "twist": 24,
+      "conductor": 360,
+      "sign": 1,
+      "order_of_zero": 0,
+      "card": "360.e",
+      "in_deck": false,
+      "coefficients": [
+       0,
+       0,
+       0,
+       33,
+       34
+      ]
+     }
+    ],
+    "counts_equal": "12 of 12"
+   },
+   "N = 13: faces 13 -+ sqrt 13 at c = -13 (39.a predicted from the line W = t^2 before this count)": {
+    "t_squared": 13,
+    "cards": [
+     {
+      "twist": 1,
+      "conductor": 39,
+      "sign": 1,
+      "order_of_zero": 0,
+      "card": "39.a",
+      "in_deck": false,
+      "coefficients": [
+       1,
+       1,
+       0,
+       1,
+       0
+      ]
+     },
+     {
+      "twist": 13,
+      "conductor": 507,
+      "sign": -1,
+      "order_of_zero": 1,
+      "card": "507.a",
+      "in_deck": false,
+      "coefficients": [
+       1,
+       1,
+       1,
+       81,
+       -564
+      ]
+     }
+    ],
+    "counts_equal": "11 of 11"
+   }
+  },
+  "spin_2": {
+   "dodecahedron spin 2, shell H (x5), mu = (7 - sqrt5)/2": {
+    "family": {
+     "pol": "a^2-a-1",
+     "mu": "4-a",
+     "quad": [
+      1,
+      -7,
+      11
+     ],
+     "field": "2.2.5.1"
+    },
+    "count_equals_curve": "17 of 17",
+    "bad_primes_rule": "19 of 19",
+    "strip": [
+     {
+      "c": -10,
+      "conductor_norm": 22345,
+      "sign": -1,
+      "order_of_zero": 1
+     },
+     {
+      "c": -9,
+      "conductor_norm": 2581,
+      "sign": 1,
+      "order_of_zero": 0,
+      "lmfdb": [
+       "2.2.5.1-2581.1-a",
+       "2.2.5.1-2581.4-a"
+      ]
+     },
+     {
+      "c": -8,
+      "conductor_norm": 1349,
+      "sign": -1,
+      "order_of_zero": 1,
+      "lmfdb": [
+       "2.2.5.1-1349.1-a",
+       "2.2.5.1-1349.4-a"
+      ]
+     },
+     {
+      "c": -7,
+      "conductor_norm": 605,
+      "sign": 1,
+      "order_of_zero": 0,
+      "lmfdb": [
+       "2.2.5.1-605.1-a",
+       "2.2.5.1-605.1-b"
+      ]
+     },
+     {
+      "c": -6,
+      "conductor_norm": 205,
+      "sign": 1,
+      "order_of_zero": 0,
+      "lmfdb": [
+       "2.2.5.1-205.1-b",
+       "2.2.5.1-205.2-b"
+      ]
+     },
+     {
+      "c": -5,
+      "conductor_norm": 145,
+      "sign": 1,
+      "order_of_zero": 0,
+      "lmfdb": [
+       "2.2.5.1-145.1-b",
+       "2.2.5.1-145.2-b"
+      ]
+     },
+     {
+      "c": -4,
+      "conductor_norm": 209,
+      "sign": 1,
+      "order_of_zero": 0,
+      "lmfdb": [
+       "2.2.5.1-209.1-c",
+       "2.2.5.1-209.4-c"
+      ]
+     },
+     {
+      "c": -3,
+      "conductor_norm": 209,
+      "sign": 1,
+      "order_of_zero": 0,
+      "lmfdb": [
+       "2.2.5.1-209.1-c",
+       "2.2.5.1-209.4-c"
+      ]
+     },
+     {
+      "c": -2,
+      "conductor_norm": 145,
+      "sign": 1,
+      "order_of_zero": 0,
+      "lmfdb": [
+       "2.2.5.1-145.1-b",
+       "2.2.5.1-145.2-b"
+      ]
+     },
+     {
+      "c": -1,
+      "conductor_norm": 205,
+      "sign": 1,
+      "order_of_zero": 0,
+      "lmfdb": [
+       "2.2.5.1-205.1-b",
+       "2.2.5.1-205.2-b"
+      ]
+     },
+     {
+      "c": 0,
+      "conductor_norm": 605,
+      "sign": 1,
+      "order_of_zero": 0,
+      "lmfdb": [
+       "2.2.5.1-605.1-a",
+       "2.2.5.1-605.1-b"
+      ]
+     },
+     {
+      "c": 1,
+      "conductor_norm": 1349,
+      "sign": -1,
+      "order_of_zero": 1,
+      "lmfdb": [
+       "2.2.5.1-1349.1-a",
+       "2.2.5.1-1349.4-a"
+      ]
+     },
+     {
+      "c": 2,
+      "conductor_norm": 2581,
+      "sign": 1,
+      "order_of_zero": 0,
+      "lmfdb": [
+       "2.2.5.1-2581.1-a",
+       "2.2.5.1-2581.4-a"
+      ]
+     },
+     {
+      "c": 3,
+      "conductor_norm": 22345,
+      "sign": -1,
+      "order_of_zero": 1
+     },
+     {
+      "c": 4,
+      "conductor_norm": 79255,
+      "sign": 1,
+      "order_of_zero": 0
+     },
+     {
+      "c": 5,
+      "conductor_norm": 209095,
+      "sign": 1,
+      "order_of_zero": 0
+     },
+     {
+      "c": 6,
+      "conductor_norm": 467161,
+      "sign": -1,
+      "order_of_zero": 1
+     },
+     {
+      "c": 7,
+      "conductor_norm": 934021,
+      "sign": 1,
+      "order_of_zero": 0
+     },
+     {
+      "c": 8,
+      "conductor_norm": 1721995,
+      "sign": 1
+     }
+    ]
+   },
+   "dodecahedron spin 2, shell T2 (x3), mu = (15 - sqrt5)/2": {
+    "family": {
+     "pol": "a^2-a-1",
+     "mu": "8-a",
+     "quad": [
+      1,
+      -15,
+      55
+     ],
+     "field": "2.2.5.1"
+    },
+    "count_equals_curve": "18 of 18",
+    "bad_primes_rule": "19 of 19",
+    "strip": [
+     {
+      "c": -10,
+      "conductor_norm": 205,
+      "sign": 1,
+      "order_of_zero": 0,
+      "lmfdb": [
+       "2.2.5.1-205.1-b",
+       "2.2.5.1-205.2-b"
+      ]
+     },
+     {
+      "c": -9,
+      "conductor_norm": 145,
+      "sign": 1,
+      "order_of_zero": 0,
+      "lmfdb": [
+       "2.2.5.1-145.1-b",
+       "2.2.5.1-145.2-b"
+      ]
+     },
+     {
+      "c": -8,
+      "conductor_norm": 209,
+      "sign": 1,
+      "order_of_zero": 0,
+      "lmfdb": [
+       "2.2.5.1-209.1-c",
+       "2.2.5.1-209.4-c"
+      ]
+     },
+     {
+      "c": -7,
+      "conductor_norm": 209,
+      "sign": 1,
+      "order_of_zero": 0,
+      "lmfdb": [
+       "2.2.5.1-209.1-c",
+       "2.2.5.1-209.4-c"
+      ]
+     },
+     {
+      "c": -6,
+      "conductor_norm": 145,
+      "sign": 1,
+      "order_of_zero": 0,
+      "lmfdb": [
+       "2.2.5.1-145.1-b",
+       "2.2.5.1-145.2-b"
+      ]
+     },
+     {
+      "c": -5,
+      "conductor_norm": 205,
+      "sign": 1,
+      "order_of_zero": 0,
+      "lmfdb": [
+       "2.2.5.1-205.1-b",
+       "2.2.5.1-205.2-b"
+      ]
+     },
+     {
+      "c": -4,
+      "conductor_norm": 605,
+      "sign": 1,
+      "order_of_zero": 0,
+      "lmfdb": [
+       "2.2.5.1-605.1-a",
+       "2.2.5.1-605.1-b"
+      ]
+     },
+     {
+      "c": -3,
+      "conductor_norm": 1349,
+      "sign": -1,
+      "order_of_zero": 1,
+      "lmfdb": [
+       "2.2.5.1-1349.1-a",
+       "2.2.5.1-1349.4-a"
+      ]
+     },
+     {
+      "c": -2,
+      "conductor_norm": 2581,
+      "sign": 1,
+      "order_of_zero": 0,
+      "lmfdb": [
+       "2.2.5.1-2581.1-a",
+       "2.2.5.1-2581.4-a"
+      ]
+     },
+     {
+      "c": -1,
+      "conductor_norm": 22345,
+      "sign": -1,
+      "order_of_zero": 1
+     },
+     {
+      "c": 0,
+      "conductor_norm": 79255,
+      "sign": 1,
+      "order_of_zero": 0
+     },
+     {
+      "c": 1,
+      "conductor_norm": 209095,
+      "sign": 1,
+      "order_of_zero": 0
+     },
+     {
+      "c": 2,
+      "conductor_norm": 467161,
+      "sign": -1,
+      "order_of_zero": 1
+     },
+     {
+      "c": 3,
+      "conductor_norm": 934021,
+      "sign": 1,
+      "order_of_zero": 0
+     },
+     {
+      "c": 4,
+      "conductor_norm": 1721995,
+      "sign": 1
+     },
+     {
+      "c": 5,
+      "conductor_norm": 2982355,
+      "sign": 1
+     },
+     {
+      "c": 6,
+      "conductor_norm": 4913245,
+      "sign": 1
+     },
+     {
+      "c": 7,
+      "conductor_norm": 7768321,
+      "sign": -1
+     },
+     {
+      "c": 8,
+      "conductor_norm": 11866111,
+      "sign": -1
+     }
+    ]
+   },
+   "dodecahedron spin 2, shell G (x4), mu = 5 + sqrt5": {
+    "family": {
+     "pol": "a^2-a-1",
+     "mu": "4+2*a",
+     "quad": [
+      1,
+      -10,
+      20
+     ],
+     "field": "2.2.5.1"
+    },
+    "count_equals_curve": "16 of 16",
+    "bad_primes_rule": "19 of 19",
+    "strip": [
+     {
+      "c": -10,
+      "conductor_norm": 6080,
+      "sign": 1,
+      "order_of_zero": 0
+     },
+     {
+      "c": -9,
+      "conductor_norm": 3245,
+      "sign": 1,
+      "order_of_zero": 0,
+      "lmfdb": [
+       "2.2.5.1-3245.1-a",
+       "2.2.5.1-3245.4-a"
+      ]
+     },
+     {
+      "c": -8,
+      "conductor_norm": 704,
+      "sign": -1,
+      "order_of_zero": 1,
+      "lmfdb": [
+       "2.2.5.1-704.1-e",
+       "2.2.5.1-704.2-e"
+      ]
+     },
+     {
+      "c": -7,
+      "conductor_norm": 31,
+      "sign": 1,
+      "order_of_zero": 0,
+      "lmfdb": [
+       "2.2.5.1-31.1-a",
+       "2.2.5.1-31.2-a"
+      ]
+     },
+     {
+      "c": -6,
+      "conductor_norm": 320,
+      "sign": 1,
+      "order_of_zero": 0,
+      "lmfdb": [
+       "2.2.5.1-320.1-b",
+       "2.2.5.1-320.1-c"
+      ]
+     },
+     {
+      "c": -5,
+      "conductor_norm": 605,
+      "sign": -1,
+      "order_of_zero": 1,
+      "lmfdb": [
+       "2.2.5.1-605.1-c"
+      ]
+     },
+     {
+      "c": -4,
+      "conductor_norm": 320,
+      "sign": 1,
+      "order_of_zero": 0,
+      "lmfdb": [
+       "2.2.5.1-320.1-b",
+       "2.2.5.1-320.1-c"
+      ]
+     },
+     {
+      "c": -3,
+      "conductor_norm": 31,
+      "sign": 1,
+      "order_of_zero": 0,
+      "lmfdb": [
+       "2.2.5.1-31.1-a",
+       "2.2.5.1-31.2-a"
+      ]
+     },
+     {
+      "c": -2,
+      "conductor_norm": 704,
+      "sign": -1,
+      "order_of_zero": 1,
+      "lmfdb": [
+       "2.2.5.1-704.1-e",
+       "2.2.5.1-704.2-e"
+      ]
+     },
+     {
+      "c": -1,
+      "conductor_norm": 3245,
+      "sign": 1,
+      "order_of_zero": 0,
+      "lmfdb": [
+       "2.2.5.1-3245.1-a",
+       "2.2.5.1-3245.4-a"
+      ]
+     },
+     {
+      "c": 0,
+      "conductor_norm": 6080,
+      "sign": 1,
+      "order_of_zero": 0
+     },
+     {
+      "c": 1,
+      "conductor_norm": 2945,
+      "sign": 1,
+      "order_of_zero": 0,
+      "lmfdb": [
+       "2.2.5.1-2945.2-b",
+       "2.2.5.1-2945.3-b"
+      ]
+     },
+     {
+      "c": 2,
+      "conductor_norm": 20416,
+      "sign": -1,
+      "order_of_zero": 1
+     },
+     {
+      "c": 3,
+      "conductor_norm": 90211,
+      "sign": -1,
+      "order_of_zero": 1
+     },
+     {
+      "c": 4,
+      "conductor_norm": 249280,
+      "sign": 1,
+      "order_of_zero": 0
+     },
+     {
+      "c": 5,
+      "conductor_norm": 562495,
+      "sign": 1,
+      "order_of_zero": 0
+     },
+     {
+      "c": 6,
+      "conductor_norm": 1122880,
+      "sign": -1
+     },
+     {
+      "c": 7,
+      "conductor_norm": 2058451,
+      "sign": -1
+     },
+     {
+      "c": 8,
+      "conductor_norm": 3539776,
+      "sign": 1
+     }
+    ]
+   },
+   "cube spin 2": {
+    "4": {
+     "E (x2)": "120.b",
+     "T2 (x3)": "24.a",
+     "A2 (x1)": "48.a"
+    },
+    "5": {
+     "E (x2)": "231.a",
+     "T2 (x3)": "195.a",
+     "A2 (x1)": "663.a"
+    },
+    "6": {
+     "E (x2)": "24.a",
+     "T2 (x3)": "840.d",
+     "A2 (x1)": "840.f"
+    },
+    "7": {
+     "E (x2)": "195.a",
+     "T2 (x3)": "1155.e",
+     "A2 (x1)": "3135.e"
+    },
+    "8": {
+     "E (x2)": "840.d",
+     "T2 (x3)": "48.a",
+     "A2 (x1)": "15.a"
+    },
+    "9": {
+     "E (x2)": "1155.e",
+     "T2 (x3)": "663.a",
+     "A2 (x1)": "4641.b"
+    },
+    "10": {
+     "E (x2)": "48.a",
+     "T2 (x3)": "840.f",
+     "A2 (x1)": "1848.g"
+    }
+   }
+  },
+  "spin_shells": {
+   "3": {
+    "s=1": [
+     {
+      "equation": "x - 2",
+      "multiplicity": 3,
+      "degree": 1
+     },
+     {
+      "equation": "x - 6",
+      "multiplicity": 1,
+      "degree": 1
+     }
+    ],
+    "s=2": [
+     {
+      "equation": "x",
+      "multiplicity": 1,
+      "degree": 1
+     },
+     {
+      "equation": "x - 4",
+      "multiplicity": 3,
+      "degree": 1
+     }
+    ],
+    "s=3": [
+     {
+      "equation": "x - 2",
+      "multiplicity": 3,
+      "degree": 1
+     },
+     {
+      "equation": "x - 6",
+      "multiplicity": 1,
+      "degree": 1
+     }
+    ]
+   },
+   "4": {
+    "s=1": [
+     {
+      "equation": "x - 2",
+      "multiplicity": 3,
+      "degree": 1
+     },
+     {
+      "equation": "x - 6",
+      "multiplicity": 3,
+      "degree": 1
+     }
+    ],
+    "s=2": [
+     {
+      "equation": "x - 2",
+      "multiplicity": 2,
+      "degree": 1
+     },
+     {
+      "equation": "x - 4",
+      "multiplicity": 3,
+      "degree": 1
+     },
+     {
+      "equation": "x - 8",
+      "multiplicity": 1,
+      "degree": 1
+     }
+    ],
+    "s=3": [
+     {
+      "equation": "x - 2",
+      "multiplicity": 3,
+      "degree": 1
+     },
+     {
+      "equation": "x - 6",
+      "multiplicity": 3,
+      "degree": 1
+     }
+    ]
+   },
+   "5": {
+    "s=1": [
+     {
+      "equation": "x^2 - 5*x + 5",
+      "multiplicity": 3,
+      "degree": 2
+     },
+     {
+      "equation": "x^2 - 13*x + 41",
+      "multiplicity": 5,
+      "degree": 2
+     },
+     {
+      "equation": "x^2 - 10*x + 20",
+      "multiplicity": 4,
+      "degree": 2
+     }
+    ],
+    "s=2": [
+     {
+      "equation": "x^2 - 7*x + 11",
+      "multiplicity": 5,
+      "degree": 2
+     },
+     {
+      "equation": "x^2 - 15*x + 55",
+      "multiplicity": 3,
+      "degree": 2
+     },
+     {
+      "equation": "x^2 - 10*x + 20",
+      "multiplicity": 4,
+      "degree": 2
+     }
+    ],
+    "s=3": [
+     {
+      "equation": "x^2 - 10*x + 20",
+      "multiplicity": 4,
+      "degree": 2
+     },
+     {
+      "equation": "x^2 - 5*x + 5",
+      "multiplicity": 3,
+      "degree": 2
+     },
+     {
+      "equation": "x^2 - 13*x + 41",
+      "multiplicity": 5,
+      "degree": 2
+     }
+    ]
+   },
+   "6": {
+    "s=1": [
+     {
+      "equation": "x",
+      "multiplicity": 1,
+      "degree": 1
+     },
+     {
+      "equation": "x - 5",
+      "multiplicity": 6,
+      "degree": 1
+     },
+     {
+      "equation": "x - 8",
+      "multiplicity": 3,
+      "degree": 1
+     },
+     {
+      "equation": "x - 9",
+      "multiplicity": 2,
+      "degree": 1
+     }
+    ],
+    "s=2": [
+     {
+      "equation": "x",
+      "multiplicity": 1,
+      "degree": 1
+     },
+     {
+      "equation": "x - 5",
+      "multiplicity": 6,
+      "degree": 1
+     },
+     {
+      "equation": "x - 8",
+      "multiplicity": 3,
+      "degree": 1
+     },
+     {
+      "equation": "x - 9",
+      "multiplicity": 2,
+      "degree": 1
+     }
+    ],
+    "s=3": [
+     {
+      "equation": "x",
+      "multiplicity": 1,
+      "degree": 1
+     },
+     {
+      "equation": "x - 5",
+      "multiplicity": 6,
+      "degree": 1
+     },
+     {
+      "equation": "x - 8",
+      "multiplicity": 3,
+      "degree": 1
+     },
+     {
+      "equation": "x - 9",
+      "multiplicity": 2,
+      "degree": 1
+     }
+    ]
+   },
+   "7": {
+    "s=1": [
+     {
+      "equation": "x^3 - 14*x^2 + 49*x - 49",
+      "multiplicity": 3,
+      "degree": 3
+     },
+     {
+      "equation": "x^3 - 21*x^2 + 140*x - 301",
+      "multiplicity": 8,
+      "degree": 3
+     },
+     {
+      "equation": "x^3 - 18*x^2 + 101*x - 181",
+      "multiplicity": 7,
+      "degree": 3
+     },
+     {
+      "equation": "not recognised (9.445041868)",
+      "multiplicity": 6,
+      "degree": null
+     }
+    ],
+    "s=2": [
+     {
+      "equation": "x^3 - 14*x^2 + 63*x - 91",
+      "multiplicity": 6,
+      "degree": 3
+     },
+     {
+      "equation": "not recognised (4.704103057)",
+      "multiplicity": 3,
+      "degree": null
+     },
+     {
+      "equation": "x^3 - 21*x^2 + 140*x - 287",
+      "multiplicity": 8,
+      "degree": 3
+     },
+     {
+      "equation": "not recognised (9.692021472)",
+      "multiplicity": 7,
+      "degree": null
+     }
+    ],
+    "s=3": [
+     {
+      "equation": "x^3 - 14*x^2 + 49*x - 49",
+      "multiplicity": 3,
+      "degree": 3
+     },
+     {
+      "equation": "x^3 - 18*x^2 + 101*x - 181",
+      "multiplicity": 7,
+      "degree": 3
+     },
+     {
+      "equation": "not recognised (7.753020396)",
+      "multiplicity": 6,
+      "degree": null
+     },
+     {
+      "equation": "x^3 - 21*x^2 + 140*x - 301",
+      "multiplicity": 8,
+      "degree": 3
+     }
+    ]
+   }
+  },
+  "three_sphere": {
+   "5-cell": {
+    "vertices": 5,
+    "degree": 4,
+    "shells": [
+     {
+      "equation_of_mu": [
+       1,
+       0
+      ],
+      "multiplicity": 1
+     },
+     {
+      "equation_of_mu": [
+       1,
+       -5
+      ],
+      "multiplicity": 4
+     }
+    ],
+    "exact": true
+   },
+   "16-cell": {
+    "vertices": 8,
+    "degree": 6,
+    "shells": [
+     {
+      "equation_of_mu": [
+       1,
+       0
+      ],
+      "multiplicity": 1
+     },
+     {
+      "equation_of_mu": [
+       1,
+       -6
+      ],
+      "multiplicity": 4
+     },
+     {
+      "equation_of_mu": [
+       1,
+       -8
+      ],
+      "multiplicity": 3
+     }
+    ],
+    "exact": true
+   },
+   "8-cell": {
+    "vertices": 16,
+    "degree": 4,
+    "shells": [
+     {
+      "equation_of_mu": [
+       1,
+       0
+      ],
+      "multiplicity": 1
+     },
+     {
+      "equation_of_mu": [
+       1,
+       -2
+      ],
+      "multiplicity": 4
+     },
+     {
+      "equation_of_mu": [
+       1,
+       -4
+      ],
+      "multiplicity": 6
+     },
+     {
+      "equation_of_mu": [
+       1,
+       -6
+      ],
+      "multiplicity": 4
+     },
+     {
+      "equation_of_mu": [
+       1,
+       -8
+      ],
+      "multiplicity": 1
+     }
+    ],
+    "exact": true
+   },
+   "24-cell": {
+    "vertices": 24,
+    "degree": 8,
+    "shells": [
+     {
+      "equation_of_mu": [
+       1,
+       0
+      ],
+      "multiplicity": 1
+     },
+     {
+      "equation_of_mu": [
+       1,
+       -4
+      ],
+      "multiplicity": 4
+     },
+     {
+      "equation_of_mu": [
+       1,
+       -8
+      ],
+      "multiplicity": 9
+     },
+     {
+      "equation_of_mu": [
+       1,
+       -10
+      ],
+      "multiplicity": 8
+     },
+     {
+      "equation_of_mu": [
+       1,
+       -12
+      ],
+      "multiplicity": 2
+     }
+    ],
+    "exact": true
+   },
+   "600-cell": {
+    "vertices": 120,
+    "degree": 12,
+    "shells": [
+     {
+      "equation_of_mu": [
+       1,
+       0
+      ],
+      "multiplicity": 1
+     },
+     {
+      "equation_of_mu": [
+       1,
+       -18,
+       36
+      ],
+      "multiplicity": 4
+     },
+     {
+      "equation_of_mu": [
+       1,
+       -20,
+       80
+      ],
+      "multiplicity": 9
+     },
+     {
+      "equation_of_mu": [
+       1,
+       -9
+      ],
+      "multiplicity": 16
+     },
+     {
+      "equation_of_mu": [
+       1,
+       -12
+      ],
+      "multiplicity": 25
+     },
+     {
+      "equation_of_mu": [
+       1,
+       -14
+      ],
+      "multiplicity": 36
+     },
+     {
+      "equation_of_mu": [
+       1,
+       -15
+      ],
+      "multiplicity": 16
+     }
+    ],
+    "exact": true
+   },
+   "600-cell conjugate shells": {
+    "2 x 2 and 2' x 2' (4 + 4)": [
+     {
+      "c1": -9,
+      "conductor": 8405,
+      "real_embeddings": 4,
+      "kind": "even (both shells outside their bands)",
+      "factors": {
+       "7": [
+        1,
+        0,
+        -1
+       ],
+       "11": [
+        1,
+        2,
+        1
+       ],
+       "13": [
+        1,
+        0,
+        -1
+       ],
+       "17": [
+        1,
+        0,
+        -1
+       ],
+       "19": [
+        1,
+        2,
+        1
+       ],
+       "23": [
+        1,
+        0,
+        -1
+       ],
+       "29": [
+        1,
+        2,
+        1
+       ],
+       "31": [
+        1,
+        -2,
+        1
+       ]
+      },
+      "size_one": true,
+      "lmfdb": []
+     },
+     {
+      "c1": -8,
+      "conductor": 7920,
+      "real_embeddings": 4,
+      "kind": "even (both shells outside their bands)",
+      "factors": {
+       "7": [
+        1,
+        0,
+        -1
+       ],
+       "13": [
+        1,
+        0,
+        1
+       ],
+       "17": [
+        1,
+        0,
+        1
+       ],
+       "19": [
+        1,
+        -2,
+        1
+       ],
+       "23": [
+        1,
+        0,
+        1
+       ],
+       "29": [
+        1,
+        0,
+        -1
+       ],
+       "31": [
+        1,
+        0,
+        -1
+       ]
+      },
+      "size_one": true,
+      "lmfdb": []
+     },
+     {
+      "c1": -7,
+      "conductor": 6525,
+      "real_embeddings": 4,
+      "kind": "even (both shells outside their bands)",
+      "factors": {
+       "7": [
+        1,
+        0,
+        1
+       ],
+       "11": [
+        1,
+        0,
+        -1
+       ],
+       "13": [
+        1,
+        0,
+        1
+       ],
+       "17": [
+        1,
+        0,
+        -1
+       ],
+       "19": [
+        1,
+        0,
+        -1
+       ],
+       "23": [
+        1,
+        0,
+        1
+       ],
+       "31": [
+        1,
+        0,
+        -1
+       ]
+      },
+      "size_one": true,
+      "lmfdb": []
+     },
+     {
+      "c1": -6,
+      "conductor": 4400,
+      "real_embeddings": 4,
+      "kind": "even (both shells outside their bands)",
+      "factors": {
+       "7": [
+        1,
+        0,
+        1
+       ],
+       "13": [
+        1,
+        0,
+        -1
+       ],
+       "17": [
+        1,
+        0,
+        -1
+       ],
+       "19": [
+        1,
+        2,
+        1
+       ],
+       "23": [
+        1,
+        0,
+        -1
+       ],
+       "29": [
+        1,
+        0,
+        -1
+       ],
+       "31": [
+        1,
+        0,
+        -1
+       ]
+      },
+      "size_one": true,
+      "lmfdb": []
+     },
+     {
+      "c1": -5,
+      "conductor": 1845,
+      "real_embeddings": 4,
+      "kind": "even (both shells outside their bands)",
+      "factors": {
+       "7": [
+        1,
+        0,
+        1
+       ],
+       "11": [
+        1,
+        0,
+        -1
+       ],
+       "13": [
+        1,
+        0,
+        1
+       ],
+       "17": [
+        1,
+        0,
+        1
+       ],
+       "19": [
+        1,
+        0,
+        -1
+       ],
+       "23": [
+        1,
+        0,
+        -1
+       ],
+       "29": [
+        1,
+        0,
+        -1
+       ],
+       "31": [
+        1,
+        2,
+        1
+       ]
+      },
+      "size_one": true,
+      "lmfdb": []
+     },
+     {
+      "c1": -4,
+      "conductor": 720,
+      "real_embeddings": 2,
+      "kind": "odd: holomorphic, weight 1 (inside the band of one shell only)",
+      "factors": {
+       "7": [
+        1,
+        0,
+        1
+       ],
+       "11": [
+        1,
+        0,
+        -1
+       ],
+       "13": [
+        1,
+        0,
+        -1
+       ],
+       "17": [
+        1,
+        0,
+        -1
+       ],
+       "19": [
+        1,
+        0,
+        -1
+       ],
+       "23": [
+        1,
+        0,
+        1
+       ],
+       "29": [
+        1,
+        2,
+        1
+       ],
+       "31": [
+        1,
+        0,
+        -1
+       ]
+      },
+      "size_one": true,
+      "lmfdb": [
+       {
+        "label": "2-720-20.19-c0-0-0",
+        "conductor": 720,
+        "instances": [
+         "ModularForm/GL2/Q/holomorphic/720/1/j/a/559/1",
+         "ModularForm/GL2/Q/holomorphic/720/1/j/a",
+         "ArtinRepresentation/2.720.4t3.b.a",
+         "ArtinRepresentation/2.720.4t3.b"
+        ]
+       }
+      ]
+     },
+     {
+      "c1": -3,
+      "conductor": 2755,
+      "real_embeddings": 2,
+      "kind": "odd: holomorphic, weight 1 (inside the band of one shell only)",
+      "factors": {
+       "7": [
+        1,
+        0,
+        -1
+       ],
+       "11": [
+        1,
+        0,
+        -1
+       ],
+       "13": [
+        1,
+        0,
+        1
+       ],
+       "17": [
+        1,
+        0,
+        1
+       ],
+       "23": [
+        1,
+        0,
+        -1
+       ],
+       "31": [
+        1,
+        -2,
+        1
+       ]
+      },
+      "size_one": true,
+      "lmfdb": [
+       {
+        "label": "2-2755-2755.2754-c0-0-13",
+        "conductor": 2755,
+        "instances": [
+         "ModularForm/GL2/Q/holomorphic/2755/1/b/a/2754/1",
+         "ModularForm/GL2/Q/holomorphic/2755/1/b/a",
+         "ArtinRepresentation/2.2755.4t3.d.a",
+         "ArtinRepresentation/2.2755.4t3.d"
+        ]
+       },
+       {
+        "label": "2-2755-2755.2754-c0-0-14",
+        "conductor": 2755,
+        "instances": [
+         "ModularForm/GL2/Q/holomorphic/2755/1/b/b/2754/1",
+         "ModularForm/GL2/Q/holomorphic/2755/1/b/b",
+         "ArtinRepresentation/2.2755.4t3.c.a",
+         "ArtinRepresentation/2.2755.4t3.c"
+        ]
+       }
+      ]
+     },
+     {
+      "c1": -2,
+      "conductor": 3600,
+      "real_embeddings": 2,
+      "kind": "odd: holomorphic, weight 1 (inside the band of one shell only)",
+      "factors": {
+       "7": [
+        1,
+        0,
+        -1
+       ],
+       "11": [
+        1,
+        0,
+        -1
+       ],
+       "13": [
+        1,
+        0,
+        1
+       ],
+       "17": [
+        1,
+        0,
+        1
+       ],
+       "19": [
+        1,
+        0,
+        -1
+       ],
+       "23": [
+        1,
+        0,
+        -1
+       ],
+       "29": [
+        1,
+        -2,
+        1
+       ],
+       "31": [
+        1,
+        0,
+        -1
+       ]
+      },
+      "size_one": true,
+      "lmfdb": [
+       {
+        "label": "2-60e2-4.3-c0-0-2",
+        "conductor": 3600,
+        "instances": [
+         "ModularForm/GL2/Q/holomorphic/3600/1/e/a/3151/1",
+         "ModularForm/GL2/Q/holomorphic/3600/1/e/a",
+         "ArtinRepresentation/2.3600.4t3.a.a",
+         "ArtinRepresentation/2.3600.4t3.a"
+        ]
+       }
+      ]
+     },
+     {
+      "c1": -1,
+      "conductor": 2475,
+      "real_embeddings": 2,
+      "kind": "odd: holomorphic, weight 1 (inside the band of one shell only)",
+      "factors": {
+       "7": [
+        1,
+        0,
+        -1
+       ],
+       "13": [
+        1,
+        0,
+        -1
+       ],
+       "17": [
+        1,
+        0,
+        -1
+       ],
+       "19": [
+        1,
+        0,
+        -1
+       ],
+       "23": [
+        1,
+        0,
+        1
+       ],
+       "29": [
+        1,
+        0,
+        -1
+       ],
+       "31": [
+        1,
+        2,
+        1
+       ]
+      },
+      "size_one": true,
+      "lmfdb": [
+       {
+        "label": "2-2475-11.10-c0-0-2",
+        "conductor": 2475,
+        "instances": [
+         "ModularForm/GL2/Q/holomorphic/2475/1/b/a/901/1",
+         "ModularForm/GL2/Q/holomorphic/2475/1/b/a",
+         "ArtinRepresentation/2.2475.4t3.c.a",
+         "ArtinRepresentation/2.2475.4t3.c"
+        ]
+       }
+      ]
+     },
+     {
+      "c1": 0,
+      "conductor": 1520,
+      "real_embeddings": 4,
+      "kind": "even (both shells outside their bands)",
+      "factors": {
+       "7": [
+        1,
+        0,
+        1
+       ],
+       "11": [
+        1,
+        0,
+        -1
+       ],
+       "13": [
+        1,
+        0,
+        1
+       ],
+       "17": [
+        1,
+        0,
+        -1
+       ],
+       "23": [
+        1,
+        0,
+        1
+       ],
+       "29": [
+        1,
+        0,
+        -1
+       ],
+       "31": [
+        1,
+        2,
+        1
+       ]
+      },
+      "size_one": true,
+      "lmfdb": []
+     },
+     {
+      "c1": 1,
+      "conductor": 9405,
+      "real_embeddings": 4,
+      "kind": "even (both shells outside their bands)",
+      "factors": {
+       "7": [
+        1,
+        0,
+        1
+       ],
+       "13": [
+        1,
+        0,
+        -1
+       ],
+       "17": [
+        1,
+        0,
+        1
+       ],
+       "23": [
+        1,
+        0,
+        -1
+       ],
+       "29": [
+        1,
+        2,
+        1
+       ],
+       "31": [
+        1,
+        0,
+        -1
+       ]
+      },
+      "size_one": true,
+      "lmfdb": []
+     },
+     {
+      "c1": 2,
+      "conductor": 22320,
+      "real_embeddings": 4,
+      "kind": "even (both shells outside their bands)",
+      "factors": {
+       "7": [
+        1,
+        0,
+        1
+       ],
+       "11": [
+        1,
+        2,
+        1
+       ],
+       "13": [
+        1,
+        0,
+        1
+       ],
+       "17": [
+        1,
+        0,
+        1
+       ],
+       "19": [
+        1,
+        0,
+        -1
+       ],
+       "23": [
+        1,
+        0,
+        -1
+       ],
+       "29": [
+        1,
+        0,
+        -1
+       ]
+      },
+      "size_one": true,
+      "lmfdb": []
+     },
+     {
+      "c1": 3,
+      "conductor": 41525,
+      "real_embeddings": 4,
+      "kind": "even (both shells outside their bands)",
+      "factors": {
+       "7": [
+        1,
+        0,
+        1
+       ],
+       "13": [
+        1,
+        0,
+        1
+       ],
+       "17": [
+        1,
+        0,
+        -1
+       ],
+       "19": [
+        1,
+        0,
+        -1
+       ],
+       "23": [
+        1,
+        0,
+        -1
+       ],
+       "29": [
+        1,
+        0,
+        -1
+       ],
+       "31": [
+        1,
+        -2,
+        1
+       ]
+      },
+      "size_one": true,
+      "lmfdb": []
+     },
+     {
+      "c1": 4,
+      "conductor": 68400,
+      "real_embeddings": 4,
+      "kind": "even (both shells outside their bands)",
+      "factors": {
+       "7": [
+        1,
+        0,
+        -1
+       ],
+       "11": [
+        1,
+        0,
+        -1
+       ],
+       "13": [
+        1,
+        0,
+        -1
+       ],
+       "17": [
+        1,
+        0,
+        1
+       ],
+       "23": [
+        1,
+        0,
+        -1
+       ],
+       "29": [
+        1,
+        0,
+        -1
+       ],
+       "31": [
+        1,
+        2,
+        1
+       ]
+      },
+      "size_one": true,
+      "lmfdb": []
+     },
+     {
+      "c1": 5,
+      "conductor": 104445,
+      "real_embeddings": 4,
+      "kind": "even (both shells outside their bands)",
+      "factors": {
+       "7": [
+        1,
+        0,
+        -1
+       ],
+       "13": [
+        1,
+        0,
+        1
+       ],
+       "17": [
+        1,
+        0,
+        -1
+       ],
+       "19": [
+        1,
+        0,
+        -1
+       ],
+       "23": [
+        1,
+        0,
+        1
+       ],
+       "29": [
+        1,
+        -2,
+        1
+       ],
+       "31": [
+        1,
+        0,
+        -1
+       ]
+      },
+      "size_one": true,
+      "lmfdb": null
+     },
+     {
+      "c1": 6,
+      "conductor": 151280,
+      "real_embeddings": 4,
+      "kind": "even (both shells outside their bands)",
+      "factors": {
+       "7": [
+        1,
+        0,
+        -1
+       ],
+       "11": [
+        1,
+        0,
+        -1
+       ],
+       "13": [
+        1,
+        0,
+        1
+       ],
+       "17": [
+        1,
+        0,
+        -1
+       ],
+       "19": [
+        1,
+        0,
+        -1
+       ],
+       "23": [
+        1,
+        0,
+        1
+       ],
+       "29": [
+        1,
+        -2,
+        1
+       ]
+      },
+      "size_one": true,
+      "lmfdb": null
+     }
+    ],
+    "3 x 3 and 3' x 3' (9 + 9)": [
+     {
+      "c1": -9,
+      "conductor": 1045,
+      "real_embeddings": 4,
+      "kind": "even (both shells outside their bands)",
+      "factors": {
+       "7": [
+        1,
+        0,
+        1
+       ],
+       "13": [
+        1,
+        0,
+        -1
+       ],
+       "17": [
+        1,
+        0,
+        1
+       ],
+       "23": [
+        1,
+        0,
+        -1
+       ],
+       "29": [
+        1,
+        2,
+        1
+       ],
+       "31": [
+        1,
+        0,
+        -1
+       ]
+      },
+      "size_one": true,
+      "lmfdb": []
+     },
+     {
+      "c1": -8,
+      "conductor": 400,
+      "real_embeddings": 4,
+      "kind": "even (both shells outside their bands)",
+      "factors": {
+       "7": [
+        1,
+        0,
+        1
+       ],
+       "11": [
+        1,
+        2,
+        1
+       ],
+       "13": [
+        1,
+        0,
+        1
+       ],
+       "17": [
+        1,
+        0,
+        1
+       ],
+       "19": [
+        1,
+        -2,
+        1
+       ],
+       "23": [
+        1,
+        0,
+        1
+       ],
+       "29": [
+        1,
+        2,
+        1
+       ],
+       "31": [
+        1,
+        2,
+        1
+       ]
+      },
+      "size_one": true,
+      "lmfdb": []
+     },
+     {
+      "c1": -7,
+      "conductor": 475,
+      "real_embeddings": 2,
+      "kind": "odd: holomorphic, weight 1 (inside the band of one shell only)",
+      "factors": {
+       "7": [
+        1,
+        0,
+        1
+       ],
+       "11": [
+        1,
+        2,
+        1
+       ],
+       "13": [
+        1,
+        0,
+        -1
+       ],
+       "17": [
+        1,
+        0,
+        1
+       ],
+       "23": [
+        1,
+        0,
+        1
+       ],
+       "29": [
+        1,
+        0,
+        -1
+       ],
+       "31": [
+        1,
+        0,
+        -1
+       ]
+      },
+      "size_one": true,
+      "lmfdb": [
+       {
+        "label": "2-475-19.18-c0-0-1",
+        "conductor": 475,
+        "instances": [
+         "ModularForm/GL2/Q/holomorphic/475/1/c/a/151/1",
+         "ModularForm/GL2/Q/holomorphic/475/1/c/a",
+         "ArtinRepresentation/2.475.4t3.b.a",
+         "ArtinRepresentation/2.475.4t3.b"
+        ]
+       }
+      ]
+     },
+     {
+      "c1": -6,
+      "conductor": 80,
+      "real_embeddings": 2,
+      "kind": "odd: holomorphic, weight 1 (inside the band of one shell only)",
+      "factors": {
+       "7": [
+        1,
+        0,
+        1
+       ],
+       "11": [
+        1,
+        0,
+        -1
+       ],
+       "13": [
+        1,
+        0,
+        -1
+       ],
+       "17": [
+        1,
+        0,
+        -1
+       ],
+       "19": [
+        1,
+        0,
+        -1
+       ],
+       "23": [
+        1,
+        0,
+        1
+       ],
+       "29": [
+        1,
+        -2,
+        1
+       ],
+       "31": [
+        1,
+        0,
+        -1
+       ]
+      },
+      "size_one": true,
+      "lmfdb": [
+       {
+        "label": "2-80-20.19-c0-0-0",
+        "conductor": 80,
+        "instances": [
+         "ModularForm/GL2/Q/holomorphic/80/1/h/a/79/1",
+         "ModularForm/GL2/Q/holomorphic/80/1/h/a",
+         "ArtinRepresentation/2.80.4t3.a.a",
+         "ArtinRepresentation/2.80.4t3.a"
+        ]
+       }
+      ]
+     },
+     {
+      "c1": -5,
+      "conductor": 1595,
+      "real_embeddings": 2,
+      "kind": "odd: holomorphic, weight 1 (inside the band of one shell only)",
+      "factors": {
+       "7": [
+        1,
+        0,
+        1
+       ],
+       "13": [
+        1,
+        0,
+        1
+       ],
+       "17": [
+        1,
+        0,
+        -1
+       ],
+       "19": [
+        1,
+        2,
+        1
+       ],
+       "23": [
+        1,
+        0,
+        -1
+       ],
+       "31": [
+        1,
+        0,
+        -1
+       ]
+      },
+      "size_one": true,
+      "lmfdb": [
+       {
+        "label": "2-1595-1595.1594-c0-0-7",
+        "conductor": 1595,
+        "instances": [
+         "ModularForm/GL2/Q/holomorphic/1595/1/e/a/1594/1",
+         "ModularForm/GL2/Q/holomorphic/1595/1/e/a",
+         "ArtinRepresentation/2.1595.4t3.c.a",
+         "ArtinRepresentation/2.1595.4t3.c"
+        ]
+       },
+       {
+        "label": "2-1595-1595.1594-c0-0-9",
+        "conductor": 1595,
+        "instances": [
+         "ModularForm/GL2/Q/holomorphic/1595/1/e/b/1594/1",
+         "ModularForm/GL2/Q/holomorphic/1595/1/e/b",
+         "ArtinRepresentation/2.1595.4t3.d.a",
+         "ArtinRepresentation/2.1595.4t3.d"
+        ]
+       }
+      ]
+     },
+     {
+      "c1": -4,
+      "conductor": 880,
+      "real_embeddings": 2,
+      "kind": "odd: holomorphic, weight 1 (inside the band of one shell only)",
+      "factors": {
+       "7": [
+        1,
+        0,
+        1
+       ],
+       "13": [
+        1,
+        0,
+        1
+       ],
+       "17": [
+        1,
+        0,
+        1
+       ],
+       "19": [
+        1,
+        0,
+        -1
+       ],
+       "23": [
+        1,
+        0,
+        -1
+       ],
+       "29": [
+        1,
+        0,
+        -1
+       ],
+       "31": [
+        1,
+        -2,
+        1
+       ]
+      },
+      "size_one": true,
+      "lmfdb": [
+       {
+        "label": "2-880-55.54-c0-0-1",
+        "conductor": 880,
+        "instances": [
+         "ModularForm/GL2/Q/holomorphic/880/1/i/a/769/1",
+         "ModularForm/GL2/Q/holomorphic/880/1/i/a",
+         "ArtinRepresentation/2.880.4t3.f.a",
+         "ArtinRepresentation/2.880.4t3.f"
+        ]
+       }
+      ]
+     },
+     {
+      "c1": -3,
+      "conductor": 1525,
+      "real_embeddings": 4,
+      "kind": "even (both shells outside their bands)",
+      "factors": {
+       "7": [
+        1,
+        0,
+        -1
+       ],
+       "11": [
+        1,
+        0,
+        -1
+       ],
+       "13": [
+        1,
+        0,
+        1
+       ],
+       "17": [
+        1,
+        0,
+        -1
+       ],
+       "19": [
+        1,
+        2,
+        1
+       ],
+       "23": [
+        1,
+        0,
+        -1
+       ],
+       "29": [
+        1,
+        0,
+        -1
+       ],
+       "31": [
+        1,
+        0,
+        -1
+       ]
+      },
+      "size_one": true,
+      "lmfdb": []
+     },
+     {
+      "c1": -2,
+      "conductor": 400,
+      "real_embeddings": 4,
+      "kind": "even (both shells outside their bands)",
+      "factors": {
+       "7": [
+        1,
+        0,
+        1
+       ],
+       "11": [
+        1,
+        2,
+        1
+       ],
+       "13": [
+        1,
+        0,
+        1
+       ],
+       "17": [
+        1,
+        0,
+        1
+       ],
+       "19": [
+        1,
+        -2,
+        1
+       ],
+       "23": [
+        1,
+        0,
+        1
+       ],
+       "29": [
+        1,
+        2,
+        1
+       ],
+       "31": [
+        1,
+        2,
+        1
+       ]
+      },
+      "size_one": true,
+      "lmfdb": []
+     },
+     {
+      "c1": -1,
+      "conductor": 14645,
+      "real_embeddings": 4,
+      "kind": "even (both shells outside their bands)",
+      "factors": {
+       "7": [
+        1,
+        0,
+        1
+       ],
+       "11": [
+        1,
+        2,
+        1
+       ],
+       "13": [
+        1,
+        0,
+        -1
+       ],
+       "17": [
+        1,
+        0,
+        1
+       ],
+       "19": [
+        1,
+        0,
+        -1
+       ],
+       "23": [
+        1,
+        0,
+        -1
+       ],
+       "31": [
+        1,
+        0,
+        -1
+       ]
+      },
+      "size_one": true,
+      "lmfdb": []
+     },
+     {
+      "c1": 0,
+      "conductor": 27280,
+      "real_embeddings": 4,
+      "kind": "even (both shells outside their bands)",
+      "factors": {
+       "7": [
+        1,
+        0,
+        1
+       ],
+       "13": [
+        1,
+        0,
+        -1
+       ],
+       "17": [
+        1,
+        0,
+        -1
+       ],
+       "19": [
+        1,
+        0,
+        -1
+       ],
+       "23": [
+        1,
+        0,
+        1
+       ],
+       "29": [
+        1,
+        -2,
+        1
+       ]
+      },
+      "size_one": true,
+      "lmfdb": []
+     },
+     {
+      "c1": 1,
+      "conductor": 45445,
+      "real_embeddings": 4,
+      "kind": "even (both shells outside their bands)",
+      "factors": {
+       "7": [
+        1,
+        0,
+        1
+       ],
+       "11": [
+        1,
+        -2,
+        1
+       ],
+       "13": [
+        1,
+        0,
+        1
+       ],
+       "17": [
+        1,
+        0,
+        1
+       ],
+       "19": [
+        1,
+        -2,
+        1
+       ],
+       "23": [
+        1,
+        0,
+        -1
+       ],
+       "29": [
+        1,
+        0,
+        -1
+       ],
+       "31": [
+        1,
+        0,
+        -1
+       ]
+      },
+      "size_one": true,
+      "lmfdb": []
+     },
+     {
+      "c1": 2,
+      "conductor": 4400,
+      "real_embeddings": 4,
+      "kind": "even (both shells outside their bands)",
+      "factors": {
+       "7": [
+        1,
+        0,
+        1
+       ],
+       "13": [
+        1,
+        0,
+        -1
+       ],
+       "17": [
+        1,
+        0,
+        -1
+       ],
+       "19": [
+        1,
+        2,
+        1
+       ],
+       "23": [
+        1,
+        0,
+        -1
+       ],
+       "29": [
+        1,
+        0,
+        -1
+       ],
+       "31": [
+        1,
+        0,
+        -1
+       ]
+      },
+      "size_one": true,
+      "lmfdb": []
+     },
+     {
+      "c1": 3,
+      "conductor": 103525,
+      "real_embeddings": 4,
+      "kind": "even (both shells outside their bands)",
+      "factors": {
+       "7": [
+        1,
+        0,
+        1
+       ],
+       "11": [
+        1,
+        2,
+        1
+       ],
+       "13": [
+        1,
+        0,
+        -1
+       ],
+       "17": [
+        1,
+        0,
+        -1
+       ],
+       "19": [
+        1,
+        0,
+        -1
+       ],
+       "23": [
+        1,
+        0,
+        1
+       ],
+       "29": [
+        1,
+        2,
+        1
+       ],
+       "31": [
+        1,
+        -2,
+        1
+       ]
+      },
+      "size_one": true,
+      "lmfdb": null
+     },
+     {
+      "c1": 4,
+      "conductor": 146320,
+      "real_embeddings": 4,
+      "kind": "even (both shells outside their bands)",
+      "factors": {
+       "7": [
+        1,
+        0,
+        -1
+       ],
+       "11": [
+        1,
+        2,
+        1
+       ],
+       "13": [
+        1,
+        0,
+        -1
+       ],
+       "17": [
+        1,
+        0,
+        1
+       ],
+       "19": [
+        1,
+        2,
+        1
+       ],
+       "23": [
+        1,
+        0,
+        -1
+       ],
+       "29": [
+        1,
+        0,
+        -1
+       ]
+      },
+      "size_one": true,
+      "lmfdb": null
+     },
+     {
+      "c1": 5,
+      "conductor": 200405,
+      "real_embeddings": 4,
+      "kind": "even (both shells outside their bands)",
+      "factors": {
+       "7": [
+        1,
+        0,
+        1
+       ],
+       "11": [
+        1,
+        0,
+        -1
+       ],
+       "13": [
+        1,
+        0,
+        1
+       ],
+       "17": [
+        1,
+        0,
+        1
+       ],
+       "19": [
+        1,
+        0,
+        -1
+       ],
+       "23": [
+        1,
+        0,
+        1
+       ],
+       "29": [
+        1,
+        0,
+        -1
+       ],
+       "31": [
+        1,
+        0,
+        -1
+       ]
+      },
+      "size_one": true,
+      "lmfdb": null
+     },
+     {
+      "c1": 6,
+      "conductor": 1045,
+      "real_embeddings": 4,
+      "kind": "even (both shells outside their bands)",
+      "factors": {
+       "7": [
+        1,
+        0,
+        1
+       ],
+       "13": [
+        1,
+        0,
+        -1
+       ],
+       "17": [
+        1,
+        0,
+        1
+       ],
+       "23": [
+        1,
+        0,
+        -1
+       ],
+       "29": [
+        1,
+        2,
+        1
+       ],
+       "31": [
+        1,
+        0,
+        -1
+       ]
+      },
+      "size_one": true,
+      "lmfdb": []
+     }
+    ]
+   }
+  },
+  "regge_equation_on_the_three_sphere_meshes": {
+   "5-cell": {
+    "missing_angle_at_an_edge": 2.590307055157262,
+    "Lambda_l2_mesh": 14.65298947245645,
+    "Lambda_l2_round_sphere": 2.5,
+    "ratio": 5.861195788982581
+   },
+   "16-cell": {
+    "missing_angle_at_an_edge": 1.3593476378164873,
+    "Lambda_l2_mesh": 5.767223596139719,
+    "Lambda_l2_round_sphere": 2.0000000000000004,
+    "ratio": 2.8836117980698592
+   },
+   "8-cell": {
+    "missing_angle_at_an_edge": 1.5707963267948966,
+    "Lambda_l2_mesh": 2.0943951023931953,
+    "Lambda_l2_round_sphere": 1.0,
+    "ratio": 2.0943951023931953
+   },
+   "24-cell": {
+    "missing_angle_at_an_edge": 0.5512855984325302,
+    "Lambda_l2_mesh": 1.559271140088504,
+    "Lambda_l2_round_sphere": 1.0,
+    "ratio": 1.559271140088504
+   },
+   "600-cell": {
+    "missing_angle_at_an_edge": 0.12838822047571252,
+    "Lambda_l2_mesh": 0.43576407034967946,
+    "Lambda_l2_round_sphere": 0.38196601125010515,
+    "ratio": 1.1408451472514611
+   }
+  },
+  "three_conjugate_shells": {
+   "N = 9, vertices, three conjugate shells (x12 each)": {
+    "cubic": [
+     1,
+     -8,
+     16,
+     -6
+    ],
+    "field_disc": 564,
+    "field_polynomial": "x^3 - x^2 - 5*x + 3",
+    "six_numbers_pass": "15 of 15",
+    "counts_equal_curve": "15 of 15",
+    "strip": [
+     {
+      "c": -8,
+      "conductor_norm": 557784,
+      "bad": [
+       [
+        2,
+        1,
+        3
+       ],
+       [
+        3,
+        1,
+        1
+       ],
+       [
+        3,
+        1,
+        1
+       ],
+       [
+        61,
+        1,
+        1
+       ],
+       [
+        127,
+        1,
+        1
+       ]
+      ],
+      "sign": -1
+     },
+     {
+      "c": -7,
+      "conductor_norm": 91143,
+      "bad": [
+       [
+        3,
+        1,
+        1
+       ],
+       [
+        3,
+        1,
+        1
+       ],
+       [
+        13,
+        1,
+        1
+       ],
+       [
+        19,
+        1,
+        1
+       ],
+       [
+        41,
+        1,
+        1
+       ]
+      ],
+      "sign": -1
+     },
+     {
+      "c": -6,
+      "conductor_norm": 4248,
+      "bad": [
+       [
+        2,
+        1,
+        3
+       ],
+       [
+        3,
+        1,
+        1
+       ],
+       [
+        3,
+        1,
+        1
+       ],
+       [
+        59,
+        1,
+        1
+       ]
+      ],
+      "sign": -1,
+      "lmfdb": "not in the LMFDB (0 curves of this norm there)",
+      "rank": []
+     },
+     {
+      "c": -5,
+      "conductor_norm": 657,
+      "bad": [
+       [
+        3,
+        1,
+        1
+       ],
+       [
+        3,
+        1,
+        1
+       ],
+       [
+        73,
+        1,
+        1
+       ]
+      ],
+      "sign": 1,
+      "lmfdb": "not in the LMFDB (0 curves of this norm there)",
+      "rank": []
+     },
+     {
+      "c": -4,
+      "conductor_norm": 4392,
+      "bad": [
+       [
+        2,
+        1,
+        3
+       ],
+       [
+        3,
+        1,
+        1
+       ],
+       [
+        3,
+        1,
+        1
+       ],
+       [
+        61,
+        1,
+        1
+       ]
+      ],
+      "sign": 1,
+      "lmfdb": "not in the LMFDB (0 curves of this norm there)",
+      "rank": []
+     },
+     {
+      "c": -3,
+      "conductor_norm": 5301,
+      "bad": [
+       [
+        3,
+        1,
+        1
+       ],
+       [
+        3,
+        1,
+        1
+       ],
+       [
+        19,
+        1,
+        1
+       ],
+       [
+        31,
+        1,
+        1
+       ]
+      ],
+      "sign": 1
+     },
+     {
+      "c": -2,
+      "conductor_norm": 936,
+      "bad": [
+       [
+        2,
+        1,
+        3
+       ],
+       [
+        3,
+        1,
+        1
+       ],
+       [
+        3,
+        1,
+        1
+       ],
+       [
+        13,
+        1,
+        1
+       ]
+      ],
+      "sign": -1,
+      "lmfdb": "not in the LMFDB (0 curves of this norm there)",
+      "rank": []
+     },
+     {
+      "c": -1,
+      "conductor_norm": 153,
+      "bad": [
+       [
+        3,
+        1,
+        1
+       ],
+       [
+        3,
+        1,
+        1
+       ],
+       [
+        17,
+        1,
+        1
+       ]
+      ],
+      "sign": -1,
+      "lmfdb": [
+       "3.3.564.1-153.1-d"
+      ],
+      "rank": [
+       1
+      ]
+     },
+     {
+      "c": 0,
+      "conductor_norm": 9432,
+      "bad": [
+       [
+        2,
+        1,
+        3
+       ],
+       [
+        3,
+        1,
+        1
+       ],
+       [
+        3,
+        1,
+        1
+       ],
+       [
+        131,
+        1,
+        1
+       ]
+      ],
+      "sign": -1
+     },
+     {
+      "c": 1,
+      "conductor_norm": 38223,
+      "bad": [
+       [
+        3,
+        1,
+        1
+       ],
+       [
+        3,
+        1,
+        1
+       ],
+       [
+        31,
+        1,
+        1
+       ],
+       [
+        137,
+        1,
+        1
+       ]
+      ],
+      "sign": -1
+     },
+     {
+      "c": 2,
+      "conductor_norm": 94536,
+      "bad": [
+       [
+        2,
+        1,
+        3
+       ],
+       [
+        3,
+        1,
+        1
+       ],
+       [
+        3,
+        1,
+        1
+       ],
+       [
+        13,
+        1,
+        1
+       ],
+       [
+        101,
+        1,
+        1
+       ]
+      ],
+      "sign": -1
+     },
+     {
+      "c": 3,
+      "conductor_norm": 130509,
+      "bad": [
+       [
+        3,
+        1,
+        1
+       ],
+       [
+        3,
+        1,
+        1
+       ],
+       [
+        17,
+        1,
+        1
+       ],
+       [
+        853,
+        1,
+        1
+       ]
+      ],
+      "sign": 1
+     },
+     {
+      "c": 4,
+      "conductor_norm": 1820376,
+      "bad": [
+       [
+        2,
+        1,
+        3
+       ],
+       [
+        3,
+        1,
+        1
+       ],
+       [
+        3,
+        1,
+        1
+       ],
+       [
+        131,
+        1,
+        1
+       ],
+       [
+        193,
+        1,
+        1
+       ]
+      ],
+      "sign": 1
+     },
+     {
+      "c": 5,
+      "conductor_norm": 19455507,
+      "bad": [
+       [
+        3,
+        1,
+        1
+       ],
+       [
+        3,
+        1,
+        1
+       ],
+       [
+        31,
+        1,
+        1
+       ],
+       [
+        137,
+        1,
+        1
+       ],
+       [
+        509,
+        1,
+        1
+       ]
+      ],
+      "sign": 1
+     },
+     {
+      "c": 6,
+      "conductor_norm": 92928888,
+      "bad": [
+       [
+        2,
+        1,
+        3
+       ],
+       [
+        3,
+        1,
+        1
+       ],
+       [
+        3,
+        1,
+        1
+       ],
+       [
+        13,
+        1,
+        1
+       ],
+       [
+        101,
+        1,
+        1
+       ],
+       [
+        983,
+        1,
+        1
+       ]
+      ],
+      "sign": -1
+     },
+     {
+      "c": 7,
+      "conductor_norm": 107930943,
+      "bad": [
+       [
+        3,
+        1,
+        1
+       ],
+       [
+        3,
+        1,
+        1
+       ],
+       [
+        17,
+        1,
+        1
+       ],
+       [
+        827,
+        1,
+        1
+       ],
+       [
+        853,
+        1,
+        1
+       ]
+      ],
+      "sign": -1
+     },
+     {
+      "c": 8,
+      "conductor_norm": 34587144,
+      "bad": [
+       [
+        2,
+        1,
+        3
+       ],
+       [
+        3,
+        1,
+        1
+       ],
+       [
+        3,
+        1,
+        1
+       ],
+       [
+        19,
+        1,
+        1
+       ],
+       [
+        131,
+        1,
+        1
+       ],
+       [
+        193,
+        1,
+        1
+       ]
+      ],
+      "sign": 1
+     }
+    ]
+   },
+   "Klein, spin 1 and its conjugates (x3 each)": {
+    "cubic": [
+     1,
+     -14,
+     49,
+     -49
+    ],
+    "field_disc": 49,
+    "field_polynomial": "x^3 - x^2 - 2*x + 1",
+    "six_numbers_pass": "12 of 12",
+    "counts_equal_curve": "12 of 12",
+    "strip": [
+     {
+      "c": -8,
+      "conductor_norm": 133783,
+      "bad": [
+       [
+        13,
+        1,
+        1
+       ],
+       [
+        41,
+        1,
+        1
+       ],
+       [
+        251,
+        1,
+        1
+       ]
+      ],
+      "sign": -1
+     },
+     {
+      "c": -7,
+      "conductor_norm": 889,
+      "bad": [
+       [
+        7,
+        1,
+        1
+       ],
+       [
+        127,
+        1,
+        1
+       ]
+      ],
+      "sign": 1,
+      "lmfdb": [
+       "3.3.49.1-889.1-a",
+       "3.3.49.1-889.2-a",
+       "3.3.49.1-889.3-a"
+      ],
+      "rank": [
+       0
+      ]
+     },
+     {
+      "c": -6,
+      "conductor_norm": 1763,
+      "bad": [
+       [
+        41,
+        1,
+        1
+       ],
+       [
+        43,
+        1,
+        1
+       ]
+      ],
+      "sign": -1,
+      "lmfdb": [
+       "3.3.49.1-1763.2-a",
+       "3.3.49.1-1763.3-a",
+       "3.3.49.1-1763.6-a"
+      ],
+      "rank": [
+       1
+      ]
+     },
+     {
+      "c": -5,
+      "conductor_norm": 4901,
+      "bad": [
+       [
+        13,
+        1,
+        1
+       ],
+       [
+        13,
+        1,
+        1
+       ],
+       [
+        29,
+        1,
+        1
+       ]
+      ],
+      "sign": 1,
+      "lmfdb": "not in the LMFDB (0 curves of this norm there)",
+      "rank": []
+     },
+     {
+      "c": -4,
+      "conductor_norm": 3731,
+      "bad": [
+       [
+        7,
+        1,
+        1
+       ],
+       [
+        13,
+        1,
+        1
+       ],
+       [
+        41,
+        1,
+        1
+       ]
+      ],
+      "sign": -1,
+      "lmfdb": "not in the LMFDB (0 curves of this norm there)",
+      "rank": []
+     },
+     {
+      "c": -3,
+      "conductor_norm": 791,
+      "bad": [
+       [
+        7,
+        1,
+        1
+       ],
+       [
+        113,
+        1,
+        1
+       ]
+      ],
+      "sign": 1,
+      "lmfdb": [
+       "3.3.49.1-791.1-f",
+       "3.3.49.1-791.2-f",
+       "3.3.49.1-791.3-f"
+      ],
+      "rank": [
+       0
+      ]
+     },
+     {
+      "c": -2,
+      "conductor_norm": 9073,
+      "bad": [
+       [
+        43,
+        1,
+        1
+       ],
+       [
+        211,
+        1,
+        1
+       ]
+      ],
+      "sign": -1
+     },
+     {
+      "c": -1,
+      "conductor_norm": 131573,
+      "bad": [
+       [
+        13,
+        1,
+        1
+       ],
+       [
+        29,
+        1,
+        1
+       ],
+       [
+        349,
+        1,
+        1
+       ]
+      ],
+      "sign": 1
+     },
+     {
+      "c": 0,
+      "conductor_norm": 48503,
+      "bad": [
+       [
+        7,
+        1,
+        1
+       ],
+       [
+        13,
+        1,
+        1
+       ],
+       [
+        13,
+        1,
+        1
+       ],
+       [
+        41,
+        1,
+        1
+       ]
+      ],
+      "sign": -1
+     },
+     {
+      "c": 1,
+      "conductor_norm": 86897,
+      "bad": [
+       [
+        113,
+        1,
+        1
+       ],
+       [
+        769,
+        1,
+        1
+       ]
+      ],
+      "sign": -1
+     },
+     {
+      "c": 2,
+      "conductor_norm": 224293,
+      "bad": [
+       [
+        211,
+        1,
+        1
+       ],
+       [
+        1063,
+        1,
+        1
+       ]
+      ],
+      "sign": 1
+     },
+     {
+      "c": 3,
+      "conductor_norm": 921011,
+      "bad": [
+       [
+        7,
+        1,
+        1
+       ],
+       [
+        13,
+        1,
+        1
+       ],
+       [
+        29,
+        1,
+        1
+       ],
+       [
+        349,
+        1,
+        1
+       ]
+      ],
+      "sign": 1
+     },
+     {
+      "c": 4,
+      "conductor_norm": 160433,
+      "bad": [
+       [
+        7,
+        1,
+        1
+       ],
+       [
+        13,
+        1,
+        1
+       ],
+       [
+        41,
+        1,
+        1
+       ],
+       [
+        43,
+        1,
+        1
+       ]
+      ],
+      "sign": -1
+     },
+     {
+      "c": 5,
+      "conductor_norm": 204468641,
+      "bad": [
+       [
+        13,
+        1,
+        1
+       ],
+       [
+        113,
+        1,
+        1
+       ],
+       [
+        181,
+        1,
+        1
+       ],
+       [
+        769,
+        1,
+        1
+       ]
+      ],
+      "sign": -1
+     },
+     {
+      "c": 6,
+      "conductor_norm": 659197127,
+      "bad": [
+       [
+        211,
+        1,
+        1
+       ],
+       [
+        1063,
+        1,
+        1
+       ],
+       [
+        2939,
+        1,
+        1
+       ]
+      ],
+      "sign": 1
+     },
+     {
+      "c": 7,
+      "conductor_norm": 255970211,
+      "bad": [
+       [
+        7,
+        1,
+        1
+       ],
+       [
+        29,
+        1,
+        1
+       ],
+       [
+        349,
+        1,
+        1
+       ],
+       [
+        3613,
+        1,
+        1
+       ]
+      ],
+      "sign": -1
+     },
+     {
+      "c": 8,
+      "conductor_norm": 100408139,
+      "bad": [
+       [
+        13,
+        1,
+        1
+       ],
+       [
+        13,
+        1,
+        1
+       ],
+       [
+        41,
+        1,
+        1
+       ],
+       [
+        43,
+        1,
+        1
+       ],
+       [
+        337,
+        1,
+        1
+       ]
+      ],
+      "sign": 1
+     }
+    ]
+   }
+  }
+ },
+ "exact_waves": {
+  "tally": {
+   "zero, a wave that never returns": 31,
+   "zero, none found": 2,
+   "no zero, a wave that never returns": 0,
+   "no zero, torsion waves only": 7,
+   "no zero, no wave": 37
+  },
+  "slope": {
+   "simple_fraction": "32 of 32",
+   "predicted_waves": [
+    {
+     "family": "dodecahedron vertices, shells T1 and T2",
+     "c": 8,
+     "found_in_box_16": true,
+     "X": "23/3 + (-17/5) sqrt(5)"
+    },
+    {
+     "family": "Klein faces, shells 8 and 8",
+     "c": -1,
+     "found_in_box_16": false,
+     "X": null
+    }
+   ]
+  },
+  "zero_with_a_wave": "33 of 33 (31 in the first box; dodecahedron c = 8 in box 16; Klein faces c = -1 in box 40)",
+  "unit_waves": {
+   "unit_waves": [
+    {
+     "k": 0,
+     "c": -1,
+     "X": "-1/phi",
+     "Y": "phi^0",
+     "t": "2 - sqrt5",
+     "order_of_the_wave": 8,
+     "conductor_norm": 31,
+     "sign": 1,
+     "predicted": false,
+     "order_of_zero": 0,
+     "leading_value": 0.3599289594980392,
+     "seconds": 0.0,
+     "L(1)": 0.3599289594980392
+    },
+    {
+     "k": 1,
+     "c": 0,
+     "X": "-1/phi",
+     "Y": "phi^2",
+     "t": "3 - sqrt5",
+     "order_of_the_wave": 0,
+     "conductor_norm": 704,
+     "sign": -1,
+     "predicted": false,
+     "order_of_zero": 1,
+     "leading_value": 1.27472228317901,
+     "seconds": 0.0,
+     "L(1)": 0.0,
+     "height": 0.681360001293371,
+     "slope_ratio": 1.0000000000000002
+    },
+    {
+     "k": 2,
+     "c": 4,
+     "X": "-1/phi",
+     "Y": "phi^4",
+     "t": "7 - sqrt5",
+     "order_of_the_wave": 0,
+     "conductor_norm": 20416,
+     "sign": -1,
+     "predicted": false,
+     "order_of_zero": 1,
+     "leading_value": 3.714758471110569,
+     "seconds": 0.1,
+     "L(1)": 0.0,
+     "height": 1.4597716262657507,
+     "slope_ratio": 4.0
+    },
+    {
+     "k": 3,
+     "c": 15,
+     "X": "-1/phi",
+     "Y": "phi^6",
+     "t": "18 - sqrt5",
+     "order_of_the_wave": 0,
+     "conductor_norm": 29184991,
+     "sign": 1,
+     "predicted": true,
+     "order_of_zero": 2,
+     "leading_value": 10.466570892677636,
+     "seconds": 3.8,
+     "L(1)": -1.4709829213797637e-16,
+     "waves_found": 4
+    },
+    {
+     "k": 4,
+     "c": 44,
+     "X": "-1/phi",
+     "Y": "phi^8",
+     "t": "47 - sqrt5",
+     "order_of_the_wave": 0,
+     "conductor_norm": 10550600896,
+     "sign": 1,
+     "predicted": true,
+     "order_of_zero": 2,
+     "leading_value": 40.19696211622182,
+     "seconds": 55.7,
+     "L(1)": -4.7907044210572964e-17,
+     "waves_found": 4
+    },
+    {
+     "k": 5,
+     "c": 120,
+     "X": "-1/phi",
+     "Y": "phi^10",
+     "t": "123 - sqrt5",
+     "order_of_the_wave": 0,
+     "conductor_norm": 3452073326656,
+     "sign": 1,
+     "predicted": true
+    }
+   ],
+   "summary": {
+    "zero_predicted_from_a_unit_wave": "2 of 2 computed (c = 15, 44); c = 120 has sign + and is not computed"
+   },
+   "klein_faces_c_-1": {
+    "fraction_times_height": 4.027558852029734,
+    "largest_height_found_elsewhere": 6.043395897089292,
+    "note": "fraction is 1/2, 1, 2, 4 or 8 in the 32 cases of slope.py"
+   }
+  },
+  "larger_box": {
+   "box": 60,
+   "dodecahedron vertices, c = 15": {
+    "order_of_zero": 2,
+    "waves_found": 14,
+    "that_never_return": 14,
+    "seconds": 9.1,
+    "least_wave": {
+     "X": "1/2 + (-1/2) sqrt(5)",
+     "height": 2.1834999359074314
+    },
+    "second_wave": {
+     "X": "53/6 + (43/10) sqrt(5)",
+     "Y": "120/11 + (-279/55) sqrt(5)",
+     "height": 7.452591309829861,
+     "regulator": 13.82559083390752
+    },
+    "fraction_times_regulator": 55.30236333563009,
+    "ratio": 4.000000000000001
+   },
+   "dodecahedron vertices, c = 44": {
+    "order_of_zero": 2,
+    "waves_found": 6,
+    "that_never_return": 6,
+    "seconds": 12.0,
+    "least_wave": {
+     "X": "1/2 + (-1/2) sqrt(5)",
+     "height": 2.902019059582388
+    },
+    "second_wave": {
+     "X": "643/458 + (-535/458) sqrt(5)",
+     "Y": "1009/22 + (9/22) sqrt(5)",
+     "height": 9.156580875688821,
+     "regulator": 26.05024705632527
+    },
+    "fraction_times_regulator": 833.6079058024087,
+    "ratio": 32.00000000000001
+   },
+   "Klein faces, c = -1": {
+    "order_of_zero": 1,
+    "waves_found": 4,
+    "that_never_return": 4,
+    "seconds": 10.3,
+    "least_wave": {
+     "X": "21/8 + (39/40) sqrt(7)",
+     "height": 8.055117704059466
+    },
+    "fraction_times_height": 4.027558852029734,
+    "ratio": 0.5000000000000001
+   }
+  },
+  "sign_along_the_unit_waves": {
+   "rows": [
+    {
+     "k": 0,
+     "c": -1,
+     "lucas": 2,
+     "order_of_the_wave": 8,
+     "conductor_norm": 31,
+     "sign": 1
+    },
+    {
+     "k": 1,
+     "c": 0,
+     "lucas": 3,
+     "order_of_the_wave": 0,
+     "conductor_norm": 704,
+     "sign": -1
+    },
+    {
+     "k": 2,
+     "c": 4,
+     "lucas": 7,
+     "order_of_the_wave": 0,
+     "conductor_norm": 20416,
+     "sign": -1
+    },
+    {
+     "k": 3,
+     "c": 15,
+     "lucas": 18,
+     "order_of_the_wave": 0,
+     "conductor_norm": 29184991,
+     "sign": 1
+    },
+    {
+     "k": 4,
+     "c": 44,
+     "lucas": 47,
+     "order_of_the_wave": 0,
+     "conductor_norm": 10550600896,
+     "sign": 1
+    },
+    {
+     "k": 5,
+     "c": 120,
+     "lucas": 123,
+     "order_of_the_wave": 0,
+     "conductor_norm": 3452073326656,
+     "sign": 1
+    },
+    {
+     "k": 6,
+     "c": 319,
+     "lucas": 322,
+     "order_of_the_wave": 0,
+     "conductor_norm": 1114136322359071,
+     "sign": -1
+    },
+    {
+     "k": 7,
+     "c": 840,
+     "lucas": 843,
+     "order_of_the_wave": 0,
+     "conductor_norm": 358869644332657216,
+     "sign": 1
+    },
+    {
+     "k": 8,
+     "c": 2204,
+     "lucas": 2207,
+     "order_of_the_wave": 0,
+     "conductor_norm": 115560605394437722816,
+     "sign": 1
+    },
+    {
+     "k": 9,
+     "c": 5775,
+     "lucas": 5778,
+     "order_of_the_wave": 0,
+     "conductor_norm": 37210423568194050363871,
+     "sign": -1
+    },
+    {
+     "k": 10,
+     "c": 15124,
+     "lucas": 15127,
+     "order_of_the_wave": 0,
+     "conductor_norm": 11981653395207714519134656,
+     "sign": 1
+    }
+   ],
+   "sign_plus_for_k_at_least_3": "6 of 8"
+  },
+  "double_zeros": "dodecahedron pair at c = 15 and c = 44: sign +, zero of order 2, predicted from the unit wave (-1/phi, phi^6) and (-1/phi, phi^8); two independent waves found at 2 of 2; (L''(1)/2) sqrt5 / (period x period x regulator) = 4 and 32",
+  "by_family": {
+   "dodecahedron vertices, shells T1 and T2": [
+    {
+     "c": -11,
+     "X": "1 + (1) sqrt(5)",
+     "Y": "-7/4 + (3/4) sqrt(5)",
+     "height": 2.116438208411651,
+     "slope": 2.2854647365983918,
+     "ratio": 2.0,
+     "fraction": "2",
+     "box": 8
+    },
+    {
+     "c": -10,
+     "X": "1/2 + (-1/2) sqrt(5)",
+     "Y": "-7/2 + (3/2) sqrt(5)",
+     "height": 1.4597716262657507,
+     "slope": 3.714758471110569,
+     "ratio": 4.0,
+     "fraction": "4",
+     "box": 8
+    },
+    {
+     "c": -6,
+     "X": "1/2 + (-1/2) sqrt(5)",
+     "Y": "-3/2 + (1/2) sqrt(5)",
+     "height": 0.681360001293371,
+     "slope": 1.27472228317901,
+     "ratio": 1.0000000000000002,
+     "fraction": "1",
+     "box": 8
+    },
+    {
+     "c": -3,
+     "X": "1/2 + (1/2) sqrt(5)",
+     "Y": "2 + (-1) sqrt(5)",
+     "height": 1.1922452462132789,
+     "slope": 1.1283988117225934,
+     "ratio": 0.5000000000000001,
+     "fraction": "1/2",
+     "box": 8
+    },
+    {
+     "c": 0,
+     "X": "1/2 + (-1/2) sqrt(5)",
+     "Y": "3/2 + (1/2) sqrt(5)",
+     "height": 0.681360001293371,
+     "slope": 1.27472228317901,
+     "ratio": 1.0000000000000002,
+     "fraction": "1",
+     "box": 8
+    },
+    {
+     "c": 4,
+     "X": "1/2 + (-1/2) sqrt(5)",
+     "Y": "7/2 + (3/2) sqrt(5)",
+     "height": 1.4597716262657507,
+     "slope": 3.714758471110569,
+     "ratio": 4.0,
+     "fraction": "4",
+     "box": 8
+    },
+    {
+     "c": 5,
+     "X": "-1 + (1) sqrt(5)",
+     "Y": "7 + (-3) sqrt(5)",
+     "height": 2.116438208411651,
+     "slope": 2.2854647365983918,
+     "ratio": 2.0,
+     "fraction": "2",
+     "box": 8
+    },
+    {
+     "c": 8,
+     "X": "23/3 + (-17/5) sqrt(5)",
+     "Y": "-25/33 + (3/11) sqrt(5)",
+     "height": 6.043395897089292,
+     "slope": 8.749040096914216,
+     "ratio": 4.0,
+     "fraction": "4",
+     "box": 16
+    }
+   ],
+   "Klein vertices, shells 8 and 8": [
+    {
+     "c": -11,
+     "X": "2/7 + (-13/14) sqrt(2)",
+     "Y": "-18/161 + (-1/161) sqrt(2)",
+     "height": 4.530496066366334,
+     "slope": 3.2796413884480473,
+     "ratio": 1.9999999999999996,
+     "fraction": "2",
+     "box": 8
+    },
+    {
+     "c": -7,
+     "X": "-1 + (-3/2) sqrt(2)",
+     "Y": "-2/7 + (-1/14) sqrt(2)",
+     "height": 2.4467569517185486,
+     "slope": 1.754443166164107,
+     "ratio": 1.0,
+     "fraction": "1",
+     "box": 8
+    },
+    {
+     "c": -5,
+     "X": "0 + (-1) sqrt(2)",
+     "Y": "-1 + (-1/2) sqrt(2)",
+     "height": 0.8233023514414137,
+     "slope": 1.029818164770476,
+     "ratio": 1.0000000000000002,
+     "fraction": "1",
+     "box": 8
+    },
+    {
+     "c": -2,
+     "X": "1 + (1/2) sqrt(2)",
+     "Y": "-1 + (1/2) sqrt(2)",
+     "height": 1.3934771669554202,
+     "slope": 1.5072401995566498,
+     "ratio": 0.5,
+     "fraction": "1/2",
+     "box": 8
+    },
+    {
+     "c": 1,
+     "X": "2 + (1) sqrt(2)",
+     "Y": "0 + (-1/2) sqrt(2)",
+     "height": 0.8233023514414137,
+     "slope": 1.029818164770476,
+     "ratio": 1.0000000000000002,
+     "fraction": "1",
+     "box": 8
+    },
+    {
+     "c": 3,
+     "X": "1 + (-3/2) sqrt(2)",
+     "Y": "4 + (1) sqrt(2)",
+     "height": 2.4467569517185486,
+     "slope": 1.754443166164107,
+     "ratio": 1.0,
+     "fraction": "1",
+     "box": 8
+    },
+    {
+     "c": 7,
+     "X": "-2/7 + (-13/14) sqrt(2)",
+     "Y": "9 + (1/2) sqrt(2)",
+     "height": 4.530496066366334,
+     "slope": 3.2796413884480473,
+     "ratio": 1.9999999999999996,
+     "fraction": "2",
+     "box": 8
+    }
+   ],
+   "Klein vertices, shells 7 and 7": [
+    {
+     "c": -12,
+     "X": "-1/2 + (1/2) sqrt(17)",
+     "Y": "-13/8 + (3/8) sqrt(17)",
+     "height": 1.2685909152277048,
+     "slope": 2.742376262649061,
+     "ratio": 8.0,
+     "fraction": "8",
+     "box": 8
+    },
+    {
+     "c": -10,
+     "X": "-1/4 + (-1/4) sqrt(17)",
+     "Y": "-13/4 + (3/4) sqrt(17)",
+     "height": 2.0687022606412646,
+     "slope": 3.098551330189563,
+     "ratio": 4.0,
+     "fraction": "4",
+     "box": 8
+    },
+    {
+     "c": -8,
+     "X": "-3/2 + (-1/2) sqrt(17)",
+     "Y": "-5/4 + (-1/4) sqrt(17)",
+     "height": 0.758814044432583,
+     "slope": 0.4404902549795214,
+     "ratio": 0.9999999999999999,
+     "fraction": "1",
+     "box": 8
+    },
+    {
+     "c": -6,
+     "X": "-1/2 + (0) sqrt(17)",
+     "Y": "1/4 + (-1/4) sqrt(17)",
+     "height": 1.0321507302286388,
+     "slope": 1.3260009607660335,
+     "ratio": 1.0000000000000002,
+     "fraction": "1",
+     "box": 8
+    },
+    {
+     "c": -1,
+     "X": "1/2 + (0) sqrt(17)",
+     "Y": "1/4 + (-1/4) sqrt(17)",
+     "height": 1.0321507302286388,
+     "slope": 1.3260009607660335,
+     "ratio": 1.0000000000000002,
+     "fraction": "1",
+     "box": 8
+    },
+    {
+     "c": 1,
+     "X": "3/2 + (-1/2) sqrt(17)",
+     "Y": "5/2 + (1/2) sqrt(17)",
+     "height": 0.758814044432583,
+     "slope": 0.4404902549795214,
+     "ratio": 0.9999999999999999,
+     "fraction": "1",
+     "box": 8
+    },
+    {
+     "c": 3,
+     "X": "-1/4 + (-1/4) sqrt(17)",
+     "Y": "13/4 + (3/4) sqrt(17)",
+     "height": 2.0687022606412646,
+     "slope": 3.098551330189563,
+     "ratio": 4.0,
+     "fraction": "4",
+     "box": 8
+    },
+    {
+     "c": 5,
+     "X": "1/2 + (1/2) sqrt(17)",
+     "Y": "13/2 + (-3/2) sqrt(17)",
+     "height": 1.2685909152277048,
+     "slope": 2.742376262649061,
+     "ratio": 8.0,
+     "fraction": "8",
+     "box": 8
+    }
+   ],
+   "Klein faces, shells 8 and 8": [
+    {
+     "c": -12,
+     "X": "7/6 + (-1/6) sqrt(7)",
+     "Y": "-1/6 + (1/42) sqrt(7)",
+     "height": 3.0768356640240584,
+     "slope": 5.180910890486507,
+     "ratio": 3.9999999999999996,
+     "fraction": "4",
+     "box": 8
+    },
+    {
+     "c": -11,
+     "X": "1 + (1/2) sqrt(7)",
+     "Y": "1/3 + (-1/6) sqrt(7)",
+     "height": 2.335267827366871,
+     "slope": 2.6612780017831117,
+     "ratio": 2.0000000000000004,
+     "fraction": "2",
+     "box": 8
+    },
+    {
+     "c": -10,
+     "X": "5/6 + (-1/6) sqrt(7)",
+     "Y": "-1 + (1/3) sqrt(7)",
+     "height": 2.5823351216377675,
+     "slope": 2.444013442146382,
+     "ratio": 1.0,
+     "fraction": "1",
+     "box": 8
+    },
+    {
+     "c": -7,
+     "X": "3 + (-1) sqrt(7)",
+     "Y": "-3/2 + (1/2) sqrt(7)",
+     "height": 0.7462992086945137,
+     "slope": 1.0301030910447433,
+     "ratio": 2.0,
+     "fraction": "2",
+     "box": 8
+    },
+    {
+     "c": -4,
+     "X": "1 + (1/3) sqrt(7)",
+     "Y": "-5/6 + (-1/6) sqrt(7)",
+     "height": 2.5823351216377675,
+     "slope": 2.444013442146382,
+     "ratio": 1.0,
+     "fraction": "1",
+     "box": 8
+    },
+    {
+     "c": -3,
+     "X": "-1 + (1/2) sqrt(7)",
+     "Y": "4 + (-2) sqrt(7)",
+     "height": 2.335267827366871,
+     "slope": 2.6612780017831117,
+     "ratio": 2.0000000000000004,
+     "fraction": "2",
+     "box": 8
+    },
+    {
+     "c": -2,
+     "X": "-7/6 + (-1/6) sqrt(7)",
+     "Y": "7 + (-1) sqrt(7)",
+     "height": 3.0768356640240584,
+     "slope": 5.180910890486507,
+     "ratio": 3.9999999999999996,
+     "fraction": "4",
+     "box": 8
+    },
+    {
+     "c": -1,
+     "wave": null
+    },
+    {
+     "c": 0,
+     "X": "-5/6 + (-1/6) sqrt(7)",
+     "Y": "19/3 + (-7/3) sqrt(7)",
+     "height": 3.1737085818858457,
+     "slope": 6.965203935966159,
+     "ratio": 7.999999999999998,
+     "fraction": "8",
+     "box": 8
+    },
+    {
+     "c": 1,
+     "X": "5/3 + (1/3) sqrt(7)",
+     "Y": "9/2 + (-3/2) sqrt(7)",
+     "height": 2.5032268629495205,
+     "slope": 4.641713252376743,
+     "ratio": 8.0,
+     "fraction": "8",
+     "box": 8
+    }
+   ]
+  },
+  "worked_case": "massless dodecahedron, c = 4, t = 7 - sqrt5: X = -1/phi = (1 - sqrt5)/2, Y = phi^4 = (7 + 3 sqrt5)/2; X + 1/X = -sqrt5, Y + 1/Y = 7; the wave never returns; height 1.459772; slope ratio 4"
+ },
+ "cards_without_counterpart": {
+  "4 numbers of size sqrt p, curve over a real quadratic field, group N(SU(2) x SU(2))": [
+   "2.2.17.1-104.5-a",
+   "2.2.17.1-104.6-c",
+   "2.2.17.1-104.7-c",
+   "2.2.17.1-104.8-a",
+   "2.2.17.1-152.6-b",
+   "2.2.17.1-152.7-b",
+   "2.2.17.1-16.4-a",
+   "2.2.17.1-16.5-a",
+   "2.2.17.1-17.1-a",
+   "2.2.17.1-208.8-c",
+   "2.2.17.1-208.9-c",
+   "2.2.28.1-261.1-c",
+   "2.2.28.1-261.1-f",
+   "2.2.28.1-261.2-c",
+   "2.2.28.1-261.2-f",
+   "2.2.28.1-504.1-j",
+   "2.2.28.1-504.1-l",
+   "2.2.28.1-504.1-q",
+   "2.2.28.1-504.1-r",
+   "2.2.28.1-63.1-a",
+   "2.2.28.1-63.1-b",
+   "2.2.28.1-72.1-a",
+   "2.2.28.1-72.1-b",
+   "2.2.5.1-1349.1-a",
+   "2.2.5.1-1349.4-a",
+   "2.2.5.1-145.1-b",
+   "2.2.5.1-145.2-b",
+   "2.2.5.1-205.1-b",
+   "2.2.5.1-205.2-b",
+   "2.2.5.1-209.1-c",
+   "2.2.5.1-209.4-c",
+   "2.2.5.1-2581.1-a",
+   "2.2.5.1-2581.4-a",
+   "2.2.5.1-2945.2-b",
+   "2.2.5.1-2945.3-b",
+   "2.2.5.1-31.1-a",
+   "2.2.5.1-31.2-a",
+   "2.2.5.1-320.1-b",
+   "2.2.5.1-320.1-c",
+   "2.2.5.1-3245.1-a",
+   "2.2.5.1-3245.4-a",
+   "2.2.5.1-605.1-a",
+   "2.2.5.1-605.1-b",
+   "2.2.5.1-605.1-c",
+   "2.2.5.1-704.1-e",
+   "2.2.5.1-704.2-e",
+   "2.2.8.1-136.1-b",
+   "2.2.8.1-136.2-b",
+   "2.2.8.1-161.2-a",
+   "2.2.8.1-161.3-a",
+   "2.2.8.1-1736.2-d",
+   "2.2.8.1-1736.3-d",
+   "2.2.8.1-1817.1-b",
+   "2.2.8.1-1817.4-b",
+   "2.2.8.1-329.2-a",
+   "2.2.8.1-329.3-a",
+   "2.2.8.1-392.1-b",
+   "2.2.8.1-952.2-a",
+   "2.2.8.1-952.3-a"
+  ],
+  "the same, above the range of the LMFDB or not in it": "dodecahedron vertices at the massless point c = 4: conductor norm 20416, sign -, zero of order 1",
+  "2 numbers of size sqrt p over Q, not in the deck": [
+   "117.a",
+   "147.a",
+   "200.c",
+   "275.a",
+   "336.a",
+   "360.e",
+   "39.a",
+   "448.d",
+   "507.a",
+   "55.a",
+   "56.a",
+   "605.b",
+   "64.a",
+   "880.h",
+   "960.n"
+  ],
+  "2 numbers of size 1, weight-1 forms": [
+   [
+    "2 x 2 and 2' x 2' (4 + 4)",
+    -4,
+    720,
+    [
+     "720/1/j/a/559/1"
+    ]
+   ],
+   [
+    "2 x 2 and 2' x 2' (4 + 4)",
+    -3,
+    2755,
+    [
+     "2755/1/b/a/2754/1",
+     "2755/1/b/b/2754/1"
+    ]
+   ],
+   [
+    "2 x 2 and 2' x 2' (4 + 4)",
+    -2,
+    3600,
+    [
+     "3600/1/e/a/3151/1"
+    ]
+   ],
+   [
+    "2 x 2 and 2' x 2' (4 + 4)",
+    -1,
+    2475,
+    [
+     "2475/1/b/a/901/1"
+    ]
+   ],
+   [
+    "3 x 3 and 3' x 3' (9 + 9)",
+    -7,
+    475,
+    [
+     "475/1/c/a/151/1"
+    ]
+   ],
+   [
+    "3 x 3 and 3' x 3' (9 + 9)",
+    -6,
+    80,
+    [
+     "80/1/h/a/79/1"
+    ]
+   ],
+   [
+    "3 x 3 and 3' x 3' (9 + 9)",
+    -5,
+    1595,
+    [
+     "1595/1/e/a/1594/1",
+     "1595/1/e/b/1594/1"
+    ]
+   ],
+   [
+    "3 x 3 and 3' x 3' (9 + 9)",
+    -4,
+    880,
+    [
+     "880/1/i/a/769/1"
+    ]
+   ]
+  ],
+  "2 numbers of size 1, even kind": "19 looked up, none in the LMFDB"
+ },
+ "conjecture": {
+  "degree": "contradicts 'the dimension of the mesh': a curved plane gives 2 or 4 numbers of size sqrt p per shell in place of 4 of size p^(3/2)",
+  "transitions": "the special values of a pair are irrational (c = -mu, 4 - mu, -4 - mu); no whole c meets them",
+  "conductor": "supports: odd bad primes are the primes of the field where t meets 0, 4, -4, 150 of 150; an odd prime that meets a special value to an even power is bad in 25 of 25",
+  "fingerprint": {
+   "dodecahedron faces at c = vertices at c + 2": "23 of 23",
+   "Klein shells 6 and 6 at c = shells 8 and 8 at c + 1": "24 of 24",
+   "note": "dual cells (vertices and faces) carry the same L-functions at shifted c"
+  },
+  "values": "supports: L(1) sqrt(D) / (real period x real period) is one of ['1/8', '1/4', '1/2', '1', '2', '4', '8', '12'] in 69 of 69 cases with sign +, error below 4e-15; the real period is 2 pi^2 x density of states at t inside the band and (8 pi^2 / t) x density of states at 16 / t outside (6 of 6 each)",
+  "rank": {
+   "sign_plus_no_zero": 69,
+   "sign_plus": 69,
+   "sign_minus_order_1": 47,
+   "sign_minus": 47,
+   "note": "order of the zero at the centre against the sign",
+   "waves": {
+    "zero, a wave that never returns": 31,
+    "zero, none found": 2,
+    "no zero, a wave that never returns": 0,
+    "no zero, torsion waves only": 7,
+    "no zero, no wave": 37
+   },
+   "slope": "L'(1) sqrt(d) / (period x period x height of the wave) is a simple fraction in 32 of 32"
+  },
+  "group": "the rotation group indexes the shells and gives the multiplicities; its character field gives the field of the pair; the group of a pair is the normaliser of SU(2) x SU(2): mean x^2 near 1 and mean x^4 near 5 at 6 of 6 families",
+  "prediction": "39.a predicted on the {13,3} mesh from the line W = t^2, then counted: 11 of 11 primes; 3 never bad for sqrt 5: 0 of 107 strips; a zero at c = 15, 44 predicted from a unit wave: 2 of 2 (both of order 2); a second wave predicted from the double zero: 2 of 2; a wave predicted from a zero where the first box had none: 2 of 2"
+ },
+ "count_test": {
+  "passes_at_good_pairs": "178 of 178",
+  "note": "the test with one further count also passes at 7 of 38 bad pairs (t = 4 with -1 not a square, or a ramified prime with sum 0)"
+ }
+}

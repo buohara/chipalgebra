@@ -1,0 +1,2880 @@
+{
+ "agent": "cga-5d-2",
+ "date": "2026-12-18",
+ "started": "Fri Dec 18 21:18:34 EST 2026",
+ "mesh": "5D mesh of the conformal algebra: directions e1..e5, 32 kinds of cell",
+ "system": {
+  "name": "free field on the 5D mesh",
+  "equation": "u1 + u2 + u3 + u4 + u5 = M, u_i = X_i + 1/X_i",
+  "parameter": "M = 2 (number of + directions - number of - directions) + m^2; M = 6 + m^2 in the signature (4,1)",
+  "symmetry_group": "permutations of the five directions and the mirrors X_i -> 1/X_i (3840 elements); X -> -X sends M to -M",
+  "attachment": "by equation (counts), completed by the mirror symmetry in s"
+ },
+ "rows": [
+  {
+   "system": "free field on the 5D mesh",
+   "degree": 5,
+   "size": "p^2",
+   "weight": 4,
+   "label_under_the_symmetry_group": "sign change under every mirror and every swap of two directions (72 of 72 twisted counts): the pseudoscalar",
+   "functional_equation": "Lambda(s) = + Lambda(5 - s)",
+   "sign": "+ at 29 of 29",
+   "zero_at_centre": "none at 29 of 29 (s = 5/2)",
+   "gamma_rule": "Gamma_R(s-2) when (M^2-4)(M^2-36)(M^2-100) > 0, Gamma_R(s-1) when < 0: 29 of 29; L(2) = 0 in the first case",
+   "conductor_rule": "product over odd p of p^(number of special values met to an odd power); p^4 for a prime of the denominator; 2 is good for odd M; table in FINDINGS.md for even M",
+   "factor_at_2_odd_M": [
+    1,
+    3,
+    2,
+    8,
+    192,
+    1024
+   ],
+   "even_power_rule": "a special value met to an even power drops out of the conductor and gives back (c eps / p) p^2: 26 of 26 cases in 19 masses; plain rule fails at 13 of 13 masses tested",
+   "not_determined": [
+    "3/2",
+    "24",
+    "28",
+    "32",
+    "36"
+   ],
+   "strip": [
+    {
+     "M": "0",
+     "conductor": 14400,
+     "bad_primes": [
+      2,
+      3,
+      5
+     ],
+     "sign": 1,
+     "gamma": "Gamma_C(s) Gamma_C(s-1) Gamma_R(s-1)",
+     "order_at_centre": 0,
+     "L(5/2)": 0.8881825607036044,
+     "L(3)": 0.7755210691085359,
+     "L(2)": 1.5007046678415377,
+     "bits": 43,
+     "factor_at_2": [
+      1,
+      -2,
+      16
+     ],
+     "open_prime": {
+      "prime": 2,
+      "power": 6,
+      "factor": [
+       1,
+       -2,
+       16
+      ]
+     },
+     "factor_at_3": [
+      1,
+      11,
+      99,
+      729
+     ],
+     "factor_at_5": [
+      1,
+      5,
+      -125,
+      -15625
+     ],
+     "even_power_primes": {},
+     "controls": {
+      "/2": 2,
+      "/3": 2,
+      "/5": 2,
+      "x7": 2,
+      "other_gamma": 4
+     }
+    },
+    {
+     "M": "1",
+     "conductor": 1155,
+     "bad_primes": [
+      3,
+      5,
+      7,
+      11
+     ],
+     "sign": 1,
+     "gamma": "Gamma_C(s) Gamma_C(s-1) Gamma_R(s-1)",
+     "order_at_centre": 0,
+     "L(5/2)": 0.5736328263215512,
+     "L(3)": 0.6908751277976257,
+     "L(2)": 0.37862643845786426,
+     "bits": 45,
+     "factor_at_2": [
+      1,
+      3,
+      2,
+      8,
+      192,
+      1024
+     ],
+     "open_prime": null,
+     "factor_at_3": [
+      1,
+      4,
+      -90,
+      324,
+      6561
+     ],
+     "factor_at_5": [
+      1,
+      -16,
+      510,
+      -10000,
+      390625
+     ],
+     "even_power_primes": {
+      "3": {
+       "value": 10,
+       "power": 2,
+       "fifth": -1
+      }
+     },
+     "controls": {
+      "/3": 4,
+      "/5": 3,
+      "/7": 3,
+      "/11": 3,
+      "x13": 3,
+      "other_gamma": 4,
+      "plain_rule": 6,
+      "other_fifth_3": 4
+     }
+    },
+    {
+     "M": "5/2",
+     "conductor": 28560,
+     "bad_primes": [
+      2,
+      3,
+      5,
+      7,
+      17
+     ],
+     "sign": 1,
+     "gamma": "Gamma_C(s) Gamma_C(s-1) Gamma_R(s-2)",
+     "order_at_centre": 0,
+     "L(5/2)": 1.5543136223983067,
+     "L(3)": 1.5586917410983303,
+     "L(2)": 0.0,
+     "bits": 42,
+     "factor_at_2": [
+      1,
+      -1
+     ],
+     "open_prime": {
+      "prime": 2,
+      "power": 4,
+      "factor": [
+       1,
+       -1
+      ]
+     },
+     "factor_at_3": [
+      1,
+      -14,
+      0,
+      1134,
+      -6561
+     ],
+     "factor_at_5": [
+      1,
+      30,
+      0,
+      -18750,
+      -390625
+     ],
+     "even_power_primes": {
+      "3": {
+       "value": -2,
+       "power": 2,
+       "fifth": 1
+      },
+      "5": {
+       "value": -10,
+       "power": 2,
+       "fifth": -1
+      }
+     },
+     "controls": {
+      "/2": 5,
+      "/3": 5,
+      "/5": 4,
+      "/7": 4,
+      "/17": 3,
+      "x11": 4,
+      "other_gamma": 4,
+      "plain_rule": 3,
+      "other_fifth_3": 3,
+      "other_fifth_5": 4
+     }
+    },
+    {
+     "M": "3",
+     "conductor": 1365,
+     "bad_primes": [
+      3,
+      5,
+      7,
+      13
+     ],
+     "sign": 1,
+     "gamma": "Gamma_C(s) Gamma_C(s-1) Gamma_R(s-2)",
+     "order_at_centre": 0,
+     "L(5/2)": 0.2698085762832384,
+     "L(3)": 0.5102440169173883,
+     "L(2)": 0.0,
+     "bits": 43,
+     "factor_at_2": [
+      1,
+      3,
+      2,
+      8,
+      192,
+      1024
+     ],
+     "open_prime": null,
+     "factor_at_3": [
+      1,
+      2,
+      0,
+      -162,
+      -6561
+     ],
+     "factor_at_5": [
+      1,
+      14,
+      0,
+      -8750,
+      -390625
+     ],
+     "even_power_primes": {
+      "3": {
+       "value": -6,
+       "power": 2,
+       "fifth": 1
+      }
+     },
+     "controls": {
+      "/3": 3,
+      "/5": 3,
+      "/7": 3,
+      "/13": 2,
+      "x11": 2,
+      "other_gamma": 3,
+      "plain_rule": 2,
+      "other_fifth_3": 2
+     }
+    },
+    {
+     "M": "4",
+     "conductor": 20160,
+     "bad_primes": [
+      2,
+      3,
+      5,
+      7
+     ],
+     "sign": 1,
+     "gamma": "Gamma_C(s) Gamma_C(s-1) Gamma_R(s-2)",
+     "order_at_centre": 0,
+     "L(5/2)": 1.2248971759248786,
+     "L(3)": 1.331238772094266,
+     "L(2)": 0.0,
+     "bits": 43,
+     "factor_at_2": [
+      1,
+      -2,
+      16
+     ],
+     "open_prime": {
+      "prime": 2,
+      "power": 6,
+      "factor": [
+       1,
+       -2,
+       16
+      ]
+     },
+     "factor_at_3": [
+      1,
+      -5,
+      -45,
+      729
+     ],
+     "factor_at_5": [
+      1,
+      -16,
+      510,
+      -10000,
+      390625
+     ],
+     "even_power_primes": {},
+     "controls": {
+      "/2": 5,
+      "/3": 5,
+      "/5": 4,
+      "/7": 4,
+      "x11": 4,
+      "other_gamma": 4
+     }
+    },
+    {
+     "M": "5",
+     "conductor": 17325,
+     "bad_primes": [
+      3,
+      5,
+      7,
+      11
+     ],
+     "sign": 1,
+     "gamma": "Gamma_C(s) Gamma_C(s-1) Gamma_R(s-2)",
+     "order_at_centre": 0,
+     "L(5/2)": 0.7280185251395913,
+     "L(3)": 0.8429300198996204,
+     "L(2)": 0.0,
+     "bits": 42,
+     "factor_at_2": [
+      1,
+      3,
+      2,
+      8,
+      192,
+      1024
+     ],
+     "open_prime": null,
+     "factor_at_3": [
+      1,
+      -5,
+      -45,
+      729
+     ],
+     "factor_at_5": [
+      1,
+      5,
+      -125,
+      -15625
+     ],
+     "even_power_primes": {},
+     "controls": {
+      "/3": 5,
+      "/5": 5,
+      "/7": 4,
+      "/11": 4,
+      "x13": 4,
+      "other_gamma": 4
+     }
+    },
+    {
+     "M": "19/3",
+     "conductor": 428571,
+     "bad_primes": [
+      3,
+      11,
+      13,
+      37
+     ],
+     "sign": 1,
+     "gamma": "Gamma_C(s) Gamma_C(s-1) Gamma_R(s-1)",
+     "order_at_centre": 0,
+     "L(5/2)": 0.4375612183250761,
+     "L(3)": 0.4987388270844428,
+     "L(2)": 5.265079777092759,
+     "bits": 44,
+     "factor_at_2": [
+      1,
+      3,
+      2,
+      8,
+      192,
+      1024
+     ],
+     "open_prime": {
+      "prime": 3,
+      "power": 4,
+      "factor": [
+       1,
+       -1
+      ]
+     },
+     "factor_at_3": null,
+     "factor_at_5": [
+      1,
+      39,
+      350,
+      -8750,
+      -609375,
+      -9765625
+     ],
+     "even_power_primes": {
+      "5": {
+       "value": -2,
+       "power": 2,
+       "fifth": -1
+      },
+      "7": {
+       "value": -10,
+       "power": 2,
+       "fifth": 1
+      }
+     },
+     "controls": {
+      "plain_rule": -999,
+      "other_fifth_5": 2,
+      "other_fifth_7": 2
+     }
+    },
+    {
+     "M": "13/2",
+     "conductor": 62832,
+     "bad_primes": [
+      2,
+      3,
+      7,
+      11,
+      17
+     ],
+     "sign": 1,
+     "gamma": "Gamma_C(s) Gamma_C(s-1) Gamma_R(s-1)",
+     "order_at_centre": 0,
+     "L(5/2)": 1.6136507780574505,
+     "L(3)": 1.0664907983692546,
+     "L(2)": 4.310899923671415,
+     "bits": 48,
+     "factor_at_2": [
+      1,
+      -1
+     ],
+     "open_prime": {
+      "prime": 2,
+      "power": 4,
+      "factor": [
+       1,
+       -1
+      ]
+     },
+     "factor_at_3": [
+      1,
+      4,
+      -90,
+      324,
+      6561
+     ],
+     "factor_at_5": [
+      1,
+      9,
+      110,
+      2750,
+      140625,
+      9765625
+     ],
+     "even_power_primes": {
+      "3": {
+       "value": 2,
+       "power": 2,
+       "fifth": -1
+      },
+      "5": {
+       "value": -6,
+       "power": 2,
+       "fifth": -1
+      }
+     },
+     "controls": {
+      "/2": 4,
+      "/3": 4,
+      "/7": 4,
+      "/11": 4,
+      "/17": 4,
+      "x13": 4,
+      "other_gamma": 6,
+      "plain_rule": 5,
+      "other_fifth_3": 8,
+      "other_fifth_5": 8
+     }
+    },
+    {
+     "M": "7",
+     "conductor": 3315,
+     "bad_primes": [
+      3,
+      5,
+      13,
+      17
+     ],
+     "sign": 1,
+     "gamma": "Gamma_C(s) Gamma_C(s-1) Gamma_R(s-1)",
+     "order_at_centre": 0,
+     "L(5/2)": 0.7028104520546787,
+     "L(3)": 0.7094985412320932,
+     "L(2)": 0.6587394297122408,
+     "bits": 45,
+     "factor_at_2": [
+      1,
+      3,
+      2,
+      8,
+      192,
+      1024
+     ],
+     "open_prime": null,
+     "factor_at_3": [
+      1,
+      4,
+      -90,
+      324,
+      6561
+     ],
+     "factor_at_5": [
+      1,
+      14,
+      0,
+      -8750,
+      -390625
+     ],
+     "even_power_primes": {
+      "3": {
+       "value": -2,
+       "power": 2,
+       "fifth": -1
+      }
+     },
+     "controls": {
+      "/3": 6,
+      "/5": 10,
+      "/13": 4,
+      "/17": 3,
+      "x7": 6,
+      "other_gamma": 5,
+      "plain_rule": 8,
+      "other_fifth_3": 4
+     }
+    },
+    {
+     "M": "8",
+     "conductor": 6720,
+     "bad_primes": [
+      2,
+      3,
+      5,
+      7
+     ],
+     "sign": 1,
+     "gamma": "Gamma_C(s) Gamma_C(s-1) Gamma_R(s-1)",
+     "order_at_centre": 0,
+     "L(5/2)": 2.0629634673221844,
+     "L(3)": 1.697497449706948,
+     "L(2)": 2.2439550510159325,
+     "bits": 48,
+     "factor_at_2": [
+      1,
+      -2,
+      16
+     ],
+     "open_prime": {
+      "prime": 2,
+      "power": 6,
+      "factor": [
+       1,
+       -2,
+       16
+      ]
+     },
+     "factor_at_3": [
+      1,
+      -14,
+      0,
+      1134,
+      -6561
+     ],
+     "factor_at_5": [
+      1,
+      14,
+      0,
+      -8750,
+      -390625
+     ],
+     "even_power_primes": {
+      "3": {
+       "value": -10,
+       "power": 2,
+       "fifth": 1
+      }
+     },
+     "controls": {
+      "/2": 5,
+      "/3": 4,
+      "/5": 4,
+      "/7": 3,
+      "x11": 3,
+      "other_gamma": 4,
+      "plain_rule": 3,
+      "other_fifth_3": 3
+     }
+    },
+    {
+     "M": "9",
+     "conductor": 65835,
+     "bad_primes": [
+      3,
+      5,
+      7,
+      11,
+      19
+     ],
+     "sign": 1,
+     "gamma": "Gamma_C(s) Gamma_C(s-1) Gamma_R(s-1)",
+     "order_at_centre": 0,
+     "L(5/2)": 0.5031881525084024,
+     "L(3)": 0.46849231279146825,
+     "L(2)": 1.9384351458355709,
+     "bits": 44,
+     "factor_at_2": [
+      1,
+      3,
+      2,
+      8,
+      192,
+      1024
+     ],
+     "open_prime": null,
+     "factor_at_3": [
+      1,
+      11,
+      99,
+      729
+     ],
+     "factor_at_5": [
+      1,
+      -16,
+      510,
+      -10000,
+      390625
+     ],
+     "even_power_primes": {},
+     "controls": {
+      "/3": 1,
+      "/5": 0,
+      "/7": 2,
+      "/11": 1,
+      "/19": 2,
+      "x13": 0,
+      "other_gamma": 1
+     }
+    },
+    {
+     "M": "11",
+     "conductor": 23205,
+     "bad_primes": [
+      3,
+      5,
+      7,
+      13,
+      17
+     ],
+     "sign": 1,
+     "gamma": "Gamma_C(s) Gamma_C(s-1) Gamma_R(s-2)",
+     "order_at_centre": 0,
+     "L(5/2)": 1.10621897936813,
+     "L(3)": 1.1669537165018395,
+     "L(2)": 0.0,
+     "bits": 43,
+     "factor_at_2": [
+      1,
+      3,
+      2,
+      8,
+      192,
+      1024
+     ],
+     "open_prime": null,
+     "factor_at_3": [
+      1,
+      -14,
+      0,
+      1134,
+      -6561
+     ],
+     "factor_at_5": [
+      1,
+      -16,
+      510,
+      -10000,
+      390625
+     ],
+     "even_power_primes": {
+      "3": {
+       "value": 2,
+       "power": 2,
+       "fifth": 1
+      }
+     },
+     "controls": {
+      "/3": 4,
+      "/5": 4,
+      "/7": 4,
+      "/13": 3,
+      "/17": 3,
+      "x11": 3,
+      "other_gamma": 4,
+      "plain_rule": 3,
+      "other_fifth_3": 3
+     }
+    },
+    {
+     "M": "12",
+     "conductor": 73920,
+     "bad_primes": [
+      2,
+      3,
+      5,
+      7,
+      11
+     ],
+     "sign": 1,
+     "gamma": "Gamma_C(s) Gamma_C(s-1) Gamma_R(s-2)",
+     "order_at_centre": 0,
+     "L(5/2)": 0.11833867882805899,
+     "L(3)": 0.304089842850244,
+     "L(2)": 0.0,
+     "bits": 42,
+     "factor_at_2": [
+      1,
+      -2,
+      16
+     ],
+     "open_prime": {
+      "prime": 2,
+      "power": 6,
+      "factor": [
+       1,
+       -2,
+       16
+      ]
+     },
+     "factor_at_3": [
+      1,
+      20,
+      198,
+      1620,
+      6561
+     ],
+     "factor_at_5": [
+      1,
+      14,
+      0,
+      -8750,
+      -390625
+     ],
+     "even_power_primes": {
+      "3": {
+       "value": -6,
+       "power": 2,
+       "fifth": -1
+      }
+     },
+     "controls": {
+      "/2": 3,
+      "/3": 2,
+      "/5": 1,
+      "/7": 1,
+      "/11": 0,
+      "x13": 2,
+      "other_gamma": 2,
+      "plain_rule": 4,
+      "other_fifth_3": 1
+     }
+    },
+    {
+     "M": "13",
+     "conductor": 1514205,
+     "bad_primes": [
+      3,
+      5,
+      7,
+      11,
+      19,
+      23
+     ],
+     "sign": 1,
+     "gamma": "Gamma_C(s) Gamma_C(s-1) Gamma_R(s-2)",
+     "order_at_centre": 0,
+     "L(5/2)": 1.465540969307534,
+     "L(3)": 0.9378713596877445,
+     "L(2)": 0.0,
+     "bits": 42,
+     "factor_at_2": [
+      1,
+      3,
+      2,
+      8,
+      192,
+      1024
+     ],
+     "open_prime": null,
+     "factor_at_3": [
+      1,
+      -5,
+      -45,
+      729
+     ],
+     "factor_at_5": [
+      1,
+      14,
+      0,
+      -8750,
+      -390625
+     ],
+     "even_power_primes": {},
+     "controls": {}
+    },
+    {
+     "M": "14",
+     "conductor": 11520,
+     "bad_primes": [
+      2,
+      3,
+      5
+     ],
+     "sign": 1,
+     "gamma": "Gamma_C(s) Gamma_C(s-1) Gamma_R(s-2)",
+     "order_at_centre": 0,
+     "L(5/2)": 1.0429616860123347,
+     "L(3)": 1.2551873213002134,
+     "L(2)": 0.0,
+     "bits": 43,
+     "factor_at_2": [
+      1,
+      -2,
+      16
+     ],
+     "open_prime": {
+      "prime": 2,
+      "power": 8,
+      "factor": [
+       1,
+       -2,
+       16
+      ]
+     },
+     "factor_at_3": [
+      1,
+      -5,
+      -45,
+      729
+     ],
+     "factor_at_5": [
+      1,
+      -16,
+      510,
+      -10000,
+      390625
+     ],
+     "even_power_primes": {},
+     "controls": {
+      "/2": 5,
+      "/3": 4,
+      "/5": 4,
+      "x7": 4,
+      "other_gamma": 3
+     }
+    },
+    {
+     "M": "15",
+     "conductor": 23205,
+     "bad_primes": [
+      3,
+      5,
+      7,
+      13,
+      17
+     ],
+     "sign": 1,
+     "gamma": "Gamma_C(s) Gamma_C(s-1) Gamma_R(s-2)",
+     "order_at_centre": 0,
+     "L(5/2)": 0.3911377947561109,
+     "L(3)": 0.47699900385749094,
+     "L(2)": 0.0,
+     "bits": 115,
+     "factor_at_2": [
+      1,
+      3,
+      2,
+      8,
+      192,
+      1024
+     ],
+     "open_prime": null,
+     "factor_at_3": [
+      1,
+      20,
+      198,
+      1620,
+      6561
+     ],
+     "factor_at_5": [
+      1,
+      -20,
+      -250,
+      -12500,
+      390625
+     ],
+     "even_power_primes": {
+      "3": {
+       "value": 6,
+       "power": 2,
+       "fifth": -1
+      },
+      "5": {
+       "value": -10,
+       "power": 2,
+       "fifth": 1
+      }
+     },
+     "controls": {
+      "/3": 8,
+      "/5": 8,
+      "/7": 6,
+      "/13": 6,
+      "/17": 6,
+      "x11": 6,
+      "other_gamma": 6,
+      "plain_rule": 6,
+      "other_fifth_3": 5,
+      "other_fifth_5": 2
+     }
+    },
+    {
+     "M": "16",
+     "conductor": 960960,
+     "bad_primes": [
+      2,
+      3,
+      5,
+      7,
+      11,
+      13
+     ],
+     "sign": 1,
+     "gamma": "Gamma_C(s) Gamma_C(s-1) Gamma_R(s-2)",
+     "order_at_centre": 0,
+     "L(5/2)": 3.8206237580773488,
+     "L(3)": 2.1487899928088714,
+     "L(2)": 0.0,
+     "bits": 43,
+     "factor_at_2": [
+      1,
+      -2,
+      16
+     ],
+     "open_prime": {
+      "prime": 2,
+      "power": 6,
+      "factor": [
+       1,
+       -2,
+       16
+      ]
+     },
+     "factor_at_3": [
+      1,
+      -14,
+      0,
+      1134,
+      -6561
+     ],
+     "factor_at_5": [
+      1,
+      -16,
+      510,
+      -10000,
+      390625
+     ],
+     "even_power_primes": {
+      "3": {
+       "value": -2,
+       "power": 2,
+       "fifth": 1
+      }
+     },
+     "controls": {
+      "plain_rule": 5,
+      "other_fifth_3": 5
+     }
+    },
+    {
+     "M": "17",
+     "conductor": 1514205,
+     "bad_primes": [
+      3,
+      5,
+      7,
+      11,
+      19,
+      23
+     ],
+     "sign": 1,
+     "gamma": "Gamma_C(s) Gamma_C(s-1) Gamma_R(s-2)",
+     "order_at_centre": 0,
+     "L(5/2)": 1.073944943458884,
+     "L(3)": 0.7888844195109946,
+     "L(2)": 0.0,
+     "bits": 41,
+     "factor_at_2": [
+      1,
+      3,
+      2,
+      8,
+      192,
+      1024
+     ],
+     "open_prime": null,
+     "factor_at_3": [
+      1,
+      -5,
+      -45,
+      729
+     ],
+     "factor_at_5": [
+      1,
+      14,
+      0,
+      -8750,
+      -390625
+     ],
+     "even_power_primes": {},
+     "controls": {}
+    },
+    {
+     "M": "18",
+     "conductor": 20160,
+     "bad_primes": [
+      2,
+      3,
+      5,
+      7
+     ],
+     "sign": 1,
+     "gamma": "Gamma_C(s) Gamma_C(s-1) Gamma_R(s-2)",
+     "order_at_centre": 0,
+     "L(5/2)": 0.3383153338097787,
+     "L(3)": 0.45072505731713985,
+     "L(2)": 0.0,
+     "bits": 113,
+     "factor_at_2": [
+      1,
+      2,
+      8,
+      64
+     ],
+     "open_prime": {
+      "prime": 2,
+      "power": 6,
+      "factor": [
+       1,
+       2,
+       8,
+       64
+      ]
+     },
+     "factor_at_3": [
+      1,
+      11,
+      99,
+      729
+     ],
+     "factor_at_5": [
+      1,
+      14,
+      0,
+      -8750,
+      -390625
+     ],
+     "even_power_primes": {},
+     "controls": {
+      "/2": 2,
+      "/3": 2,
+      "/5": 2,
+      "/7": 3,
+      "x11": 3,
+      "other_gamma": 1
+     }
+    },
+    {
+     "M": "19",
+     "conductor": 134589,
+     "bad_primes": [
+      3,
+      7,
+      13,
+      17,
+      29
+     ],
+     "sign": 1,
+     "gamma": "Gamma_C(s) Gamma_C(s-1) Gamma_R(s-2)",
+     "order_at_centre": 0,
+     "L(5/2)": 2.0239512781781093,
+     "L(3)": 1.5335291469281345,
+     "L(2)": 0.0,
+     "bits": 43,
+     "factor_at_2": [
+      1,
+      3,
+      2,
+      8,
+      192,
+      1024
+     ],
+     "open_prime": null,
+     "factor_at_3": [
+      1,
+      -14,
+      0,
+      1134,
+      -6561
+     ],
+     "factor_at_5": [
+      1,
+      -41,
+      910,
+      -22750,
+      640625,
+      -9765625
+     ],
+     "even_power_primes": {
+      "3": {
+       "value": 10,
+       "power": 2,
+       "fifth": 1
+      },
+      "5": {
+       "value": -6,
+       "power": 2,
+       "fifth": 1
+      }
+     },
+     "controls": {
+      "/3": 5,
+      "/7": 4,
+      "/13": 4,
+      "/17": 4,
+      "/29": 3,
+      "x11": -999,
+      "other_gamma": 4,
+      "plain_rule": -999,
+      "other_fifth_3": 3,
+      "other_fifth_5": 4
+     }
+    },
+    {
+     "M": "20",
+     "conductor": 4804800,
+     "bad_primes": [
+      2,
+      3,
+      5,
+      7,
+      11,
+      13
+     ],
+     "sign": 1,
+     "gamma": "Gamma_C(s) Gamma_C(s-1) Gamma_R(s-2)",
+     "order_at_centre": 0,
+     "L(5/2)": 1.5441704585991645,
+     "L(3)": 1.013660621549954,
+     "L(2)": 0.0,
+     "bits": 42,
+     "factor_at_2": [
+      1,
+      -2,
+      16
+     ],
+     "open_prime": {
+      "prime": 2,
+      "power": 6,
+      "factor": [
+       1,
+       -2,
+       16
+      ]
+     },
+     "factor_at_3": [
+      1,
+      4,
+      -90,
+      324,
+      6561
+     ],
+     "factor_at_5": [
+      1,
+      5,
+      -125,
+      -15625
+     ],
+     "even_power_primes": {
+      "3": {
+       "value": 2,
+       "power": 2,
+       "fifth": -1
+      }
+     },
+     "controls": {
+      "plain_rule": -999,
+      "other_fifth_3": 5
+     }
+    },
+    {
+     "M": "21",
+     "conductor": 6705765,
+     "bad_primes": [
+      3,
+      5,
+      11,
+      19,
+      23,
+      31
+     ],
+     "sign": 1,
+     "gamma": "Gamma_C(s) Gamma_C(s-1) Gamma_R(s-2)",
+     "order_at_centre": 0,
+     "L(5/2)": 0.7469452161299097,
+     "L(3)": 0.5509950429719914,
+     "L(2)": 0.0,
+     "bits": 40,
+     "factor_at_2": [
+      1,
+      3,
+      2,
+      8,
+      192,
+      1024
+     ],
+     "open_prime": null,
+     "factor_at_3": [
+      1,
+      11,
+      99,
+      729
+     ],
+     "factor_at_5": [
+      1,
+      -16,
+      510,
+      -10000,
+      390625
+     ],
+     "even_power_primes": {},
+     "controls": {}
+    },
+    {
+     "M": "22",
+     "conductor": 80640,
+     "bad_primes": [
+      2,
+      3,
+      5,
+      7
+     ],
+     "sign": 1,
+     "gamma": "Gamma_C(s) Gamma_C(s-1) Gamma_R(s-2)",
+     "order_at_centre": 0,
+     "L(5/2)": 1.4612883504894807,
+     "L(3)": 1.2988218270810856,
+     "L(2)": 0.0,
+     "bits": 43,
+     "factor_at_2": [
+      1,
+      -2,
+      16
+     ],
+     "open_prime": {
+      "prime": 2,
+      "power": 8,
+      "factor": [
+       1,
+       -2,
+       16
+      ]
+     },
+     "factor_at_3": [
+      1,
+      -5,
+      -45,
+      729
+     ],
+     "factor_at_5": [
+      1,
+      14,
+      0,
+      -8750,
+      -390625
+     ],
+     "even_power_primes": {},
+     "controls": {
+      "/2": 7,
+      "/3": 7,
+      "/5": 8,
+      "/7": 9,
+      "x11": 6,
+      "other_gamma": 7
+     }
+    },
+    {
+     "M": "23",
+     "conductor": 4441437,
+     "bad_primes": [
+      3,
+      7,
+      11,
+      13,
+      17,
+      29
+     ],
+     "sign": 1,
+     "gamma": "Gamma_C(s) Gamma_C(s-1) Gamma_R(s-2)",
+     "order_at_centre": 0,
+     "L(5/2)": 1.3064154852258925,
+     "L(3)": 0.8647822956157889,
+     "L(2)": 0.0,
+     "bits": 41,
+     "factor_at_2": [
+      1,
+      3,
+      2,
+      8,
+      192,
+      1024
+     ],
+     "open_prime": null,
+     "factor_at_3": [
+      1,
+      -5,
+      -45,
+      729
+     ],
+     "factor_at_5": [
+      1,
+      -11,
+      -350,
+      -8750,
+      -171875,
+      9765625
+     ],
+     "even_power_primes": {
+      "5": {
+       "value": -2,
+       "power": 2,
+       "fifth": 1
+      }
+     },
+     "controls": {
+      "plain_rule": -999,
+      "other_fifth_5": 0
+     }
+    },
+    {
+     "M": "26",
+     "conductor": 6720,
+     "bad_primes": [
+      2,
+      3,
+      5,
+      7
+     ],
+     "sign": 1,
+     "gamma": "Gamma_C(s) Gamma_C(s-1) Gamma_R(s-2)",
+     "order_at_centre": 0,
+     "L(5/2)": 0.49381500473305706,
+     "L(3)": 0.6874183212793027,
+     "L(2)": 0.0,
+     "bits": 44,
+     "factor_at_2": [
+      1,
+      2,
+      8,
+      64
+     ],
+     "open_prime": {
+      "prime": 2,
+      "power": 6,
+      "factor": [
+       1,
+       2,
+       8,
+       64
+      ]
+     },
+     "factor_at_3": [
+      1,
+      4,
+      -90,
+      324,
+      6561
+     ],
+     "factor_at_5": [
+      1,
+      -16,
+      510,
+      -10000,
+      390625
+     ],
+     "even_power_primes": {
+      "3": {
+       "value": -10,
+       "power": 2,
+       "fifth": -1
+      }
+     },
+     "controls": {
+      "/2": 6,
+      "/3": 5,
+      "/5": 4,
+      "/7": 4,
+      "x11": 4,
+      "other_gamma": 4,
+      "plain_rule": 7,
+      "other_fifth_3": 4
+     }
+    },
+    {
+     "M": "30",
+     "conductor": 268800,
+     "bad_primes": [
+      2,
+      3,
+      5,
+      7
+     ],
+     "sign": 1,
+     "gamma": "Gamma_C(s) Gamma_C(s-1) Gamma_R(s-2)",
+     "order_at_centre": 0,
+     "L(5/2)": 0.9189748080797148,
+     "L(3)": 0.8563105581639968,
+     "L(2)": 0.0,
+     "bits": 40,
+     "factor_at_2": [
+      1,
+      -2,
+      16
+     ],
+     "open_prime": {
+      "prime": 2,
+      "power": 9,
+      "factor": [
+       1,
+       -2,
+       16
+      ]
+     },
+     "factor_at_3": [
+      1,
+      2,
+      0,
+      -162,
+      -6561
+     ],
+     "factor_at_5": [
+      1,
+      5,
+      -125,
+      -15625
+     ],
+     "even_power_primes": {
+      "3": {
+       "value": -6,
+       "power": 2,
+       "fifth": 1
+      }
+     },
+     "controls": {
+      "/2": 2,
+      "/3": 2,
+      "/5": 2,
+      "/7": 2,
+      "x11": 2,
+      "other_gamma": 1,
+      "plain_rule": 0,
+      "other_fifth_3": 1
+     }
+    },
+    {
+     "M": "34",
+     "conductor": 591360,
+     "bad_primes": [
+      2,
+      3,
+      5,
+      7,
+      11
+     ],
+     "sign": 1,
+     "gamma": "Gamma_C(s) Gamma_C(s-1) Gamma_R(s-2)",
+     "order_at_centre": 0,
+     "L(5/2)": 2.0251320071977164,
+     "L(3)": 1.3284741224777576,
+     "L(2)": 0.0,
+     "bits": 42,
+     "factor_at_2": [
+      1,
+      -2,
+      16
+     ],
+     "open_prime": {
+      "prime": 2,
+      "power": 9,
+      "factor": [
+       1,
+       -2,
+       16
+      ]
+     },
+     "factor_at_3": [
+      1,
+      4,
+      -90,
+      324,
+      6561
+     ],
+     "factor_at_5": [
+      1,
+      -16,
+      510,
+      -10000,
+      390625
+     ],
+     "even_power_primes": {
+      "3": {
+       "value": -2,
+       "power": 2,
+       "fifth": -1
+      }
+     },
+     "controls": {
+      "plain_rule": 8,
+      "other_fifth_3": 5
+     }
+    },
+    {
+     "M": "35",
+     "conductor": 7258845,
+     "bad_primes": [
+      3,
+      5,
+      11,
+      29,
+      37,
+      41
+     ],
+     "sign": 1,
+     "gamma": "Gamma_C(s) Gamma_C(s-1) Gamma_R(s-2)",
+     "order_at_centre": 0,
+     "L(5/2)": 3.800459031083786,
+     "L(3)": 1.650320169895533,
+     "L(2)": 0.0,
+     "bits": 46,
+     "factor_at_2": [
+      1,
+      3,
+      2,
+      8,
+      192,
+      1024
+     ],
+     "open_prime": null,
+     "factor_at_3": [
+      1,
+      -14,
+      0,
+      1134,
+      -6561
+     ],
+     "factor_at_5": [
+      1,
+      -20,
+      -250,
+      -12500,
+      390625
+     ],
+     "even_power_primes": {
+      "3": {
+       "value": -10,
+       "power": 2,
+       "fifth": 1
+      },
+      "5": {
+       "value": 10,
+       "power": 2,
+       "fifth": 1
+      }
+     },
+     "controls": {
+      "plain_rule": -999,
+      "other_fifth_3": 6,
+      "other_fifth_5": 6
+     }
+    },
+    {
+     "M": "39",
+     "conductor": 7258845,
+     "bad_primes": [
+      3,
+      5,
+      11,
+      29,
+      37,
+      41
+     ],
+     "sign": 1,
+     "gamma": "Gamma_C(s) Gamma_C(s-1) Gamma_R(s-2)",
+     "order_at_centre": 0,
+     "L(5/2)": 0.3353008793017853,
+     "L(3)": 0.3205186416083313,
+     "L(2)": 0.0,
+     "bits": 42,
+     "factor_at_2": [
+      1,
+      3,
+      2,
+      8,
+      192,
+      1024
+     ],
+     "open_prime": null,
+     "factor_at_3": [
+      1,
+      20,
+      198,
+      1620,
+      6561
+     ],
+     "factor_at_5": [
+      1,
+      -16,
+      510,
+      -10000,
+      390625
+     ],
+     "even_power_primes": {
+      "3": {
+       "value": -6,
+       "power": 2,
+       "fifth": -1
+      },
+      "7": {
+       "value": -10,
+       "power": 2,
+       "fifth": -1
+      }
+     },
+     "controls": {
+      "plain_rule": -999,
+      "other_fifth_3": 3,
+      "other_fifth_7": 4
+     }
+    }
+   ],
+   "massless_points": [
+    {
+     "M": 6,
+     "field_of_the_class": "Q(sqrt 6)",
+     "conductor": 96,
+     "bad_primes": [
+      2,
+      3
+     ],
+     "sign": 1,
+     "gamma": "Gamma_C(s) Gamma_C(s-1)",
+     "order_at_centre": 0,
+     "L(5/2)": 0.6222728671804914,
+     "L(3)": 0.7934717705928745,
+     "L(2)": 0.3938559002508202,
+     "bits": 63,
+     "factor_at_2": [
+      1,
+      -2,
+      16
+     ],
+     "power_of_2": 5,
+     "factor_at_3": [
+      1,
+      11,
+      99,
+      729
+     ],
+     "factor_at_5": [
+      1,
+      -16,
+      510,
+      -10000,
+      390625
+     ],
+     "euler": {
+      "7": [
+       1,
+       -30,
+       0,
+       72030,
+       -5764801
+      ],
+      "11": [
+       1,
+       -30,
+       0,
+       439230,
+       -214358881
+      ],
+      "13": [
+       1,
+       -162,
+       0,
+       4626882,
+       -815730721
+      ],
+      "17": [
+       1,
+       318,
+       0,
+       -26559678,
+       -6975757441
+      ],
+      "19": [
+       1,
+       20,
+       -51642,
+       2606420,
+       16983563041
+      ],
+      "23": [
+       1,
+       320,
+       -191682,
+       89549120,
+       78310985281
+      ]
+     },
+     "controls": {
+      "R(s-1)R(s-2)C(s)": 3,
+      "R(s)R(s-1)C(s-1)": 3,
+      "R(s-2)^2 C(s)": 2,
+      "/2": 3,
+      "/3": 3,
+      "x7": 2,
+      "other_sign": 0
+     }
+    },
+    {
+     "M": 2,
+     "field_of_the_class": "Q(sqrt 3)",
+     "conductor": 192,
+     "bad_primes": [
+      2,
+      3
+     ],
+     "sign": 1,
+     "gamma": "Gamma_C(s) Gamma_C(s-1)",
+     "order_at_centre": 0,
+     "L(5/2)": 1.0138495447016422,
+     "L(3)": 1.1099023162523567,
+     "L(2)": 0.779122293078039,
+     "bits": 59,
+     "factor_at_2": [
+      1,
+      -2,
+      16
+     ],
+     "power_of_2": 6,
+     "factor_at_3": [
+      1,
+      -5,
+      -45,
+      729
+     ],
+     "factor_at_5": [
+      1,
+      14,
+      0,
+      -8750,
+      -390625
+     ],
+     "euler": {
+      "7": [
+       1,
+       18,
+       0,
+       -43218,
+       -5764801
+      ],
+      "11": [
+       1,
+       4,
+       -17050,
+       58564,
+       214358881
+      ],
+      "13": [
+       1,
+       -80,
+       -17602,
+       -2284880,
+       815730721
+      ],
+      "17": [
+       1,
+       126,
+       0,
+       -10523646,
+       -6975757441
+      ],
+      "19": [
+       1,
+       -334,
+       0,
+       43527214,
+       -16983563041
+      ],
+      "23": [
+       1,
+       320,
+       514878,
+       89549120,
+       78310985281
+      ]
+     },
+     "controls": {
+      "R(s-1)R(s-2)C(s)": 3,
+      "R(s)R(s-1)C(s-1)": 3,
+      "R(s-2)^2 C(s)": 2,
+      "/2": 4,
+      "/3": 3,
+      "x7": 2,
+      "other_sign": -1
+     }
+    },
+    {
+     "M": 10,
+     "field_of_the_class": "Q(sqrt 30)",
+     "conductor": 120,
+     "bad_primes": [
+      2,
+      3,
+      5
+     ],
+     "sign": 1,
+     "gamma": "Gamma_C(s) Gamma_C(s-1)",
+     "order_at_centre": 0,
+     "L(5/2)": 0.6258113348585774,
+     "L(3)": 0.7631434702606548,
+     "L(2)": 0.42351332058293817,
+     "bits": 62,
+     "factor_at_2": [
+      1,
+      2,
+      8,
+      64
+     ],
+     "power_of_2": 3,
+     "factor_at_3": [
+      1,
+      -5,
+      -45,
+      729
+     ],
+     "factor_at_5": [
+      1,
+      5,
+      -125,
+      -15625
+     ],
+     "euler": {
+      "7": [
+       1,
+       20,
+       1638,
+       48020,
+       5764801
+      ],
+      "11": [
+       1,
+       66,
+       0,
+       -966306,
+       -214358881
+      ],
+      "13": [
+       1,
+       80,
+       -21762,
+       2284880,
+       815730721
+      ],
+      "17": [
+       1,
+       -416,
+       125630,
+       -34744736,
+       6975757441
+      ],
+      "19": [
+       1,
+       -16,
+       -212610,
+       -2085136,
+       16983563041
+      ],
+      "23": [
+       1,
+       -302,
+       0,
+       84511982,
+       -78310985281
+      ]
+     },
+     "controls": {
+      "R(s-1)R(s-2)C(s)": 3,
+      "R(s)R(s-1)C(s-1)": 3,
+      "R(s-2)^2 C(s)": 2,
+      "/2": 4,
+      "/3": 3,
+      "x7": 2,
+      "other_sign": 0
+     }
+    }
+   ],
+   "lmfdb": "L-functions of degree 5 and weight 4 in the LMFDB: 0"
+  }
+ ],
+ "values": {
+  "periods": "P_j(M) = integral_0^inf exp(-M t) I_0(2t)^(5-j) K_0(2t)^j dt (j evanescent directions); W_jk = P_j P_k' - P_j' P_k",
+  "L(2) = k W_24 / pi^2": {
+   "6": "10",
+   "19/3": "1280/9 (15 digits)",
+   "13/2": "120",
+   "7": "20",
+   "8": "80",
+   "9": "80",
+   "10": "20"
+  },
+  "at_the_band_edge_M_10": "L(2) = 4 pi^2 W_02 = 2 W_04 = 20 W_24 / pi^2; L(3) = (8/3) pi^2 W_13 (33 to 34 digits)",
+  "prediction_failed": {
+   "M": "19/3",
+   "W_24": "0.365373664734946474287847347626",
+   "L2": 5.265079777092759,
+   "k": "142.222222222222216910435180807",
+   "nearest_whole": 142,
+   "distance": 0.2222222222222169
+  },
+  "relations": {
+   "10": [
+    {
+     "s": "2",
+     "X": "W_02",
+     "power_of_pi": 2,
+     "form": "",
+     "fraction": "4",
+     "digits": 34
+    },
+    {
+     "s": "2",
+     "X": "W_02",
+     "power_of_pi": 2,
+     "form": "squared",
+     "fraction": "16",
+     "digits": 34
+    },
+    {
+     "s": "2",
+     "X": "W_04",
+     "power_of_pi": 0,
+     "form": "",
+     "fraction": "2",
+     "digits": 33
+    },
+    {
+     "s": "2",
+     "X": "W_04",
+     "power_of_pi": 0,
+     "form": "squared",
+     "fraction": "4",
+     "digits": 33
+    },
+    {
+     "s": "2",
+     "X": "W_13",
+     "power_of_pi": 0,
+     "form": "squared",
+     "fraction": "640/3",
+     "digits": 34
+    },
+    {
+     "s": "2",
+     "X": "W_24",
+     "power_of_pi": -2,
+     "form": "",
+     "fraction": "20",
+     "digits": 33
+    },
+    {
+     "s": "2",
+     "X": "W_24",
+     "power_of_pi": -2,
+     "form": "squared",
+     "fraction": "400",
+     "digits": 33
+    },
+    {
+     "s": "3",
+     "X": "W_02",
+     "power_of_pi": 4,
+     "form": "squared",
+     "fraction": "8/15",
+     "digits": 34
+    },
+    {
+     "s": "3",
+     "X": "W_04",
+     "power_of_pi": 2,
+     "form": "squared",
+     "fraction": "2/15",
+     "digits": 33
+    },
+    {
+     "s": "3",
+     "X": "W_13",
+     "power_of_pi": 2,
+     "form": "",
+     "fraction": "8/3",
+     "digits": 34
+    },
+    {
+     "s": "3",
+     "X": "W_13",
+     "power_of_pi": 2,
+     "form": "squared",
+     "fraction": "64/9",
+     "digits": 34
+    },
+    {
+     "s": "3",
+     "X": "W_24",
+     "power_of_pi": 0,
+     "form": "squared",
+     "fraction": "40/3",
+     "digits": 33
+    }
+   ],
+   "6": [
+    {
+     "s": "2",
+     "X": "W_24",
+     "power_of_pi": -2,
+     "form": "",
+     "fraction": "10",
+     "digits": 33
+    },
+    {
+     "s": "2",
+     "X": "W_24",
+     "power_of_pi": -2,
+     "form": "squared",
+     "fraction": "100",
+     "digits": 33
+    },
+    {
+     "s": "3",
+     "X": "W_24",
+     "power_of_pi": 0,
+     "form": "squared",
+     "fraction": "25/6",
+     "digits": 33
+    }
+   ],
+   "2": [],
+   "8": [
+    {
+     "s": "2",
+     "X": "W_24",
+     "power_of_pi": -2,
+     "form": "",
+     "fraction": "80",
+     "digits": 33
+    },
+    {
+     "s": "3",
+     "X": "W_24",
+     "power_of_pi": 1,
+     "form": "squared",
+     "fraction": "80/21",
+     "digits": 33
+    }
+   ],
+   "7": [
+    {
+     "s": "2",
+     "X": "W_24",
+     "power_of_pi": -2,
+     "form": "",
+     "fraction": "20",
+     "digits": 33
+    },
+    {
+     "s": "2",
+     "X": "W_24",
+     "power_of_pi": -2,
+     "form": "squared",
+     "fraction": "400",
+     "digits": 33
+    },
+    {
+     "s": "3",
+     "X": "W_24",
+     "power_of_pi": 1,
+     "form": "squared",
+     "fraction": "320/663",
+     "digits": 33
+    }
+   ],
+   "9": [
+    {
+     "s": "2",
+     "X": "W_24",
+     "power_of_pi": -2,
+     "form": "",
+     "fraction": "80",
+     "digits": 33
+    }
+   ],
+   "13/2": [
+    {
+     "s": "2",
+     "X": "W_24",
+     "power_of_pi": -2,
+     "form": "",
+     "fraction": "120",
+     "digits": 33
+    },
+    {
+     "s": "3",
+     "X": "W_24",
+     "power_of_pi": 1,
+     "form": "squared",
+     "fraction": "1200/1309",
+     "digits": 33
+    }
+   ]
+  },
+  "tried": {
+   "10": 2040,
+   "6": 918,
+   "2": 510,
+   "8": 1020,
+   "7": 1020,
+   "9": 1020,
+   "13/2": 1020
+  },
+  "single_period": "the Green function alone at M = 10: 0 of 390 (value10.json)",
+  "parity": "at M = 10 the 4 pairs (j, k) of equal parity give a relation, the 6 mixed pairs give none",
+  "below_2": "M = 2, 1, 0: only the mixed pair W_34 converges; 0 of 1530 (values_low.json)"
+ },
+ "massless_points_across_odd_meshes": [
+  {
+   "mesh": "3D",
+   "M": 6,
+   "piece": "24.3.h.a",
+   "conductor": 24,
+   "field": "Q(sqrt -6)",
+   "discriminant": 24
+  },
+  {
+   "mesh": "3D",
+   "M": 2,
+   "piece": "8.3.d.a",
+   "conductor": 8,
+   "field": "Q(sqrt -2)",
+   "discriminant": 8
+  },
+  {
+   "mesh": "5D",
+   "M": 10,
+   "piece": null,
+   "conductor": 120,
+   "field": "Q(sqrt 30)",
+   "discriminant": 120
+  },
+  {
+   "mesh": "5D",
+   "M": 6,
+   "piece": null,
+   "conductor": 96,
+   "field": "Q(sqrt 6)",
+   "discriminant": 24
+  },
+  {
+   "mesh": "5D",
+   "M": 2,
+   "piece": null,
+   "conductor": 192,
+   "field": "Q(sqrt 3)",
+   "discriminant": 12
+  }
+ ],
+ "shared_card_test": {
+  "piece": "theory C of cga-5d, branch (ii), M = 6: four numbers of size p^(3/2)",
+  "against": "the free 4D field at every mass modulo p, either sign",
+  "primes_with_a_matching_mass": 2,
+  "primes": 12,
+  "result": "not a 4D card; agreement at p = 17 and 19 only, not explained"
+ },
+ "cards": [
+  {
+   "id": "free 5D field at M = 0",
+   "count": 5,
+   "size": "p²",
+   "bad_primes": [
+    2,
+    3,
+    5
+   ],
+   "conductor": 14400,
+   "group": "orthogonal, 5 numbers",
+   "centre": "no zero, sign +",
+   "label": "pseudoscalar: sign change under every mirror and swap",
+   "lmfdb": null,
+   "counterpart": "none on another rung",
+   "rung": "5D mesh"
+  },
+  {
+   "id": "free 5D field at M = 1",
+   "count": 5,
+   "size": "p²",
+   "bad_primes": [
+    3,
+    5,
+    7,
+    11
+   ],
+   "conductor": 1155,
+   "group": "orthogonal, 5 numbers",
+   "centre": "no zero, sign +",
+   "label": "pseudoscalar: sign change under every mirror and swap",
+   "lmfdb": null,
+   "counterpart": "none on another rung",
+   "rung": "5D mesh"
+  },
+  {
+   "id": "free 5D field at M = 5/2",
+   "count": 5,
+   "size": "p²",
+   "bad_primes": [
+    2,
+    3,
+    5,
+    7,
+    17
+   ],
+   "conductor": 28560,
+   "group": "orthogonal, 5 numbers",
+   "centre": "no zero, sign +",
+   "label": "pseudoscalar: sign change under every mirror and swap",
+   "lmfdb": null,
+   "counterpart": "none on another rung",
+   "rung": "5D mesh"
+  },
+  {
+   "id": "free 5D field at M = 3",
+   "count": 5,
+   "size": "p²",
+   "bad_primes": [
+    3,
+    5,
+    7,
+    13
+   ],
+   "conductor": 1365,
+   "group": "orthogonal, 5 numbers",
+   "centre": "no zero, sign +",
+   "label": "pseudoscalar: sign change under every mirror and swap",
+   "lmfdb": null,
+   "counterpart": "none on another rung",
+   "rung": "5D mesh"
+  },
+  {
+   "id": "free 5D field at M = 4",
+   "count": 5,
+   "size": "p²",
+   "bad_primes": [
+    2,
+    3,
+    5,
+    7
+   ],
+   "conductor": 20160,
+   "group": "orthogonal, 5 numbers",
+   "centre": "no zero, sign +",
+   "label": "pseudoscalar: sign change under every mirror and swap",
+   "lmfdb": null,
+   "counterpart": "none on another rung",
+   "rung": "5D mesh"
+  },
+  {
+   "id": "free 5D field at M = 5",
+   "count": 5,
+   "size": "p²",
+   "bad_primes": [
+    3,
+    5,
+    7,
+    11
+   ],
+   "conductor": 17325,
+   "group": "orthogonal, 5 numbers",
+   "centre": "no zero, sign +",
+   "label": "pseudoscalar: sign change under every mirror and swap",
+   "lmfdb": null,
+   "counterpart": "none on another rung",
+   "rung": "5D mesh"
+  },
+  {
+   "id": "free 5D field at M = 19/3",
+   "count": 5,
+   "size": "p²",
+   "bad_primes": [
+    3,
+    11,
+    13,
+    37
+   ],
+   "conductor": 428571,
+   "group": "orthogonal, 5 numbers",
+   "centre": "no zero, sign +",
+   "label": "pseudoscalar: sign change under every mirror and swap",
+   "lmfdb": null,
+   "counterpart": "none on another rung",
+   "rung": "5D mesh"
+  },
+  {
+   "id": "free 5D field at M = 13/2",
+   "count": 5,
+   "size": "p²",
+   "bad_primes": [
+    2,
+    3,
+    7,
+    11,
+    17
+   ],
+   "conductor": 62832,
+   "group": "orthogonal, 5 numbers",
+   "centre": "no zero, sign +",
+   "label": "pseudoscalar: sign change under every mirror and swap",
+   "lmfdb": null,
+   "counterpart": "none on another rung",
+   "rung": "5D mesh"
+  },
+  {
+   "id": "free 5D field at M = 7",
+   "count": 5,
+   "size": "p²",
+   "bad_primes": [
+    3,
+    5,
+    13,
+    17
+   ],
+   "conductor": 3315,
+   "group": "orthogonal, 5 numbers",
+   "centre": "no zero, sign +",
+   "label": "pseudoscalar: sign change under every mirror and swap",
+   "lmfdb": null,
+   "counterpart": "none on another rung",
+   "rung": "5D mesh"
+  },
+  {
+   "id": "free 5D field at M = 8",
+   "count": 5,
+   "size": "p²",
+   "bad_primes": [
+    2,
+    3,
+    5,
+    7
+   ],
+   "conductor": 6720,
+   "group": "orthogonal, 5 numbers",
+   "centre": "no zero, sign +",
+   "label": "pseudoscalar: sign change under every mirror and swap",
+   "lmfdb": null,
+   "counterpart": "none on another rung",
+   "rung": "5D mesh"
+  },
+  {
+   "id": "free 5D field at M = 9",
+   "count": 5,
+   "size": "p²",
+   "bad_primes": [
+    3,
+    5,
+    7,
+    11,
+    19
+   ],
+   "conductor": 65835,
+   "group": "orthogonal, 5 numbers",
+   "centre": "no zero, sign +",
+   "label": "pseudoscalar: sign change under every mirror and swap",
+   "lmfdb": null,
+   "counterpart": "none on another rung",
+   "rung": "5D mesh"
+  },
+  {
+   "id": "free 5D field at M = 11",
+   "count": 5,
+   "size": "p²",
+   "bad_primes": [
+    3,
+    5,
+    7,
+    13,
+    17
+   ],
+   "conductor": 23205,
+   "group": "orthogonal, 5 numbers",
+   "centre": "no zero, sign +",
+   "label": "pseudoscalar: sign change under every mirror and swap",
+   "lmfdb": null,
+   "counterpart": "none on another rung",
+   "rung": "5D mesh"
+  },
+  {
+   "id": "free 5D field at M = 12",
+   "count": 5,
+   "size": "p²",
+   "bad_primes": [
+    2,
+    3,
+    5,
+    7,
+    11
+   ],
+   "conductor": 73920,
+   "group": "orthogonal, 5 numbers",
+   "centre": "no zero, sign +",
+   "label": "pseudoscalar: sign change under every mirror and swap",
+   "lmfdb": null,
+   "counterpart": "none on another rung",
+   "rung": "5D mesh"
+  },
+  {
+   "id": "free 5D field at M = 13",
+   "count": 5,
+   "size": "p²",
+   "bad_primes": [
+    3,
+    5,
+    7,
+    11,
+    19,
+    23
+   ],
+   "conductor": 1514205,
+   "group": "orthogonal, 5 numbers",
+   "centre": "no zero, sign +",
+   "label": "pseudoscalar: sign change under every mirror and swap",
+   "lmfdb": null,
+   "counterpart": "none on another rung",
+   "rung": "5D mesh"
+  },
+  {
+   "id": "free 5D field at M = 14",
+   "count": 5,
+   "size": "p²",
+   "bad_primes": [
+    2,
+    3,
+    5
+   ],
+   "conductor": 11520,
+   "group": "orthogonal, 5 numbers",
+   "centre": "no zero, sign +",
+   "label": "pseudoscalar: sign change under every mirror and swap",
+   "lmfdb": null,
+   "counterpart": "none on another rung",
+   "rung": "5D mesh"
+  },
+  {
+   "id": "free 5D field at M = 15",
+   "count": 5,
+   "size": "p²",
+   "bad_primes": [
+    3,
+    5,
+    7,
+    13,
+    17
+   ],
+   "conductor": 23205,
+   "group": "orthogonal, 5 numbers",
+   "centre": "no zero, sign +",
+   "label": "pseudoscalar: sign change under every mirror and swap",
+   "lmfdb": null,
+   "counterpart": "none on another rung",
+   "rung": "5D mesh"
+  },
+  {
+   "id": "free 5D field at M = 16",
+   "count": 5,
+   "size": "p²",
+   "bad_primes": [
+    2,
+    3,
+    5,
+    7,
+    11,
+    13
+   ],
+   "conductor": 960960,
+   "group": "orthogonal, 5 numbers",
+   "centre": "no zero, sign +",
+   "label": "pseudoscalar: sign change under every mirror and swap",
+   "lmfdb": null,
+   "counterpart": "none on another rung",
+   "rung": "5D mesh"
+  },
+  {
+   "id": "free 5D field at M = 17",
+   "count": 5,
+   "size": "p²",
+   "bad_primes": [
+    3,
+    5,
+    7,
+    11,
+    19,
+    23
+   ],
+   "conductor": 1514205,
+   "group": "orthogonal, 5 numbers",
+   "centre": "no zero, sign +",
+   "label": "pseudoscalar: sign change under every mirror and swap",
+   "lmfdb": null,
+   "counterpart": "none on another rung",
+   "rung": "5D mesh"
+  },
+  {
+   "id": "free 5D field at M = 18",
+   "count": 5,
+   "size": "p²",
+   "bad_primes": [
+    2,
+    3,
+    5,
+    7
+   ],
+   "conductor": 20160,
+   "group": "orthogonal, 5 numbers",
+   "centre": "no zero, sign +",
+   "label": "pseudoscalar: sign change under every mirror and swap",
+   "lmfdb": null,
+   "counterpart": "none on another rung",
+   "rung": "5D mesh"
+  },
+  {
+   "id": "free 5D field at M = 19",
+   "count": 5,
+   "size": "p²",
+   "bad_primes": [
+    3,
+    7,
+    13,
+    17,
+    29
+   ],
+   "conductor": 134589,
+   "group": "orthogonal, 5 numbers",
+   "centre": "no zero, sign +",
+   "label": "pseudoscalar: sign change under every mirror and swap",
+   "lmfdb": null,
+   "counterpart": "none on another rung",
+   "rung": "5D mesh"
+  },
+  {
+   "id": "free 5D field at M = 20",
+   "count": 5,
+   "size": "p²",
+   "bad_primes": [
+    2,
+    3,
+    5,
+    7,
+    11,
+    13
+   ],
+   "conductor": 4804800,
+   "group": "orthogonal, 5 numbers",
+   "centre": "no zero, sign +",
+   "label": "pseudoscalar: sign change under every mirror and swap",
+   "lmfdb": null,
+   "counterpart": "none on another rung",
+   "rung": "5D mesh"
+  },
+  {
+   "id": "free 5D field at M = 21",
+   "count": 5,
+   "size": "p²",
+   "bad_primes": [
+    3,
+    5,
+    11,
+    19,
+    23,
+    31
+   ],
+   "conductor": 6705765,
+   "group": "orthogonal, 5 numbers",
+   "centre": "no zero, sign +",
+   "label": "pseudoscalar: sign change under every mirror and swap",
+   "lmfdb": null,
+   "counterpart": "none on another rung",
+   "rung": "5D mesh"
+  },
+  {
+   "id": "free 5D field at M = 22",
+   "count": 5,
+   "size": "p²",
+   "bad_primes": [
+    2,
+    3,
+    5,
+    7
+   ],
+   "conductor": 80640,
+   "group": "orthogonal, 5 numbers",
+   "centre": "no zero, sign +",
+   "label": "pseudoscalar: sign change under every mirror and swap",
+   "lmfdb": null,
+   "counterpart": "none on another rung",
+   "rung": "5D mesh"
+  },
+  {
+   "id": "free 5D field at M = 23",
+   "count": 5,
+   "size": "p²",
+   "bad_primes": [
+    3,
+    7,
+    11,
+    13,
+    17,
+    29
+   ],
+   "conductor": 4441437,
+   "group": "orthogonal, 5 numbers",
+   "centre": "no zero, sign +",
+   "label": "pseudoscalar: sign change under every mirror and swap",
+   "lmfdb": null,
+   "counterpart": "none on another rung",
+   "rung": "5D mesh"
+  },
+  {
+   "id": "free 5D field at M = 26",
+   "count": 5,
+   "size": "p²",
+   "bad_primes": [
+    2,
+    3,
+    5,
+    7
+   ],
+   "conductor": 6720,
+   "group": "orthogonal, 5 numbers",
+   "centre": "no zero, sign +",
+   "label": "pseudoscalar: sign change under every mirror and swap",
+   "lmfdb": null,
+   "counterpart": "none on another rung",
+   "rung": "5D mesh"
+  },
+  {
+   "id": "free 5D field at M = 30",
+   "count": 5,
+   "size": "p²",
+   "bad_primes": [
+    2,
+    3,
+    5,
+    7
+   ],
+   "conductor": 268800,
+   "group": "orthogonal, 5 numbers",
+   "centre": "no zero, sign +",
+   "label": "pseudoscalar: sign change under every mirror and swap",
+   "lmfdb": null,
+   "counterpart": "none on another rung",
+   "rung": "5D mesh"
+  },
+  {
+   "id": "free 5D field at M = 34",
+   "count": 5,
+   "size": "p²",
+   "bad_primes": [
+    2,
+    3,
+    5,
+    7,
+    11
+   ],
+   "conductor": 591360,
+   "group": "orthogonal, 5 numbers",
+   "centre": "no zero, sign +",
+   "label": "pseudoscalar: sign change under every mirror and swap",
+   "lmfdb": null,
+   "counterpart": "none on another rung",
+   "rung": "5D mesh"
+  },
+  {
+   "id": "free 5D field at M = 35",
+   "count": 5,
+   "size": "p²",
+   "bad_primes": [
+    3,
+    5,
+    11,
+    29,
+    37,
+    41
+   ],
+   "conductor": 7258845,
+   "group": "orthogonal, 5 numbers",
+   "centre": "no zero, sign +",
+   "label": "pseudoscalar: sign change under every mirror and swap",
+   "lmfdb": null,
+   "counterpart": "none on another rung",
+   "rung": "5D mesh"
+  },
+  {
+   "id": "free 5D field at M = 39",
+   "count": 5,
+   "size": "p²",
+   "bad_primes": [
+    3,
+    5,
+    11,
+    29,
+    37,
+    41
+   ],
+   "conductor": 7258845,
+   "group": "orthogonal, 5 numbers",
+   "centre": "no zero, sign +",
+   "label": "pseudoscalar: sign change under every mirror and swap",
+   "lmfdb": null,
+   "counterpart": "none on another rung",
+   "rung": "5D mesh"
+  },
+  {
+   "id": "free 5D field at M = 6 (massless point)",
+   "count": 4,
+   "size": "p²",
+   "bad_primes": [
+    2,
+    3
+   ],
+   "conductor": 96,
+   "group": "orthogonal, 4 numbers",
+   "centre": "no zero, sign +",
+   "lmfdb": null,
+   "label": "pseudoscalar piece at a double point",
+   "counterpart": "none on another rung",
+   "rung": "5D mesh",
+   "guess": "Asai lift of a Hilbert modular form of weight (4,2) over Q(sqrt 6)"
+  },
+  {
+   "id": "free 5D field at M = 2 (massless point)",
+   "count": 4,
+   "size": "p²",
+   "bad_primes": [
+    2,
+    3
+   ],
+   "conductor": 192,
+   "group": "orthogonal, 4 numbers",
+   "centre": "no zero, sign +",
+   "lmfdb": null,
+   "label": "pseudoscalar piece at a double point",
+   "counterpart": "none on another rung",
+   "rung": "5D mesh",
+   "guess": "Asai lift of a Hilbert modular form of weight (4,2) over Q(sqrt 3)"
+  },
+  {
+   "id": "free 5D field at M = 10 (massless point)",
+   "count": 4,
+   "size": "p²",
+   "bad_primes": [
+    2,
+    3,
+    5
+   ],
+   "conductor": 120,
+   "group": "orthogonal, 4 numbers",
+   "centre": "no zero, sign +",
+   "lmfdb": null,
+   "label": "pseudoscalar piece at a double point",
+   "counterpart": "none on another rung",
+   "rung": "5D mesh",
+   "guess": "Asai lift of a Hilbert modular form of weight (4,2) over Q(sqrt 30)"
+  },
+  {
+   "id": "8.3.d.a",
+   "lmfdb": "8.3.d.a",
+   "count": 2,
+   "size": "p",
+   "bad_primes": [
+    2
+   ],
+   "conductor": 8,
+   "group": "CM",
+   "centre": null,
+   "seen": "free 3D mesh u1 + u2 + u3 = 2 (23 of 23 primes); also theory C of cga-5d, branch (i), at M = 2",
+   "counterpart": "not on the deck; found independently by nuclear (board 36)",
+   "rung": "3D mesh"
+  }
+ ],
+ "conjecture": {
+  "degree": {
+   "verdict": "supports",
+   "counts": "29 whole L-functions of five numbers; 2 is good for odd M (10 further counts)"
+  },
+  "transitions": {
+   "verdict": "supports",
+   "counts": "each massless point flips the Gamma factor and the vanishing of L(2): 29 of 29"
+  },
+  "conductor": {
+   "verdict": "supports with the even-power exception; the plain rule fails",
+   "counts": "26 of 26; plain rule fails at 13 of 13"
+  },
+  "fingerprint": {
+   "verdict": "does not bear on it",
+   "counts": "no piece shared with another rung; odd part of the conductor = odd part of a field discriminant at 5 of 5 massless points (3D and 5D)"
+  },
+  "values": {
+   "verdict": "supports in cross-product form; contradicts the single-period form",
+   "counts": "L(2) = k W_24 / pi^2 at 7 of 7 masses from 6 to 10 (33 digits, 15 at 19/3); k whole at 6 of 7; single period 0 of 390; M = 2 not testable"
+  },
+  "rank": {
+   "verdict": "does not bear on it",
+   "counts": "sign + and no zero at 32 of 32; the centre 5/2 is not a whole number"
+  },
+  "group": {
+   "verdict": "supports the parity rule: orthogonal on odd meshes, sign +",
+   "counts": "32 of 32"
+  },
+  "prediction": {
+   "verdict": "supports",
+   "counts": "even-power primes of cga-5d: 3 of 3 tested of 6 named; Gamma factor and conductor predicted before each test at 29 of 29; k whole at M = 19/3: 0 of 1 (k = 1280/9)"
+  }
+ }
+}
