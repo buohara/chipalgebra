@@ -1,0 +1,242 @@
+{
+ "cases": [
+  {
+   "M": 9,
+   "p": 3,
+   "special value": 0,
+   "power": 2,
+   "power of p in the conductor": 1,
+   "predicted": false
+  },
+  {
+   "M": 17,
+   "p": 5,
+   "special value": -8,
+   "power": 2,
+   "power of p in the conductor": 1,
+   "predicted": false
+  },
+  {
+   "M": 18,
+   "p": 3,
+   "special value": 0,
+   "power": 2,
+   "power of p in the conductor": 1,
+   "predicted": false
+  },
+  {
+   "M": 21,
+   "p": 5,
+   "special value": -4,
+   "power": 2,
+   "power of p in the conductor": 1,
+   "predicted": false
+  },
+  {
+   "M": 25,
+   "p": 5,
+   "special value": 0,
+   "power": 2,
+   "power of p in the conductor": 1,
+   "predicted": false
+  },
+  {
+   "M": 29,
+   "p": 5,
+   "special value": 4,
+   "power": 2,
+   "power of p in the conductor": 1,
+   "predicted": false
+  },
+  {
+   "M": 33,
+   "p": 5,
+   "special value": 8,
+   "power": 2,
+   "power of p in the conductor": 1,
+   "predicted": false
+  },
+  {
+   "M": 36,
+   "p": 3,
+   "special value": 0,
+   "power": 2,
+   "power of p in the conductor": 1,
+   "predicted": false
+  },
+  {
+   "M": 41,
+   "p": 7,
+   "special value": -8,
+   "power": 2,
+   "power of p in the conductor": 1,
+   "predicted": true
+  },
+  {
+   "M": 42,
+   "p": 5,
+   "special value": -8,
+   "power": 2,
+   "power of p in the conductor": 1,
+   "predicted": true
+  },
+  {
+   "M": 45,
+   "p": 3,
+   "special value": 0,
+   "power": 2,
+   "power of p in the conductor": 1,
+   "predicted": true
+  },
+  {
+   "M": 45,
+   "p": 7,
+   "special value": -4,
+   "power": 2,
+   "power of p in the conductor": 1,
+   "predicted": true
+  },
+  {
+   "M": 46,
+   "p": 5,
+   "special value": -4,
+   "power": 2,
+   "power of p in the conductor": 1,
+   "predicted": true
+  },
+  {
+   "M": 72,
+   "p": 3,
+   "special value": 0,
+   "power": 2,
+   "power of p in the conductor": 1,
+   "predicted": true
+  }
+ ],
+ "bad": [
+  14,
+  14
+ ],
+ "three_with_second_value": [
+  {
+   "M": 1,
+   "p": 3,
+   "special value": -8,
+   "power": 2,
+   "power of p in the conductor": 2,
+   "predicted": false
+  },
+  {
+   "M": 5,
+   "p": 3,
+   "special value": -4,
+   "power": 2,
+   "power of p in the conductor": 2,
+   "predicted": false
+  },
+  {
+   "M": 10,
+   "p": 3,
+   "special value": -8,
+   "power": 2,
+   "power of p in the conductor": 2,
+   "predicted": false
+  },
+  {
+   "M": 13,
+   "p": 3,
+   "special value": 4,
+   "power": 2,
+   "power of p in the conductor": 2,
+   "predicted": false
+  },
+  {
+   "M": 14,
+   "p": 3,
+   "special value": -4,
+   "power": 2,
+   "power of p in the conductor": 2,
+   "predicted": false
+  },
+  {
+   "M": 17,
+   "p": 3,
+   "special value": 8,
+   "power": 2,
+   "power of p in the conductor": 2,
+   "predicted": false
+  },
+  {
+   "M": 22,
+   "p": 3,
+   "special value": 4,
+   "power": 2,
+   "power of p in the conductor": 2,
+   "predicted": false
+  },
+  {
+   "M": 26,
+   "p": 3,
+   "special value": 8,
+   "power": 2,
+   "power of p in the conductor": 2,
+   "predicted": false
+  },
+  {
+   "M": 28,
+   "p": 3,
+   "special value": -8,
+   "power": 2,
+   "power of p in the conductor": 2,
+   "predicted": false
+  },
+  {
+   "M": 32,
+   "p": 3,
+   "special value": -4,
+   "power": 2,
+   "power of p in the conductor": 2,
+   "predicted": false
+  },
+  {
+   "M": 37,
+   "p": 3,
+   "special value": -8,
+   "power": 2,
+   "power of p in the conductor": 2,
+   "predicted": false
+  },
+  {
+   "M": 40,
+   "p": 3,
+   "special value": 4,
+   "power": 2,
+   "power of p in the conductor": 2,
+   "predicted": false
+  },
+  {
+   "M": 41,
+   "p": 3,
+   "special value": -4,
+   "power": 2,
+   "power of p in the conductor": 2,
+   "predicted": true
+  },
+  {
+   "M": 44,
+   "p": 3,
+   "special value": 8,
+   "power": 2,
+   "power of p in the conductor": 2,
+   "predicted": true
+  },
+  {
+   "M": 80,
+   "p": 3,
+   "special value": 8,
+   "power": 2,
+   "power of p in the conductor": 2,
+   "predicted": true
+  }
+ ]
+}

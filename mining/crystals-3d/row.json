@@ -1,0 +1,2281 @@
+{
+ "model": "crystals in three dimensions: simple cubic, body-centred cubic, face-centred cubic, diamond",
+ "date": "2026-12-18",
+ "systems": [
+  {
+   "area": "semiconductor",
+   "system": "electron on the simple cubic net (pcu)",
+   "family": "pcu",
+   "map": "t = E",
+   "check": "E = 6"
+  },
+  {
+   "area": "semiconductor",
+   "system": "electron on the body-centred cubic net (bcu)",
+   "family": "bcu",
+   "map": "t = E",
+   "check": "E = 8"
+  },
+  {
+   "area": "semiconductor",
+   "system": "electron on the face-centred cubic net (fcu)",
+   "family": "fcu",
+   "map": "t = E",
+   "check": "E = 12"
+  },
+  {
+   "area": "semiconductor",
+   "system": "electron on the diamond net (dia, the net of silicon)",
+   "family": "fcu",
+   "map": "t = E^2 - 4",
+   "check": "E = +-4",
+   "special energies": [
+    "-4",
+    "-2",
+    "0",
+    "2",
+    "4"
+   ]
+  },
+  {
+   "area": "plasmas",
+   "system": "screened charge on the simple cubic net",
+   "family": "pcu",
+   "map": "t = K + 6",
+   "check": "K = 0 is the uniform wave of the Laplace operator, t = 6",
+   "first rows": [
+    {
+     "K": 1,
+     "t": 7,
+     "L-function": "from the level-6 curve over the field h^4 - 13*h^3 - 365*h^2 - 936*h + 5184 = 0 (not in the LMFDB)",
+     "bad primes": [
+      2,
+      5,
+      13
+     ],
+     "field discriminant": 4225,
+     "Green function at the origin (direct sum)": 0.17052380694853123,
+     "(4 pi^2 G)^2 / (W_1 W_2 W_3 W_4)": 1.0000000000000004,
+     "second moment of x_p": 0.961,
+     "splits into degree 1 and degree 2": false
+    },
+    {
+     "K": 2,
+     "t": 8,
+     "L-function": "from the level-6 curve over the field h^4 - 28*h^3 - 620*h^2 - 2016*h + 5184 = 0 (not in the LMFDB)",
+     "bad primes": [
+      2,
+      3,
+      5,
+      7
+     ],
+     "field discriminant": 176400,
+     "Green function at the origin (direct sum)": 0.1409314881127171,
+     "(4 pi^2 G)^2 / (W_1 W_2 W_3 W_4)": 1.0000000000000016,
+     "second moment of x_p": 1.086,
+     "splits into degree 1 and degree 2": false
+    },
+    {
+     "K": 3,
+     "t": 9,
+     "L-function": "from the level-6 curve over the field h^4 - 45*h^3 - 909*h^2 - 3240*h + 5184 = 0 (not in the LMFDB)",
+     "bad primes": [
+      2,
+      3,
+      5,
+      7,
+      11
+     ],
+     "field discriminant": 148225,
+     "Green function at the origin (direct sum)": 0.1214274322248536,
+     "(4 pi^2 G)^2 / (W_1 W_2 W_3 W_4)": 1.000000000000002,
+     "second moment of x_p": 0.986,
+     "splits into degree 1 and degree 2": false
+    },
+    {
+     "K": 4,
+     "t": 10,
+     "L-function": "from the level-6 curve over the field h^2 - 72*h - 648 = 0 (not in the LMFDB)",
+     "bad primes": [
+      2,
+      3
+     ],
+     "field discriminant": 24,
+     "Green function at the origin (direct sum)": 0.10714704138240957,
+     "(4 pi^2 G)^2 / (W_1 W_2 W_3 W_4)": 1.0000000000000002,
+     "second moment of x_p": 1.819,
+     "splits into degree 1 and degree 2": true
+    },
+    {
+     "K": 5,
+     "t": 11,
+     "L-function": "from the level-6 curve over the field h^4 - 85*h^3 - 1589*h^2 - 6120*h + 5184 = 0 (not in the LMFDB)",
+     "bad primes": [
+      2,
+      5,
+      13,
+      17
+     ],
+     "field discriminant": 1221025,
+     "Green function at the origin (direct sum)": 0.09609557485185248,
+     "(4 pi^2 G)^2 / (W_1 W_2 W_3 W_4)": 1.0000000000000013,
+     "second moment of x_p": 0.943,
+     "splits into degree 1 and degree 2": false
+    },
+    {
+     "K": 6,
+     "t": 12,
+     "L-function": "from the level-6 curve over the field h^4 - 108*h^3 - 1980*h^2 - 7776*h + 5184 = 0 (not in the LMFDB)",
+     "bad primes": [
+      2,
+      3,
+      5,
+      7
+     ],
+     "field discriminant": 176400,
+     "Green function at the origin (direct sum)": 0.08722978202245753,
+     "(4 pi^2 G)^2 / (W_1 W_2 W_3 W_4)": 1.0000000000000027,
+     "second moment of x_p": 0.945,
+     "splits into degree 1 and degree 2": false
+    },
+    {
+     "K": 7,
+     "t": 13,
+     "L-function": "from the level-6 curve over the field h^4 - 133*h^3 - 2405*h^2 - 9576*h + 5184 = 0 (not in the LMFDB)",
+     "bad primes": [
+      2,
+      3,
+      5,
+      7,
+      11,
+      19
+     ],
+     "field discriminant": 481583025,
+     "Green function at the origin (direct sum)": 0.07993111383037026,
+     "(4 pi^2 G)^2 / (W_1 W_2 W_3 W_4)": 1.0000000000000009,
+     "second moment of x_p": 0.982,
+     "splits into degree 1 and degree 2": false
+    },
+    {
+     "K": 8,
+     "t": 14,
+     "L-function": "from the level-6 curve over the field h^4 - 160*h^3 - 2864*h^2 - 11520*h + 5184 = 0 (not in the LMFDB)",
+     "bad primes": [
+      2,
+      3,
+      5
+     ],
+     "field discriminant": 57600,
+     "Green function at the origin (direct sum)": 0.07380264867048743,
+     "(4 pi^2 G)^2 / (W_1 W_2 W_3 W_4)": 1.0000000000000027,
+     "second moment of x_p": 0.914,
+     "splits into degree 1 and degree 2": false
+    },
+    {
+     "K": 9,
+     "t": 15,
+     "L-function": "from the level-6 curve over the field h^4 - 189*h^3 - 3357*h^2 - 13608*h + 5184 = 0 (not in the LMFDB)",
+     "bad primes": [
+      2,
+      3,
+      7,
+      13,
+      17
+     ],
+     "field discriminant": 21538881,
+     "Green function at the origin (direct sum)": 0.06857516735927317,
+     "(4 pi^2 G)^2 / (W_1 W_2 W_3 W_4)": 1.0000000000000013,
+     "second moment of x_p": 1.089,
+     "splits into degree 1 and degree 2": false
+    },
+    {
+     "K": 10,
+     "t": 16,
+     "L-function": "from the level-6 curve over the field h^4 - 220*h^3 - 3884*h^2 - 15840*h + 5184 = 0 (not in the LMFDB)",
+     "bad primes": [
+      2,
+      5,
+      7,
+      11
+     ],
+     "field discriminant": 2371600,
+     "Green function at the origin (direct sum)": 0.06405832917222488,
+     "(4 pi^2 G)^2 / (W_1 W_2 W_3 W_4)": 1.0000000000000018,
+     "second moment of x_p": 0.959,
+     "splits into degree 1 and degree 2": false
+    },
+    {
+     "K": 11,
+     "t": 17,
+     "L-function": "from the level-6 curve over the field h^4 - 253*h^3 - 4445*h^2 - 18216*h + 5184 = 0 (not in the LMFDB)",
+     "bad primes": [
+      2,
+      3,
+      5,
+      11,
+      19,
+      23
+     ],
+     "field discriminant": 5199131025,
+     "Green function at the origin (direct sum)": 0.06011311371097003,
+     "(4 pi^2 G)^2 / (W_1 W_2 W_3 W_4)": 1.0000000000000022,
+     "second moment of x_p": 1.008,
+     "splits into degree 1 and degree 2": false
+    },
+    {
+     "K": 12,
+     "t": 18,
+     "L-function": "from the level-6 curve over the field h^4 - 288*h^3 - 5040*h^2 - 20736*h + 5184 = 0 (not in the LMFDB)",
+     "bad primes": [
+      2,
+      3,
+      5
+     ],
+     "field discriminant": 1600,
+     "Green function at the origin (direct sum)": 0.056635275655742084,
+     "(4 pi^2 G)^2 / (W_1 W_2 W_3 W_4)": 1.0000000000000007,
+     "second moment of x_p": 1.957,
+     "splits into degree 1 and degree 2": true
+    },
+    {
+     "K": 13,
+     "t": 19,
+     "L-function": "from the level-6 curve over the field h^4 - 325*h^3 - 5669*h^2 - 23400*h + 5184 = 0 (not in the LMFDB)",
+     "bad primes": [
+      2,
+      3,
+      7,
+      13,
+      17
+     ],
+     "field discriminant": 21538881,
+     "Green function at the origin (direct sum)": 0.05354491988707411,
+     "(4 pi^2 G)^2 / (W_1 W_2 W_3 W_4)": 1.0000000000000004,
+     "second moment of x_p": 0.978,
+     "splits into degree 1 and degree 2": false
+    },
+    {
+     "K": 14,
+     "t": 20,
+     "L-function": "from the level-6 curve over the field h^4 - 364*h^3 - 6332*h^2 - 26208*h + 5184 = 0 (not in the LMFDB)",
+     "bad primes": [
+      2,
+      7,
+      11,
+      13
+     ],
+     "field discriminant": 16032016,
+     "Green function at the origin (direct sum)": 0.05077967164120244,
+     "(4 pi^2 G)^2 / (W_1 W_2 W_3 W_4)": 1.0000000000000016,
+     "second moment of x_p": 0.872,
+     "splits into degree 1 and degree 2": false
+    },
+    {
+     "K": 15,
+     "t": 21,
+     "L-function": "from the level-6 curve over the field h^4 - 405*h^3 - 7029*h^2 - 29160*h + 5184 = 0 (not in the LMFDB)",
+     "bad primes": [
+      2,
+      3,
+      5,
+      19,
+      23
+     ],
+     "field discriminant": 4774225,
+     "Green function at the origin (direct sum)": 0.04829005508794883,
+     "(4 pi^2 G)^2 / (W_1 W_2 W_3 W_4)": 1.0000000000000022,
+     "second moment of x_p": 0.97,
+     "splits into degree 1 and degree 2": false
+    },
+    {
+     "K": 16,
+     "t": 22,
+     "L-function": "from the level-6 curve over the field h^4 - 448*h^3 - 7760*h^2 - 32256*h + 5184 = 0 (not in the LMFDB)",
+     "bad primes": [
+      2,
+      3,
+      5,
+      7
+     ],
+     "field discriminant": 2822400,
+     "Green function at the origin (direct sum)": 0.046036279829782964,
+     "(4 pi^2 G)^2 / (W_1 W_2 W_3 W_4)": 1.0000000000000029,
+     "second moment of x_p": 0.98,
+     "splits into degree 1 and degree 2": false
+    },
+    {
+     "K": 17,
+     "t": 23,
+     "L-function": "from the level-6 curve over the field h^4 - 493*h^3 - 8525*h^2 - 35496*h + 5184 = 0 (not in the LMFDB)",
+     "bad primes": [
+      2,
+      3,
+      7,
+      17,
+      29
+     ],
+     "field discriminant": 107184609,
+     "Green function at the origin (direct sum)": 0.043985953555999914,
+     "(4 pi^2 G)^2 / (W_1 W_2 W_3 W_4)": 1.0000000000000024,
+     "second moment of x_p": 0.931,
+     "splits into degree 1 and degree 2": false
+    },
+    {
+     "K": 18,
+     "t": 24,
+     "L-function": "from the level-6 curve over the field h^4 - 540*h^3 - 9324*h^2 - 38880*h + 5184 = 0 (not in the LMFDB)",
+     "bad primes": [
+      2,
+      3,
+      5,
+      11,
+      13
+     ],
+     "field discriminant": 73616400,
+     "Green function at the origin (direct sum)": 0.04211242053286232,
+     "(4 pi^2 G)^2 / (W_1 W_2 W_3 W_4)": 1.0000000000000013,
+     "second moment of x_p": 0.743,
+     "splits into degree 1 and degree 2": false
+    }
+   ]
+  },
+  {
+   "area": "nuclear",
+   "system": "meson exchange (Yukawa equation) on the simple cubic net",
+   "family": "pcu",
+   "map": "t = K + 6, K = (meson mass x mesh step)^2",
+   "check": "K = 0 is the uniform wave, t = 6",
+   "first rows": [
+    {
+     "K": 1,
+     "t": 7,
+     "L-function": "from the level-6 curve over the field h^4 - 13*h^3 - 365*h^2 - 936*h + 5184 = 0 (not in the LMFDB)",
+     "bad primes": [
+      2,
+      5,
+      13
+     ],
+     "field discriminant": 4225,
+     "Green function at the origin (direct sum)": 0.17052380694853123,
+     "(4 pi^2 G)^2 / (W_1 W_2 W_3 W_4)": 1.0000000000000004,
+     "second moment of x_p": 0.961,
+     "splits into degree 1 and degree 2": false
+    },
+    {
+     "K": 2,
+     "t": 8,
+     "L-function": "from the level-6 curve over the field h^4 - 28*h^3 - 620*h^2 - 2016*h + 5184 = 0 (not in the LMFDB)",
+     "bad primes": [
+      2,
+      3,
+      5,
+      7
+     ],
+     "field discriminant": 176400,
+     "Green function at the origin (direct sum)": 0.1409314881127171,
+     "(4 pi^2 G)^2 / (W_1 W_2 W_3 W_4)": 1.0000000000000016,
+     "second moment of x_p": 1.086,
+     "splits into degree 1 and degree 2": false
+    },
+    {
+     "K": 3,
+     "t": 9,
+     "L-function": "from the level-6 curve over the field h^4 - 45*h^3 - 909*h^2 - 3240*h + 5184 = 0 (not in the LMFDB)",
+     "bad primes": [
+      2,
+      3,
+      5,
+      7,
+      11
+     ],
+     "field discriminant": 148225,
+     "Green function at the origin (direct sum)": 0.1214274322248536,
+     "(4 pi^2 G)^2 / (W_1 W_2 W_3 W_4)": 1.000000000000002,
+     "second moment of x_p": 0.986,
+     "splits into degree 1 and degree 2": false
+    },
+    {
+     "K": 4,
+     "t": 10,
+     "L-function": "from the level-6 curve over the field h^2 - 72*h - 648 = 0 (not in the LMFDB)",
+     "bad primes": [
+      2,
+      3
+     ],
+     "field discriminant": 24,
+     "Green function at the origin (direct sum)": 0.10714704138240957,
+     "(4 pi^2 G)^2 / (W_1 W_2 W_3 W_4)": 1.0000000000000002,
+     "second moment of x_p": 1.819,
+     "splits into degree 1 and degree 2": true
+    },
+    {
+     "K": 5,
+     "t": 11,
+     "L-function": "from the level-6 curve over the field h^4 - 85*h^3 - 1589*h^2 - 6120*h + 5184 = 0 (not in the LMFDB)",
+     "bad primes": [
+      2,
+      5,
+      13,
+      17
+     ],
+     "field discriminant": 1221025,
+     "Green function at the origin (direct sum)": 0.09609557485185248,
+     "(4 pi^2 G)^2 / (W_1 W_2 W_3 W_4)": 1.0000000000000013,
+     "second moment of x_p": 0.943,
+     "splits into degree 1 and degree 2": false
+    },
+    {
+     "K": 6,
+     "t": 12,
+     "L-function": "from the level-6 curve over the field h^4 - 108*h^3 - 1980*h^2 - 7776*h + 5184 = 0 (not in the LMFDB)",
+     "bad primes": [
+      2,
+      3,
+      5,
+      7
+     ],
+     "field discriminant": 176400,
+     "Green function at the origin (direct sum)": 0.08722978202245753,
+     "(4 pi^2 G)^2 / (W_1 W_2 W_3 W_4)": 1.0000000000000027,
+     "second moment of x_p": 0.945,
+     "splits into degree 1 and degree 2": false
+    },
+    {
+     "K": 7,
+     "t": 13,
+     "L-function": "from the level-6 curve over the field h^4 - 133*h^3 - 2405*h^2 - 9576*h + 5184 = 0 (not in the LMFDB)",
+     "bad primes": [
+      2,
+      3,
+      5,
+      7,
+      11,
+      19
+     ],
+     "field discriminant": 481583025,
+     "Green function at the origin (direct sum)": 0.07993111383037026,
+     "(4 pi^2 G)^2 / (W_1 W_2 W_3 W_4)": 1.0000000000000009,
+     "second moment of x_p": 0.982,
+     "splits into degree 1 and degree 2": false
+    },
+    {
+     "K": 8,
+     "t": 14,
+     "L-function": "from the level-6 curve over the field h^4 - 160*h^3 - 2864*h^2 - 11520*h + 5184 = 0 (not in the LMFDB)",
+     "bad primes": [
+      2,
+      3,
+      5
+     ],
+     "field discriminant": 57600,
+     "Green function at the origin (direct sum)": 0.07380264867048743,
+     "(4 pi^2 G)^2 / (W_1 W_2 W_3 W_4)": 1.0000000000000027,
+     "second moment of x_p": 0.914,
+     "splits into degree 1 and degree 2": false
+    },
+    {
+     "K": 9,
+     "t": 15,
+     "L-function": "from the level-6 curve over the field h^4 - 189*h^3 - 3357*h^2 - 13608*h + 5184 = 0 (not in the LMFDB)",
+     "bad primes": [
+      2,
+      3,
+      7,
+      13,
+      17
+     ],
+     "field discriminant": 21538881,
+     "Green function at the origin (direct sum)": 0.06857516735927317,
+     "(4 pi^2 G)^2 / (W_1 W_2 W_3 W_4)": 1.0000000000000013,
+     "second moment of x_p": 1.089,
+     "splits into degree 1 and degree 2": false
+    },
+    {
+     "K": 10,
+     "t": 16,
+     "L-function": "from the level-6 curve over the field h^4 - 220*h^3 - 3884*h^2 - 15840*h + 5184 = 0 (not in the LMFDB)",
+     "bad primes": [
+      2,
+      5,
+      7,
+      11
+     ],
+     "field discriminant": 2371600,
+     "Green function at the origin (direct sum)": 0.06405832917222488,
+     "(4 pi^2 G)^2 / (W_1 W_2 W_3 W_4)": 1.0000000000000018,
+     "second moment of x_p": 0.959,
+     "splits into degree 1 and degree 2": false
+    },
+    {
+     "K": 11,
+     "t": 17,
+     "L-function": "from the level-6 curve over the field h^4 - 253*h^3 - 4445*h^2 - 18216*h + 5184 = 0 (not in the LMFDB)",
+     "bad primes": [
+      2,
+      3,
+      5,
+      11,
+      19,
+      23
+     ],
+     "field discriminant": 5199131025,
+     "Green function at the origin (direct sum)": 0.06011311371097003,
+     "(4 pi^2 G)^2 / (W_1 W_2 W_3 W_4)": 1.0000000000000022,
+     "second moment of x_p": 1.008,
+     "splits into degree 1 and degree 2": false
+    },
+    {
+     "K": 12,
+     "t": 18,
+     "L-function": "from the level-6 curve over the field h^4 - 288*h^3 - 5040*h^2 - 20736*h + 5184 = 0 (not in the LMFDB)",
+     "bad primes": [
+      2,
+      3,
+      5
+     ],
+     "field discriminant": 1600,
+     "Green function at the origin (direct sum)": 0.056635275655742084,
+     "(4 pi^2 G)^2 / (W_1 W_2 W_3 W_4)": 1.0000000000000007,
+     "second moment of x_p": 1.957,
+     "splits into degree 1 and degree 2": true
+    },
+    {
+     "K": 13,
+     "t": 19,
+     "L-function": "from the level-6 curve over the field h^4 - 325*h^3 - 5669*h^2 - 23400*h + 5184 = 0 (not in the LMFDB)",
+     "bad primes": [
+      2,
+      3,
+      7,
+      13,
+      17
+     ],
+     "field discriminant": 21538881,
+     "Green function at the origin (direct sum)": 0.05354491988707411,
+     "(4 pi^2 G)^2 / (W_1 W_2 W_3 W_4)": 1.0000000000000004,
+     "second moment of x_p": 0.978,
+     "splits into degree 1 and degree 2": false
+    },
+    {
+     "K": 14,
+     "t": 20,
+     "L-function": "from the level-6 curve over the field h^4 - 364*h^3 - 6332*h^2 - 26208*h + 5184 = 0 (not in the LMFDB)",
+     "bad primes": [
+      2,
+      7,
+      11,
+      13
+     ],
+     "field discriminant": 16032016,
+     "Green function at the origin (direct sum)": 0.05077967164120244,
+     "(4 pi^2 G)^2 / (W_1 W_2 W_3 W_4)": 1.0000000000000016,
+     "second moment of x_p": 0.872,
+     "splits into degree 1 and degree 2": false
+    },
+    {
+     "K": 15,
+     "t": 21,
+     "L-function": "from the level-6 curve over the field h^4 - 405*h^3 - 7029*h^2 - 29160*h + 5184 = 0 (not in the LMFDB)",
+     "bad primes": [
+      2,
+      3,
+      5,
+      19,
+      23
+     ],
+     "field discriminant": 4774225,
+     "Green function at the origin (direct sum)": 0.04829005508794883,
+     "(4 pi^2 G)^2 / (W_1 W_2 W_3 W_4)": 1.0000000000000022,
+     "second moment of x_p": 0.97,
+     "splits into degree 1 and degree 2": false
+    },
+    {
+     "K": 16,
+     "t": 22,
+     "L-function": "from the level-6 curve over the field h^4 - 448*h^3 - 7760*h^2 - 32256*h + 5184 = 0 (not in the LMFDB)",
+     "bad primes": [
+      2,
+      3,
+      5,
+      7
+     ],
+     "field discriminant": 2822400,
+     "Green function at the origin (direct sum)": 0.046036279829782964,
+     "(4 pi^2 G)^2 / (W_1 W_2 W_3 W_4)": 1.0000000000000029,
+     "second moment of x_p": 0.98,
+     "splits into degree 1 and degree 2": false
+    },
+    {
+     "K": 17,
+     "t": 23,
+     "L-function": "from the level-6 curve over the field h^4 - 493*h^3 - 8525*h^2 - 35496*h + 5184 = 0 (not in the LMFDB)",
+     "bad primes": [
+      2,
+      3,
+      7,
+      17,
+      29
+     ],
+     "field discriminant": 107184609,
+     "Green function at the origin (direct sum)": 0.043985953555999914,
+     "(4 pi^2 G)^2 / (W_1 W_2 W_3 W_4)": 1.0000000000000024,
+     "second moment of x_p": 0.931,
+     "splits into degree 1 and degree 2": false
+    },
+    {
+     "K": 18,
+     "t": 24,
+     "L-function": "from the level-6 curve over the field h^4 - 540*h^3 - 9324*h^2 - 38880*h + 5184 = 0 (not in the LMFDB)",
+     "bad primes": [
+      2,
+      3,
+      5,
+      11,
+      13
+     ],
+     "field discriminant": 73616400,
+     "Green function at the origin (direct sum)": 0.04211242053286232,
+     "(4 pi^2 G)^2 / (W_1 W_2 W_3 W_4)": 1.0000000000000013,
+     "second moment of x_p": 0.743,
+     "splits into degree 1 and degree 2": false
+    }
+   ]
+  }
+ ],
+ "families": {
+  "pcu": {
+   "equation": "X + 1/X + Y + 1/Y + Z + 1/Z = t",
+   "special values": [
+    {
+     "t": "-6",
+     "on real waves": "band edge"
+    },
+    {
+     "t": "-2",
+     "on real waves": "saddle energy"
+    },
+    {
+     "t": "2",
+     "on real waves": "saddle energy"
+    },
+    {
+     "t": "6",
+     "on real waves": "band edge"
+    }
+   ],
+   "numbers per prime": 3,
+   "size of each": "p",
+   "split of the count": "N = q^2 + (-3 + 2 chi(t^2-4) + chi((t^2-4)(t^2-36))) q + 5 + c_q",
+   "built from": "the curve with j = j6(h) over the field of h, (h+6)^2 (h+12)^2 = t^2 h (h+8)(h+9); a field of degree 4 at 21 of the 23 whole t tried, so not one curve over the rationals",
+   "sign character": "chi_D, D = (t^2-4)(t^2-36)",
+   "strip": [
+    {
+     "t": 0,
+     "where": "inside the band",
+     "L-function": "symmetric square of 36.a",
+     "curve": "36.a4",
+     "cm": -3,
+     "bad primes >= 5": []
+    },
+    {
+     "t": 1,
+     "where": "inside the band",
+     "L-function": "from the level-6 curve over the field h^4 + 35*h^3 + 451*h^2 + 2520*h + 5184 = 0 (not in the LMFDB)",
+     "field discriminant": 11025,
+     "bad primes": [
+      2,
+      3,
+      5,
+      7
+     ]
+    },
+    {
+     "t": 3,
+     "where": "inside the band",
+     "L-function": "from the level-6 curve over the field h^4 + 27*h^3 + 315*h^2 + 1944*h + 5184 = 0 (not in the LMFDB)",
+     "field discriminant": 225,
+     "bad primes": [
+      2,
+      3,
+      5
+     ]
+    },
+    {
+     "t": 4,
+     "where": "inside the band",
+     "L-function": "from the level-6 curve over the field h^4 + 20*h^3 + 196*h^2 + 1440*h + 5184 = 0 (not in the LMFDB)",
+     "field discriminant": 3600,
+     "bad primes": [
+      2,
+      3,
+      5
+     ]
+    },
+    {
+     "t": 5,
+     "where": "inside the band",
+     "L-function": "from the level-6 curve over the field h^4 + 11*h^3 + 43*h^2 + 792*h + 5184 = 0 (not in the LMFDB)",
+     "field discriminant": 53361,
+     "bad primes": [
+      2,
+      3,
+      7,
+      11
+     ]
+    },
+    {
+     "t": 7,
+     "where": "outside the band",
+     "L-function": "from the level-6 curve over the field h^4 - 13*h^3 - 365*h^2 - 936*h + 5184 = 0 (not in the LMFDB)",
+     "field discriminant": 4225,
+     "bad primes": [
+      2,
+      5,
+      13
+     ]
+    },
+    {
+     "t": 8,
+     "where": "outside the band",
+     "L-function": "from the level-6 curve over the field h^4 - 28*h^3 - 620*h^2 - 2016*h + 5184 = 0 (not in the LMFDB)",
+     "field discriminant": 176400,
+     "bad primes": [
+      2,
+      3,
+      5,
+      7
+     ]
+    },
+    {
+     "t": 9,
+     "where": "outside the band",
+     "L-function": "from the level-6 curve over the field h^4 - 45*h^3 - 909*h^2 - 3240*h + 5184 = 0 (not in the LMFDB)",
+     "field discriminant": 148225,
+     "bad primes": [
+      2,
+      3,
+      5,
+      7,
+      11
+     ]
+    },
+    {
+     "t": 10,
+     "where": "outside the band",
+     "L-function": "from the level-6 curve over the field h^2 - 72*h - 648 = 0 (not in the LMFDB)",
+     "field discriminant": 24,
+     "bad primes": [
+      2,
+      3
+     ]
+    },
+    {
+     "t": 11,
+     "where": "outside the band",
+     "L-function": "from the level-6 curve over the field h^4 - 85*h^3 - 1589*h^2 - 6120*h + 5184 = 0 (not in the LMFDB)",
+     "field discriminant": 1221025,
+     "bad primes": [
+      2,
+      5,
+      13,
+      17
+     ]
+    },
+    {
+     "t": 12,
+     "where": "outside the band",
+     "L-function": "from the level-6 curve over the field h^4 - 108*h^3 - 1980*h^2 - 7776*h + 5184 = 0 (not in the LMFDB)",
+     "field discriminant": 176400,
+     "bad primes": [
+      2,
+      3,
+      5,
+      7
+     ]
+    },
+    {
+     "t": 13,
+     "where": "outside the band",
+     "L-function": "from the level-6 curve over the field h^4 - 133*h^3 - 2405*h^2 - 9576*h + 5184 = 0 (not in the LMFDB)",
+     "field discriminant": 481583025,
+     "bad primes": [
+      2,
+      3,
+      5,
+      7,
+      11,
+      19
+     ]
+    },
+    {
+     "t": 14,
+     "where": "outside the band",
+     "L-function": "from the level-6 curve over the field h^4 - 160*h^3 - 2864*h^2 - 11520*h + 5184 = 0 (not in the LMFDB)",
+     "field discriminant": 57600,
+     "bad primes": [
+      2,
+      3,
+      5
+     ]
+    },
+    {
+     "t": 15,
+     "where": "outside the band",
+     "L-function": "from the level-6 curve over the field h^4 - 189*h^3 - 3357*h^2 - 13608*h + 5184 = 0 (not in the LMFDB)",
+     "field discriminant": 21538881,
+     "bad primes": [
+      2,
+      3,
+      7,
+      13,
+      17
+     ]
+    },
+    {
+     "t": 16,
+     "where": "outside the band",
+     "L-function": "from the level-6 curve over the field h^4 - 220*h^3 - 3884*h^2 - 15840*h + 5184 = 0 (not in the LMFDB)",
+     "field discriminant": 2371600,
+     "bad primes": [
+      2,
+      5,
+      7,
+      11
+     ]
+    },
+    {
+     "t": 17,
+     "where": "outside the band",
+     "L-function": "from the level-6 curve over the field h^4 - 253*h^3 - 4445*h^2 - 18216*h + 5184 = 0 (not in the LMFDB)",
+     "field discriminant": 5199131025,
+     "bad primes": [
+      2,
+      3,
+      5,
+      11,
+      19,
+      23
+     ]
+    },
+    {
+     "t": 18,
+     "where": "outside the band",
+     "L-function": "from the level-6 curve over the field h^4 - 288*h^3 - 5040*h^2 - 20736*h + 5184 = 0 (not in the LMFDB)",
+     "field discriminant": 1600,
+     "bad primes": [
+      2,
+      3,
+      5
+     ]
+    },
+    {
+     "t": 19,
+     "where": "outside the band",
+     "L-function": "from the level-6 curve over the field h^4 - 325*h^3 - 5669*h^2 - 23400*h + 5184 = 0 (not in the LMFDB)",
+     "field discriminant": 21538881,
+     "bad primes": [
+      2,
+      3,
+      7,
+      13,
+      17
+     ]
+    },
+    {
+     "t": 20,
+     "where": "outside the band",
+     "L-function": "from the level-6 curve over the field h^4 - 364*h^3 - 6332*h^2 - 26208*h + 5184 = 0 (not in the LMFDB)",
+     "field discriminant": 16032016,
+     "bad primes": [
+      2,
+      7,
+      11,
+      13
+     ]
+    },
+    {
+     "t": 21,
+     "where": "outside the band",
+     "L-function": "from the level-6 curve over the field h^4 - 405*h^3 - 7029*h^2 - 29160*h + 5184 = 0 (not in the LMFDB)",
+     "field discriminant": 4774225,
+     "bad primes": [
+      2,
+      3,
+      5,
+      19,
+      23
+     ]
+    },
+    {
+     "t": 22,
+     "where": "outside the band",
+     "L-function": "from the level-6 curve over the field h^4 - 448*h^3 - 7760*h^2 - 32256*h + 5184 = 0 (not in the LMFDB)",
+     "field discriminant": 2822400,
+     "bad primes": [
+      2,
+      3,
+      5,
+      7
+     ]
+    },
+    {
+     "t": 23,
+     "where": "outside the band",
+     "L-function": "from the level-6 curve over the field h^4 - 493*h^3 - 8525*h^2 - 35496*h + 5184 = 0 (not in the LMFDB)",
+     "field discriminant": 107184609,
+     "bad primes": [
+      2,
+      3,
+      7,
+      17,
+      29
+     ]
+    },
+    {
+     "t": 24,
+     "where": "outside the band",
+     "L-function": "from the level-6 curve over the field h^4 - 540*h^3 - 9324*h^2 - 38880*h + 5184 = 0 (not in the LMFDB)",
+     "field discriminant": 73616400,
+     "bad primes": [
+      2,
+      3,
+      5,
+      11,
+      13
+     ]
+    }
+   ],
+   "summary": {
+    "energies": 23,
+    "numbers match": [
+     928,
+     928
+    ],
+    "plain rule": 21,
+    "refined rule": 23
+   }
+  },
+  "bcu": {
+   "equation": "X + 1/X + Y + 1/Y + Z + 1/Z + XYZ + 1/(XYZ) = t   (half steps: (x+1/x)(y+1/y)(z+1/z) = t)",
+   "special values": [
+    {
+     "t": "-8",
+     "on real waves": "band edge"
+    },
+    {
+     "t": "0",
+     "on real waves": "saddle energy, reached along lines of waves"
+    },
+    {
+     "t": "8",
+     "on real waves": "band edge"
+    }
+   ],
+   "numbers per prime": 3,
+   "size of each": "p",
+   "split of the count": "N = q^2 + (-5 - 3 chi(-1) + chi(t^2-64) + 3 chi(-(t^2-64))) q + 13 + 12 chi(-1) + c_q  (half steps)",
+   "built from": "one curve over the rationals, j = (t^2-16)^3 / t^2: the numbers are chi_D(p) times (a^2, p, b^2)",
+   "sign character": "chi_D, D = t^2-64",
+   "strip": [
+    {
+     "t": 1,
+     "where": "inside the band",
+     "L-function": "symmetric square of 49.a, twisted by chi_D with D = -7",
+     "curve": "49.a4",
+     "cm": -7,
+     "bad primes": [
+      7
+     ]
+    },
+    {
+     "t": 2,
+     "where": "inside the band",
+     "L-function": "symmetric square of 1800.d, twisted by chi_D with D = -15",
+     "curve": "1800.d2",
+     "cm": 0,
+     "bad primes": [
+      2,
+      3,
+      5
+     ]
+    },
+    {
+     "t": 3,
+     "where": "inside the band",
+     "L-function": "symmetric square of 9075.c, twisted by chi_D with D = -55",
+     "curve": "9075.c2",
+     "cm": 0,
+     "bad primes": [
+      3,
+      5,
+      11
+     ]
+    },
+    {
+     "t": 4,
+     "where": "inside the band",
+     "L-function": "symmetric square of 36.a, twisted by chi_D with D = -3",
+     "curve": "36.a4",
+     "cm": -3,
+     "bad primes": [
+      2,
+      3
+     ]
+    },
+    {
+     "t": 5,
+     "where": "inside the band",
+     "L-function": "symmetric square of 7605.b, twisted by chi_D with D = -39",
+     "curve": "7605.b2",
+     "cm": 0,
+     "bad primes": [
+      3,
+      5,
+      13
+     ]
+    },
+    {
+     "t": 6,
+     "where": "inside the band",
+     "L-function": "symmetric square of 1176.b, twisted by chi_D with D = -7",
+     "curve": "1176.b2",
+     "cm": 0,
+     "bad primes": [
+      2,
+      3,
+      7
+     ]
+    },
+    {
+     "t": 7,
+     "where": "inside the band",
+     "L-function": "symmetric square of 1575.d, twisted by chi_D with D = -15",
+     "curve": "1575.d2",
+     "cm": 0,
+     "bad primes": [
+      3,
+      5,
+      7
+     ]
+    },
+    {
+     "t": 9,
+     "where": "outside the band",
+     "L-function": "symmetric square of 867.a, twisted by chi_D with D = 17",
+     "curve": "867.a1",
+     "cm": 0,
+     "bad primes": [
+      3,
+      17
+     ]
+    },
+    {
+     "t": 10,
+     "where": "outside the band",
+     "L-function": "symmetric square of 40.a",
+     "curve": "40.a2",
+     "cm": 0,
+     "bad primes": [
+      2,
+      5
+     ]
+    },
+    {
+     "t": 11,
+     "where": "outside the band",
+     "L-function": "symmetric square of 35739.d, twisted by chi_D with D = 57",
+     "curve": "35739.d1",
+     "cm": 0,
+     "bad primes": [
+      3,
+      11,
+      19
+     ]
+    },
+    {
+     "t": 12,
+     "where": "outside the band",
+     "L-function": "symmetric square of 300.a, twisted by chi_D with D = 5",
+     "curve": "300.a1",
+     "cm": 0,
+     "bad primes": [
+      2,
+      3,
+      5
+     ]
+    },
+    {
+     "t": 13,
+     "where": "outside the band",
+     "L-function": "symmetric square of 143325.cc, twisted by chi_D with D = 105",
+     "curve": "143325.cc1",
+     "cm": 0,
+     "bad primes": [
+      3,
+      5,
+      7,
+      13
+     ]
+    },
+    {
+     "t": 14,
+     "where": "outside the band",
+     "L-function": "symmetric square of 60984.bg, twisted by chi_D with D = 33",
+     "curve": "60984.bg1",
+     "cm": 0,
+     "bad primes": [
+      2,
+      3,
+      7,
+      11
+     ]
+    },
+    {
+     "t": 15,
+     "where": "outside the band",
+     "L-function": "symmetric square of 388815.q, twisted by chi_D with D = 161",
+     "curve": "388815.q1",
+     "cm": 0,
+     "bad primes": [
+      3,
+      5,
+      7,
+      23
+     ]
+    },
+    {
+     "t": 16,
+     "where": "outside the band",
+     "L-function": "symmetric square of 36.a, twisted by chi_D with D = 12",
+     "curve": "36.a2",
+     "cm": -12,
+     "bad primes": [
+      2,
+      3
+     ]
+    },
+    {
+     "t": 17,
+     "where": "outside the band",
+     "L-function": "symmetric square of 17.a",
+     "curve": "17.a2",
+     "cm": 0,
+     "bad primes": [
+      17
+     ]
+    },
+    {
+     "t": 18,
+     "where": "outside the band",
+     "L-function": "symmetric square of 101400.d, twisted by chi_D with D = 65",
+     "curve": "101400.d1",
+     "cm": 0,
+     "bad primes": [
+      2,
+      3,
+      5,
+      13
+     ]
+    },
+    {
+     "t": 19,
+     "where": "outside the band",
+     "L-function": "symmetric square of 20691.n, twisted by chi_D with D = 33",
+     "curve": "20691.n1",
+     "cm": 0,
+     "bad primes": [
+      3,
+      11,
+      19
+     ]
+    },
+    {
+     "t": 20,
+     "where": "outside the band",
+     "L-function": "symmetric square of 8820.m, twisted by chi_D with D = 21",
+     "curve": "8820.m1",
+     "cm": 0,
+     "bad primes": [
+      2,
+      3,
+      5,
+      7
+     ]
+    },
+    {
+     "t": 21,
+     "where": "outside the band",
+     "L-function": "symmetric square of the curve with j = 76765625/441, twisted by chi_D with D = 377",
+     "curve": null,
+     "cm": null,
+     "bad primes": [
+      3,
+      7,
+      13,
+      29
+     ]
+    },
+    {
+     "t": 22,
+     "where": "outside the band",
+     "L-function": "symmetric square of the curve with j = 25625808/121, twisted by chi_D with D = 105",
+     "curve": null,
+     "cm": null,
+     "bad primes": [
+      2,
+      3,
+      5,
+      7,
+      11
+     ]
+    },
+    {
+     "t": 23,
+     "where": "outside the band",
+     "L-function": "symmetric square of the curve with j = 135005697/529, twisted by chi_D with D = 465",
+     "curve": null,
+     "cm": null,
+     "bad primes": [
+      3,
+      5,
+      23,
+      31
+     ]
+    },
+    {
+     "t": 24,
+     "where": "outside the band",
+     "L-function": "symmetric square of 768.g, twisted by chi_D with D = 8",
+     "curve": "768.g1",
+     "cm": 0,
+     "bad primes": [
+      2,
+      3
+     ]
+    }
+   ],
+   "summary": {
+    "energies": 23,
+    "numbers match": [
+     973,
+     973
+    ],
+    "plain rule": 20,
+    "refined rule": 23
+   }
+  },
+  "fcu": {
+   "equation": "(1 + X + Y + Z)(1 + 1/X + 1/Y + 1/Z) = t + 4",
+   "special values": [
+    {
+     "t": "-4",
+     "on real waves": "band edge, reached along lines of waves"
+    },
+    {
+     "t": "0",
+     "on real waves": "saddle energy"
+    },
+    {
+     "t": "12",
+     "on real waves": "band edge"
+    }
+   ],
+   "numbers per prime": 3,
+   "size of each": "p",
+   "split of the count": "N = q^2 + (-4 + 3 chi(t(t+4)) + chi(t(t-12))) q + 11 + c_q",
+   "built from": "the curve with j = j6(h) over the field of h, h^2 + (12+t) h + 36 + 9t = 0; a quadratic field except where t(t-12) is a square (t = 16: the curve 20.a)",
+   "sign character": "chi_D, D = t(t-12)",
+   "strip": [
+    {
+     "t": -13,
+     "where": "outside the band",
+     "L-function": "from the level-6 curve over the field h^2 - h - 81 = 0 (not in the LMFDB)",
+     "field discriminant": 13,
+     "bad primes": [
+      2,
+      3,
+      13
+     ]
+    },
+    {
+     "t": -12,
+     "where": "outside the band",
+     "L-function": "from the level-6 curve over the field h^2 - 72 = 0 (not in the LMFDB)",
+     "field discriminant": 8,
+     "bad primes": [
+      2,
+      3
+     ]
+    },
+    {
+     "t": -11,
+     "where": "outside the band",
+     "L-function": "from the level-6 curve over the field h^2 + h - 63 = 0 (not in the LMFDB)",
+     "field discriminant": 253,
+     "bad primes": [
+      2,
+      7,
+      11,
+      23
+     ]
+    },
+    {
+     "t": -10,
+     "where": "outside the band",
+     "L-function": "from the level-6 curve over the field h^2 + 2*h - 54 = 0 (not in the LMFDB)",
+     "field discriminant": 220,
+     "bad primes": [
+      2,
+      3,
+      5,
+      11
+     ]
+    },
+    {
+     "t": -9,
+     "where": "outside the band",
+     "L-function": "from the level-6 curve over the field h^2 + 3*h - 45 = 0 (not in the LMFDB)",
+     "field discriminant": 21,
+     "bad primes": [
+      2,
+      3,
+      5,
+      7
+     ]
+    },
+    {
+     "t": -8,
+     "where": "outside the band",
+     "L-function": "from the level-6 curve over the field h^2 + 4*h - 36 = 0 (not in the LMFDB)",
+     "field discriminant": 40,
+     "bad primes": [
+      2,
+      5
+     ]
+    },
+    {
+     "t": -7,
+     "where": "outside the band",
+     "L-function": "from the level-6 curve over the field h^2 + 5*h - 27 = 0 (not in the LMFDB)",
+     "field discriminant": 133,
+     "bad primes": [
+      2,
+      3,
+      7,
+      19
+     ]
+    },
+    {
+     "t": -6,
+     "where": "outside the band",
+     "L-function": "from the level-6 curve over the field h^2 + 6*h - 18 = 0 (not in the LMFDB)",
+     "field discriminant": 12,
+     "bad primes": [
+      2,
+      3
+     ]
+    },
+    {
+     "t": -5,
+     "where": "outside the band",
+     "L-function": "from the level-6 curve over the field h^2 + 7*h - 9 = 0 (not in the LMFDB)",
+     "field discriminant": 85,
+     "bad primes": [
+      2,
+      5,
+      17
+     ]
+    },
+    {
+     "t": -3,
+     "where": "inside the band",
+     "L-function": "from the level-6 curve over the field h^2 + 9*h + 9 = 0 (not in the LMFDB)",
+     "field discriminant": 5,
+     "bad primes": [
+      2,
+      3,
+      5
+     ]
+    },
+    {
+     "t": -2,
+     "where": "inside the band",
+     "L-function": "from the level-6 curve over the field h^2 + 10*h + 18 = 0 (not in the LMFDB)",
+     "field discriminant": 28,
+     "bad primes": [
+      2,
+      7
+     ]
+    },
+    {
+     "t": -1,
+     "where": "inside the band",
+     "L-function": "from the level-6 curve over the field h^2 + 11*h + 27 = 0 (not in the LMFDB)",
+     "field discriminant": 13,
+     "bad primes": [
+      2,
+      3,
+      13
+     ]
+    },
+    {
+     "t": 1,
+     "where": "inside the band",
+     "L-function": "from the level-6 curve over the field h^2 + 13*h + 45 = 0 (not in the LMFDB)",
+     "field discriminant": -11,
+     "bad primes": [
+      2,
+      5,
+      11
+     ]
+    },
+    {
+     "t": 2,
+     "where": "inside the band",
+     "L-function": "from the level-6 curve over the field h^2 + 14*h + 54 = 0 (not in the LMFDB)",
+     "field discriminant": -20,
+     "bad primes": [
+      2,
+      3,
+      5
+     ]
+    },
+    {
+     "t": 3,
+     "where": "inside the band",
+     "L-function": "from the level-6 curve over the field h^2 + 15*h + 63 = 0 (not in the LMFDB)",
+     "field discriminant": -3,
+     "bad primes": [
+      2,
+      3,
+      7
+     ]
+    },
+    {
+     "t": 4,
+     "where": "inside the band",
+     "L-function": "from the level-6 curve over the field h^2 + 16*h + 72 = 0 (not in the LMFDB)",
+     "field discriminant": -8,
+     "bad primes": [
+      2
+     ]
+    },
+    {
+     "t": 5,
+     "where": "inside the band",
+     "L-function": "from the level-6 curve over the field h^2 + 17*h + 81 = 0 (not in the LMFDB)",
+     "field discriminant": -35,
+     "bad primes": [
+      2,
+      3,
+      5,
+      7
+     ]
+    },
+    {
+     "t": 6,
+     "where": "inside the band",
+     "L-function": "from the level-6 curve over the field h^2 + 18*h + 90 = 0 (not in the LMFDB)",
+     "field discriminant": -4,
+     "bad primes": [
+      2,
+      3,
+      5
+     ]
+    },
+    {
+     "t": 7,
+     "where": "inside the band",
+     "L-function": "from the level-6 curve over the field h^2 + 19*h + 99 = 0 (not in the LMFDB)",
+     "field discriminant": -35,
+     "bad primes": [
+      2,
+      5,
+      7,
+      11
+     ]
+    },
+    {
+     "t": 8,
+     "where": "inside the band",
+     "L-function": "from the level-6 curve over the field h^2 + 20*h + 108 = 0 (not in the LMFDB)",
+     "field discriminant": -8,
+     "bad primes": [
+      2,
+      3
+     ]
+    },
+    {
+     "t": 9,
+     "where": "inside the band",
+     "L-function": "from the level-6 curve over the field h^2 + 21*h + 117 = 0 (not in the LMFDB)",
+     "field discriminant": -3,
+     "bad primes": [
+      2,
+      3,
+      13
+     ]
+    },
+    {
+     "t": 10,
+     "where": "inside the band",
+     "L-function": "from the level-6 curve over the field h^2 + 22*h + 126 = 0 (not in the LMFDB)",
+     "field discriminant": -20,
+     "bad primes": [
+      2,
+      5,
+      7
+     ]
+    },
+    {
+     "t": 11,
+     "where": "inside the band",
+     "L-function": "from the level-6 curve over the field h^2 + 23*h + 135 = 0 (not in the LMFDB)",
+     "field discriminant": -11,
+     "bad primes": [
+      2,
+      3,
+      5,
+      11
+     ]
+    },
+    {
+     "t": 13,
+     "where": "outside the band",
+     "L-function": "from the level-6 curve over the field h^2 + 25*h + 153 = 0 (not in the LMFDB)",
+     "field discriminant": 13,
+     "bad primes": [
+      2,
+      13,
+      17
+     ]
+    },
+    {
+     "t": 14,
+     "where": "outside the band",
+     "L-function": "from the level-6 curve over the field h^2 + 26*h + 162 = 0 (not in the LMFDB)",
+     "field discriminant": 28,
+     "bad primes": [
+      2,
+      3,
+      7
+     ]
+    },
+    {
+     "t": 15,
+     "where": "outside the band",
+     "L-function": "from the level-6 curve over the field h^2 + 27*h + 171 = 0 (not in the LMFDB)",
+     "field discriminant": 5,
+     "bad primes": [
+      2,
+      3,
+      5,
+      19
+     ]
+    },
+    {
+     "t": 16,
+     "where": "outside the band",
+     "L-function": "symmetric square of 20.a",
+     "curve": "20.a3",
+     "cm": 0,
+     "bad primes >= 5": [
+      5
+     ]
+    },
+    {
+     "t": 17,
+     "where": "outside the band",
+     "L-function": "from the level-6 curve over the field h^2 + 29*h + 189 = 0 (not in the LMFDB)",
+     "field discriminant": 85,
+     "bad primes": [
+      2,
+      3,
+      5,
+      7,
+      17
+     ]
+    },
+    {
+     "t": 18,
+     "where": "outside the band",
+     "L-function": "from the level-6 curve over the field h^2 + 30*h + 198 = 0 (not in the LMFDB)",
+     "field discriminant": 12,
+     "bad primes": [
+      2,
+      3,
+      11
+     ]
+    },
+    {
+     "t": 19,
+     "where": "outside the band",
+     "L-function": "from the level-6 curve over the field h^2 + 31*h + 207 = 0 (not in the LMFDB)",
+     "field discriminant": 133,
+     "bad primes": [
+      2,
+      7,
+      19,
+      23
+     ]
+    },
+    {
+     "t": 20,
+     "where": "outside the band",
+     "L-function": "from the level-6 curve over the field h^2 + 32*h + 216 = 0 (not in the LMFDB)",
+     "field discriminant": 40,
+     "bad primes": [
+      2,
+      3,
+      5
+     ]
+    },
+    {
+     "t": 21,
+     "where": "outside the band",
+     "L-function": "from the level-6 curve over the field h^2 + 33*h + 225 = 0 (not in the LMFDB)",
+     "field discriminant": 21,
+     "bad primes": [
+      2,
+      3,
+      5,
+      7
+     ]
+    },
+    {
+     "t": 22,
+     "where": "outside the band",
+     "L-function": "from the level-6 curve over the field h^2 + 34*h + 234 = 0 (not in the LMFDB)",
+     "field discriminant": 220,
+     "bad primes": [
+      2,
+      5,
+      11,
+      13
+     ]
+    },
+    {
+     "t": 23,
+     "where": "outside the band",
+     "L-function": "from the level-6 curve over the field h^2 + 35*h + 243 = 0 (not in the LMFDB)",
+     "field discriminant": 253,
+     "bad primes": [
+      2,
+      3,
+      11,
+      23
+     ]
+    },
+    {
+     "t": 24,
+     "where": "outside the band",
+     "L-function": "from the level-6 curve over the field h^2 + 36*h + 252 = 0 (not in the LMFDB)",
+     "field discriminant": 8,
+     "bad primes": [
+      2,
+      3,
+      7
+     ]
+    },
+    {
+     "t": 25,
+     "where": "outside the band",
+     "L-function": "from the level-6 curve over the field h^2 + 37*h + 261 = 0 (not in the LMFDB)",
+     "field discriminant": 13,
+     "bad primes": [
+      2,
+      13,
+      29
+     ]
+    },
+    {
+     "t": 26,
+     "where": "outside the band",
+     "L-function": "from the level-6 curve over the field h^2 + 38*h + 270 = 0 (not in the LMFDB)",
+     "field discriminant": 364,
+     "bad primes": [
+      2,
+      3,
+      5,
+      7,
+      13
+     ]
+    },
+    {
+     "t": 27,
+     "where": "outside the band",
+     "L-function": "from the level-6 curve over the field h^2 + 39*h + 279 = 0 (not in the LMFDB)",
+     "field discriminant": 5,
+     "bad primes": [
+      2,
+      3,
+      5,
+      31
+     ]
+    },
+    {
+     "t": 28,
+     "where": "outside the band",
+     "L-function": "from the level-6 curve over the field h^2 + 40*h + 288 = 0 (not in the LMFDB)",
+     "field discriminant": 28,
+     "bad primes": [
+      2,
+      7
+     ]
+    },
+    {
+     "t": 29,
+     "where": "outside the band",
+     "L-function": "from the level-6 curve over the field h^2 + 41*h + 297 = 0 (not in the LMFDB)",
+     "field discriminant": 493,
+     "bad primes": [
+      2,
+      3,
+      11,
+      17,
+      29
+     ]
+    },
+    {
+     "t": 30,
+     "where": "outside the band",
+     "L-function": "from the level-6 curve over the field h^2 + 42*h + 306 = 0 (not in the LMFDB)",
+     "field discriminant": 60,
+     "bad primes": [
+      2,
+      3,
+      5,
+      17
+     ]
+    },
+    {
+     "t": 31,
+     "where": "outside the band",
+     "L-function": "from the level-6 curve over the field h^2 + 43*h + 315 = 0 (not in the LMFDB)",
+     "field discriminant": 589,
+     "bad primes": [
+      2,
+      5,
+      7,
+      19,
+      31
+     ]
+    },
+    {
+     "t": 32,
+     "where": "outside the band",
+     "L-function": "from the level-6 curve over the field h^2 + 44*h + 324 = 0 (not in the LMFDB)",
+     "field discriminant": 40,
+     "bad primes": [
+      2,
+      3,
+      5
+     ]
+    },
+    {
+     "t": 33,
+     "where": "outside the band",
+     "L-function": "from the level-6 curve over the field h^2 + 45*h + 333 = 0 (not in the LMFDB)",
+     "field discriminant": 77,
+     "bad primes": [
+      2,
+      3,
+      7,
+      11,
+      37
+     ]
+    },
+    {
+     "t": 34,
+     "where": "outside the band",
+     "L-function": "from the level-6 curve over the field h^2 + 46*h + 342 = 0 (not in the LMFDB)",
+     "field discriminant": 748,
+     "bad primes": [
+      2,
+      11,
+      17,
+      19
+     ]
+    },
+    {
+     "t": 35,
+     "where": "outside the band",
+     "L-function": "from the level-6 curve over the field h^2 + 47*h + 351 = 0 (not in the LMFDB)",
+     "field discriminant": 805,
+     "bad primes": [
+      2,
+      3,
+      5,
+      7,
+      13,
+      23
+     ]
+    },
+    {
+     "t": 36,
+     "where": "outside the band",
+     "L-function": "from the level-6 curve over the field h^2 + 48*h + 360 = 0 (not in the LMFDB)",
+     "field discriminant": 24,
+     "bad primes": [
+      2,
+      3,
+      5
+     ]
+    },
+    {
+     "t": 37,
+     "where": "outside the band",
+     "L-function": "from the level-6 curve over the field h^2 + 49*h + 369 = 0 (not in the LMFDB)",
+     "field discriminant": 37,
+     "bad primes": [
+      2,
+      37,
+      41
+     ]
+    }
+   ],
+   "summary": {
+    "energies": 48,
+    "numbers match": [
+     1966,
+     1966
+    ],
+    "plain rule": 45,
+    "refined rule": 48
+   }
+  }
+ },
+ "relations between families": [
+  {
+   "between": [
+    "dia",
+    "fcu"
+   ],
+   "map": "t = E^2 - 4",
+   "kind": "exact: E^2 = (1+X+Y+Z)(1+1/X+1/Y+1/Z)"
+  },
+  {
+   "between": [
+    "pcu",
+    "fcu"
+   ],
+   "map": "t_pcu^2 = t_fcu (12 - t_fcu) / (t_fcu + 4)",
+   "kind": "the pair sums agree up to sign over the fields of p elements",
+   "cases": [
+    1940,
+    1940
+   ]
+  },
+  {
+   "between": [
+    "bcu",
+    "the others"
+   ],
+   "kind": "no map found; bcu is built from a curve of level 2, the others of level 6"
+  }
+ ],
+ "split of the count, tests": {
+  "pcu": {
+   "cases (prime, t)": 271,
+   "size": 271,
+   "count over p^2 predicted": 271,
+   "cases with p <= 19": 48,
+   "count over p^3 predicted": 48
+  },
+  "bcu": {
+   "cases (prime, t)": 284,
+   "size": 284,
+   "count over p^2 predicted": 284,
+   "cases with p <= 19": 54,
+   "count over p^3 predicted": 54
+  },
+  "fcu": {
+   "cases (prime, t)": 284,
+   "size": 284,
+   "count over p^2 predicted": 284,
+   "cases with p <= 19": 54,
+   "count over p^3 predicted": 54
+  }
+ },
+ "readings": {
+  "bcu, outside the band": {
+   "test": [
+    "4 pi^2 |G| |t|^(1/3) / W^2"
+   ],
+   "pass": 16,
+   "tried": 16,
+   "largest distance of a passing ratio from 1": 1.5543122344752192e-15
+  },
+  "fcu, outside the band": {
+   "test": [
+    "4 pi^2 |G| |t+4|^(1/3) / (W_1 W_2)"
+   ],
+   "pass": 34,
+   "tried": 34,
+   "largest distance of a passing ratio from 1": 1.5543122344752192e-15
+  },
+  "pcu, outside the band": {
+   "test": [
+    "(4 pi^2 G)^2 / (W_1 W_2 W_3 W_4)"
+   ],
+   "pass": 18,
+   "tried": 18,
+   "largest distance of a passing ratio from 1": 2.886579864025407e-15
+  },
+  "bcu, inside the band": {
+   "test": [
+    "4 pi^3 rho |t|^(1/3) / (|part of w^2| |D|^(1/6))"
+   ],
+   "pass": 7,
+   "tried": 7,
+   "largest distance of a passing ratio from 1": 1.779154601422306e-11
+  },
+  "fcu, inside the band": {
+   "test": [
+    "4 pi^3 rho |t+4|^(1/3) / (W_1 W_2 / 2)",
+    "4 pi^3 rho |t+4|^(1/3) / (|Re(a conj(b))| |D|^(1/6)), a and b periods"
+   ],
+   "pass": 14,
+   "tried": 14,
+   "largest distance of a passing ratio from 1": 7.491762765710064e-11
+  },
+  "bcu, outside the band, LMFDB curve": {
+   "test": "G pi^2 / (sqrt(D) w^2) is a fraction with numerator x denominator <= 1000",
+   "pass": 16,
+   "tried": 16
+  }
+ },
+ "prediction": {
+  "A": {
+   "predicted": {
+    "0": "bands touch",
+    "2": "saddle energy",
+    "4": "band edge"
+   },
+   "direct": {
+    "0.0": "minimum, along lines",
+    "2.0": "saddle",
+    "4.0": "maximum"
+   },
+   "holds": true
+  },
+  "rules at whole t": {
+   "density, basis rule": [
+    11,
+    11
+   ],
+   "Green function, 1:3 rule": [
+    34,
+    34
+   ]
+  },
+  "B": [
+   {
+    "E": "5/2",
+    "t": "9/4",
+    "predicted": 0.1305084736361258,
+    "direct integral": 0.13050847363540802,
+    "count of grid waves": 0.13054055212620028,
+    "ratio": 1.0000000000054998,
+    "holds": true
+   },
+   {
+    "E": "7/2",
+    "t": "33/4",
+    "predicted": 0.05608280744564581,
+    "direct integral": 0.05608280744536422,
+    "count of grid waves": 0.0560849622770919,
+    "ratio": 1.0000000000050209,
+    "holds": true
+   }
+  ],
+  "C": [
+   {
+    "E": "9/2",
+    "t": "65/4",
+    "predicted": 0.29745307529453874,
+    "direct": 0.297453075294539,
+    "ratio": 0.9999999999999991,
+    "holds": true
+   },
+   {
+    "E": "7",
+    "t": "45",
+    "predicted": 0.1565844388263749,
+    "direct": 0.1565844388263751,
+    "ratio": 0.9999999999999988,
+    "holds": true
+   }
+  ]
+ },
+ "relation curve of pcu and fcu": {
+  "curve": "y^2 = x (12 - x)(x + 4), x = t_fcu, y = t_pcu (t_fcu + 4)",
+  "conductor": 24,
+  "rank, lower and upper bound": [
+   0,
+   0
+  ],
+  "points of finite order": 8,
+  "points (t_fcu, t_pcu)": [
+   [
+    -12,
+    "-6"
+   ],
+   [
+    -12,
+    "6"
+   ],
+   [
+    -4,
+    "none"
+   ],
+   [
+    0,
+    "0"
+   ],
+   [
+    4,
+    "-2"
+   ],
+   [
+    4,
+    "2"
+   ],
+   [
+    12,
+    "0"
+   ]
+  ]
+ },
+ "degree-3 L-function where it is a plain symmetric square": [
+  {
+   "family": "bcu",
+   "t": 10,
+   "curve": "40.a",
+   "conductor of the degree-3 L-function": 400,
+   "functional equation, bits": -50,
+   "L(1)": 0.9539393907152721,
+   "L(2)": 0.9415004408975952,
+   "Green function": 0.11162962068716543,
+   "G against L(1), L(2) with powers of pi": "no simple fraction",
+   "L(2) x conductor / (pi x area of the period lattice)": "40"
+  },
+  {
+   "family": "bcu",
+   "t": 17,
+   "curve": "17.a",
+   "conductor of the degree-3 L-function": 289,
+   "functional equation, bits": -47,
+   "L(1)": 0.6760706855607231,
+   "L(2)": 0.785005907489131,
+   "Green function": 0.06062694274715857,
+   "G against L(1), L(2) with powers of pi": "no simple fraction",
+   "L(2) x conductor / (pi x area of the period lattice)": "17"
+  },
+  {
+   "family": "fcu",
+   "t": 16,
+   "curve": "20.a",
+   "conductor of the degree-3 L-function": 100,
+   "functional equation, bits": -52,
+   "L(1)": 0.34075580791485244,
+   "L(2)": 0.6726250042986375,
+   "Green function": 0.0673540584669237,
+   "G against L(1), L(2) with powers of pi": "no simple fraction",
+   "L(2) x conductor / (pi x area of the period lattice)": "10/3"
+  }
+ ],
+ "Green function of bcu against values at s = 1": {
+  "period relation": [
+   16,
+   16
+  ],
+  "L-value relation": [
+   8,
+   16
+  ],
+  "one value zero by sign": 8,
+  "of these, relation with the next pair of twists": [
+   4,
+   4
+  ]
+ },
+ "group, moments of x_p": {
+  "pcu": {
+   "energies": 23,
+   "second moment above 1.5": {
+    "0": [
+     -0.037,
+     1.897,
+     2.661,
+     8.989
+    ],
+    "3": [
+     0.976,
+     1.9,
+     3.702,
+     9.075
+    ],
+    "10": [
+     -0.03,
+     1.819,
+     -0.357,
+     8.436
+    ],
+    "18": [
+     -0.019,
+     1.957,
+     -0.24,
+     9.712
+    ]
+   },
+   "second moment above 1.5: primes with a = 0, of": {
+    "0": [
+     153,
+     301
+    ],
+    "3": [
+     152,
+     300
+    ],
+    "10": [
+     157,
+     301
+    ],
+    "18": [
+     156,
+     300
+    ]
+   },
+   "the others: most primes with a = 0": 19,
+   "the others: range of the second moment": [
+    0.743,
+    1.089
+   ],
+   "the others: mean of moments 1 to 4": [
+    -0.017,
+    0.958,
+    -0.074,
+    2.665
+   ],
+   "the others: range of the fourth moment": [
+    1.358,
+    3.433
+   ]
+  },
+  "bcu": {
+   "energies": 23,
+   "second moment above 1.5": {
+    "1": [
+     0.983,
+     1.888,
+     3.664,
+     9.002
+    ],
+    "4": [
+     0.988,
+     1.912,
+     3.715,
+     9.079
+    ],
+    "16": [
+     -0.043,
+     1.912,
+     -0.223,
+     9.079
+    ]
+   },
+   "second moment above 1.5: primes with a = 0, of": {
+    "1": [
+     158,
+     300
+    ],
+    "4": [
+     153,
+     301
+    ],
+    "16": [
+     153,
+     301
+    ]
+   },
+   "the others: most primes with a = 0": 14,
+   "the others: range of the second moment": [
+    0.855,
+    1.055
+   ],
+   "the others: mean of moments 1 to 4": [
+    -0.032,
+    0.969,
+    -0.057,
+    2.825
+   ],
+   "the others: range of the fourth moment": [
+    2.282,
+    3.411
+   ]
+  },
+  "fcu": {
+   "energies": 48,
+   "second moment above 1.5": {
+    "-12": [
+     -0.035,
+     1.954,
+     -0.308,
+     9.605
+    ],
+    "-6": [
+     -0.036,
+     1.897,
+     -0.186,
+     8.989
+    ],
+    "-3": [
+     -0.034,
+     1.9,
+     -0.269,
+     9.075
+    ],
+    "4": [
+     0.987,
+     1.882,
+     3.617,
+     8.786
+    ]
+   },
+   "second moment above 1.5: primes with a = 0, of": {
+    "-12": [
+     152,
+     301
+    ],
+    "-6": [
+     153,
+     301
+    ],
+    "-3": [
+     152,
+     300
+    ],
+    "4": [
+     157,
+     301
+    ]
+   },
+   "the others: most primes with a = 0": 20,
+   "the others: range of the second moment": [
+    0.817,
+    1.118
+   ],
+   "the others: mean of moments 1 to 4": [
+    -0.005,
+    0.953,
+    0.002,
+    2.674
+   ],
+   "the others: range of the fourth moment": [
+    2.072,
+    3.572
+   ]
+  }
+ }
+}

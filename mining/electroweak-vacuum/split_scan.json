@@ -1,0 +1,60 @@
+{
+ "pmax": 150,
+ "bmax": 60,
+ "mmax": 40,
+ "tried": 44078,
+ "split": [],
+ "chance_rate": 0.0446343779677113,
+ "top": [
+  {
+   "M": "1321/50",
+   "squares": 10,
+   "good_primes": 29
+  },
+  {
+   "M": "257/38",
+   "squares": 8,
+   "good_primes": 27
+  },
+  {
+   "M": "198/53",
+   "squares": 8,
+   "good_primes": 27
+  },
+  {
+   "M": "1849/51",
+   "squares": 7,
+   "good_primes": 24
+  },
+  {
+   "M": "1703/54",
+   "squares": 7,
+   "good_primes": 24
+  },
+  {
+   "M": "646/59",
+   "squares": 7,
+   "good_primes": 24
+  },
+  {
+   "M": "1082/53",
+   "squares": 8,
+   "good_primes": 28
+  },
+  {
+   "M": "1049/55",
+   "squares": 8,
+   "good_primes": 28
+  },
+  {
+   "M": "757/22",
+   "squares": 8,
+   "good_primes": 28
+  },
+  {
+   "M": "243/49",
+   "squares": 8,
+   "good_primes": 28
+  }
+ ]
+}

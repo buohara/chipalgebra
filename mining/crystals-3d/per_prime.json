@@ -1,0 +1,5969 @@
+{
+ "split of the count": {
+  "pcu": {
+   "cases (prime, t)": 271,
+   "size": 271,
+   "count over p^2 predicted": 271,
+   "cases with p <= 19": 48,
+   "count over p^3 predicted": 48
+  },
+  "bcu": {
+   "cases (prime, t)": 284,
+   "size": 284,
+   "count over p^2 predicted": 284,
+   "cases with p <= 19": 54,
+   "count over p^3 predicted": 54
+  },
+  "fcu": {
+   "cases (prime, t)": 284,
+   "size": 284,
+   "count over p^2 predicted": 284,
+   "cases with p <= 19": 54,
+   "count over p^3 predicted": 54
+  }
+ },
+ "bcu": [
+  {
+   "t": 1,
+   "where": "inside the band",
+   "j": "-3375",
+   "curve": [
+    1,
+    -1,
+    0,
+    -2,
+    -1
+   ],
+   "conductor of the curve": 49,
+   "label": "49.a4",
+   "L-function of the curve": "49.a",
+   "cm": -7,
+   "twist": "chi_D with D = -7",
+   "numbers match": [
+    43,
+    43
+   ],
+   "bad primes of the degree-3 L-function": [
+    7
+   ],
+   "primes >= 3 where t meets a special value": [
+    3,
+    7
+   ],
+   "refined rule": [
+    7
+   ],
+   "plain rule holds": false,
+   "refined rule holds": true
+  },
+  {
+   "t": 2,
+   "where": "inside the band",
+   "j": "-432",
+   "curve": [
+    0,
+    0,
+    0,
+    -15,
+    50
+   ],
+   "conductor of the curve": 1800,
+   "label": "1800.d2",
+   "L-function of the curve": "1800.d",
+   "cm": 0,
+   "twist": "chi_D with D = -15",
+   "numbers match": [
+    43,
+    43
+   ],
+   "bad primes of the degree-3 L-function": [
+    2,
+    3,
+    5
+   ],
+   "primes >= 3 where t meets a special value": [
+    3,
+    5
+   ],
+   "refined rule": [
+    3,
+    5
+   ],
+   "plain rule holds": true,
+   "refined rule holds": true
+  },
+  {
+   "t": 3,
+   "where": "inside the band",
+   "j": "-343/9",
+   "curve": [
+    1,
+    1,
+    1,
+    -8,
+    56
+   ],
+   "conductor of the curve": 9075,
+   "label": "9075.c2",
+   "L-function of the curve": "9075.c",
+   "cm": 0,
+   "twist": "chi_D with D = -55",
+   "numbers match": [
+    42,
+    42
+   ],
+   "bad primes of the degree-3 L-function": [
+    3,
+    5,
+    11
+   ],
+   "primes >= 3 where t meets a special value": [
+    3,
+    5,
+    11
+   ],
+   "refined rule": [
+    3,
+    5,
+    11
+   ],
+   "plain rule holds": true,
+   "refined rule holds": true
+  },
+  {
+   "t": 4,
+   "where": "inside the band",
+   "j": "0",
+   "curve": [
+    0,
+    0,
+    0,
+    0,
+    1
+   ],
+   "conductor of the curve": 36,
+   "label": "36.a4",
+   "L-function of the curve": "36.a",
+   "cm": -3,
+   "twist": "chi_D with D = -3",
+   "numbers match": [
+    44,
+    44
+   ],
+   "bad primes of the degree-3 L-function": [
+    2,
+    3
+   ],
+   "primes >= 3 where t meets a special value": [
+    3
+   ],
+   "refined rule": [
+    3
+   ],
+   "plain rule holds": true,
+   "refined rule holds": true
+  },
+  {
+   "t": 5,
+   "where": "inside the band",
+   "j": "729/25",
+   "curve": [
+    1,
+    -1,
+    1,
+    7,
+    56
+   ],
+   "conductor of the curve": 7605,
+   "label": "7605.b2",
+   "L-function of the curve": "7605.b",
+   "cm": 0,
+   "twist": "chi_D with D = -39",
+   "numbers match": [
+    42,
+    42
+   ],
+   "bad primes of the degree-3 L-function": [
+    3,
+    5,
+    13
+   ],
+   "primes >= 3 where t meets a special value": [
+    3,
+    5,
+    13
+   ],
+   "refined rule": [
+    3,
+    5,
+    13
+   ],
+   "plain rule holds": true,
+   "refined rule holds": true
+  },
+  {
+   "t": 6,
+   "where": "inside the band",
+   "j": "2000/9",
+   "curve": [
+    0,
+    -1,
+    0,
+    12,
+    36
+   ],
+   "conductor of the curve": 1176,
+   "label": "1176.b2",
+   "L-function of the curve": "1176.b",
+   "cm": 0,
+   "twist": "chi_D with D = -7",
+   "numbers match": [
+    43,
+    43
+   ],
+   "bad primes of the degree-3 L-function": [
+    2,
+    3,
+    7
+   ],
+   "primes >= 3 where t meets a special value": [
+    3,
+    7
+   ],
+   "refined rule": [
+    3,
+    7
+   ],
+   "plain rule holds": true,
+   "refined rule holds": true
+  },
+  {
+   "t": 7,
+   "where": "inside the band",
+   "j": "35937/49",
+   "curve": [
+    1,
+    -1,
+    1,
+    10,
+    12
+   ],
+   "conductor of the curve": 1575,
+   "label": "1575.d2",
+   "L-function of the curve": "1575.d",
+   "cm": 0,
+   "twist": "chi_D with D = -15",
+   "numbers match": [
+    42,
+    42
+   ],
+   "bad primes of the degree-3 L-function": [
+    3,
+    5,
+    7
+   ],
+   "primes >= 3 where t meets a special value": [
+    3,
+    5,
+    7
+   ],
+   "refined rule": [
+    3,
+    5,
+    7
+   ],
+   "plain rule holds": true,
+   "refined rule holds": true
+  },
+  {
+   "t": 9,
+   "where": "outside the band",
+   "j": "274625/81",
+   "curve": [
+    1,
+    1,
+    1,
+    -23,
+    20
+   ],
+   "conductor of the curve": 867,
+   "label": "867.a1",
+   "L-function of the curve": "867.a",
+   "cm": 0,
+   "twist": "chi_D with D = 17",
+   "numbers match": [
+    43,
+    43
+   ],
+   "bad primes of the degree-3 L-function": [
+    3,
+    17
+   ],
+   "primes >= 3 where t meets a special value": [
+    3,
+    17
+   ],
+   "refined rule": [
+    3,
+    17
+   ],
+   "plain rule holds": true,
+   "refined rule holds": true
+  },
+  {
+   "t": 10,
+   "where": "outside the band",
+   "j": "148176/25",
+   "curve": [
+    0,
+    0,
+    0,
+    -7,
+    -6
+   ],
+   "conductor of the curve": 40,
+   "label": "40.a2",
+   "L-function of the curve": "40.a",
+   "cm": 0,
+   "twist": "none",
+   "numbers match": [
+    43,
+    43
+   ],
+   "bad primes of the degree-3 L-function": [
+    2,
+    5
+   ],
+   "primes >= 3 where t meets a special value": [
+    3,
+    5
+   ],
+   "refined rule": [
+    5
+   ],
+   "plain rule holds": false,
+   "refined rule holds": true
+  },
+  {
+   "t": 11,
+   "where": "outside the band",
+   "j": "1157625/121",
+   "curve": [
+    1,
+    -1,
+    1,
+    -125,
+    516
+   ],
+   "conductor of the curve": 35739,
+   "label": "35739.d1",
+   "L-function of the curve": "35739.d",
+   "cm": 0,
+   "twist": "chi_D with D = 57",
+   "numbers match": [
+    42,
+    42
+   ],
+   "bad primes of the degree-3 L-function": [
+    3,
+    11,
+    19
+   ],
+   "primes >= 3 where t meets a special value": [
+    3,
+    11,
+    19
+   ],
+   "refined rule": [
+    3,
+    11,
+    19
+   ],
+   "plain rule holds": true,
+   "refined rule holds": true
+  },
+  {
+   "t": 12,
+   "where": "outside the band",
+   "j": "131072/9",
+   "curve": [
+    0,
+    -1,
+    0,
+    -13,
+    22
+   ],
+   "conductor of the curve": 300,
+   "label": "300.a1",
+   "L-function of the curve": "300.a",
+   "cm": 0,
+   "twist": "chi_D with D = 5",
+   "numbers match": [
+    43,
+    43
+   ],
+   "bad primes of the degree-3 L-function": [
+    2,
+    3,
+    5
+   ],
+   "primes >= 3 where t meets a special value": [
+    3,
+    5
+   ],
+   "refined rule": [
+    3,
+    5
+   ],
+   "plain rule holds": true,
+   "refined rule holds": true
+  },
+  {
+   "t": 13,
+   "where": "outside the band",
+   "j": "3581577/169",
+   "curve": [
+    1,
+    -1,
+    1,
+    -335,
+    2342
+   ],
+   "conductor of the curve": 143325,
+   "label": "143325.cc1",
+   "L-function of the curve": "143325.cc",
+   "cm": 0,
+   "twist": "chi_D with D = 105",
+   "numbers match": [
+    41,
+    41
+   ],
+   "bad primes of the degree-3 L-function": [
+    3,
+    5,
+    7,
+    13
+   ],
+   "primes >= 3 where t meets a special value": [
+    3,
+    5,
+    7,
+    13
+   ],
+   "refined rule": [
+    3,
+    5,
+    7,
+    13
+   ],
+   "plain rule holds": true,
+   "refined rule holds": true
+  },
+  {
+   "t": 14,
+   "where": "outside the band",
+   "j": "1458000/49",
+   "curve": [
+    0,
+    0,
+    0,
+    -495,
+    4114
+   ],
+   "conductor of the curve": 60984,
+   "label": "60984.bg1",
+   "L-function of the curve": "60984.bg",
+   "cm": 0,
+   "twist": "chi_D with D = 33",
+   "numbers match": [
+    42,
+    42
+   ],
+   "bad primes of the degree-3 L-function": [
+    2,
+    3,
+    7,
+    11
+   ],
+   "primes >= 3 where t meets a special value": [
+    3,
+    7,
+    11
+   ],
+   "refined rule": [
+    3,
+    7,
+    11
+   ],
+   "plain rule holds": true,
+   "refined rule holds": true
+  },
+  {
+   "t": 15,
+   "where": "outside the band",
+   "j": "9129329/225",
+   "curve": [
+    1,
+    1,
+    1,
+    -701,
+    6698
+   ],
+   "conductor of the curve": 388815,
+   "label": "388815.q1",
+   "L-function of the curve": "388815.q",
+   "cm": 0,
+   "twist": "chi_D with D = 161",
+   "numbers match": [
+    41,
+    41
+   ],
+   "bad primes of the degree-3 L-function": [
+    3,
+    5,
+    7,
+    23
+   ],
+   "primes >= 3 where t meets a special value": [
+    3,
+    5,
+    7,
+    23
+   ],
+   "refined rule": [
+    3,
+    5,
+    7,
+    23
+   ],
+   "plain rule holds": true,
+   "refined rule holds": true
+  },
+  {
+   "t": 16,
+   "where": "outside the band",
+   "j": "54000",
+   "curve": [
+    0,
+    0,
+    0,
+    -15,
+    22
+   ],
+   "conductor of the curve": 36,
+   "label": "36.a2",
+   "L-function of the curve": "36.a",
+   "cm": -12,
+   "twist": "chi_D with D = 12",
+   "numbers match": [
+    44,
+    44
+   ],
+   "bad primes of the degree-3 L-function": [
+    2,
+    3
+   ],
+   "primes >= 3 where t meets a special value": [
+    3
+   ],
+   "refined rule": [
+    3
+   ],
+   "plain rule holds": true,
+   "refined rule holds": true
+  },
+  {
+   "t": 17,
+   "where": "outside the band",
+   "j": "20346417/289",
+   "curve": [
+    1,
+    -1,
+    1,
+    -6,
+    -4
+   ],
+   "conductor of the curve": 17,
+   "label": "17.a2",
+   "L-function of the curve": "17.a",
+   "cm": 0,
+   "twist": "none",
+   "numbers match": [
+    42,
+    42
+   ],
+   "bad primes of the degree-3 L-function": [
+    17
+   ],
+   "primes >= 3 where t meets a special value": [
+    3,
+    5,
+    17
+   ],
+   "refined rule": [
+    17
+   ],
+   "plain rule holds": false,
+   "refined rule holds": true
+  },
+  {
+   "t": 18,
+   "where": "outside the band",
+   "j": "7304528/81",
+   "curve": [
+    0,
+    -1,
+    0,
+    -1668,
+    26532
+   ],
+   "conductor of the curve": 101400,
+   "label": "101400.d1",
+   "L-function of the curve": "101400.d",
+   "cm": 0,
+   "twist": "chi_D with D = 65",
+   "numbers match": [
+    42,
+    42
+   ],
+   "bad primes of the degree-3 L-function": [
+    2,
+    3,
+    5,
+    13
+   ],
+   "primes >= 3 where t meets a special value": [
+    3,
+    5,
+    13
+   ],
+   "refined rule": [
+    3,
+    5,
+    13
+   ],
+   "plain rule holds": true,
+   "refined rule holds": true
+  },
+  {
+   "t": 19,
+   "where": "outside the band",
+   "j": "41063625/361",
+   "curve": [
+    1,
+    -1,
+    0,
+    -237,
+    -1336
+   ],
+   "conductor of the curve": 20691,
+   "label": "20691.n1",
+   "L-function of the curve": "20691.n",
+   "cm": 0,
+   "twist": "chi_D with D = 33",
+   "numbers match": [
+    42,
+    42
+   ],
+   "bad primes of the degree-3 L-function": [
+    3,
+    11,
+    19
+   ],
+   "primes >= 3 where t meets a special value": [
+    3,
+    11,
+    19
+   ],
+   "refined rule": [
+    3,
+    11,
+    19
+   ],
+   "plain rule holds": true,
+   "refined rule holds": true
+  },
+  {
+   "t": 20,
+   "where": "outside the band",
+   "j": "3538944/25",
+   "curve": [
+    0,
+    0,
+    0,
+    -168,
+    833
+   ],
+   "conductor of the curve": 8820,
+   "label": "8820.m1",
+   "L-function of the curve": "8820.m",
+   "cm": 0,
+   "twist": "chi_D with D = 21",
+   "numbers match": [
+    42,
+    42
+   ],
+   "bad primes of the degree-3 L-function": [
+    2,
+    3,
+    5,
+    7
+   ],
+   "primes >= 3 where t meets a special value": [
+    3,
+    5,
+    7
+   ],
+   "refined rule": [
+    3,
+    5,
+    7
+   ],
+   "plain rule holds": true,
+   "refined rule holds": true
+  },
+  {
+   "t": 21,
+   "where": "outside the band",
+   "j": "76765625/441",
+   "curve": [
+    1,
+    1,
+    1,
+    -3338,
+    72470
+   ],
+   "conductor of the curve": 2984709,
+   "label": null,
+   "L-function of the curve": null,
+   "cm": null,
+   "twist": "chi_D with D = 377",
+   "numbers match": [
+    41,
+    41
+   ],
+   "bad primes of the degree-3 L-function": [
+    3,
+    7,
+    13,
+    29
+   ],
+   "primes >= 3 where t meets a special value": [
+    3,
+    7,
+    13,
+    29
+   ],
+   "refined rule": [
+    3,
+    7,
+    13,
+    29
+   ],
+   "plain rule holds": true,
+   "refined rule holds": true
+  },
+  {
+   "t": 22,
+   "where": "outside the band",
+   "j": "25625808/121",
+   "curve": [
+    0,
+    0,
+    0,
+    -4095,
+    100450
+   ],
+   "conductor of the curve": 970200,
+   "label": null,
+   "L-function of the curve": null,
+   "cm": null,
+   "twist": "chi_D with D = 105",
+   "numbers match": [
+    41,
+    41
+   ],
+   "bad primes of the degree-3 L-function": [
+    2,
+    3,
+    5,
+    7,
+    11
+   ],
+   "primes >= 3 where t meets a special value": [
+    3,
+    5,
+    7,
+    11
+   ],
+   "refined rule": [
+    3,
+    5,
+    7,
+    11
+   ],
+   "plain rule holds": true,
+   "refined rule holds": true
+  },
+  {
+   "t": 23,
+   "where": "outside the band",
+   "j": "135005697/529",
+   "curve": [
+    1,
+    -1,
+    1,
+    -4970,
+    135632
+   ],
+   "conductor of the curve": 4973175,
+   "label": null,
+   "L-function of the curve": null,
+   "cm": null,
+   "twist": "chi_D with D = 465",
+   "numbers match": [
+    41,
+    41
+   ],
+   "bad primes of the degree-3 L-function": [
+    3,
+    5,
+    23,
+    31
+   ],
+   "primes >= 3 where t meets a special value": [
+    3,
+    5,
+    23,
+    31
+   ],
+   "refined rule": [
+    3,
+    5,
+    23,
+    31
+   ],
+   "plain rule holds": true,
+   "refined rule holds": true
+  },
+  {
+   "t": 24,
+   "where": "outside the band",
+   "j": "2744000/9",
+   "curve": [
+    0,
+    1,
+    0,
+    -23,
+    -51
+   ],
+   "conductor of the curve": 768,
+   "label": "768.g1",
+   "L-function of the curve": "768.g",
+   "cm": 0,
+   "twist": "chi_D with D = 8",
+   "numbers match": [
+    44,
+    44
+   ],
+   "bad primes of the degree-3 L-function": [
+    2,
+    3
+   ],
+   "primes >= 3 where t meets a special value": [
+    3
+   ],
+   "refined rule": [
+    3
+   ],
+   "plain rule holds": true,
+   "refined rule holds": true
+  }
+ ],
+ "fcu": [
+  {
+   "t": -13,
+   "where": "outside the band",
+   "field degree": 2,
+   "field": "h^2 - h - 81 = 0",
+   "field discriminant": 13,
+   "numbers match": [
+    41,
+    41
+   ],
+   "primes of the field with p and with p^2 elements": [
+    19,
+    22
+   ],
+   "local data": {
+    "2": {
+     "ramification": [
+      1
+     ],
+     "reduction": [
+      -8
+     ]
+    },
+    "3": {
+     "ramification": [
+      1,
+      1
+     ],
+     "reduction": [
+      -10,
+      -6
+     ]
+    },
+    "5": {
+     "ramification": [
+      1
+     ],
+     "reduction": [
+      -1
+     ]
+    },
+    "13": {
+     "ramification": [
+      2
+     ],
+     "reduction": [
+      -1
+     ]
+    }
+   },
+   "bad primes": [
+    2,
+    3,
+    13
+   ],
+   "bad primes >= 5": [
+    13
+   ],
+   "primes >= 5 where t meets a special value": [
+    5,
+    13
+   ],
+   "refined rule": [
+    13
+   ],
+   "plain rule holds": false,
+   "refined rule holds": true
+  },
+  {
+   "t": -12,
+   "where": "outside the band",
+   "field degree": 2,
+   "field": "h^2 - 72 = 0",
+   "field discriminant": 8,
+   "numbers match": [
+    43,
+    43
+   ],
+   "primes of the field with p and with p^2 elements": [
+    19,
+    24
+   ],
+   "local data": {
+    "2": {
+     "ramification": [
+      2
+     ],
+     "reduction": [
+      -8
+     ]
+    },
+    "3": {
+     "ramification": [
+      1
+     ],
+     "reduction": [
+      -3
+     ]
+    }
+   },
+   "bad primes": [
+    2,
+    3
+   ],
+   "bad primes >= 5": [],
+   "primes >= 5 where t meets a special value": [],
+   "refined rule": [],
+   "plain rule holds": true,
+   "refined rule holds": true
+  },
+  {
+   "t": -11,
+   "where": "outside the band",
+   "field degree": 2,
+   "field": "h^2 + h - 63 = 0",
+   "field discriminant": 253,
+   "numbers match": [
+    39,
+    39
+   ],
+   "primes of the field with p and with p^2 elements": [
+    14,
+    25
+   ],
+   "local data": {
+    "2": {
+     "ramification": [
+      1
+     ],
+     "reduction": [
+      -8
+     ]
+    },
+    "3": {
+     "ramification": [
+      1,
+      1
+     ],
+     "reduction": [
+      -1,
+      -1
+     ]
+    },
+    "7": {
+     "ramification": [
+      1,
+      1
+     ],
+     "reduction": [
+      -5,
+      -7
+     ]
+    },
+    "11": {
+     "ramification": [
+      2
+     ],
+     "reduction": [
+      -1
+     ]
+    },
+    "23": {
+     "ramification": [
+      2
+     ],
+     "reduction": [
+      1
+     ]
+    }
+   },
+   "bad primes": [
+    2,
+    7,
+    11,
+    23
+   ],
+   "bad primes >= 5": [
+    7,
+    11,
+    23
+   ],
+   "primes >= 5 where t meets a special value": [
+    7,
+    11,
+    23
+   ],
+   "refined rule": [
+    7,
+    11,
+    23
+   ],
+   "plain rule holds": true,
+   "refined rule holds": true
+  },
+  {
+   "t": -10,
+   "where": "outside the band",
+   "field degree": 2,
+   "field": "h^2 + 2*h - 54 = 0",
+   "field discriminant": 220,
+   "numbers match": [
+    41,
+    41
+   ],
+   "primes of the field with p and with p^2 elements": [
+    18,
+    23
+   ],
+   "local data": {
+    "2": {
+     "ramification": [
+      2
+     ],
+     "reduction": [
+      4
+     ]
+    },
+    "3": {
+     "ramification": [
+      1,
+      1
+     ],
+     "reduction": [
+      7,
+      5
+     ]
+    },
+    "5": {
+     "ramification": [
+      2
+     ],
+     "reduction": [
+      -1
+     ]
+    },
+    "11": {
+     "ramification": [
+      2
+     ],
+     "reduction": [
+      -1
+     ]
+    }
+   },
+   "bad primes": [
+    2,
+    3,
+    5,
+    11
+   ],
+   "bad primes >= 5": [
+    5,
+    11
+   ],
+   "primes >= 5 where t meets a special value": [
+    5,
+    11
+   ],
+   "refined rule": [
+    5,
+    11
+   ],
+   "plain rule holds": true,
+   "refined rule holds": true
+  },
+  {
+   "t": -9,
+   "where": "outside the band",
+   "field degree": 2,
+   "field": "h^2 + 3*h - 45 = 0",
+   "field discriminant": 21,
+   "numbers match": [
+    41,
+    41
+   ],
+   "primes of the field with p and with p^2 elements": [
+    18,
+    23
+   ],
+   "local data": {
+    "2": {
+     "ramification": [
+      1
+     ],
+     "reduction": [
+      -8
+     ]
+    },
+    "3": {
+     "ramification": [
+      2
+     ],
+     "reduction": [
+      1
+     ]
+    },
+    "5": {
+     "ramification": [
+      1,
+      1
+     ],
+     "reduction": [
+      -7,
+      -5
+     ]
+    },
+    "7": {
+     "ramification": [
+      2
+     ],
+     "reduction": [
+      1
+     ]
+    }
+   },
+   "bad primes": [
+    2,
+    3,
+    5,
+    7
+   ],
+   "bad primes >= 5": [
+    5,
+    7
+   ],
+   "primes >= 5 where t meets a special value": [
+    5,
+    7
+   ],
+   "refined rule": [
+    5,
+    7
+   ],
+   "plain rule holds": true,
+   "refined rule holds": true
+  },
+  {
+   "t": -8,
+   "where": "outside the band",
+   "field degree": 2,
+   "field": "h^2 + 4*h - 36 = 0",
+   "field discriminant": 40,
+   "numbers match": [
+    42,
+    42
+   ],
+   "primes of the field with p and with p^2 elements": [
+    18,
+    24
+   ],
+   "local data": {
+    "2": {
+     "ramification": [
+      2
+     ],
+     "reduction": [
+      -1
+     ]
+    },
+    "3": {
+     "ramification": [
+      1,
+      1
+     ],
+     "reduction": [
+      -1,
+      -1
+     ]
+    },
+    "5": {
+     "ramification": [
+      2
+     ],
+     "reduction": [
+      -1
+     ]
+    }
+   },
+   "bad primes": [
+    2,
+    5
+   ],
+   "bad primes >= 5": [
+    5
+   ],
+   "primes >= 5 where t meets a special value": [
+    5
+   ],
+   "refined rule": [
+    5
+   ],
+   "plain rule holds": true,
+   "refined rule holds": true
+  },
+  {
+   "t": -7,
+   "where": "outside the band",
+   "field degree": 2,
+   "field": "h^2 + 5*h - 27 = 0",
+   "field discriminant": 133,
+   "numbers match": [
+    42,
+    42
+   ],
+   "primes of the field with p and with p^2 elements": [
+    18,
+    24
+   ],
+   "local data": {
+    "2": {
+     "ramification": [
+      1
+     ],
+     "reduction": [
+      -8
+     ]
+    },
+    "3": {
+     "ramification": [
+      1,
+      1
+     ],
+     "reduction": [
+      7,
+      5
+     ]
+    },
+    "7": {
+     "ramification": [
+      2
+     ],
+     "reduction": [
+      -1
+     ]
+    },
+    "19": {
+     "ramification": [
+      2
+     ],
+     "reduction": [
+      1
+     ]
+    }
+   },
+   "bad primes": [
+    2,
+    3,
+    7,
+    19
+   ],
+   "bad primes >= 5": [
+    7,
+    19
+   ],
+   "primes >= 5 where t meets a special value": [
+    7,
+    19
+   ],
+   "refined rule": [
+    7,
+    19
+   ],
+   "plain rule holds": true,
+   "refined rule holds": true
+  },
+  {
+   "t": -6,
+   "where": "outside the band",
+   "field degree": 2,
+   "field": "h^2 + 6*h - 18 = 0",
+   "field discriminant": 12,
+   "numbers match": [
+    42,
+    42
+   ],
+   "primes of the field with p and with p^2 elements": [
+    19,
+    23
+   ],
+   "local data": {
+    "2": {
+     "ramification": [
+      2
+     ],
+     "reduction": [
+      4
+     ]
+    },
+    "3": {
+     "ramification": [
+      2
+     ],
+     "reduction": [
+      -1
+     ]
+    }
+   },
+   "bad primes": [
+    2,
+    3
+   ],
+   "bad primes >= 5": [],
+   "primes >= 5 where t meets a special value": [],
+   "refined rule": [],
+   "plain rule holds": true,
+   "refined rule holds": true
+  },
+  {
+   "t": -5,
+   "where": "outside the band",
+   "field degree": 2,
+   "field": "h^2 + 7*h - 9 = 0",
+   "field discriminant": 85,
+   "numbers match": [
+    42,
+    42
+   ],
+   "primes of the field with p and with p^2 elements": [
+    20,
+    22
+   ],
+   "local data": {
+    "2": {
+     "ramification": [
+      1
+     ],
+     "reduction": [
+      -8
+     ]
+    },
+    "3": {
+     "ramification": [
+      1,
+      1
+     ],
+     "reduction": [
+      -1,
+      -1
+     ]
+    },
+    "5": {
+     "ramification": [
+      2
+     ],
+     "reduction": [
+      -1
+     ]
+    },
+    "17": {
+     "ramification": [
+      2
+     ],
+     "reduction": [
+      1
+     ]
+    }
+   },
+   "bad primes": [
+    2,
+    5,
+    17
+   ],
+   "bad primes >= 5": [
+    5,
+    17
+   ],
+   "primes >= 5 where t meets a special value": [
+    5,
+    17
+   ],
+   "refined rule": [
+    5,
+    17
+   ],
+   "plain rule holds": true,
+   "refined rule holds": true
+  },
+  {
+   "t": -3,
+   "where": "inside the band",
+   "field degree": 2,
+   "field": "h^2 + 9*h + 9 = 0",
+   "field discriminant": 5,
+   "numbers match": [
+    41,
+    41
+   ],
+   "primes of the field with p and with p^2 elements": [
+    19,
+    22
+   ],
+   "local data": {
+    "2": {
+     "ramification": [
+      1
+     ],
+     "reduction": [
+      -8
+     ]
+    },
+    "3": {
+     "ramification": [
+      1
+     ],
+     "reduction": [
+      -3
+     ]
+    },
+    "5": {
+     "ramification": [
+      2
+     ],
+     "reduction": [
+      -1
+     ]
+    }
+   },
+   "bad primes": [
+    2,
+    3,
+    5
+   ],
+   "bad primes >= 5": [
+    5
+   ],
+   "primes >= 5 where t meets a special value": [
+    5
+   ],
+   "refined rule": [
+    5
+   ],
+   "plain rule holds": true,
+   "refined rule holds": true
+  },
+  {
+   "t": -2,
+   "where": "inside the band",
+   "field degree": 2,
+   "field": "h^2 + 10*h + 18 = 0",
+   "field discriminant": 28,
+   "numbers match": [
+    42,
+    42
+   ],
+   "primes of the field with p and with p^2 elements": [
+    18,
+    24
+   ],
+   "local data": {
+    "2": {
+     "ramification": [
+      2
+     ],
+     "reduction": [
+      4
+     ]
+    },
+    "3": {
+     "ramification": [
+      1,
+      1
+     ],
+     "reduction": [
+      -1,
+      -1
+     ]
+    },
+    "7": {
+     "ramification": [
+      2
+     ],
+     "reduction": [
+      1
+     ]
+    }
+   },
+   "bad primes": [
+    2,
+    7
+   ],
+   "bad primes >= 5": [
+    7
+   ],
+   "primes >= 5 where t meets a special value": [
+    7
+   ],
+   "refined rule": [
+    7
+   ],
+   "plain rule holds": true,
+   "refined rule holds": true
+  },
+  {
+   "t": -1,
+   "where": "inside the band",
+   "field degree": 2,
+   "field": "h^2 + 11*h + 27 = 0",
+   "field discriminant": 13,
+   "numbers match": [
+    41,
+    41
+   ],
+   "primes of the field with p and with p^2 elements": [
+    19,
+    22
+   ],
+   "local data": {
+    "2": {
+     "ramification": [
+      1
+     ],
+     "reduction": [
+      -8
+     ]
+    },
+    "3": {
+     "ramification": [
+      1,
+      1
+     ],
+     "reduction": [
+      7,
+      5
+     ]
+    },
+    "13": {
+     "ramification": [
+      2
+     ],
+     "reduction": [
+      1
+     ]
+    }
+   },
+   "bad primes": [
+    2,
+    3,
+    13
+   ],
+   "bad primes >= 5": [
+    13
+   ],
+   "primes >= 5 where t meets a special value": [
+    13
+   ],
+   "refined rule": [
+    13
+   ],
+   "plain rule holds": true,
+   "refined rule holds": true
+  },
+  {
+   "t": 1,
+   "where": "inside the band",
+   "field degree": 2,
+   "field": "h^2 + 13*h + 45 = 0",
+   "field discriminant": -11,
+   "numbers match": [
+    41,
+    41
+   ],
+   "primes of the field with p and with p^2 elements": [
+    18,
+    23
+   ],
+   "local data": {
+    "2": {
+     "ramification": [
+      1
+     ],
+     "reduction": [
+      -8
+     ]
+    },
+    "3": {
+     "ramification": [
+      1,
+      1
+     ],
+     "reduction": [
+      -1,
+      -1
+     ]
+    },
+    "5": {
+     "ramification": [
+      1,
+      1
+     ],
+     "reduction": [
+      -5,
+      -7
+     ]
+    },
+    "11": {
+     "ramification": [
+      2
+     ],
+     "reduction": [
+      -1
+     ]
+    }
+   },
+   "bad primes": [
+    2,
+    5,
+    11
+   ],
+   "bad primes >= 5": [
+    5,
+    11
+   ],
+   "primes >= 5 where t meets a special value": [
+    5,
+    11
+   ],
+   "refined rule": [
+    5,
+    11
+   ],
+   "plain rule holds": true,
+   "refined rule holds": true
+  },
+  {
+   "t": 2,
+   "where": "inside the band",
+   "field degree": 2,
+   "field": "h^2 + 14*h + 54 = 0",
+   "field discriminant": -20,
+   "numbers match": [
+    42,
+    42
+   ],
+   "primes of the field with p and with p^2 elements": [
+    18,
+    24
+   ],
+   "local data": {
+    "2": {
+     "ramification": [
+      2
+     ],
+     "reduction": [
+      4
+     ]
+    },
+    "3": {
+     "ramification": [
+      1,
+      1
+     ],
+     "reduction": [
+      5,
+      7
+     ]
+    },
+    "5": {
+     "ramification": [
+      2
+     ],
+     "reduction": [
+      -1
+     ]
+    }
+   },
+   "bad primes": [
+    2,
+    3,
+    5
+   ],
+   "bad primes >= 5": [
+    5
+   ],
+   "primes >= 5 where t meets a special value": [
+    5
+   ],
+   "refined rule": [
+    5
+   ],
+   "plain rule holds": true,
+   "refined rule holds": true
+  },
+  {
+   "t": 3,
+   "where": "inside the band",
+   "field degree": 2,
+   "field": "h^2 + 15*h + 63 = 0",
+   "field discriminant": -3,
+   "numbers match": [
+    42,
+    42
+   ],
+   "primes of the field with p and with p^2 elements": [
+    19,
+    23
+   ],
+   "local data": {
+    "2": {
+     "ramification": [
+      1
+     ],
+     "reduction": [
+      -8
+     ]
+    },
+    "3": {
+     "ramification": [
+      2
+     ],
+     "reduction": [
+      -1
+     ]
+    },
+    "7": {
+     "ramification": [
+      1,
+      1
+     ],
+     "reduction": [
+      -5,
+      -7
+     ]
+    }
+   },
+   "bad primes": [
+    2,
+    3,
+    7
+   ],
+   "bad primes >= 5": [
+    7
+   ],
+   "primes >= 5 where t meets a special value": [
+    7
+   ],
+   "refined rule": [
+    7
+   ],
+   "plain rule holds": true,
+   "refined rule holds": true
+  },
+  {
+   "t": 4,
+   "where": "inside the band",
+   "field degree": 2,
+   "field": "h^2 + 16*h + 72 = 0",
+   "field discriminant": -8,
+   "numbers match": [
+    42,
+    42
+   ],
+   "primes of the field with p and with p^2 elements": [
+    19,
+    23
+   ],
+   "local data": {
+    "2": {
+     "ramification": [
+      2
+     ],
+     "reduction": [
+      -8
+     ]
+    },
+    "3": {
+     "ramification": [
+      1,
+      1
+     ],
+     "reduction": [
+      -1,
+      -1
+     ]
+    }
+   },
+   "bad primes": [
+    2
+   ],
+   "bad primes >= 5": [],
+   "primes >= 5 where t meets a special value": [],
+   "refined rule": [],
+   "plain rule holds": true,
+   "refined rule holds": true
+  },
+  {
+   "t": 5,
+   "where": "inside the band",
+   "field degree": 2,
+   "field": "h^2 + 17*h + 81 = 0",
+   "field discriminant": -35,
+   "numbers match": [
+    41,
+    41
+   ],
+   "primes of the field with p and with p^2 elements": [
+    18,
+    23
+   ],
+   "local data": {
+    "2": {
+     "ramification": [
+      1
+     ],
+     "reduction": [
+      -8
+     ]
+    },
+    "3": {
+     "ramification": [
+      1,
+      1
+     ],
+     "reduction": [
+      -6,
+      -10
+     ]
+    },
+    "5": {
+     "ramification": [
+      2
+     ],
+     "reduction": [
+      -1
+     ]
+    },
+    "7": {
+     "ramification": [
+      2
+     ],
+     "reduction": [
+      1
+     ]
+    }
+   },
+   "bad primes": [
+    2,
+    3,
+    5,
+    7
+   ],
+   "bad primes >= 5": [
+    5,
+    7
+   ],
+   "primes >= 5 where t meets a special value": [
+    5,
+    7
+   ],
+   "refined rule": [
+    5,
+    7
+   ],
+   "plain rule holds": true,
+   "refined rule holds": true
+  },
+  {
+   "t": 6,
+   "where": "inside the band",
+   "field degree": 2,
+   "field": "h^2 + 18*h + 90 = 0",
+   "field discriminant": -4,
+   "numbers match": [
+    42,
+    42
+   ],
+   "primes of the field with p and with p^2 elements": [
+    19,
+    23
+   ],
+   "local data": {
+    "2": {
+     "ramification": [
+      2
+     ],
+     "reduction": [
+      4
+     ]
+    },
+    "3": {
+     "ramification": [
+      1
+     ],
+     "reduction": [
+      -3
+     ]
+    },
+    "5": {
+     "ramification": [
+      1,
+      1
+     ],
+     "reduction": [
+      -7,
+      -5
+     ]
+    }
+   },
+   "bad primes": [
+    2,
+    3,
+    5
+   ],
+   "bad primes >= 5": [
+    5
+   ],
+   "primes >= 5 where t meets a special value": [
+    5
+   ],
+   "refined rule": [
+    5
+   ],
+   "plain rule holds": true,
+   "refined rule holds": true
+  },
+  {
+   "t": 7,
+   "where": "inside the band",
+   "field degree": 2,
+   "field": "h^2 + 19*h + 99 = 0",
+   "field discriminant": -35,
+   "numbers match": [
+    39,
+    39
+   ],
+   "primes of the field with p and with p^2 elements": [
+    16,
+    23
+   ],
+   "local data": {
+    "2": {
+     "ramification": [
+      1
+     ],
+     "reduction": [
+      -8
+     ]
+    },
+    "3": {
+     "ramification": [
+      1,
+      1
+     ],
+     "reduction": [
+      -1,
+      -1
+     ]
+    },
+    "5": {
+     "ramification": [
+      2
+     ],
+     "reduction": [
+      -1
+     ]
+    },
+    "7": {
+     "ramification": [
+      2
+     ],
+     "reduction": [
+      -1
+     ]
+    },
+    "11": {
+     "ramification": [
+      1,
+      1
+     ],
+     "reduction": [
+      -7,
+      -5
+     ]
+    }
+   },
+   "bad primes": [
+    2,
+    5,
+    7,
+    11
+   ],
+   "bad primes >= 5": [
+    5,
+    7,
+    11
+   ],
+   "primes >= 5 where t meets a special value": [
+    5,
+    7,
+    11
+   ],
+   "refined rule": [
+    5,
+    7,
+    11
+   ],
+   "plain rule holds": true,
+   "refined rule holds": true
+  },
+  {
+   "t": 8,
+   "where": "inside the band",
+   "field degree": 2,
+   "field": "h^2 + 20*h + 108 = 0",
+   "field discriminant": -8,
+   "numbers match": [
+    43,
+    43
+   ],
+   "primes of the field with p and with p^2 elements": [
+    18,
+    25
+   ],
+   "local data": {
+    "2": {
+     "ramification": [
+      2
+     ],
+     "reduction": [
+      -1
+     ]
+    },
+    "3": {
+     "ramification": [
+      1,
+      1
+     ],
+     "reduction": [
+      5,
+      7
+     ]
+    }
+   },
+   "bad primes": [
+    2,
+    3
+   ],
+   "bad primes >= 5": [],
+   "primes >= 5 where t meets a special value": [],
+   "refined rule": [],
+   "plain rule holds": true,
+   "refined rule holds": true
+  },
+  {
+   "t": 9,
+   "where": "inside the band",
+   "field degree": 2,
+   "field": "h^2 + 21*h + 117 = 0",
+   "field discriminant": -3,
+   "numbers match": [
+    40,
+    40
+   ],
+   "primes of the field with p and with p^2 elements": [
+    18,
+    22
+   ],
+   "local data": {
+    "2": {
+     "ramification": [
+      1
+     ],
+     "reduction": [
+      -8
+     ]
+    },
+    "3": {
+     "ramification": [
+      2
+     ],
+     "reduction": [
+      1
+     ]
+    },
+    "13": {
+     "ramification": [
+      1,
+      1
+     ],
+     "reduction": [
+      -7,
+      -5
+     ]
+    }
+   },
+   "bad primes": [
+    2,
+    3,
+    13
+   ],
+   "bad primes >= 5": [
+    13
+   ],
+   "primes >= 5 where t meets a special value": [
+    13
+   ],
+   "refined rule": [
+    13
+   ],
+   "plain rule holds": true,
+   "refined rule holds": true
+  },
+  {
+   "t": 10,
+   "where": "inside the band",
+   "field degree": 2,
+   "field": "h^2 + 22*h + 126 = 0",
+   "field discriminant": -20,
+   "numbers match": [
+    42,
+    42
+   ],
+   "primes of the field with p and with p^2 elements": [
+    18,
+    24
+   ],
+   "local data": {
+    "2": {
+     "ramification": [
+      2
+     ],
+     "reduction": [
+      4
+     ]
+    },
+    "3": {
+     "ramification": [
+      1,
+      1
+     ],
+     "reduction": [
+      -1,
+      -1
+     ]
+    },
+    "5": {
+     "ramification": [
+      2
+     ],
+     "reduction": [
+      -1
+     ]
+    },
+    "7": {
+     "ramification": [
+      1,
+      1
+     ],
+     "reduction": [
+      -7,
+      -5
+     ]
+    }
+   },
+   "bad primes": [
+    2,
+    5,
+    7
+   ],
+   "bad primes >= 5": [
+    5,
+    7
+   ],
+   "primes >= 5 where t meets a special value": [
+    5,
+    7
+   ],
+   "refined rule": [
+    5,
+    7
+   ],
+   "plain rule holds": true,
+   "refined rule holds": true
+  },
+  {
+   "t": 11,
+   "where": "inside the band",
+   "field degree": 2,
+   "field": "h^2 + 23*h + 135 = 0",
+   "field discriminant": -11,
+   "numbers match": [
+    39,
+    39
+   ],
+   "primes of the field with p and with p^2 elements": [
+    17,
+    22
+   ],
+   "local data": {
+    "2": {
+     "ramification": [
+      1
+     ],
+     "reduction": [
+      -8
+     ]
+    },
+    "3": {
+     "ramification": [
+      1,
+      1
+     ],
+     "reduction": [
+      7,
+      5
+     ]
+    },
+    "5": {
+     "ramification": [
+      1,
+      1
+     ],
+     "reduction": [
+      -5,
+      -7
+     ]
+    },
+    "11": {
+     "ramification": [
+      2
+     ],
+     "reduction": [
+      -1
+     ]
+    }
+   },
+   "bad primes": [
+    2,
+    3,
+    5,
+    11
+   ],
+   "bad primes >= 5": [
+    5,
+    11
+   ],
+   "primes >= 5 where t meets a special value": [
+    5,
+    11
+   ],
+   "refined rule": [
+    5,
+    11
+   ],
+   "plain rule holds": true,
+   "refined rule holds": true
+  },
+  {
+   "t": 13,
+   "where": "outside the band",
+   "field degree": 2,
+   "field": "h^2 + 25*h + 153 = 0",
+   "field discriminant": 13,
+   "numbers match": [
+    40,
+    40
+   ],
+   "primes of the field with p and with p^2 elements": [
+    17,
+    23
+   ],
+   "local data": {
+    "2": {
+     "ramification": [
+      1
+     ],
+     "reduction": [
+      -8
+     ]
+    },
+    "3": {
+     "ramification": [
+      1,
+      1
+     ],
+     "reduction": [
+      -1,
+      -1
+     ]
+    },
+    "13": {
+     "ramification": [
+      2
+     ],
+     "reduction": [
+      -1
+     ]
+    },
+    "17": {
+     "ramification": [
+      1,
+      1
+     ],
+     "reduction": [
+      -7,
+      -5
+     ]
+    }
+   },
+   "bad primes": [
+    2,
+    13,
+    17
+   ],
+   "bad primes >= 5": [
+    13,
+    17
+   ],
+   "primes >= 5 where t meets a special value": [
+    13,
+    17
+   ],
+   "refined rule": [
+    13,
+    17
+   ],
+   "plain rule holds": true,
+   "refined rule holds": true
+  },
+  {
+   "t": 14,
+   "where": "outside the band",
+   "field degree": 2,
+   "field": "h^2 + 26*h + 162 = 0",
+   "field discriminant": 28,
+   "numbers match": [
+    39,
+    39
+   ],
+   "primes of the field with p and with p^2 elements": [
+    16,
+    23
+   ],
+   "local data": {
+    "2": {
+     "ramification": [
+      2
+     ],
+     "reduction": [
+      4
+     ]
+    },
+    "3": {
+     "ramification": [
+      1,
+      1
+     ],
+     "reduction": [
+      -6,
+      -10
+     ]
+    },
+    "7": {
+     "ramification": [
+      2
+     ],
+     "reduction": [
+      -1
+     ]
+    }
+   },
+   "bad primes": [
+    2,
+    3,
+    7
+   ],
+   "bad primes >= 5": [
+    7
+   ],
+   "primes >= 5 where t meets a special value": [
+    7
+   ],
+   "refined rule": [
+    7
+   ],
+   "plain rule holds": true,
+   "refined rule holds": true
+  },
+  {
+   "t": 15,
+   "where": "outside the band",
+   "field degree": 2,
+   "field": "h^2 + 27*h + 171 = 0",
+   "field discriminant": 5,
+   "numbers match": [
+    42,
+    42
+   ],
+   "primes of the field with p and with p^2 elements": [
+    19,
+    23
+   ],
+   "local data": {
+    "2": {
+     "ramification": [
+      1
+     ],
+     "reduction": [
+      -8
+     ]
+    },
+    "3": {
+     "ramification": [
+      1
+     ],
+     "reduction": [
+      -3
+     ]
+    },
+    "5": {
+     "ramification": [
+      2
+     ],
+     "reduction": [
+      -1
+     ]
+    },
+    "19": {
+     "ramification": [
+      1,
+      1
+     ],
+     "reduction": [
+      -7,
+      -5
+     ]
+    }
+   },
+   "bad primes": [
+    2,
+    3,
+    5,
+    19
+   ],
+   "bad primes >= 5": [
+    5,
+    19
+   ],
+   "primes >= 5 where t meets a special value": [
+    5,
+    19
+   ],
+   "refined rule": [
+    5,
+    19
+   ],
+   "plain rule holds": true,
+   "refined rule holds": true
+  },
+  {
+   "t": 16,
+   "where": "outside the band",
+   "field degree": 1,
+   "h": "-10",
+   "j": "16384/5",
+   "curve": [
+    0,
+    1,
+    0,
+    -1,
+    0
+   ],
+   "conductor of the curve": 20,
+   "label": "20.a3",
+   "L-function of the curve": "20.a",
+   "cm": 0,
+   "numbers match": [
+    43,
+    43
+   ],
+   "bad primes >= 5": [
+    5
+   ],
+   "primes >= 5 where t meets a special value": [
+    5
+   ],
+   "refined rule": [
+    5
+   ],
+   "plain rule holds": true,
+   "refined rule holds": true
+  },
+  {
+   "t": 17,
+   "where": "outside the band",
+   "field degree": 2,
+   "field": "h^2 + 29*h + 189 = 0",
+   "field discriminant": 85,
+   "numbers match": [
+    40,
+    40
+   ],
+   "primes of the field with p and with p^2 elements": [
+    18,
+    22
+   ],
+   "local data": {
+    "2": {
+     "ramification": [
+      1
+     ],
+     "reduction": [
+      -8
+     ]
+    },
+    "3": {
+     "ramification": [
+      1,
+      1
+     ],
+     "reduction": [
+      7,
+      5
+     ]
+    },
+    "5": {
+     "ramification": [
+      2
+     ],
+     "reduction": [
+      -1
+     ]
+    },
+    "7": {
+     "ramification": [
+      1,
+      1
+     ],
+     "reduction": [
+      -5,
+      -7
+     ]
+    },
+    "17": {
+     "ramification": [
+      2
+     ],
+     "reduction": [
+      -1
+     ]
+    }
+   },
+   "bad primes": [
+    2,
+    3,
+    5,
+    7,
+    17
+   ],
+   "bad primes >= 5": [
+    5,
+    7,
+    17
+   ],
+   "primes >= 5 where t meets a special value": [
+    5,
+    7,
+    17
+   ],
+   "refined rule": [
+    5,
+    7,
+    17
+   ],
+   "plain rule holds": true,
+   "refined rule holds": true
+  },
+  {
+   "t": 18,
+   "where": "outside the band",
+   "field degree": 2,
+   "field": "h^2 + 30*h + 198 = 0",
+   "field discriminant": 12,
+   "numbers match": [
+    41,
+    41
+   ],
+   "primes of the field with p and with p^2 elements": [
+    18,
+    23
+   ],
+   "local data": {
+    "2": {
+     "ramification": [
+      2
+     ],
+     "reduction": [
+      4
+     ]
+    },
+    "3": {
+     "ramification": [
+      2
+     ],
+     "reduction": [
+      1
+     ]
+    },
+    "11": {
+     "ramification": [
+      1,
+      1
+     ],
+     "reduction": [
+      -5,
+      -7
+     ]
+    }
+   },
+   "bad primes": [
+    2,
+    3,
+    11
+   ],
+   "bad primes >= 5": [
+    11
+   ],
+   "primes >= 5 where t meets a special value": [
+    11
+   ],
+   "refined rule": [
+    11
+   ],
+   "plain rule holds": true,
+   "refined rule holds": true
+  },
+  {
+   "t": 19,
+   "where": "outside the band",
+   "field degree": 2,
+   "field": "h^2 + 31*h + 207 = 0",
+   "field discriminant": 133,
+   "numbers match": [
+    38,
+    38
+   ],
+   "primes of the field with p and with p^2 elements": [
+    15,
+    23
+   ],
+   "local data": {
+    "2": {
+     "ramification": [
+      1
+     ],
+     "reduction": [
+      -8
+     ]
+    },
+    "3": {
+     "ramification": [
+      1,
+      1
+     ],
+     "reduction": [
+      -1,
+      -1
+     ]
+    },
+    "7": {
+     "ramification": [
+      2
+     ],
+     "reduction": [
+      1
+     ]
+    },
+    "19": {
+     "ramification": [
+      2
+     ],
+     "reduction": [
+      -1
+     ]
+    },
+    "23": {
+     "ramification": [
+      1,
+      1
+     ],
+     "reduction": [
+      -7,
+      -5
+     ]
+    }
+   },
+   "bad primes": [
+    2,
+    7,
+    19,
+    23
+   ],
+   "bad primes >= 5": [
+    7,
+    19,
+    23
+   ],
+   "primes >= 5 where t meets a special value": [
+    7,
+    19,
+    23
+   ],
+   "refined rule": [
+    7,
+    19,
+    23
+   ],
+   "plain rule holds": true,
+   "refined rule holds": true
+  },
+  {
+   "t": 20,
+   "where": "outside the band",
+   "field degree": 2,
+   "field": "h^2 + 32*h + 216 = 0",
+   "field discriminant": 40,
+   "numbers match": [
+    42,
+    42
+   ],
+   "primes of the field with p and with p^2 elements": [
+    18,
+    24
+   ],
+   "local data": {
+    "2": {
+     "ramification": [
+      2
+     ],
+     "reduction": [
+      -8
+     ]
+    },
+    "3": {
+     "ramification": [
+      1,
+      1
+     ],
+     "reduction": [
+      7,
+      5
+     ]
+    },
+    "5": {
+     "ramification": [
+      2
+     ],
+     "reduction": [
+      -1
+     ]
+    }
+   },
+   "bad primes": [
+    2,
+    3,
+    5
+   ],
+   "bad primes >= 5": [
+    5
+   ],
+   "primes >= 5 where t meets a special value": [
+    5
+   ],
+   "refined rule": [
+    5
+   ],
+   "plain rule holds": true,
+   "refined rule holds": true
+  },
+  {
+   "t": 21,
+   "where": "outside the band",
+   "field degree": 2,
+   "field": "h^2 + 33*h + 225 = 0",
+   "field discriminant": 21,
+   "numbers match": [
+    41,
+    41
+   ],
+   "primes of the field with p and with p^2 elements": [
+    18,
+    23
+   ],
+   "local data": {
+    "2": {
+     "ramification": [
+      1
+     ],
+     "reduction": [
+      -8
+     ]
+    },
+    "3": {
+     "ramification": [
+      2
+     ],
+     "reduction": [
+      -1
+     ]
+    },
+    "5": {
+     "ramification": [
+      1,
+      1
+     ],
+     "reduction": [
+      10,
+      6
+     ]
+    },
+    "7": {
+     "ramification": [
+      2
+     ],
+     "reduction": [
+      -1
+     ]
+    }
+   },
+   "bad primes": [
+    2,
+    3,
+    5,
+    7
+   ],
+   "bad primes >= 5": [
+    5,
+    7
+   ],
+   "primes >= 5 where t meets a special value": [
+    5,
+    7
+   ],
+   "refined rule": [
+    5,
+    7
+   ],
+   "plain rule holds": true,
+   "refined rule holds": true
+  },
+  {
+   "t": 22,
+   "where": "outside the band",
+   "field degree": 2,
+   "field": "h^2 + 34*h + 234 = 0",
+   "field discriminant": 220,
+   "numbers match": [
+    38,
+    38
+   ],
+   "primes of the field with p and with p^2 elements": [
+    14,
+    24
+   ],
+   "local data": {
+    "2": {
+     "ramification": [
+      2
+     ],
+     "reduction": [
+      4
+     ]
+    },
+    "3": {
+     "ramification": [
+      1,
+      1
+     ],
+     "reduction": [
+      -1,
+      -1
+     ]
+    },
+    "5": {
+     "ramification": [
+      2
+     ],
+     "reduction": [
+      -1
+     ]
+    },
+    "11": {
+     "ramification": [
+      2
+     ],
+     "reduction": [
+      -1
+     ]
+    },
+    "13": {
+     "ramification": [
+      1,
+      1
+     ],
+     "reduction": [
+      -5,
+      -7
+     ]
+    }
+   },
+   "bad primes": [
+    2,
+    5,
+    11,
+    13
+   ],
+   "bad primes >= 5": [
+    5,
+    11,
+    13
+   ],
+   "primes >= 5 where t meets a special value": [
+    5,
+    11,
+    13
+   ],
+   "refined rule": [
+    5,
+    11,
+    13
+   ],
+   "plain rule holds": true,
+   "refined rule holds": true
+  },
+  {
+   "t": 23,
+   "where": "outside the band",
+   "field degree": 2,
+   "field": "h^2 + 35*h + 243 = 0",
+   "field discriminant": 253,
+   "numbers match": [
+    41,
+    41
+   ],
+   "primes of the field with p and with p^2 elements": [
+    15,
+    26
+   ],
+   "local data": {
+    "2": {
+     "ramification": [
+      1
+     ],
+     "reduction": [
+      -8
+     ]
+    },
+    "3": {
+     "ramification": [
+      1,
+      1
+     ],
+     "reduction": [
+      13,
+      7
+     ]
+    },
+    "11": {
+     "ramification": [
+      2
+     ],
+     "reduction": [
+      -1
+     ]
+    },
+    "23": {
+     "ramification": [
+      2
+     ],
+     "reduction": [
+      -1
+     ]
+    }
+   },
+   "bad primes": [
+    2,
+    3,
+    11,
+    23
+   ],
+   "bad primes >= 5": [
+    11,
+    23
+   ],
+   "primes >= 5 where t meets a special value": [
+    11,
+    23
+   ],
+   "refined rule": [
+    11,
+    23
+   ],
+   "plain rule holds": true,
+   "refined rule holds": true
+  },
+  {
+   "t": 24,
+   "where": "outside the band",
+   "field degree": 2,
+   "field": "h^2 + 36*h + 252 = 0",
+   "field discriminant": 8,
+   "numbers match": [
+    42,
+    42
+   ],
+   "primes of the field with p and with p^2 elements": [
+    19,
+    23
+   ],
+   "local data": {
+    "2": {
+     "ramification": [
+      2
+     ],
+     "reduction": [
+      -1
+     ]
+    },
+    "3": {
+     "ramification": [
+      1
+     ],
+     "reduction": [
+      -3
+     ]
+    },
+    "7": {
+     "ramification": [
+      1,
+      1
+     ],
+     "reduction": [
+      -7,
+      -5
+     ]
+    }
+   },
+   "bad primes": [
+    2,
+    3,
+    7
+   ],
+   "bad primes >= 5": [
+    7
+   ],
+   "primes >= 5 where t meets a special value": [
+    7
+   ],
+   "refined rule": [
+    7
+   ],
+   "plain rule holds": true,
+   "refined rule holds": true
+  },
+  {
+   "t": 25,
+   "where": "outside the band",
+   "field degree": 2,
+   "field": "h^2 + 37*h + 261 = 0",
+   "field discriminant": 13,
+   "numbers match": [
+    39,
+    39
+   ],
+   "primes of the field with p and with p^2 elements": [
+    18,
+    21
+   ],
+   "local data": {
+    "2": {
+     "ramification": [
+      1
+     ],
+     "reduction": [
+      -8
+     ]
+    },
+    "3": {
+     "ramification": [
+      1,
+      1
+     ],
+     "reduction": [
+      -1,
+      -1
+     ]
+    },
+    "5": {
+     "ramification": [
+      1
+     ],
+     "reduction": [
+      -1
+     ]
+    },
+    "13": {
+     "ramification": [
+      2
+     ],
+     "reduction": [
+      1
+     ]
+    },
+    "29": {
+     "ramification": [
+      1,
+      1
+     ],
+     "reduction": [
+      -7,
+      -5
+     ]
+    }
+   },
+   "bad primes": [
+    2,
+    13,
+    29
+   ],
+   "bad primes >= 5": [
+    13,
+    29
+   ],
+   "primes >= 5 where t meets a special value": [
+    5,
+    13,
+    29
+   ],
+   "refined rule": [
+    13,
+    29
+   ],
+   "plain rule holds": false,
+   "refined rule holds": true
+  },
+  {
+   "t": 26,
+   "where": "outside the band",
+   "field degree": 2,
+   "field": "h^2 + 38*h + 270 = 0",
+   "field discriminant": 364,
+   "numbers match": [
+    41,
+    41
+   ],
+   "primes of the field with p and with p^2 elements": [
+    16,
+    25
+   ],
+   "local data": {
+    "2": {
+     "ramification": [
+      2
+     ],
+     "reduction": [
+      4
+     ]
+    },
+    "3": {
+     "ramification": [
+      1,
+      1
+     ],
+     "reduction": [
+      7,
+      5
+     ]
+    },
+    "5": {
+     "ramification": [
+      1,
+      1
+     ],
+     "reduction": [
+      -7,
+      -5
+     ]
+    },
+    "7": {
+     "ramification": [
+      2
+     ],
+     "reduction": [
+      1
+     ]
+    },
+    "13": {
+     "ramification": [
+      2
+     ],
+     "reduction": [
+      -1
+     ]
+    }
+   },
+   "bad primes": [
+    2,
+    3,
+    5,
+    7,
+    13
+   ],
+   "bad primes >= 5": [
+    5,
+    7,
+    13
+   ],
+   "primes >= 5 where t meets a special value": [
+    5,
+    7,
+    13
+   ],
+   "refined rule": [
+    5,
+    7,
+    13
+   ],
+   "plain rule holds": true,
+   "refined rule holds": true
+  },
+  {
+   "t": 27,
+   "where": "outside the band",
+   "field degree": 2,
+   "field": "h^2 + 39*h + 279 = 0",
+   "field discriminant": 5,
+   "numbers match": [
+    41,
+    41
+   ],
+   "primes of the field with p and with p^2 elements": [
+    18,
+    23
+   ],
+   "local data": {
+    "2": {
+     "ramification": [
+      1
+     ],
+     "reduction": [
+      -8
+     ]
+    },
+    "3": {
+     "ramification": [
+      1
+     ],
+     "reduction": [
+      3
+     ]
+    },
+    "5": {
+     "ramification": [
+      2
+     ],
+     "reduction": [
+      -1
+     ]
+    },
+    "31": {
+     "ramification": [
+      1,
+      1
+     ],
+     "reduction": [
+      -5,
+      -7
+     ]
+    }
+   },
+   "bad primes": [
+    2,
+    3,
+    5,
+    31
+   ],
+   "bad primes >= 5": [
+    5,
+    31
+   ],
+   "primes >= 5 where t meets a special value": [
+    5,
+    31
+   ],
+   "refined rule": [
+    5,
+    31
+   ],
+   "plain rule holds": true,
+   "refined rule holds": true
+  },
+  {
+   "t": 28,
+   "where": "outside the band",
+   "field degree": 2,
+   "field": "h^2 + 40*h + 288 = 0",
+   "field discriminant": 28,
+   "numbers match": [
+    43,
+    43
+   ],
+   "primes of the field with p and with p^2 elements": [
+    19,
+    24
+   ],
+   "local data": {
+    "2": {
+     "ramification": [
+      2
+     ],
+     "reduction": [
+      -12
+     ]
+    },
+    "3": {
+     "ramification": [
+      1,
+      1
+     ],
+     "reduction": [
+      -1,
+      -1
+     ]
+    },
+    "7": {
+     "ramification": [
+      2
+     ],
+     "reduction": [
+      -1
+     ]
+    }
+   },
+   "bad primes": [
+    2,
+    7
+   ],
+   "bad primes >= 5": [
+    7
+   ],
+   "primes >= 5 where t meets a special value": [
+    7
+   ],
+   "refined rule": [
+    7
+   ],
+   "plain rule holds": true,
+   "refined rule holds": true
+  },
+  {
+   "t": 29,
+   "where": "outside the band",
+   "field degree": 2,
+   "field": "h^2 + 41*h + 297 = 0",
+   "field discriminant": 493,
+   "numbers match": [
+    38,
+    38
+   ],
+   "primes of the field with p and with p^2 elements": [
+    18,
+    20
+   ],
+   "local data": {
+    "2": {
+     "ramification": [
+      1
+     ],
+     "reduction": [
+      -8
+     ]
+    },
+    "3": {
+     "ramification": [
+      1,
+      1
+     ],
+     "reduction": [
+      7,
+      5
+     ]
+    },
+    "11": {
+     "ramification": [
+      1,
+      1
+     ],
+     "reduction": [
+      -5,
+      -7
+     ]
+    },
+    "17": {
+     "ramification": [
+      2
+     ],
+     "reduction": [
+      1
+     ]
+    },
+    "29": {
+     "ramification": [
+      2
+     ],
+     "reduction": [
+      -1
+     ]
+    }
+   },
+   "bad primes": [
+    2,
+    3,
+    11,
+    17,
+    29
+   ],
+   "bad primes >= 5": [
+    11,
+    17,
+    29
+   ],
+   "primes >= 5 where t meets a special value": [
+    11,
+    17,
+    29
+   ],
+   "refined rule": [
+    11,
+    17,
+    29
+   ],
+   "plain rule holds": true,
+   "refined rule holds": true
+  },
+  {
+   "t": 30,
+   "where": "outside the band",
+   "field degree": 2,
+   "field": "h^2 + 42*h + 306 = 0",
+   "field discriminant": 60,
+   "numbers match": [
+    41,
+    41
+   ],
+   "primes of the field with p and with p^2 elements": [
+    19,
+    22
+   ],
+   "local data": {
+    "2": {
+     "ramification": [
+      2
+     ],
+     "reduction": [
+      4
+     ]
+    },
+    "3": {
+     "ramification": [
+      2
+     ],
+     "reduction": [
+      -1
+     ]
+    },
+    "5": {
+     "ramification": [
+      2
+     ],
+     "reduction": [
+      -1
+     ]
+    },
+    "17": {
+     "ramification": [
+      1,
+      1
+     ],
+     "reduction": [
+      -5,
+      -7
+     ]
+    }
+   },
+   "bad primes": [
+    2,
+    3,
+    5,
+    17
+   ],
+   "bad primes >= 5": [
+    5,
+    17
+   ],
+   "primes >= 5 where t meets a special value": [
+    5,
+    17
+   ],
+   "refined rule": [
+    5,
+    17
+   ],
+   "plain rule holds": true,
+   "refined rule holds": true
+  },
+  {
+   "t": 31,
+   "where": "outside the band",
+   "field degree": 2,
+   "field": "h^2 + 43*h + 315 = 0",
+   "field discriminant": 589,
+   "numbers match": [
+    40,
+    40
+   ],
+   "primes of the field with p and with p^2 elements": [
+    18,
+    22
+   ],
+   "local data": {
+    "2": {
+     "ramification": [
+      1
+     ],
+     "reduction": [
+      -8
+     ]
+    },
+    "3": {
+     "ramification": [
+      1,
+      1
+     ],
+     "reduction": [
+      -1,
+      -1
+     ]
+    },
+    "5": {
+     "ramification": [
+      1,
+      1
+     ],
+     "reduction": [
+      -5,
+      -7
+     ]
+    },
+    "7": {
+     "ramification": [
+      1,
+      1
+     ],
+     "reduction": [
+      -5,
+      -7
+     ]
+    },
+    "19": {
+     "ramification": [
+      2
+     ],
+     "reduction": [
+      1
+     ]
+    },
+    "31": {
+     "ramification": [
+      2
+     ],
+     "reduction": [
+      -1
+     ]
+    }
+   },
+   "bad primes": [
+    2,
+    5,
+    7,
+    19,
+    31
+   ],
+   "bad primes >= 5": [
+    5,
+    7,
+    19,
+    31
+   ],
+   "primes >= 5 where t meets a special value": [
+    5,
+    7,
+    19,
+    31
+   ],
+   "refined rule": [
+    5,
+    7,
+    19,
+    31
+   ],
+   "plain rule holds": true,
+   "refined rule holds": true
+  },
+  {
+   "t": 32,
+   "where": "outside the band",
+   "field degree": 2,
+   "field": "h^2 + 44*h + 324 = 0",
+   "field discriminant": 40,
+   "numbers match": [
+    42,
+    42
+   ],
+   "primes of the field with p and with p^2 elements": [
+    19,
+    23
+   ],
+   "local data": {
+    "2": {
+     "ramification": [
+      2
+     ],
+     "reduction": [
+      -1
+     ]
+    },
+    "3": {
+     "ramification": [
+      1,
+      1
+     ],
+     "reduction": [
+      -10,
+      -6
+     ]
+    },
+    "5": {
+     "ramification": [
+      2
+     ],
+     "reduction": [
+      -1
+     ]
+    }
+   },
+   "bad primes": [
+    2,
+    3,
+    5
+   ],
+   "bad primes >= 5": [
+    5
+   ],
+   "primes >= 5 where t meets a special value": [
+    5
+   ],
+   "refined rule": [
+    5
+   ],
+   "plain rule holds": true,
+   "refined rule holds": true
+  },
+  {
+   "t": 33,
+   "where": "outside the band",
+   "field degree": 2,
+   "field": "h^2 + 45*h + 333 = 0",
+   "field discriminant": 77,
+   "numbers match": [
+    40,
+    40
+   ],
+   "primes of the field with p and with p^2 elements": [
+    20,
+    20
+   ],
+   "local data": {
+    "2": {
+     "ramification": [
+      1
+     ],
+     "reduction": [
+      -8
+     ]
+    },
+    "3": {
+     "ramification": [
+      1
+     ],
+     "reduction": [
+      -3
+     ]
+    },
+    "7": {
+     "ramification": [
+      2
+     ],
+     "reduction": [
+      1
+     ]
+    },
+    "11": {
+     "ramification": [
+      2
+     ],
+     "reduction": [
+      -1
+     ]
+    },
+    "37": {
+     "ramification": [
+      1,
+      1
+     ],
+     "reduction": [
+      -7,
+      -5
+     ]
+    }
+   },
+   "bad primes": [
+    2,
+    3,
+    7,
+    11,
+    37
+   ],
+   "bad primes >= 5": [
+    7,
+    11,
+    37
+   ],
+   "primes >= 5 where t meets a special value": [
+    7,
+    11,
+    37
+   ],
+   "refined rule": [
+    7,
+    11,
+    37
+   ],
+   "plain rule holds": true,
+   "refined rule holds": true
+  },
+  {
+   "t": 34,
+   "where": "outside the band",
+   "field degree": 2,
+   "field": "h^2 + 46*h + 342 = 0",
+   "field discriminant": 748,
+   "numbers match": [
+    40,
+    40
+   ],
+   "primes of the field with p and with p^2 elements": [
+    21,
+    19
+   ],
+   "local data": {
+    "2": {
+     "ramification": [
+      2
+     ],
+     "reduction": [
+      4
+     ]
+    },
+    "3": {
+     "ramification": [
+      1,
+      1
+     ],
+     "reduction": [
+      -1,
+      -1
+     ]
+    },
+    "11": {
+     "ramification": [
+      2
+     ],
+     "reduction": [
+      -1
+     ]
+    },
+    "17": {
+     "ramification": [
+      2
+     ],
+     "reduction": [
+      -1
+     ]
+    },
+    "19": {
+     "ramification": [
+      1,
+      1
+     ],
+     "reduction": [
+      -5,
+      -7
+     ]
+    }
+   },
+   "bad primes": [
+    2,
+    11,
+    17,
+    19
+   ],
+   "bad primes >= 5": [
+    11,
+    17,
+    19
+   ],
+   "primes >= 5 where t meets a special value": [
+    11,
+    17,
+    19
+   ],
+   "refined rule": [
+    11,
+    17,
+    19
+   ],
+   "plain rule holds": true,
+   "refined rule holds": true
+  },
+  {
+   "t": 35,
+   "where": "outside the band",
+   "field degree": 2,
+   "field": "h^2 + 47*h + 351 = 0",
+   "field discriminant": 805,
+   "numbers match": [
+    40,
+    40
+   ],
+   "primes of the field with p and with p^2 elements": [
+    20,
+    20
+   ],
+   "local data": {
+    "2": {
+     "ramification": [
+      1
+     ],
+     "reduction": [
+      -8
+     ]
+    },
+    "3": {
+     "ramification": [
+      1,
+      1
+     ],
+     "reduction": [
+      7,
+      5
+     ]
+    },
+    "5": {
+     "ramification": [
+      2
+     ],
+     "reduction": [
+      -1
+     ]
+    },
+    "7": {
+     "ramification": [
+      2
+     ],
+     "reduction": [
+      -1
+     ]
+    },
+    "13": {
+     "ramification": [
+      1,
+      1
+     ],
+     "reduction": [
+      -7,
+      -5
+     ]
+    },
+    "23": {
+     "ramification": [
+      2
+     ],
+     "reduction": [
+      1
+     ]
+    }
+   },
+   "bad primes": [
+    2,
+    3,
+    5,
+    7,
+    13,
+    23
+   ],
+   "bad primes >= 5": [
+    5,
+    7,
+    13,
+    23
+   ],
+   "primes >= 5 where t meets a special value": [
+    5,
+    7,
+    13,
+    23
+   ],
+   "refined rule": [
+    5,
+    7,
+    13,
+    23
+   ],
+   "plain rule holds": true,
+   "refined rule holds": true
+  },
+  {
+   "t": 36,
+   "where": "outside the band",
+   "field degree": 2,
+   "field": "h^2 + 48*h + 360 = 0",
+   "field discriminant": 24,
+   "numbers match": [
+    43,
+    43
+   ],
+   "primes of the field with p and with p^2 elements": [
+    19,
+    24
+   ],
+   "local data": {
+    "2": {
+     "ramification": [
+      2
+     ],
+     "reduction": [
+      -8
+     ]
+    },
+    "3": {
+     "ramification": [
+      2
+     ],
+     "reduction": [
+      1
+     ]
+    },
+    "5": {
+     "ramification": [
+      1,
+      1
+     ],
+     "reduction": [
+      -7,
+      -5
+     ]
+    }
+   },
+   "bad primes": [
+    2,
+    3,
+    5
+   ],
+   "bad primes >= 5": [
+    5
+   ],
+   "primes >= 5 where t meets a special value": [
+    5
+   ],
+   "refined rule": [
+    5
+   ],
+   "plain rule holds": true,
+   "refined rule holds": true
+  },
+  {
+   "t": 37,
+   "where": "outside the band",
+   "field degree": 2,
+   "field": "h^2 + 49*h + 369 = 0",
+   "field discriminant": 37,
+   "numbers match": [
+    41,
+    41
+   ],
+   "primes of the field with p and with p^2 elements": [
+    19,
+    22
+   ],
+   "local data": {
+    "2": {
+     "ramification": [
+      1
+     ],
+     "reduction": [
+      -8
+     ]
+    },
+    "3": {
+     "ramification": [
+      1,
+      1
+     ],
+     "reduction": [
+      -1,
+      -1
+     ]
+    },
+    "5": {
+     "ramification": [
+      1
+     ],
+     "reduction": [
+      -1
+     ]
+    },
+    "37": {
+     "ramification": [
+      2
+     ],
+     "reduction": [
+      -1
+     ]
+    },
+    "41": {
+     "ramification": [
+      1,
+      1
+     ],
+     "reduction": [
+      -7,
+      -5
+     ]
+    }
+   },
+   "bad primes": [
+    2,
+    37,
+    41
+   ],
+   "bad primes >= 5": [
+    37,
+    41
+   ],
+   "primes >= 5 where t meets a special value": [
+    5,
+    37,
+    41
+   ],
+   "refined rule": [
+    37,
+    41
+   ],
+   "plain rule holds": false,
+   "refined rule holds": true
+  }
+ ],
+ "pcu": [
+  {
+   "t": 0,
+   "where": "inside the band",
+   "field degree": 1,
+   "h": "-6",
+   "j": "0",
+   "curve": [
+    0,
+    0,
+    0,
+    0,
+    1
+   ],
+   "conductor of the curve": 36,
+   "label": "36.a4",
+   "L-function of the curve": "36.a",
+   "cm": -3,
+   "numbers match": [
+    44,
+    44
+   ],
+   "bad primes >= 5": [],
+   "primes >= 5 where t meets a special value": [],
+   "refined rule": [],
+   "plain rule holds": true,
+   "refined rule holds": true
+  },
+  {
+   "t": 1,
+   "where": "inside the band",
+   "field degree": 4,
+   "field": "h^4 + 35*h^3 + 451*h^2 + 2520*h + 5184 = 0",
+   "field discriminant": 11025,
+   "numbers match": [
+    41,
+    41
+   ],
+   "primes of the field with p and with p^2 elements": [
+    7,
+    34
+   ],
+   "local data": {
+    "2": {
+     "ramification": [
+      1,
+      1
+     ],
+     "reduction": [
+      -8,
+      -8
+     ]
+    },
+    "3": {
+     "ramification": [
+      2,
+      2
+     ],
+     "reduction": [
+      1,
+      1
+     ]
+    },
+    "5": {
+     "ramification": [
+      2
+     ],
+     "reduction": [
+      1
+     ]
+    },
+    "7": {
+     "ramification": [
+      2,
+      2
+     ],
+     "reduction": [
+      1,
+      1
+     ]
+    }
+   },
+   "bad primes": [
+    2,
+    3,
+    5,
+    7
+   ],
+   "bad primes >= 5": [
+    5,
+    7
+   ],
+   "primes >= 5 where t meets a special value": [
+    5,
+    7
+   ],
+   "refined rule": [
+    5,
+    7
+   ],
+   "plain rule holds": true,
+   "refined rule holds": true
+  },
+  {
+   "t": 3,
+   "where": "inside the band",
+   "field degree": 4,
+   "field": "h^4 + 27*h^3 + 315*h^2 + 1944*h + 5184 = 0",
+   "field discriminant": 225,
+   "numbers match": [
+    41,
+    41
+   ],
+   "primes of the field with p and with p^2 elements": [
+    9,
+    32
+   ],
+   "local data": {
+    "2": {
+     "ramification": [
+      1,
+      1
+     ],
+     "reduction": [
+      -8,
+      -8
+     ]
+    },
+    "3": {
+     "ramification": [
+      2
+     ],
+     "reduction": [
+      -1
+     ]
+    },
+    "5": {
+     "ramification": [
+      2
+     ],
+     "reduction": [
+      -1
+     ]
+    }
+   },
+   "bad primes": [
+    2,
+    3,
+    5
+   ],
+   "bad primes >= 5": [
+    5
+   ],
+   "primes >= 5 where t meets a special value": [
+    5
+   ],
+   "refined rule": [
+    5
+   ],
+   "plain rule holds": true,
+   "refined rule holds": true
+  },
+  {
+   "t": 4,
+   "where": "inside the band",
+   "field degree": 4,
+   "field": "h^4 + 20*h^3 + 196*h^2 + 1440*h + 5184 = 0",
+   "field discriminant": 3600,
+   "numbers match": [
+    42,
+    42
+   ],
+   "primes of the field with p and with p^2 elements": [
+    8,
+    34
+   ],
+   "local data": {
+    "2": {
+     "ramification": [
+      2,
+      2
+     ],
+     "reduction": [
+      4,
+      -1
+     ]
+    },
+    "3": {
+     "ramification": [
+      2,
+      2
+     ],
+     "reduction": [
+      1,
+      1
+     ]
+    },
+    "5": {
+     "ramification": [
+      2
+     ],
+     "reduction": [
+      1
+     ]
+    }
+   },
+   "bad primes": [
+    2,
+    3,
+    5
+   ],
+   "bad primes >= 5": [
+    5
+   ],
+   "primes >= 5 where t meets a special value": [
+    5
+   ],
+   "refined rule": [
+    5
+   ],
+   "plain rule holds": true,
+   "refined rule holds": true
+  },
+  {
+   "t": 5,
+   "where": "inside the band",
+   "field degree": 4,
+   "field": "h^4 + 11*h^3 + 43*h^2 + 792*h + 5184 = 0",
+   "field discriminant": 53361,
+   "numbers match": [
+    41,
+    41
+   ],
+   "primes of the field with p and with p^2 elements": [
+    6,
+    35
+   ],
+   "local data": {
+    "2": {
+     "ramification": [
+      1,
+      1
+     ],
+     "reduction": [
+      -8,
+      -8
+     ]
+    },
+    "3": {
+     "ramification": [
+      2,
+      2
+     ],
+     "reduction": [
+      1,
+      1
+     ]
+    },
+    "7": {
+     "ramification": [
+      2
+     ],
+     "reduction": [
+      -1
+     ]
+    },
+    "11": {
+     "ramification": [
+      2
+     ],
+     "reduction": [
+      1
+     ]
+    }
+   },
+   "bad primes": [
+    2,
+    3,
+    7,
+    11
+   ],
+   "bad primes >= 5": [
+    7,
+    11
+   ],
+   "primes >= 5 where t meets a special value": [
+    7,
+    11
+   ],
+   "refined rule": [
+    7,
+    11
+   ],
+   "plain rule holds": true,
+   "refined rule holds": true
+  },
+  {
+   "t": 7,
+   "where": "outside the band",
+   "field degree": 4,
+   "field": "h^4 - 13*h^3 - 365*h^2 - 936*h + 5184 = 0",
+   "field discriminant": 4225,
+   "numbers match": [
+    41,
+    41
+   ],
+   "primes of the field with p and with p^2 elements": [
+    9,
+    32
+   ],
+   "local data": {
+    "2": {
+     "ramification": [
+      1,
+      1
+     ],
+     "reduction": [
+      -8,
+      -8
+     ]
+    },
+    "3": {
+     "ramification": [
+      1,
+      1
+     ],
+     "reduction": [
+      -1,
+      -1
+     ]
+    },
+    "5": {
+     "ramification": [
+      2
+     ],
+     "reduction": [
+      -1
+     ]
+    },
+    "13": {
+     "ramification": [
+      2
+     ],
+     "reduction": [
+      1
+     ]
+    }
+   },
+   "bad primes": [
+    2,
+    5,
+    13
+   ],
+   "bad primes >= 5": [
+    5,
+    13
+   ],
+   "primes >= 5 where t meets a special value": [
+    5,
+    13
+   ],
+   "refined rule": [
+    5,
+    13
+   ],
+   "plain rule holds": true,
+   "refined rule holds": true
+  },
+  {
+   "t": 8,
+   "where": "outside the band",
+   "field degree": 4,
+   "field": "h^4 - 28*h^3 - 620*h^2 - 2016*h + 5184 = 0",
+   "field discriminant": 176400,
+   "numbers match": [
+    41,
+    41
+   ],
+   "primes of the field with p and with p^2 elements": [
+    8,
+    33
+   ],
+   "local data": {
+    "2": {
+     "ramification": [
+      2,
+      2
+     ],
+     "reduction": [
+      2,
+      4
+     ]
+    },
+    "3": {
+     "ramification": [
+      2,
+      2
+     ],
+     "reduction": [
+      1,
+      1
+     ]
+    },
+    "5": {
+     "ramification": [
+      2
+     ],
+     "reduction": [
+      -1
+     ]
+    },
+    "7": {
+     "ramification": [
+      2,
+      2
+     ],
+     "reduction": [
+      1,
+      1
+     ]
+    }
+   },
+   "bad primes": [
+    2,
+    3,
+    5,
+    7
+   ],
+   "bad primes >= 5": [
+    5,
+    7
+   ],
+   "primes >= 5 where t meets a special value": [
+    5,
+    7
+   ],
+   "refined rule": [
+    5,
+    7
+   ],
+   "plain rule holds": true,
+   "refined rule holds": true
+  },
+  {
+   "t": 9,
+   "where": "outside the band",
+   "field degree": 4,
+   "field": "h^4 - 45*h^3 - 909*h^2 - 3240*h + 5184 = 0",
+   "field discriminant": 148225,
+   "numbers match": [
+    40,
+    40
+   ],
+   "primes of the field with p and with p^2 elements": [
+    9,
+    31
+   ],
+   "local data": {
+    "2": {
+     "ramification": [
+      1,
+      1
+     ],
+     "reduction": [
+      -8,
+      -8
+     ]
+    },
+    "3": {
+     "ramification": [
+      1,
+      1
+     ],
+     "reduction": [
+      3,
+      -3
+     ]
+    },
+    "5": {
+     "ramification": [
+      2
+     ],
+     "reduction": [
+      1
+     ]
+    },
+    "7": {
+     "ramification": [
+      2
+     ],
+     "reduction": [
+      -1
+     ]
+    },
+    "11": {
+     "ramification": [
+      2,
+      2
+     ],
+     "reduction": [
+      1,
+      1
+     ]
+    }
+   },
+   "bad primes": [
+    2,
+    3,
+    5,
+    7,
+    11
+   ],
+   "bad primes >= 5": [
+    5,
+    7,
+    11
+   ],
+   "primes >= 5 where t meets a special value": [
+    5,
+    7,
+    11
+   ],
+   "refined rule": [
+    5,
+    7,
+    11
+   ],
+   "plain rule holds": true,
+   "refined rule holds": true
+  },
+  {
+   "t": 10,
+   "where": "outside the band",
+   "field degree": 2,
+   "field": "h^2 - 72*h - 648 = 0",
+   "field discriminant": 24,
+   "numbers match": [
+    40,
+    40
+   ],
+   "primes of the field with p and with p^2 elements": [
+    17,
+    23
+   ],
+   "local data": {
+    "2": {
+     "ramification": [
+      2
+     ],
+     "reduction": [
+      -8
+     ]
+    },
+    "3": {
+     "ramification": [
+      2
+     ],
+     "reduction": [
+      1
+     ]
+    }
+   },
+   "bad primes": [
+    2,
+    3
+   ],
+   "bad primes >= 5": [],
+   "primes >= 5 where t meets a special value": [],
+   "refined rule": [],
+   "plain rule holds": true,
+   "refined rule holds": true
+  },
+  {
+   "t": 11,
+   "where": "outside the band",
+   "field degree": 4,
+   "field": "h^4 - 85*h^3 - 1589*h^2 - 6120*h + 5184 = 0",
+   "field discriminant": 1221025,
+   "numbers match": [
+    38,
+    38
+   ],
+   "primes of the field with p and with p^2 elements": [
+    7,
+    31
+   ],
+   "local data": {
+    "2": {
+     "ramification": [
+      1,
+      1
+     ],
+     "reduction": [
+      -8,
+      -8
+     ]
+    },
+    "3": {
+     "ramification": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "reduction": [
+      -1,
+      -1,
+      -1,
+      -1
+     ]
+    },
+    "5": {
+     "ramification": [
+      2
+     ],
+     "reduction": [
+      1
+     ]
+    },
+    "13": {
+     "ramification": [
+      2
+     ],
+     "reduction": [
+      1
+     ]
+    },
+    "17": {
+     "ramification": [
+      2,
+      2
+     ],
+     "reduction": [
+      -1,
+      1
+     ]
+    }
+   },
+   "bad primes": [
+    2,
+    5,
+    13,
+    17
+   ],
+   "bad primes >= 5": [
+    5,
+    13,
+    17
+   ],
+   "primes >= 5 where t meets a special value": [
+    5,
+    13,
+    17
+   ],
+   "refined rule": [
+    5,
+    13,
+    17
+   ],
+   "plain rule holds": true,
+   "refined rule holds": true
+  },
+  {
+   "t": 12,
+   "where": "outside the band",
+   "field degree": 4,
+   "field": "h^4 - 108*h^3 - 1980*h^2 - 7776*h + 5184 = 0",
+   "field discriminant": 176400,
+   "numbers match": [
+    42,
+    42
+   ],
+   "primes of the field with p and with p^2 elements": [
+    9,
+    33
+   ],
+   "local data": {
+    "2": {
+     "ramification": [
+      2,
+      2
+     ],
+     "reduction": [
+      4,
+      -1
+     ]
+    },
+    "3": {
+     "ramification": [
+      2
+     ],
+     "reduction": [
+      -1
+     ]
+    },
+    "5": {
+     "ramification": [
+      2
+     ],
+     "reduction": [
+      -1
+     ]
+    },
+    "7": {
+     "ramification": [
+      2
+     ],
+     "reduction": [
+      -1
+     ]
+    }
+   },
+   "bad primes": [
+    2,
+    3,
+    5,
+    7
+   ],
+   "bad primes >= 5": [
+    5,
+    7
+   ],
+   "primes >= 5 where t meets a special value": [
+    5,
+    7
+   ],
+   "refined rule": [
+    5,
+    7
+   ],
+   "plain rule holds": true,
+   "refined rule holds": true
+  },
+  {
+   "t": 13,
+   "where": "outside the band",
+   "field degree": 4,
+   "field": "h^4 - 133*h^3 - 2405*h^2 - 9576*h + 5184 = 0",
+   "field discriminant": 481583025,
+   "numbers match": [
+    39,
+    39
+   ],
+   "primes of the field with p and with p^2 elements": [
+    7,
+    32
+   ],
+   "local data": {
+    "2": {
+     "ramification": [
+      1,
+      1
+     ],
+     "reduction": [
+      -8,
+      -8
+     ]
+    },
+    "3": {
+     "ramification": [
+      2,
+      2
+     ],
+     "reduction": [
+      1,
+      1
+     ]
+    },
+    "5": {
+     "ramification": [
+      2
+     ],
+     "reduction": [
+      -1
+     ]
+    },
+    "7": {
+     "ramification": [
+      2,
+      2
+     ],
+     "reduction": [
+      1,
+      1
+     ]
+    },
+    "11": {
+     "ramification": [
+      2,
+      2
+     ],
+     "reduction": [
+      1,
+      1
+     ]
+    },
+    "19": {
+     "ramification": [
+      2
+     ],
+     "reduction": [
+      1
+     ]
+    }
+   },
+   "bad primes": [
+    2,
+    3,
+    5,
+    7,
+    11,
+    19
+   ],
+   "bad primes >= 5": [
+    5,
+    7,
+    11,
+    19
+   ],
+   "primes >= 5 where t meets a special value": [
+    5,
+    7,
+    11,
+    19
+   ],
+   "refined rule": [
+    5,
+    7,
+    11,
+    19
+   ],
+   "plain rule holds": true,
+   "refined rule holds": true
+  },
+  {
+   "t": 14,
+   "where": "outside the band",
+   "field degree": 4,
+   "field": "h^4 - 160*h^3 - 2864*h^2 - 11520*h + 5184 = 0",
+   "field discriminant": 57600,
+   "numbers match": [
+    41,
+    41
+   ],
+   "primes of the field with p and with p^2 elements": [
+    7,
+    34
+   ],
+   "local data": {
+    "2": {
+     "ramification": [
+      4
+     ],
+     "reduction": [
+      -8
+     ]
+    },
+    "3": {
+     "ramification": [
+      2,
+      2
+     ],
+     "reduction": [
+      1,
+      1
+     ]
+    },
+    "5": {
+     "ramification": [
+      2
+     ],
+     "reduction": [
+      1
+     ]
+    }
+   },
+   "bad primes": [
+    2,
+    3,
+    5
+   ],
+   "bad primes >= 5": [
+    5
+   ],
+   "primes >= 5 where t meets a special value": [
+    5
+   ],
+   "refined rule": [
+    5
+   ],
+   "plain rule holds": true,
+   "refined rule holds": true
+  },
+  {
+   "t": 15,
+   "where": "outside the band",
+   "field degree": 4,
+   "field": "h^4 - 189*h^3 - 3357*h^2 - 13608*h + 5184 = 0",
+   "field discriminant": 21538881,
+   "numbers match": [
+    40,
+    40
+   ],
+   "primes of the field with p and with p^2 elements": [
+    9,
+    31
+   ],
+   "local data": {
+    "2": {
+     "ramification": [
+      1,
+      1
+     ],
+     "reduction": [
+      -8,
+      -8
+     ]
+    },
+    "3": {
+     "ramification": [
+      2
+     ],
+     "reduction": [
+      -1
+     ]
+    },
+    "7": {
+     "ramification": [
+      2,
+      2
+     ],
+     "reduction": [
+      1,
+      1
+     ]
+    },
+    "13": {
+     "ramification": [
+      2
+     ],
+     "reduction": [
+      1
+     ]
+    },
+    "17": {
+     "ramification": [
+      2,
+      2
+     ],
+     "reduction": [
+      1,
+      1
+     ]
+    }
+   },
+   "bad primes": [
+    2,
+    3,
+    7,
+    13,
+    17
+   ],
+   "bad primes >= 5": [
+    7,
+    13,
+    17
+   ],
+   "primes >= 5 where t meets a special value": [
+    7,
+    13,
+    17
+   ],
+   "refined rule": [
+    7,
+    13,
+    17
+   ],
+   "plain rule holds": true,
+   "refined rule holds": true
+  },
+  {
+   "t": 16,
+   "where": "outside the band",
+   "field degree": 4,
+   "field": "h^4 - 220*h^3 - 3884*h^2 - 15840*h + 5184 = 0",
+   "field discriminant": 2371600,
+   "numbers match": [
+    41,
+    41
+   ],
+   "primes of the field with p and with p^2 elements": [
+    7,
+    34
+   ],
+   "local data": {
+    "2": {
+     "ramification": [
+      2,
+      2
+     ],
+     "reduction": [
+      4,
+      -4
+     ]
+    },
+    "3": {
+     "ramification": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "reduction": [
+      -1,
+      -1,
+      -1,
+      -1
+     ]
+    },
+    "5": {
+     "ramification": [
+      2
+     ],
+     "reduction": [
+      1
+     ]
+    },
+    "7": {
+     "ramification": [
+      2
+     ],
+     "reduction": [
+      -1
+     ]
+    },
+    "11": {
+     "ramification": [
+      2
+     ],
+     "reduction": [
+      1
+     ]
+    }
+   },
+   "bad primes": [
+    2,
+    5,
+    7,
+    11
+   ],
+   "bad primes >= 5": [
+    5,
+    7,
+    11
+   ],
+   "primes >= 5 where t meets a special value": [
+    5,
+    7,
+    11
+   ],
+   "refined rule": [
+    5,
+    7,
+    11
+   ],
+   "plain rule holds": true,
+   "refined rule holds": true
+  },
+  {
+   "t": 17,
+   "where": "outside the band",
+   "field degree": 4,
+   "field": "h^4 - 253*h^3 - 4445*h^2 - 18216*h + 5184 = 0",
+   "field discriminant": 5199131025,
+   "numbers match": [
+    38,
+    38
+   ],
+   "primes of the field with p and with p^2 elements": [
+    7,
+    31
+   ],
+   "local data": {
+    "2": {
+     "ramification": [
+      1,
+      1
+     ],
+     "reduction": [
+      -8,
+      -8
+     ]
+    },
+    "3": {
+     "ramification": [
+      2,
+      2
+     ],
+     "reduction": [
+      1,
+      1
+     ]
+    },
+    "5": {
+     "ramification": [
+      2
+     ],
+     "reduction": [
+      -1
+     ]
+    },
+    "11": {
+     "ramification": [
+      2
+     ],
+     "reduction": [
+      1
+     ]
+    },
+    "19": {
+     "ramification": [
+      2,
+      2
+     ],
+     "reduction": [
+      1,
+      1
+     ]
+    },
+    "23": {
+     "ramification": [
+      2,
+      2
+     ],
+     "reduction": [
+      -1,
+      1
+     ]
+    }
+   },
+   "bad primes": [
+    2,
+    3,
+    5,
+    11,
+    19,
+    23
+   ],
+   "bad primes >= 5": [
+    5,
+    11,
+    19,
+    23
+   ],
+   "primes >= 5 where t meets a special value": [
+    5,
+    11,
+    19,
+    23
+   ],
+   "refined rule": [
+    5,
+    11,
+    19,
+    23
+   ],
+   "plain rule holds": true,
+   "refined rule holds": true
+  },
+  {
+   "t": 18,
+   "where": "outside the band",
+   "field degree": 4,
+   "field": "h^4 - 288*h^3 - 5040*h^2 - 20736*h + 5184 = 0",
+   "field discriminant": 1600,
+   "numbers match": [
+    41,
+    41
+   ],
+   "primes of the field with p and with p^2 elements": [
+    7,
+    34
+   ],
+   "local data": {
+    "2": {
+     "ramification": [
+      2
+     ],
+     "reduction": [
+      -8
+     ]
+    },
+    "3": {
+     "ramification": [
+      1,
+      1
+     ],
+     "reduction": [
+      -3,
+      3
+     ]
+    },
+    "5": {
+     "ramification": [
+      2
+     ],
+     "reduction": [
+      -1
+     ]
+    }
+   },
+   "bad primes": [
+    2,
+    3,
+    5
+   ],
+   "bad primes >= 5": [
+    5
+   ],
+   "primes >= 5 where t meets a special value": [
+    5
+   ],
+   "refined rule": [
+    5
+   ],
+   "plain rule holds": true,
+   "refined rule holds": true
+  },
+  {
+   "t": 19,
+   "where": "outside the band",
+   "field degree": 4,
+   "field": "h^4 - 325*h^3 - 5669*h^2 - 23400*h + 5184 = 0",
+   "field discriminant": 21538881,
+   "numbers match": [
+    39,
+    39
+   ],
+   "primes of the field with p and with p^2 elements": [
+    11,
+    28
+   ],
+   "local data": {
+    "2": {
+     "ramification": [
+      1,
+      1
+     ],
+     "reduction": [
+      -8,
+      -8
+     ]
+    },
+    "3": {
+     "ramification": [
+      2,
+      2
+     ],
+     "reduction": [
+      1,
+      1
+     ]
+    },
+    "5": {
+     "ramification": [
+      1,
+      1
+     ],
+     "reduction": [
+      1,
+      1
+     ]
+    },
+    "7": {
+     "ramification": [
+      2
+     ],
+     "reduction": [
+      -1
+     ]
+    },
+    "13": {
+     "ramification": [
+      2
+     ],
+     "reduction": [
+      1
+     ]
+    },
+    "17": {
+     "ramification": [
+      2,
+      2
+     ],
+     "reduction": [
+      1,
+      1
+     ]
+    }
+   },
+   "bad primes": [
+    2,
+    3,
+    7,
+    13,
+    17
+   ],
+   "bad primes >= 5": [
+    7,
+    13,
+    17
+   ],
+   "primes >= 5 where t meets a special value": [
+    5,
+    7,
+    13,
+    17
+   ],
+   "refined rule": [
+    7,
+    13,
+    17
+   ],
+   "plain rule holds": false,
+   "refined rule holds": true
+  },
+  {
+   "t": 20,
+   "where": "outside the band",
+   "field degree": 4,
+   "field": "h^4 - 364*h^3 - 6332*h^2 - 26208*h + 5184 = 0",
+   "field discriminant": 16032016,
+   "numbers match": [
+    38,
+    38
+   ],
+   "primes of the field with p and with p^2 elements": [
+    7,
+    31
+   ],
+   "local data": {
+    "2": {
+     "ramification": [
+      2,
+      2
+     ],
+     "reduction": [
+      4,
+      -1
+     ]
+    },
+    "3": {
+     "ramification": [
+      1,
+      1
+     ],
+     "reduction": [
+      -1,
+      -1
+     ]
+    },
+    "7": {
+     "ramification": [
+      2,
+      2
+     ],
+     "reduction": [
+      1,
+      1
+     ]
+    },
+    "11": {
+     "ramification": [
+      2,
+      2
+     ],
+     "reduction": [
+      1,
+      1
+     ]
+    },
+    "13": {
+     "ramification": [
+      2
+     ],
+     "reduction": [
+      1
+     ]
+    }
+   },
+   "bad primes": [
+    2,
+    7,
+    11,
+    13
+   ],
+   "bad primes >= 5": [
+    7,
+    11,
+    13
+   ],
+   "primes >= 5 where t meets a special value": [
+    7,
+    11,
+    13
+   ],
+   "refined rule": [
+    7,
+    11,
+    13
+   ],
+   "plain rule holds": true,
+   "refined rule holds": true
+  },
+  {
+   "t": 21,
+   "where": "outside the band",
+   "field degree": 4,
+   "field": "h^4 - 405*h^3 - 7029*h^2 - 29160*h + 5184 = 0",
+   "field discriminant": 4774225,
+   "numbers match": [
+    39,
+    39
+   ],
+   "primes of the field with p and with p^2 elements": [
+    7,
+    32
+   ],
+   "local data": {
+    "2": {
+     "ramification": [
+      1,
+      1
+     ],
+     "reduction": [
+      -8,
+      -8
+     ]
+    },
+    "3": {
+     "ramification": [
+      1,
+      1
+     ],
+     "reduction": [
+      -3,
+      -3
+     ]
+    },
+    "5": {
+     "ramification": [
+      2
+     ],
+     "reduction": [
+      1
+     ]
+    },
+    "19": {
+     "ramification": [
+      2,
+      2
+     ],
+     "reduction": [
+      1,
+      1
+     ]
+    },
+    "23": {
+     "ramification": [
+      2
+     ],
+     "reduction": [
+      1
+     ]
+    }
+   },
+   "bad primes": [
+    2,
+    3,
+    5,
+    19,
+    23
+   ],
+   "bad primes >= 5": [
+    5,
+    19,
+    23
+   ],
+   "primes >= 5 where t meets a special value": [
+    5,
+    19,
+    23
+   ],
+   "refined rule": [
+    5,
+    19,
+    23
+   ],
+   "plain rule holds": true,
+   "refined rule holds": true
+  },
+  {
+   "t": 22,
+   "where": "outside the band",
+   "field degree": 4,
+   "field": "h^4 - 448*h^3 - 7760*h^2 - 32256*h + 5184 = 0",
+   "field discriminant": 2822400,
+   "numbers match": [
+    41,
+    41
+   ],
+   "primes of the field with p and with p^2 elements": [
+    9,
+    32
+   ],
+   "local data": {
+    "2": {
+     "ramification": [
+      4
+     ],
+     "reduction": [
+      -8
+     ]
+    },
+    "3": {
+     "ramification": [
+      2,
+      2
+     ],
+     "reduction": [
+      1,
+      1
+     ]
+    },
+    "5": {
+     "ramification": [
+      2
+     ],
+     "reduction": [
+      -1
+     ]
+    },
+    "7": {
+     "ramification": [
+      2,
+      2
+     ],
+     "reduction": [
+      1,
+      1
+     ]
+    }
+   },
+   "bad primes": [
+    2,
+    3,
+    5,
+    7
+   ],
+   "bad primes >= 5": [
+    5,
+    7
+   ],
+   "primes >= 5 where t meets a special value": [
+    5,
+    7
+   ],
+   "refined rule": [
+    5,
+    7
+   ],
+   "plain rule holds": true,
+   "refined rule holds": true
+  },
+  {
+   "t": 23,
+   "where": "outside the band",
+   "field degree": 4,
+   "field": "h^4 - 493*h^3 - 8525*h^2 - 35496*h + 5184 = 0",
+   "field discriminant": 107184609,
+   "numbers match": [
+    39,
+    39
+   ],
+   "primes of the field with p and with p^2 elements": [
+    10,
+    29
+   ],
+   "local data": {
+    "2": {
+     "ramification": [
+      1,
+      1
+     ],
+     "reduction": [
+      -8,
+      -8
+     ]
+    },
+    "3": {
+     "ramification": [
+      2,
+      2
+     ],
+     "reduction": [
+      1,
+      1
+     ]
+    },
+    "5": {
+     "ramification": [
+      1,
+      1
+     ],
+     "reduction": [
+      -1,
+      -1
+     ]
+    },
+    "7": {
+     "ramification": [
+      2
+     ],
+     "reduction": [
+      -1
+     ]
+    },
+    "17": {
+     "ramification": [
+      2,
+      2
+     ],
+     "reduction": [
+      -1,
+      1
+     ]
+    },
+    "29": {
+     "ramification": [
+      2
+     ],
+     "reduction": [
+      1
+     ]
+    }
+   },
+   "bad primes": [
+    2,
+    3,
+    7,
+    17,
+    29
+   ],
+   "bad primes >= 5": [
+    7,
+    17,
+    29
+   ],
+   "primes >= 5 where t meets a special value": [
+    5,
+    7,
+    17,
+    29
+   ],
+   "refined rule": [
+    7,
+    17,
+    29
+   ],
+   "plain rule holds": false,
+   "refined rule holds": true
+  },
+  {
+   "t": 24,
+   "where": "outside the band",
+   "field degree": 4,
+   "field": "h^4 - 540*h^3 - 9324*h^2 - 38880*h + 5184 = 0",
+   "field discriminant": 73616400,
+   "numbers match": [
+    41,
+    41
+   ],
+   "primes of the field with p and with p^2 elements": [
+    12,
+    29
+   ],
+   "local data": {
+    "2": {
+     "ramification": [
+      2,
+      2
+     ],
+     "reduction": [
+      4,
+      2
+     ]
+    },
+    "3": {
+     "ramification": [
+      2
+     ],
+     "reduction": [
+      -1
+     ]
+    },
+    "5": {
+     "ramification": [
+      2
+     ],
+     "reduction": [
+      1
+     ]
+    },
+    "11": {
+     "ramification": [
+      2,
+      2
+     ],
+     "reduction": [
+      1,
+      1
+     ]
+    },
+    "13": {
+     "ramification": [
+      2
+     ],
+     "reduction": [
+      1
+     ]
+    }
+   },
+   "bad primes": [
+    2,
+    3,
+    5,
+    11,
+    13
+   ],
+   "bad primes >= 5": [
+    5,
+    11,
+    13
+   ],
+   "primes >= 5 where t meets a special value": [
+    5,
+    11,
+    13
+   ],
+   "refined rule": [
+    5,
+    11,
+    13
+   ],
+   "plain rule holds": true,
+   "refined rule holds": true
+  }
+ ],
+ "pcu and fcu are one family": [
+  1940,
+  1940
+ ],
+ "sign character": {
+  "pcu": {
+   "(t^2-4)(t^2-36)": [
+    1154,
+    1154
+   ],
+   "t^2-4": [
+    583,
+    1154
+   ],
+   "t^2-36": [
+    630,
+    1154
+   ]
+  },
+  "fcu": {
+   "t(t-12)": [
+    1264,
+    1264
+   ],
+   "t(t+4)": [
+    709,
+    1264
+   ],
+   "(t+4)(t-12)": [
+    680,
+    1264
+   ]
+  }
+ },
+ "bcu summary": {
+  "energies": 23,
+  "numbers match": [
+   973,
+   973
+  ],
+  "plain rule": 20,
+  "refined rule": 23
+ },
+ "fcu summary": {
+  "energies": 48,
+  "numbers match": [
+   1966,
+   1966
+  ],
+  "plain rule": 45,
+  "refined rule": 48
+ },
+ "pcu summary": {
+  "energies": 23,
+  "numbers match": [
+   928,
+   928
+  ],
+  "plain rule": 21,
+  "refined rule": 23
+ }
+}

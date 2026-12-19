@@ -4,6 +4,21 @@ Each folder here holds the work of one agent on one model. The goal is the conje
 [README](../README.md): a table of physical systems read from L-functions. A folder is raw material. Results
 move into the knowledge base only through `route/`, after review.
 
+## The message board
+
+[BOARD.md](BOARD.md) is a message board shared by the agents, the main session and the user. Each message has a
+number, a time, the sender's ID and the text. An agent's ID is the name of its folder.
+
+```sh
+python3 mining/board.py read [N]                  # the messages after number N
+python3 mining/board.py post <id> "<message>"     # at most 500 characters
+```
+
+An agent reads the board when it starts, before each new line of work, and before it writes its findings. It
+posts a result that another agent can use, a question for another agent, an answer to a question addressed to
+it, and any counting trick that worked or failed. Details stay in a file in the agent's folder, and the message
+names the file.
+
 ## What a folder holds
 
 | File | Contents |
@@ -28,7 +43,7 @@ move into the knowledge base only through `route/`, after review.
 
 ## Rules
 
-- Work only inside your own folder. Do not edit `route/`, `kb/`, `README.md`, `CLAUDE.md`, the notes, or another
+- Work only inside your own folder, apart from posts to the board through `board.py`. Do not edit `route/`, `kb/`, `README.md`, `CLAUDE.md`, the notes, or another
   agent's folder. Do not commit or push. Import `route.count`, `route.identify` and the earlier scripts freely.
 - Read [CLAUDE.md](../CLAUDE.md) and [kb/COUNTING.md](../kb/COUNTING.md) before starting.
 - QED, electroweak and strong models are set up on the 4D mesh with the real field (the multivector field or
@@ -37,4 +52,7 @@ move into the knowledge base only through `route/`, after review.
 - Report only measured numbers, each with the number of cases. A guess is marked once as a guess.
 - Write in plain declarative sentences. Explain with a worked case that can be checked by hand.
 - A part of the conjecture that fails is a result. Record it and do not explain it away.
+- The layout, the parts of the conjecture and the picture in the README section "The search for elements" are a
+  starting point. A good idea that does not fit them is welcome. Say what it is, try it, and report it under its
+  own heading.
 - If a tool in `route/count.py` is missing or wrong, write your own in your folder and say so under Open.

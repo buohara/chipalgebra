@@ -1,0 +1,1568 @@
+{
+ "system": "electroweak/vacuum-free-sector",
+ "area": "electroweak",
+ "mesh": "4D mesh (hypercubic), every kind of cell",
+ "equation": "u1 + u2 + u3 + u4 = M, u_i = X_i + 1/X_i",
+ "parameter": "M = 8 + m^2 (m^2 = mass squared in mesh units)",
+ "sectors": {
+  "photon": 8,
+  "W": 18,
+  "Z": 21,
+  "Higgs": 32
+ },
+ "degree": 4,
+ "size": "p^(3/2)",
+ "functional_equation": "s <-> 4 - s, factor Gamma_R(s-1) Gamma_R(s)^2 Gamma_R(s+1); the only critical value is s = 2",
+ "group": "USp(4) at every M that is not special; SU(2) for the pair at M = 4 and M = 8",
+ "lower_piece": "3 q a_q of the plane curve u + v = M: photon 24.a, W 1848.g, Z 1785.e, Higgs 42.a",
+ "transitions": [
+  {
+   "M": 0,
+   "what": "saddle of the band (two step factors +1, two -1)",
+   "piece": "8.4.a.a and the number p"
+  },
+  {
+   "M": 4,
+   "what": "saddle of the band (three +1, one -1); the same at M = -4",
+   "piece": "12.4.a.a and the number (-1/p) p"
+  },
+  {
+   "M": 8,
+   "what": "band edge: the massless point, the photon; the same at M = -8",
+   "piece": "6.4.a.a and the number p"
+  }
+ ],
+ "conductor_rule": {
+  "p >= 5": "p^1 when p divides M (M^2 - 16)(M^2 - 64); the factor is the piece of the special value met modulo p",
+  "p = 3": "3^1 with (1 - 3T)(1 + 4T + 27T^2) when 3 divides M; 3^2 with 1 - 9T^2 otherwise",
+  "p = 2": {
+   "M odd": "good, 1 + T - 2T^2 + 8T^3 + 64T^4",
+   "M = 2 mod 4": "2^5, factor 1",
+   "M = 4 mod 8": "2^6, factor 1",
+   "M = 8 mod 16": "2^2, factor 1 - 4T^2",
+   "M = 0 mod 16": "2^4, factor 1 - 2T"
+  }
+ },
+ "strip": [
+  {
+   "M": 1,
+   "conductor": 315,
+   "conductor_factored": "[3, 2; 5, 1; 7, 1]",
+   "bad_primes": [
+    3,
+    5,
+    7
+   ],
+   "factor_at_2": [
+    1,
+    1,
+    -2,
+    8,
+    64
+   ],
+   "sign": 1,
+   "functional_equation_bits": 66,
+   "order_of_zero_at_2": 0,
+   "first_nonzero_derivative_at_2": 0.4910416069856652,
+   "L2_direct_sum": "0.49104160698566518867965453899386358125",
+   "k": null,
+   "lmfdb": null,
+   "moments_x2_x4_x6": [
+    0.991,
+    2.966,
+    13.806
+   ]
+  },
+  {
+   "M": 2,
+   "conductor": 1440,
+   "conductor_factored": "[2, 5; 3, 2; 5, 1]",
+   "bad_primes": [
+    2,
+    3,
+    5
+   ],
+   "factor_at_2": [
+    1
+   ],
+   "sign": 1,
+   "functional_equation_bits": 60,
+   "order_of_zero_at_2": 0,
+   "first_nonzero_derivative_at_2": 1.0601047056475497,
+   "L2_direct_sum": "1.0601047056475496019820663619202935692",
+   "k": null,
+   "lmfdb": null,
+   "moments_x2_x4_x6": [
+    0.992,
+    2.94,
+    13.533
+   ]
+  },
+  {
+   "M": 3,
+   "conductor": 1155,
+   "conductor_factored": "[3, 1; 5, 1; 7, 1; 11, 1]",
+   "bad_primes": [
+    3,
+    5,
+    7,
+    11
+   ],
+   "factor_at_2": [
+    1,
+    1,
+    -2,
+    8,
+    64
+   ],
+   "sign": 1,
+   "functional_equation_bits": 59,
+   "order_of_zero_at_2": 0,
+   "first_nonzero_derivative_at_2": 0.8540456522328692,
+   "L2_direct_sum": "0.85404565223286917573970202175003250540",
+   "k": null,
+   "lmfdb": null,
+   "moments_x2_x4_x6": [
+    1.001,
+    2.96,
+    13.591
+   ]
+  },
+  {
+   "M": 5,
+   "conductor": 585,
+   "conductor_factored": "[3, 2; 5, 1; 13, 1]",
+   "bad_primes": [
+    3,
+    5,
+    13
+   ],
+   "factor_at_2": [
+    1,
+    1,
+    -2,
+    8,
+    64
+   ],
+   "sign": 1,
+   "functional_equation_bits": 62,
+   "order_of_zero_at_2": 0,
+   "first_nonzero_derivative_at_2": 0.66425329041386,
+   "L2_direct_sum": "0.66425329041386004194574578206194771490",
+   "k": null,
+   "lmfdb": null,
+   "moments_x2_x4_x6": [
+    0.993,
+    2.957,
+    13.806
+   ]
+  },
+  {
+   "M": 6,
+   "conductor": 3360,
+   "conductor_factored": "[2, 5; 3, 1; 5, 1; 7, 1]",
+   "bad_primes": [
+    2,
+    3,
+    5,
+    7
+   ],
+   "factor_at_2": [
+    1
+   ],
+   "sign": -1,
+   "functional_equation_bits": 59,
+   "order_of_zero_at_2": 1,
+   "first_nonzero_derivative_at_2": 1.2476225580881735,
+   "L2_direct_sum": null,
+   "k": null,
+   "lmfdb": null,
+   "moments_x2_x4_x6": [
+    1.002,
+    3.016,
+    14.151
+   ]
+  },
+  {
+   "M": 7,
+   "conductor": 3465,
+   "conductor_factored": "[3, 2; 5, 1; 7, 1; 11, 1]",
+   "bad_primes": [
+    3,
+    5,
+    7,
+    11
+   ],
+   "factor_at_2": [
+    1,
+    1,
+    -2,
+    8,
+    64
+   ],
+   "sign": 1,
+   "functional_equation_bits": 62,
+   "order_of_zero_at_2": 0,
+   "first_nonzero_derivative_at_2": 1.3328867122178552,
+   "L2_direct_sum": "1.3328867122178551921327921059871464402",
+   "k": null,
+   "lmfdb": null,
+   "moments_x2_x4_x6": [
+    0.999,
+    3.003,
+    13.942
+   ]
+  },
+  {
+   "M": 9,
+   "conductor": 3315,
+   "conductor_factored": "[3, 1; 5, 1; 13, 1; 17, 1]",
+   "bad_primes": [
+    3,
+    5,
+    13,
+    17
+   ],
+   "factor_at_2": [
+    1,
+    1,
+    -2,
+    8,
+    64
+   ],
+   "sign": -1,
+   "functional_equation_bits": 59,
+   "order_of_zero_at_2": 1,
+   "first_nonzero_derivative_at_2": 1.12232544059517,
+   "L2_direct_sum": null,
+   "k": null,
+   "lmfdb": null,
+   "moments_x2_x4_x6": [
+    0.995,
+    2.935,
+    13.434
+   ]
+  },
+  {
+   "M": 10,
+   "conductor": 10080,
+   "conductor_factored": "[2, 5; 3, 2; 5, 1; 7, 1]",
+   "bad_primes": [
+    2,
+    3,
+    5,
+    7
+   ],
+   "factor_at_2": [
+    1
+   ],
+   "sign": 1,
+   "functional_equation_bits": 62,
+   "order_of_zero_at_2": 0,
+   "first_nonzero_derivative_at_2": 1.6698458617869376,
+   "L2_direct_sum": "1.6698458617869375749777426102854051271",
+   "k": 24,
+   "lmfdb": null,
+   "moments_x2_x4_x6": [
+    0.998,
+    2.975,
+    13.837
+   ]
+  },
+  {
+   "M": 11,
+   "conductor": 65835,
+   "conductor_factored": "[3, 2; 5, 1; 7, 1; 11, 1; 19, 1]",
+   "bad_primes": [
+    3,
+    5,
+    7,
+    11,
+    19
+   ],
+   "factor_at_2": [
+    1,
+    1,
+    -2,
+    8,
+    64
+   ],
+   "sign": -1,
+   "functional_equation_bits": 51,
+   "order_of_zero_at_2": 1,
+   "first_nonzero_derivative_at_2": 2.6418491164708247,
+   "L2_direct_sum": null,
+   "k": null,
+   "lmfdb": null,
+   "moments_x2_x4_x6": [
+    0.993,
+    2.984,
+    14.162
+   ]
+  },
+  {
+   "M": 12,
+   "conductor": 960,
+   "conductor_factored": "[2, 6; 3, 1; 5, 1]",
+   "bad_primes": [
+    2,
+    3,
+    5
+   ],
+   "factor_at_2": [
+    1
+   ],
+   "sign": 1,
+   "functional_equation_bits": 61,
+   "order_of_zero_at_2": 0,
+   "first_nonzero_derivative_at_2": 0.8864539891455574,
+   "L2_direct_sum": "0.88645398914555734693521689426256395472",
+   "k": 24,
+   "lmfdb": null,
+   "moments_x2_x4_x6": [
+    0.996,
+    2.979,
+    13.918
+   ]
+  },
+  {
+   "M": 13,
+   "conductor": 69615,
+   "conductor_factored": "[3, 2; 5, 1; 7, 1; 13, 1; 17, 1]",
+   "bad_primes": [
+    3,
+    5,
+    7,
+    13,
+    17
+   ],
+   "factor_at_2": [
+    1,
+    1,
+    -2,
+    8,
+    64
+   ],
+   "sign": 1,
+   "functional_equation_bits": 62,
+   "order_of_zero_at_2": 0,
+   "first_nonzero_derivative_at_2": 1.8334745001270751,
+   "L2_direct_sum": "1.8334745001270750772262486630860874590",
+   "k": 64,
+   "lmfdb": null,
+   "moments_x2_x4_x6": [
+    1.003,
+    3.005,
+    13.956
+   ]
+  },
+  {
+   "M": 14,
+   "conductor": 110880,
+   "conductor_factored": "[2, 5; 3, 2; 5, 1; 7, 1; 11, 1]",
+   "bad_primes": [
+    2,
+    3,
+    5,
+    7,
+    11
+   ],
+   "factor_at_2": [
+    1
+   ],
+   "sign": 1,
+   "functional_equation_bits": 61,
+   "order_of_zero_at_2": 0,
+   "first_nonzero_derivative_at_2": 2.1898126201867916,
+   "L2_direct_sum": "2.1898126201867913925427981245228314697",
+   "k": 96,
+   "lmfdb": null,
+   "moments_x2_x4_x6": [
+    0.994,
+    2.938,
+    13.432
+   ]
+  },
+  {
+   "M": 15,
+   "conductor": 504735,
+   "conductor_factored": "[3, 1; 5, 1; 7, 1; 11, 1; 19, 1; 23, 1]",
+   "bad_primes": [
+    3,
+    5,
+    7,
+    11,
+    19,
+    23
+   ],
+   "factor_at_2": [
+    1,
+    1,
+    -2,
+    8,
+    64
+   ],
+   "sign": -1,
+   "functional_equation_bits": 51,
+   "order_of_zero_at_2": 1,
+   "first_nonzero_derivative_at_2": 4.173396516635052,
+   "L2_direct_sum": null,
+   "k": null,
+   "lmfdb": null,
+   "moments_x2_x4_x6": [
+    0.994,
+    2.982,
+    14.003
+   ]
+  },
+  {
+   "M": 16,
+   "conductor": 720,
+   "conductor_factored": "[2, 4; 3, 2; 5, 1]",
+   "bad_primes": [
+    2,
+    3,
+    5
+   ],
+   "factor_at_2": [
+    1,
+    -2
+   ],
+   "sign": 1,
+   "functional_equation_bits": 61,
+   "order_of_zero_at_2": 0,
+   "first_nonzero_derivative_at_2": 0.9803317054906499,
+   "L2_direct_sum": "0.98033170549064981196809688262819325275",
+   "k": 64,
+   "lmfdb": null,
+   "moments_x2_x4_x6": [
+    0.993,
+    2.974,
+    13.877
+   ]
+  },
+  {
+   "M": 17,
+   "conductor": 69615,
+   "conductor_factored": "[3, 2; 5, 1; 7, 1; 13, 1; 17, 1]",
+   "bad_primes": [
+    3,
+    5,
+    7,
+    13,
+    17
+   ],
+   "factor_at_2": [
+    1,
+    1,
+    -2,
+    8,
+    64
+   ],
+   "sign": -1,
+   "functional_equation_bits": 59,
+   "order_of_zero_at_2": 1,
+   "first_nonzero_derivative_at_2": 3.623651870980165,
+   "L2_direct_sum": null,
+   "k": null,
+   "lmfdb": null,
+   "moments_x2_x4_x6": [
+    0.999,
+    2.974,
+    13.612
+   ]
+  },
+  {
+   "M": 18,
+   "conductor": 480480,
+   "conductor_factored": "[2, 5; 3, 1; 5, 1; 7, 1; 11, 1; 13, 1]",
+   "bad_primes": [
+    2,
+    3,
+    5,
+    7,
+    11,
+    13
+   ],
+   "factor_at_2": [
+    1
+   ],
+   "sign": -1,
+   "functional_equation_bits": 58,
+   "order_of_zero_at_2": 1,
+   "first_nonzero_derivative_at_2": 6.562800853111647,
+   "L2_direct_sum": null,
+   "k": null,
+   "lmfdb": null,
+   "moments_x2_x4_x6": [
+    1.009,
+    3.047,
+    14.37
+   ]
+  },
+  {
+   "M": 19,
+   "conductor": 216315,
+   "conductor_factored": "[3, 2; 5, 1; 11, 1; 19, 1; 23, 1]",
+   "bad_primes": [
+    3,
+    5,
+    11,
+    19,
+    23
+   ],
+   "factor_at_2": [
+    1,
+    1,
+    -2,
+    8,
+    64
+   ],
+   "sign": -1,
+   "functional_equation_bits": 57,
+   "order_of_zero_at_2": 1,
+   "first_nonzero_derivative_at_2": 2.91270276692894,
+   "L2_direct_sum": null,
+   "k": null,
+   "lmfdb": null,
+   "moments_x2_x4_x6": [
+    0.994,
+    2.958,
+    13.658
+   ]
+  },
+  {
+   "M": 20,
+   "conductor": 20160,
+   "conductor_factored": "[2, 6; 3, 2; 5, 1; 7, 1]",
+   "bad_primes": [
+    2,
+    3,
+    5,
+    7
+   ],
+   "factor_at_2": [
+    1
+   ],
+   "sign": -1,
+   "functional_equation_bits": 60,
+   "order_of_zero_at_2": 1,
+   "first_nonzero_derivative_at_2": 2.6232511310514273,
+   "L2_direct_sum": null,
+   "k": null,
+   "lmfdb": null,
+   "moments_x2_x4_x6": [
+    1.001,
+    3.005,
+    13.986
+   ]
+  },
+  {
+   "M": 21,
+   "conductor": 672945,
+   "conductor_factored": "[3, 1; 5, 1; 7, 1; 13, 1; 17, 1; 29, 1]",
+   "bad_primes": [
+    3,
+    5,
+    7,
+    13,
+    17,
+    29
+   ],
+   "factor_at_2": [
+    1,
+    1,
+    -2,
+    8,
+    64
+   ],
+   "sign": -1,
+   "functional_equation_bits": 60,
+   "order_of_zero_at_2": 1,
+   "first_nonzero_derivative_at_2": 4.784203959894494,
+   "L2_direct_sum": null,
+   "k": null,
+   "lmfdb": null,
+   "moments_x2_x4_x6": [
+    0.993,
+    2.933,
+    13.413
+   ]
+  },
+  {
+   "M": 22,
+   "conductor": 1441440,
+   "conductor_factored": "[2, 5; 3, 2; 5, 1; 7, 1; 11, 1; 13, 1]",
+   "bad_primes": [
+    2,
+    3,
+    5,
+    7,
+    11,
+    13
+   ],
+   "factor_at_2": [
+    1
+   ],
+   "sign": -1,
+   "functional_equation_bits": 55,
+   "order_of_zero_at_2": 1,
+   "first_nonzero_derivative_at_2": 7.0815515761048715,
+   "L2_direct_sum": null,
+   "k": null,
+   "lmfdb": null,
+   "moments_x2_x4_x6": [
+    0.995,
+    2.987,
+    13.972
+   ]
+  },
+  {
+   "M": 23,
+   "conductor": 609615,
+   "conductor_factored": "[3, 2; 5, 1; 19, 1; 23, 1; 31, 1]",
+   "bad_primes": [
+    3,
+    5,
+    19,
+    23,
+    31
+   ],
+   "factor_at_2": [
+    1,
+    1,
+    -2,
+    8,
+    64
+   ],
+   "sign": -1,
+   "functional_equation_bits": 57,
+   "order_of_zero_at_2": 1,
+   "first_nonzero_derivative_at_2": 5.861797259860647,
+   "L2_direct_sum": null,
+   "k": null,
+   "lmfdb": null,
+   "moments_x2_x4_x6": [
+    0.994,
+    2.901,
+    13.037
+   ]
+  },
+  {
+   "M": 24,
+   "conductor": 420,
+   "conductor_factored": "[2, 2; 3, 1; 5, 1; 7, 1]",
+   "bad_primes": [
+    2,
+    3,
+    5,
+    7
+   ],
+   "factor_at_2": [
+    1,
+    0,
+    -4
+   ],
+   "sign": 1,
+   "functional_equation_bits": 61,
+   "order_of_zero_at_2": 0,
+   "first_nonzero_derivative_at_2": 0.6157342084784461,
+   "L2_direct_sum": "0.61573420847844607213849786249193816871",
+   "k": 128,
+   "lmfdb": null,
+   "moments_x2_x4_x6": [
+    0.992,
+    2.938,
+    13.458
+   ]
+  },
+  {
+   "M": 25,
+   "conductor": 1708245,
+   "conductor_factored": "[3, 2; 5, 1; 7, 1; 11, 1; 17, 1; 29, 1]",
+   "bad_primes": [
+    3,
+    5,
+    7,
+    11,
+    17,
+    29
+   ],
+   "factor_at_2": [
+    1,
+    1,
+    -2,
+    8,
+    64
+   ],
+   "sign": 1,
+   "functional_equation_bits": 62,
+   "order_of_zero_at_2": 0,
+   "first_nonzero_derivative_at_2": 1.0983733929011397,
+   "L2_direct_sum": "1.0983733929011397131057625936925820281",
+   "k": 256,
+   "lmfdb": null,
+   "moments_x2_x4_x6": [
+    1.003,
+    3.03,
+    14.242
+   ]
+  },
+  {
+   "M": 26,
+   "conductor": 3500640,
+   "conductor_factored": "[2, 5; 3, 2; 5, 1; 11, 1; 13, 1; 17, 1]",
+   "bad_primes": [
+    2,
+    3,
+    5,
+    11,
+    13,
+    17
+   ],
+   "factor_at_2": [
+    1
+   ],
+   "sign": 1,
+   "functional_equation_bits": 59,
+   "order_of_zero_at_2": 0,
+   "first_nonzero_derivative_at_2": 1.4764172258673207,
+   "L2_direct_sum": "1.4764172258673207338328289013795965080",
+   "k": 384,
+   "lmfdb": null,
+   "moments_x2_x4_x6": [
+    0.991,
+    2.973,
+    13.874
+   ]
+  },
+  {
+   "M": 27,
+   "conductor": 1422435,
+   "conductor_factored": "[3, 1; 5, 1; 7, 1; 19, 1; 23, 1; 31, 1]",
+   "bad_primes": [
+    3,
+    5,
+    7,
+    19,
+    23,
+    31
+   ],
+   "factor_at_2": [
+    1,
+    1,
+    -2,
+    8,
+    64
+   ],
+   "sign": -1,
+   "functional_equation_bits": 58,
+   "order_of_zero_at_2": 1,
+   "first_nonzero_derivative_at_2": 4.666579252100879,
+   "L2_direct_sum": null,
+   "k": null,
+   "lmfdb": null,
+   "moments_x2_x4_x6": [
+    1.003,
+    2.999,
+    13.916
+   ]
+  },
+  {
+   "M": 28,
+   "conductor": 20160,
+   "conductor_factored": "[2, 6; 3, 2; 5, 1; 7, 1]",
+   "bad_primes": [
+    2,
+    3,
+    5,
+    7
+   ],
+   "factor_at_2": [
+    1
+   ],
+   "sign": 1,
+   "functional_equation_bits": 62,
+   "order_of_zero_at_2": 0,
+   "first_nonzero_derivative_at_2": 2.401291075523585,
+   "L2_direct_sum": "2.4012910755235846396887521751617386582",
+   "k": 768,
+   "lmfdb": null,
+   "moments_x2_x4_x6": [
+    0.997,
+    2.976,
+    13.769
+   ]
+  },
+  {
+   "M": 29,
+   "conductor": 3717945,
+   "conductor_factored": "[3, 2; 5, 1; 7, 1; 11, 1; 29, 1; 37, 1]",
+   "bad_primes": [
+    3,
+    5,
+    7,
+    11,
+    29,
+    37
+   ],
+   "factor_at_2": [
+    1,
+    1,
+    -2,
+    8,
+    64
+   ],
+   "sign": 1,
+   "functional_equation_bits": 60,
+   "order_of_zero_at_2": 0,
+   "first_nonzero_derivative_at_2": 0.7259109890778812,
+   "L2_direct_sum": "0.72591098907788123688596298328673401649",
+   "k": 256,
+   "lmfdb": null,
+   "moments_x2_x4_x6": [
+    0.985,
+    2.934,
+    13.626
+   ]
+  },
+  {
+   "M": 30,
+   "conductor": 22170720,
+   "conductor_factored": "[2, 5; 3, 1; 5, 1; 11, 1; 13, 1; 17, 1; 19, 1]",
+   "bad_primes": [
+    2,
+    3,
+    5,
+    11,
+    13,
+    17,
+    19
+   ],
+   "factor_at_2": [
+    1
+   ],
+   "sign": 1,
+   "functional_equation_bits": 63,
+   "order_of_zero_at_2": 0,
+   "first_nonzero_derivative_at_2": 2.9725873200865385,
+   "L2_direct_sum": "2.9725873200865383678339176831151399302",
+   "k": 1152,
+   "lmfdb": null,
+   "moments_x2_x4_x6": [
+    0.997,
+    2.967,
+    13.721
+   ]
+  },
+  {
+   "M": 31,
+   "conductor": 2919735,
+   "conductor_factored": "[3, 2; 5, 1; 7, 1; 13, 1; 23, 1; 31, 1]",
+   "bad_primes": [
+    3,
+    5,
+    7,
+    13,
+    23,
+    31
+   ],
+   "factor_at_2": [
+    1,
+    1,
+    -2,
+    8,
+    64
+   ],
+   "sign": 1,
+   "functional_equation_bits": 56,
+   "order_of_zero_at_2": 0,
+   "first_nonzero_derivative_at_2": 1.2060537025651776,
+   "L2_direct_sum": "1.2060537025651776990752088097756284036",
+   "k": 512,
+   "lmfdb": null,
+   "moments_x2_x4_x6": [
+    0.994,
+    2.974,
+    13.878
+   ]
+  },
+  {
+   "M": 32,
+   "conductor": 5040,
+   "conductor_factored": "[2, 4; 3, 2; 5, 1; 7, 1]",
+   "bad_primes": [
+    2,
+    3,
+    5,
+    7
+   ],
+   "factor_at_2": [
+    1,
+    -2
+   ],
+   "sign": 1,
+   "functional_equation_bits": 62,
+   "order_of_zero_at_2": 0,
+   "first_nonzero_derivative_at_2": 2.208485766232519,
+   "L2_direct_sum": "2.2084857662325186659814014587160955953",
+   "k": 1024,
+   "lmfdb": null,
+   "moments_x2_x4_x6": [
+    1.006,
+    3.018,
+    14.15
+   ]
+  },
+  {
+   "M": 33,
+   "conductor": 7258845,
+   "conductor_factored": "[3, 1; 5, 1; 11, 1; 29, 1; 37, 1; 41, 1]",
+   "bad_primes": [
+    3,
+    5,
+    11,
+    29,
+    37,
+    41
+   ],
+   "factor_at_2": [
+    1,
+    1,
+    -2,
+    8,
+    64
+   ],
+   "sign": -1,
+   "functional_equation_bits": 58,
+   "order_of_zero_at_2": 1,
+   "first_nonzero_derivative_at_2": 3.879918728131011,
+   "L2_direct_sum": null,
+   "k": null,
+   "lmfdb": null,
+   "moments_x2_x4_x6": [
+    1.0,
+    3.002,
+    13.906
+   ]
+  },
+  {
+   "M": 34,
+   "conductor": 42325920,
+   "conductor_factored": "[2, 5; 3, 2; 5, 1; 7, 1; 13, 1; 17, 1; 19, 1]",
+   "bad_primes": [
+    2,
+    3,
+    5,
+    7,
+    13,
+    17,
+    19
+   ],
+   "factor_at_2": [
+    1
+   ],
+   "sign": -1,
+   "functional_equation_bits": 57,
+   "order_of_zero_at_2": 1,
+   "first_nonzero_derivative_at_2": 5.774805101026701,
+   "L2_direct_sum": null,
+   "k": null,
+   "lmfdb": null,
+   "moments_x2_x4_x6": [
+    0.999,
+    3.028,
+    14.356
+   ]
+  },
+  {
+   "M": 35,
+   "conductor": 5458635,
+   "conductor_factored": "[3, 2; 5, 1; 7, 1; 13, 1; 31, 1; 43, 1]",
+   "bad_primes": [
+    3,
+    5,
+    7,
+    13,
+    31,
+    43
+   ],
+   "factor_at_2": [
+    1,
+    1,
+    -2,
+    8,
+    64
+   ],
+   "sign": 1,
+   "functional_equation_bits": 62,
+   "order_of_zero_at_2": 0,
+   "first_nonzero_derivative_at_2": 0.9687668237590534,
+   "L2_direct_sum": "0.96876682375905341645597013793188932094",
+   "k": 576,
+   "lmfdb": null,
+   "moments_x2_x4_x6": [
+    1.004,
+    3.022,
+    14.051
+   ]
+  },
+  {
+   "M": 36,
+   "conductor": 73920,
+   "conductor_factored": "[2, 6; 3, 1; 5, 1; 7, 1; 11, 1]",
+   "bad_primes": [
+    2,
+    3,
+    5,
+    7,
+    11
+   ],
+   "factor_at_2": [
+    1
+   ],
+   "sign": -1,
+   "functional_equation_bits": 58,
+   "order_of_zero_at_2": 1,
+   "first_nonzero_derivative_at_2": 2.760874836297925,
+   "L2_direct_sum": null,
+   "k": null,
+   "lmfdb": null,
+   "moments_x2_x4_x6": [
+    1.001,
+    2.998,
+    13.901
+   ]
+  },
+  {
+   "M": 37,
+   "conductor": 21776535,
+   "conductor_factored": "[3, 2; 5, 1; 11, 1; 29, 1; 37, 1; 41, 1]",
+   "bad_primes": [
+    3,
+    5,
+    11,
+    29,
+    37,
+    41
+   ],
+   "factor_at_2": [
+    1,
+    1,
+    -2,
+    8,
+    64
+   ],
+   "sign": 1,
+   "functional_equation_bits": 61,
+   "order_of_zero_at_2": 0,
+   "first_nonzero_derivative_at_2": 3.3217650445541875,
+   "L2_direct_sum": "3.3217650445541877818431011607870625161",
+   "k": 2304,
+   "lmfdb": null,
+   "moments_x2_x4_x6": [
+    1.009,
+    3.006,
+    13.79
+   ]
+  },
+  {
+   "M": 38,
+   "conductor": 74884320,
+   "conductor_factored": "[2, 5; 3, 2; 5, 1; 7, 1; 17, 1; 19, 1; 23, 1]",
+   "bad_primes": [
+    2,
+    3,
+    5,
+    7,
+    17,
+    19,
+    23
+   ],
+   "factor_at_2": [
+    1
+   ],
+   "sign": -1,
+   "functional_equation_bits": 58,
+   "order_of_zero_at_2": 1,
+   "first_nonzero_derivative_at_2": 12.658961374492726,
+   "L2_direct_sum": null,
+   "k": null,
+   "lmfdb": null,
+   "moments_x2_x4_x6": [
+    1.008,
+    3.012,
+    13.847
+   ]
+  },
+  {
+   "M": 39,
+   "conductor": 85518615,
+   "conductor_factored": "[3, 1; 5, 1; 7, 1; 13, 1; 31, 1; 43, 1; 47, 1]",
+   "bad_primes": [
+    3,
+    5,
+    7,
+    13,
+    31,
+    43,
+    47
+   ],
+   "factor_at_2": [
+    1,
+    1,
+    -2,
+    8,
+    64
+   ],
+   "sign": 1,
+   "functional_equation_bits": 63,
+   "order_of_zero_at_2": 2,
+   "first_nonzero_derivative_at_2": 24.9132856097122,
+   "L2_direct_sum": 0,
+   "k": 0,
+   "lmfdb": null,
+   "moments_x2_x4_x6": [
+    0.996,
+    2.976,
+    13.774
+   ]
+  },
+  {
+   "M": 40,
+   "conductor": 1980,
+   "conductor_factored": "[2, 2; 3, 2; 5, 1; 11, 1]",
+   "bad_primes": [
+    2,
+    3,
+    5,
+    11
+   ],
+   "factor_at_2": [
+    1,
+    0,
+    -4
+   ],
+   "sign": 1,
+   "functional_equation_bits": 62,
+   "order_of_zero_at_2": 0,
+   "first_nonzero_derivative_at_2": 1.1894959726752221,
+   "L2_direct_sum": "1.1894959726752221247478318880080395556",
+   "k": 1024,
+   "lmfdb": null,
+   "moments_x2_x4_x6": [
+    0.997,
+    2.998,
+    14.101
+   ]
+  },
+  {
+   "M": 41,
+   "conductor": 5256405,
+   "bad_primes": [
+    3,
+    5,
+    7,
+    11,
+    37,
+    41
+   ],
+   "factor_at_2": [
+    1,
+    1,
+    -2,
+    8,
+    64
+   ],
+   "sign": -1,
+   "functional_equation_bits": 58,
+   "order_of_zero_at_2": 1,
+   "first_nonzero_derivative_at_2": 3.5933689095221575,
+   "k": null,
+   "predicted_before_check": true
+  },
+  {
+   "M": 42,
+   "conductor": 24961440,
+   "bad_primes": [
+    2,
+    3,
+    5,
+    7,
+    17,
+    19,
+    23
+   ],
+   "factor_at_2": [
+    1
+   ],
+   "sign": 1,
+   "functional_equation_bits": 59,
+   "order_of_zero_at_2": 0,
+   "first_nonzero_derivative_at_2": 2.3380024574657567,
+   "k": 2304,
+   "predicted_before_check": true
+  },
+  {
+   "M": 44,
+   "conductor": 411840,
+   "bad_primes": [
+    2,
+    3,
+    5,
+    11,
+    13
+   ],
+   "factor_at_2": [
+    1
+   ],
+   "sign": 1,
+   "functional_equation_bits": 62,
+   "order_of_zero_at_2": 0,
+   "first_nonzero_derivative_at_2": 1.3702157715879792,
+   "k": 1536,
+   "predicted_before_check": true
+  },
+  {
+   "M": 45,
+   "conductor": 8442105,
+   "bad_primes": [
+    3,
+    5,
+    7,
+    37,
+    41,
+    53
+   ],
+   "factor_at_2": [
+    1,
+    1,
+    -2,
+    8,
+    64
+   ],
+   "sign": 1,
+   "functional_equation_bits": 59,
+   "order_of_zero_at_2": 0,
+   "first_nonzero_derivative_at_2": 1.4484588135520777,
+   "k": 1728,
+   "predicted_before_check": true
+  },
+  {
+   "M": 46,
+   "conductor": 4404960,
+   "bad_primes": [
+    2,
+    3,
+    5,
+    7,
+    19,
+    23
+   ],
+   "factor_at_2": [
+    1
+   ],
+   "sign": 1,
+   "functional_equation_bits": 60,
+   "order_of_zero_at_2": 0,
+   "first_nonzero_derivative_at_2": 0.908600907954634,
+   "k": 1152,
+   "predicted_before_check": true
+  },
+  {
+   "M": 48,
+   "conductor": 240240,
+   "bad_primes": [
+    2,
+    3,
+    5,
+    7,
+    11,
+    13
+   ],
+   "factor_at_2": [
+    1,
+    -2
+   ],
+   "sign": 1,
+   "functional_equation_bits": 62,
+   "order_of_zero_at_2": 0,
+   "first_nonzero_derivative_at_2": 4.3069233981409685,
+   "k": 6144,
+   "predicted_before_check": true
+  },
+  {
+   "M": 52,
+   "conductor": 2882880,
+   "bad_primes": [
+    2,
+    3,
+    5,
+    7,
+    11,
+    13
+   ],
+   "factor_at_2": [
+    1
+   ],
+   "sign": 1,
+   "functional_equation_bits": 61,
+   "order_of_zero_at_2": 0,
+   "first_nonzero_derivative_at_2": 3.450201402018255,
+   "k": 6144,
+   "predicted_before_check": true
+  },
+  {
+   "M": 56,
+   "conductor": 16380,
+   "bad_primes": [
+    2,
+    3,
+    5,
+    7,
+    13
+   ],
+   "factor_at_2": [
+    1,
+    0,
+    -4
+   ],
+   "sign": 1,
+   "functional_equation_bits": 62,
+   "order_of_zero_at_2": 0,
+   "first_nonzero_derivative_at_2": 1.8729919887541528,
+   "k": 4096,
+   "predicted_before_check": true
+  },
+  {
+   "M": 60,
+   "conductor": 1485120,
+   "bad_primes": [
+    2,
+    3,
+    5,
+    7,
+    13,
+    17
+   ],
+   "factor_at_2": [
+    1
+   ],
+   "sign": -1,
+   "functional_equation_bits": 58,
+   "order_of_zero_at_2": 1,
+   "first_nonzero_derivative_at_2": 5.435741769837356,
+   "k": null,
+   "predicted_before_check": true
+  },
+  {
+   "M": 72,
+   "conductor": 19380,
+   "bad_primes": [
+    2,
+    3,
+    5,
+    17,
+    19
+   ],
+   "factor_at_2": [
+    1,
+    0,
+    -4
+   ],
+   "sign": -1,
+   "functional_equation_bits": 58,
+   "order_of_zero_at_2": 1,
+   "first_nonzero_derivative_at_2": 2.76971999823768,
+   "k": null,
+   "predicted_before_check": true
+  },
+  {
+   "M": 80,
+   "conductor": 1053360,
+   "bad_primes": [
+    2,
+    3,
+    5,
+    7,
+    11,
+    19
+   ],
+   "factor_at_2": [
+    1,
+    -2
+   ],
+   "sign": -1,
+   "functional_equation_bits": 58,
+   "order_of_zero_at_2": 1,
+   "first_nonzero_derivative_at_2": 10.689848734436364,
+   "k": null,
+   "predicted_before_check": true
+  }
+ ],
+ "counts": {
+  "good (M, p) pairs with four numbers of size p^(3/2), p < 300": [
+   2146,
+   2146
+  ],
+  "third count predicted by the equation": [
+   323,
+   323
+  ],
+  "whole M in 1..40 whose piece splits": [
+   0,
+   38
+  ],
+  "fractions a/b whose piece splits": [
+   0,
+   44078
+  ],
+  "special-value factors equal to the modular forms (15 primes each)": {
+   "0": [
+    15,
+    15
+   ],
+   "4": [
+    15,
+    15
+   ],
+   "8": [
+    15,
+    15
+   ]
+  },
+  "functional equation established with conductor = product over the primes of M (M^2-16)(M^2-64)": [
+   38,
+   38
+  ],
+  "controls that fail": [
+   224,
+   224
+  ],
+  "predictions (M = 41 .. 80) that pass": [
+   11,
+   11
+  ],
+  "found in the LMFDB": [
+   0,
+   38
+  ],
+  "pairs of M with an equal L-function": [
+   0,
+   703
+  ],
+  "USp(4) moments within 3 standard errors": [
+   38,
+   38
+  ],
+  "k = -M^3 L(2) / (pi^2 W02) whole, sign +, M > 8": [
+   24,
+   24
+  ],
+  "G(M) a simple fraction of the central value times a power of pi": [
+   0,
+   43
+  ],
+  "order of zero at s = 2": {
+   "0": [
+    1,
+    2,
+    3,
+    5,
+    7,
+    10,
+    12,
+    13,
+    14,
+    16,
+    24,
+    25,
+    26,
+    28,
+    29,
+    30,
+    31,
+    32,
+    35,
+    37,
+    40
+   ],
+   "1": [
+    6,
+    9,
+    11,
+    15,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    27,
+    33,
+    34,
+    36,
+    38
+   ],
+   "2": [
+    39
+   ]
+  },
+  "M with an exact wave of fraction step factors": [
+   38,
+   38
+  ],
+  "primes met to an even power that stay in the conductor": [
+   14,
+   14
+  ]
+ },
+ "conjecture": {
+  "degree": {
+   "verdict": "supports",
+   "passes": 2146,
+   "tries": 2146
+  },
+  "transitions": {
+   "verdict": "supports; nothing new",
+   "passes": 5,
+   "tries": 5,
+   "note": "the special values 0, +-4, +-8 are the five critical energies of the band"
+  },
+  "conductor": {
+   "verdict": "supports",
+   "passes": 49,
+   "tries": 49,
+   "note": "a prime met to an even power stays in the conductor (14 of 14), unlike the 3D strip of crystals-3d"
+  },
+  "fingerprint": {
+   "verdict": "supports, 1 case",
+   "passes": 1,
+   "tries": 1,
+   "note": "the free electron of qed-electron at m = 1 has the conductor and L(2) of M = 5 (M = m^2 + 4); inside the strip no two M share an L-function (0 of 703 pairs); 3 of the 4 lower pieces are in the knowledge base under other areas"
+  },
+  "values": {
+   "verdict": "supports in a changed form; contradicts the literal form",
+   "passes": 24,
+   "tries": 24,
+   "note": "L(2) is a whole number times pi^2 W02 / M^3, a cross-product of the Green function with a second solution; the Green function alone fails at 43 of 43"
+  },
+  "rank": {
+   "verdict": "contradicts the literal carry-over from the plane",
+   "passes": 0,
+   "tries": 21,
+   "note": "fraction waves exist at 21 of 21 M with no zero at s = 2; a double zero at M = 39"
+  },
+  "group": {
+   "verdict": "contradicts the first half (the group is the full USp(4) for every sector); does not bear on the gauge group",
+   "passes": 0,
+   "tries": 38
+  },
+  "prediction": {
+   "verdict": "supports, for a property (conductor and bad factors), not for a transition",
+   "passes": 11,
+   "tries": 11
+  }
+ }
+}

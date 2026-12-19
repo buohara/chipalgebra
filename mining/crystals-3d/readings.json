@@ -1,0 +1,1528 @@
+{
+ "outside the band": [
+  {
+   "family": "bcu",
+   "t": 9,
+   "Green function at the origin": 0.1297242349010109,
+   "test": "4 pi^2 |G| |t|^(1/3) / W^2",
+   "period": "imaginary period",
+   "ratio": 1.0000000000000004,
+   "LMFDB curve": {
+    "G pi^2 / (sqrt(D) w^2)": "1/4",
+    "w": "imaginary period",
+    "D": 17
+   },
+   "passes": true
+  },
+  {
+   "family": "bcu",
+   "t": 10,
+   "Green function at the origin": 0.11162962068716543,
+   "test": "4 pi^2 |G| |t|^(1/3) / W^2",
+   "period": "imaginary period",
+   "ratio": 1.0000000000000004,
+   "LMFDB curve": {
+    "G pi^2 / (sqrt(D) w^2)": "1/2",
+    "w": "real period",
+    "D": 1
+   },
+   "passes": true
+  },
+  {
+   "family": "bcu",
+   "t": 11,
+   "Green function at the origin": 0.09891309716740289,
+   "test": "4 pi^2 |G| |t|^(1/3) / W^2",
+   "period": "imaginary period",
+   "ratio": 1.0,
+   "LMFDB curve": {
+    "G pi^2 / (sqrt(D) w^2)": "1/4",
+    "w": "imaginary period",
+    "D": 57
+   },
+   "passes": true
+  },
+  {
+   "family": "bcu",
+   "t": 12,
+   "Green function at the origin": 0.08915383973656182,
+   "test": "4 pi^2 |G| |t|^(1/3) / W^2",
+   "period": "imaginary period",
+   "ratio": 1.0000000000000002,
+   "LMFDB curve": {
+    "G pi^2 / (sqrt(D) w^2)": "1/4",
+    "w": "imaginary period",
+    "D": 5
+   },
+   "passes": true
+  },
+  {
+   "family": "bcu",
+   "t": 13,
+   "Green function at the origin": 0.08131868171275616,
+   "test": "4 pi^2 |G| |t|^(1/3) / W^2",
+   "period": "imaginary period",
+   "ratio": 1.0,
+   "LMFDB curve": {
+    "G pi^2 / (sqrt(D) w^2)": "1/4",
+    "w": "imaginary period",
+    "D": 105
+   },
+   "passes": true
+  },
+  {
+   "family": "bcu",
+   "t": 14,
+   "Green function at the origin": 0.07484343682163229,
+   "test": "4 pi^2 |G| |t|^(1/3) / W^2",
+   "period": "imaginary period",
+   "ratio": 1.0000000000000004,
+   "LMFDB curve": {
+    "G pi^2 / (sqrt(D) w^2)": "1/2",
+    "w": "imaginary period",
+    "D": 33
+   },
+   "passes": true
+  },
+  {
+   "family": "bcu",
+   "t": 15,
+   "Green function at the origin": 0.0693796021079053,
+   "test": "4 pi^2 |G| |t|^(1/3) / W^2",
+   "period": "imaginary period",
+   "ratio": 1.0,
+   "LMFDB curve": {
+    "G pi^2 / (sqrt(D) w^2)": "1/4",
+    "w": "imaginary period",
+    "D": 161
+   },
+   "passes": true
+  },
+  {
+   "family": "bcu",
+   "t": 16,
+   "Green function at the origin": 0.06469504133910305,
+   "test": "4 pi^2 |G| |t|^(1/3) / W^2",
+   "period": "imaginary period",
+   "ratio": 1.0000000000000002,
+   "LMFDB curve": {
+    "G pi^2 / (sqrt(D) w^2)": "1/24",
+    "w": "real period",
+    "D": 12
+   },
+   "passes": true
+  },
+  {
+   "family": "bcu",
+   "t": 17,
+   "Green function at the origin": 0.06062694274715857,
+   "test": "4 pi^2 |G| |t|^(1/3) / W^2",
+   "period": "imaginary period",
+   "ratio": 1.0000000000000007,
+   "LMFDB curve": {
+    "G pi^2 / (sqrt(D) w^2)": "1/4",
+    "w": "real period",
+    "D": 1
+   },
+   "passes": true
+  },
+  {
+   "family": "bcu",
+   "t": 18,
+   "Green function at the origin": 0.05705669994427972,
+   "test": "4 pi^2 |G| |t|^(1/3) / W^2",
+   "period": "imaginary period",
+   "ratio": 1.000000000000001,
+   "LMFDB curve": {
+    "G pi^2 / (sqrt(D) w^2)": "1/2",
+    "w": "imaginary period",
+    "D": 65
+   },
+   "passes": true
+  },
+  {
+   "family": "bcu",
+   "t": 19,
+   "Green function at the origin": 0.05389533575242925,
+   "test": "4 pi^2 |G| |t|^(1/3) / W^2",
+   "period": "imaginary period",
+   "ratio": 1.0000000000000016,
+   "LMFDB curve": {
+    "G pi^2 / (sqrt(D) w^2)": "1/4",
+    "w": "real period",
+    "D": 33
+   },
+   "passes": true
+  },
+  {
+   "family": "bcu",
+   "t": 20,
+   "Green function at the origin": 0.051074509113260856,
+   "test": "4 pi^2 |G| |t|^(1/3) / W^2",
+   "period": "imaginary period",
+   "ratio": 1.0000000000000007,
+   "LMFDB curve": {
+    "G pi^2 / (sqrt(D) w^2)": "1/4",
+    "w": "imaginary period",
+    "D": 21
+   },
+   "passes": true
+  },
+  {
+   "family": "bcu",
+   "t": 21,
+   "Green function at the origin": 0.04854069829766712,
+   "test": "4 pi^2 |G| |t|^(1/3) / W^2",
+   "period": "imaginary period",
+   "ratio": 1.0000000000000004,
+   "LMFDB curve": {
+    "G pi^2 / (sqrt(D) w^2)": "1/4",
+    "w": "imaginary period",
+    "D": 377
+   },
+   "passes": true
+  },
+  {
+   "family": "bcu",
+   "t": 22,
+   "Green function at the origin": 0.04625129430376083,
+   "test": "4 pi^2 |G| |t|^(1/3) / W^2",
+   "period": "imaginary period",
+   "ratio": 1.000000000000001,
+   "LMFDB curve": {
+    "G pi^2 / (sqrt(D) w^2)": "1/2",
+    "w": "imaginary period",
+    "D": 105
+   },
+   "passes": true
+  },
+  {
+   "family": "bcu",
+   "t": 23,
+   "Green function at the origin": 0.044171895100917874,
+   "test": "4 pi^2 |G| |t|^(1/3) / W^2",
+   "period": "imaginary period",
+   "ratio": 1.000000000000001,
+   "LMFDB curve": {
+    "G pi^2 / (sqrt(D) w^2)": "1/4",
+    "w": "imaginary period",
+    "D": 465
+   },
+   "passes": true
+  },
+  {
+   "family": "bcu",
+   "t": 24,
+   "Green function at the origin": 0.04227438270700367,
+   "test": "4 pi^2 |G| |t|^(1/3) / W^2",
+   "period": "imaginary period",
+   "ratio": 1.0000000000000004,
+   "LMFDB curve": {
+    "G pi^2 / (sqrt(D) w^2)": "1/8",
+    "w": "real period",
+    "D": 8
+   },
+   "passes": true
+  },
+  {
+   "family": "fcu",
+   "t": -13,
+   "Green function at the origin": -0.08165766094960245,
+   "test": "4 pi^2 |G| |t+4|^(1/3) / (W_1 W_2)",
+   "roots h": [
+    -8.513878,
+    9.513878
+   ],
+   "periods (0 real, 1 imaginary)": [
+    0,
+    1
+   ],
+   "ratio": 1.0000000000000002,
+   "passes": true
+  },
+  {
+   "family": "fcu",
+   "t": -12,
+   "Green function at the origin": -0.08935390544359235,
+   "test": "4 pi^2 |G| |t+4|^(1/3) / (W_1 W_2)",
+   "roots h": [
+    -8.485281,
+    8.485281
+   ],
+   "periods (0 real, 1 imaginary)": [
+    0,
+    1
+   ],
+   "ratio": 1.0000000000000002,
+   "passes": true
+  },
+  {
+   "family": "fcu",
+   "t": -11,
+   "Green function at the origin": -0.0987439346191221,
+   "test": "4 pi^2 |G| |t+4|^(1/3) / (W_1 W_2)",
+   "roots h": [
+    -8.452987,
+    7.452987
+   ],
+   "periods (0 real, 1 imaginary)": [
+    0,
+    1
+   ],
+   "ratio": 1.0000000000000002,
+   "passes": true
+  },
+  {
+   "family": "fcu",
+   "t": -10,
+   "Green function at the origin": -0.1104907711028058,
+   "test": "4 pi^2 |G| |t+4|^(1/3) / (W_1 W_2)",
+   "roots h": [
+    -8.416198,
+    6.416198
+   ],
+   "periods (0 real, 1 imaginary)": [
+    0,
+    1
+   ],
+   "ratio": 1.0000000000000007,
+   "passes": true
+  },
+  {
+   "family": "fcu",
+   "t": -9,
+   "Green function at the origin": -0.12567707106283646,
+   "test": "4 pi^2 |G| |t+4|^(1/3) / (W_1 W_2)",
+   "roots h": [
+    -8.373864,
+    5.373864
+   ],
+   "periods (0 real, 1 imaginary)": [
+    0,
+    1
+   ],
+   "ratio": 1.0000000000000009,
+   "passes": true
+  },
+  {
+   "family": "fcu",
+   "t": -8,
+   "Green function at the origin": -0.146221600904504,
+   "test": "4 pi^2 |G| |t+4|^(1/3) / (W_1 W_2)",
+   "roots h": [
+    -8.324555,
+    4.324555
+   ],
+   "periods (0 real, 1 imaginary)": [
+    0,
+    1
+   ],
+   "ratio": 1.0000000000000002,
+   "passes": true
+  },
+  {
+   "family": "fcu",
+   "t": -7,
+   "Green function at the origin": -0.1759529244938537,
+   "test": "4 pi^2 |G| |t+4|^(1/3) / (W_1 W_2)",
+   "roots h": [
+    -8.266281,
+    3.266281
+   ],
+   "periods (0 real, 1 imaginary)": [
+    0,
+    1
+   ],
+   "ratio": 1.0000000000000004,
+   "passes": true
+  },
+  {
+   "family": "fcu",
+   "t": -6,
+   "Green function at the origin": -0.22411019719419095,
+   "test": "4 pi^2 |G| |t+4|^(1/3) / (W_1 W_2)",
+   "roots h": [
+    -8.196152,
+    2.196152
+   ],
+   "periods (0 real, 1 imaginary)": [
+    0,
+    1
+   ],
+   "ratio": 1.0000000000000016,
+   "passes": true
+  },
+  {
+   "family": "fcu",
+   "t": -5,
+   "Green function at the origin": -0.323073815462484,
+   "test": "4 pi^2 |G| |t+4|^(1/3) / (W_1 W_2)",
+   "roots h": [
+    -8.109772,
+    1.109772
+   ],
+   "periods (0 real, 1 imaginary)": [
+    0,
+    1
+   ],
+   "ratio": 0.9999999999999996,
+   "passes": true
+  },
+  {
+   "family": "fcu",
+   "t": 13,
+   "Green function at the origin": 0.08970671238067426,
+   "test": "4 pi^2 |G| |t+4|^(1/3) / (W_1 W_2)",
+   "roots h": [
+    -14.302776,
+    -10.697224
+   ],
+   "periods (0 real, 1 imaginary)": [
+    1,
+    0
+   ],
+   "ratio": 1.000000000000001,
+   "passes": true
+  },
+  {
+   "family": "fcu",
+   "t": 14,
+   "Green function at the origin": 0.08009256052597652,
+   "test": "4 pi^2 |G| |t+4|^(1/3) / (W_1 W_2)",
+   "roots h": [
+    -15.645751,
+    -10.354249
+   ],
+   "periods (0 real, 1 imaginary)": [
+    1,
+    0
+   ],
+   "ratio": 1.0000000000000009,
+   "passes": true
+  },
+  {
+   "family": "fcu",
+   "t": 15,
+   "Green function at the origin": 0.07301236069868149,
+   "test": "4 pi^2 |G| |t+4|^(1/3) / (W_1 W_2)",
+   "roots h": [
+    -16.854102,
+    -10.145898
+   ],
+   "periods (0 real, 1 imaginary)": [
+    1,
+    0
+   ],
+   "ratio": 1.0000000000000004,
+   "passes": true
+  },
+  {
+   "family": "fcu",
+   "t": 16,
+   "Green function at the origin": 0.0673540584669237,
+   "test": "4 pi^2 |G| |t+4|^(1/3) / (W_1 W_2)",
+   "roots h": [
+    -10.0,
+    -18.0
+   ],
+   "periods (0 real, 1 imaginary)": [
+    0,
+    1
+   ],
+   "ratio": 1.0000000000000004,
+   "passes": true
+  },
+  {
+   "family": "fcu",
+   "t": 17,
+   "Green function at the origin": 0.06264816754826116,
+   "test": "4 pi^2 |G| |t+4|^(1/3) / (W_1 W_2)",
+   "roots h": [
+    -19.109772,
+    -9.890228
+   ],
+   "periods (0 real, 1 imaginary)": [
+    1,
+    0
+   ],
+   "ratio": 1.0000000000000004,
+   "passes": true
+  },
+  {
+   "family": "fcu",
+   "t": 18,
+   "Green function at the origin": 0.0586366932061676,
+   "test": "4 pi^2 |G| |t+4|^(1/3) / (W_1 W_2)",
+   "roots h": [
+    -20.196152,
+    -9.803848
+   ],
+   "periods (0 real, 1 imaginary)": [
+    1,
+    0
+   ],
+   "ratio": 1.000000000000001,
+   "passes": true
+  },
+  {
+   "family": "fcu",
+   "t": 19,
+   "Green function at the origin": 0.0551577544888183,
+   "test": "4 pi^2 |G| |t+4|^(1/3) / (W_1 W_2)",
+   "roots h": [
+    -21.266281,
+    -9.733719
+   ],
+   "periods (0 real, 1 imaginary)": [
+    1,
+    0
+   ],
+   "ratio": 1.0000000000000007,
+   "passes": true
+  },
+  {
+   "family": "fcu",
+   "t": 20,
+   "Green function at the origin": 0.0521012828825783,
+   "test": "4 pi^2 |G| |t+4|^(1/3) / (W_1 W_2)",
+   "roots h": [
+    -22.324555,
+    -9.675445
+   ],
+   "periods (0 real, 1 imaginary)": [
+    1,
+    0
+   ],
+   "ratio": 1.000000000000001,
+   "passes": true
+  },
+  {
+   "family": "fcu",
+   "t": 21,
+   "Green function at the origin": 0.04938829374878638,
+   "test": "4 pi^2 |G| |t+4|^(1/3) / (W_1 W_2)",
+   "roots h": [
+    -23.373864,
+    -9.626136
+   ],
+   "periods (0 real, 1 imaginary)": [
+    1,
+    0
+   ],
+   "ratio": 1.0000000000000007,
+   "passes": true
+  },
+  {
+   "family": "fcu",
+   "t": 22,
+   "Green function at the origin": 0.04695986829998727,
+   "test": "4 pi^2 |G| |t+4|^(1/3) / (W_1 W_2)",
+   "roots h": [
+    -24.416198,
+    -9.583802
+   ],
+   "periods (0 real, 1 imaginary)": [
+    1,
+    0
+   ],
+   "ratio": 1.0000000000000007,
+   "passes": true
+  },
+  {
+   "family": "fcu",
+   "t": 23,
+   "Green function at the origin": 0.04477074939685636,
+   "test": "4 pi^2 |G| |t+4|^(1/3) / (W_1 W_2)",
+   "roots h": [
+    -25.452987,
+    -9.547013
+   ],
+   "periods (0 real, 1 imaginary)": [
+    1,
+    0
+   ],
+   "ratio": 1.000000000000001,
+   "passes": true
+  },
+  {
+   "family": "fcu",
+   "t": 24,
+   "Green function at the origin": 0.042785364800457235,
+   "test": "4 pi^2 |G| |t+4|^(1/3) / (W_1 W_2)",
+   "roots h": [
+    -26.485281,
+    -9.514719
+   ],
+   "periods (0 real, 1 imaginary)": [
+    1,
+    0
+   ],
+   "ratio": 1.0000000000000007,
+   "passes": true
+  },
+  {
+   "family": "fcu",
+   "t": 25,
+   "Green function at the origin": 0.04097522922256313,
+   "test": "4 pi^2 |G| |t+4|^(1/3) / (W_1 W_2)",
+   "roots h": [
+    -27.513878,
+    -9.486122
+   ],
+   "periods (0 real, 1 imaginary)": [
+    1,
+    0
+   ],
+   "ratio": 1.0,
+   "passes": true
+  },
+  {
+   "family": "fcu",
+   "t": 26,
+   "Green function at the origin": 0.03931717762318707,
+   "test": "4 pi^2 |G| |t+4|^(1/3) / (W_1 W_2)",
+   "roots h": [
+    -28.539392,
+    -9.460608
+   ],
+   "periods (0 real, 1 imaginary)": [
+    1,
+    1
+   ],
+   "ratio": 1.0000000000000009,
+   "passes": true
+  },
+  {
+   "family": "fcu",
+   "t": 27,
+   "Green function at the origin": 0.03779212409116273,
+   "test": "4 pi^2 |G| |t+4|^(1/3) / (W_1 W_2)",
+   "roots h": [
+    -29.562306,
+    -9.437694
+   ],
+   "periods (0 real, 1 imaginary)": [
+    1,
+    1
+   ],
+   "ratio": 1.0000000000000002,
+   "passes": true
+  },
+  {
+   "family": "fcu",
+   "t": 28,
+   "Green function at the origin": 0.03638416621452616,
+   "test": "4 pi^2 |G| |t+4|^(1/3) / (W_1 W_2)",
+   "roots h": [
+    -30.583005,
+    -9.416995
+   ],
+   "periods (0 real, 1 imaginary)": [
+    1,
+    1
+   ],
+   "ratio": 1.0000000000000004,
+   "passes": true
+  },
+  {
+   "family": "fcu",
+   "t": 29,
+   "Green function at the origin": 0.03507992401228185,
+   "test": "4 pi^2 |G| |t+4|^(1/3) / (W_1 W_2)",
+   "roots h": [
+    -31.601802,
+    -9.398198
+   ],
+   "periods (0 real, 1 imaginary)": [
+    1,
+    1
+   ],
+   "ratio": 1.0000000000000013,
+   "passes": true
+  },
+  {
+   "family": "fcu",
+   "t": 30,
+   "Green function at the origin": 0.03386804251385502,
+   "test": "4 pi^2 |G| |t+4|^(1/3) / (W_1 W_2)",
+   "roots h": [
+    -32.61895,
+    -9.38105
+   ],
+   "periods (0 real, 1 imaginary)": [
+    1,
+    1
+   ],
+   "ratio": 1.0000000000000009,
+   "passes": true
+  },
+  {
+   "family": "fcu",
+   "t": 31,
+   "Green function at the origin": 0.03273881120100662,
+   "test": "4 pi^2 |G| |t+4|^(1/3) / (W_1 W_2)",
+   "roots h": [
+    -33.634661,
+    -9.365339
+   ],
+   "periods (0 real, 1 imaginary)": [
+    1,
+    1
+   ],
+   "ratio": 1.000000000000001,
+   "passes": true
+  },
+  {
+   "family": "fcu",
+   "t": 32,
+   "Green function at the origin": 0.03168386859919684,
+   "test": "4 pi^2 |G| |t+4|^(1/3) / (W_1 W_2)",
+   "roots h": [
+    -34.649111,
+    -9.350889
+   ],
+   "periods (0 real, 1 imaginary)": [
+    1,
+    1
+   ],
+   "ratio": 1.0000000000000009,
+   "passes": true
+  },
+  {
+   "family": "fcu",
+   "t": 33,
+   "Green function at the origin": 0.030695970011655003,
+   "test": "4 pi^2 |G| |t+4|^(1/3) / (W_1 W_2)",
+   "roots h": [
+    -35.662447,
+    -9.337553
+   ],
+   "periods (0 real, 1 imaginary)": [
+    1,
+    1
+   ],
+   "ratio": 1.0000000000000004,
+   "passes": true
+  },
+  {
+   "family": "fcu",
+   "t": 34,
+   "Green function at the origin": 0.02976880280809824,
+   "test": "4 pi^2 |G| |t+4|^(1/3) / (W_1 W_2)",
+   "roots h": [
+    -36.674794,
+    -9.325206
+   ],
+   "periods (0 real, 1 imaginary)": [
+    1,
+    1
+   ],
+   "ratio": 1.0000000000000004,
+   "passes": true
+  },
+  {
+   "family": "fcu",
+   "t": 35,
+   "Green function at the origin": 0.028896838024686507,
+   "test": "4 pi^2 |G| |t+4|^(1/3) / (W_1 W_2)",
+   "roots h": [
+    -37.686261,
+    -9.313739
+   ],
+   "periods (0 real, 1 imaginary)": [
+    1,
+    1
+   ],
+   "ratio": 1.0000000000000007,
+   "passes": true
+  },
+  {
+   "family": "fcu",
+   "t": 36,
+   "Green function at the origin": 0.02807521003380172,
+   "test": "4 pi^2 |G| |t+4|^(1/3) / (W_1 W_2)",
+   "roots h": [
+    -38.696938,
+    -9.303062
+   ],
+   "periods (0 real, 1 imaginary)": [
+    1,
+    1
+   ],
+   "ratio": 1.0000000000000009,
+   "passes": true
+  },
+  {
+   "family": "fcu",
+   "t": 37,
+   "Green function at the origin": 0.027299618154943864,
+   "test": "4 pi^2 |G| |t+4|^(1/3) / (W_1 W_2)",
+   "roots h": [
+    -39.706906,
+    -9.293094
+   ],
+   "periods (0 real, 1 imaginary)": [
+    1,
+    1
+   ],
+   "ratio": 1.000000000000001,
+   "passes": true
+  },
+  {
+   "family": "pcu",
+   "t": 7,
+   "Green function at the origin": 0.17052380694853123,
+   "test": "(4 pi^2 G)^2 / (W_1 W_2 W_3 W_4)",
+   "roots h": [
+    -8.752378,
+    -8.226335,
+    2.632949,
+    27.345765
+   ],
+   "periods (0 real, 1 imaginary)": [
+    1,
+    1,
+    0,
+    1
+   ],
+   "ratio": 1.0000000000000004,
+   "passes": true
+  },
+  {
+   "family": "pcu",
+   "t": 8,
+   "Green function at the origin": 0.1409314881127171,
+   "test": "(4 pi^2 G)^2 / (W_1 W_2 W_3 W_4)",
+   "roots h": [
+    -8.827988,
+    -8.155879,
+    1.661977,
+    43.321889
+   ],
+   "periods (0 real, 1 imaginary)": [
+    1,
+    1,
+    0,
+    1
+   ],
+   "ratio": 1.0000000000000016,
+   "passes": true
+  },
+  {
+   "family": "pcu",
+   "t": 9,
+   "Green function at the origin": 0.1214274322248536,
+   "test": "(4 pi^2 G)^2 / (W_1 W_2 W_3 W_4)",
+   "roots h": [
+    -8.871066,
+    -8.116274,
+    1.184148,
+    60.803191
+   ],
+   "periods (0 real, 1 imaginary)": [
+    1,
+    1,
+    0,
+    1
+   ],
+   "ratio": 1.000000000000002,
+   "passes": true
+  },
+  {
+   "family": "pcu",
+   "t": 10,
+   "Green function at the origin": 0.10714704138240957,
+   "test": "(4 pi^2 G)^2 / (W_1 W_2 W_3 W_4)",
+   "roots h": [
+    -8.090815,
+    80.090815,
+    -8.898979,
+    0.898979
+   ],
+   "periods (0 real, 1 imaginary)": [
+    1,
+    1,
+    0,
+    1
+   ],
+   "ratio": 1.0000000000000002,
+   "passes": true
+  },
+  {
+   "family": "pcu",
+   "t": 11,
+   "Green function at the origin": 0.09609557485185248,
+   "test": "(4 pi^2 G)^2 / (W_1 W_2 W_3 W_4)",
+   "roots h": [
+    -8.91839,
+    -8.073206,
+    0.710896,
+    101.2807
+   ],
+   "periods (0 real, 1 imaginary)": [
+    1,
+    1,
+    0,
+    1
+   ],
+   "ratio": 1.0000000000000013,
+   "passes": true
+  },
+  {
+   "family": "pcu",
+   "t": 12,
+   "Green function at the origin": 0.08722978202245753,
+   "test": "(4 pi^2 G)^2 / (W_1 W_2 W_3 W_4)",
+   "roots h": [
+    -8.932541,
+    -8.060416,
+    0.578712,
+    124.414246
+   ],
+   "periods (0 real, 1 imaginary)": [
+    1,
+    1,
+    0,
+    1
+   ],
+   "ratio": 1.0000000000000027,
+   "passes": true
+  },
+  {
+   "family": "pcu",
+   "t": 13,
+   "Green function at the origin": 0.07993111383037026,
+   "test": "(4 pi^2 G)^2 / (W_1 W_2 W_3 W_4)",
+   "roots h": [
+    -8.943222,
+    -8.05079,
+    0.481565,
+    149.512447
+   ],
+   "periods (0 real, 1 imaginary)": [
+    1,
+    1,
+    0,
+    1
+   ],
+   "ratio": 1.0000000000000009,
+   "passes": true
+  },
+  {
+   "family": "pcu",
+   "t": 14,
+   "Green function at the origin": 0.07380264867048743,
+   "test": "(4 pi^2 G)^2 / (W_1 W_2 W_3 W_4)",
+   "roots h": [
+    -8.951505,
+    -8.04334,
+    0.407731,
+    176.587114
+   ],
+   "periods (0 real, 1 imaginary)": [
+    1,
+    1,
+    0,
+    1
+   ],
+   "ratio": 1.0000000000000027,
+   "passes": true
+  },
+  {
+   "family": "pcu",
+   "t": 15,
+   "Green function at the origin": 0.06857516735927317,
+   "test": "(4 pi^2 G)^2 / (W_1 W_2 W_3 W_4)",
+   "roots h": [
+    -8.95807,
+    -8.037445,
+    0.350117,
+    205.645398
+   ],
+   "periods (0 real, 1 imaginary)": [
+    1,
+    1,
+    0,
+    1
+   ],
+   "ratio": 1.0000000000000013,
+   "passes": true
+  },
+  {
+   "family": "pcu",
+   "t": 16,
+   "Green function at the origin": 0.06405832917222488,
+   "test": "(4 pi^2 G)^2 / (W_1 W_2 W_3 W_4)",
+   "roots h": [
+    -8.963369,
+    -8.032694,
+    0.304193,
+    236.69187
+   ],
+   "periods (0 real, 1 imaginary)": [
+    1,
+    1,
+    0,
+    1
+   ],
+   "ratio": 1.0000000000000018,
+   "passes": true
+  },
+  {
+   "family": "pcu",
+   "t": 17,
+   "Green function at the origin": 0.06011311371097003,
+   "test": "(4 pi^2 G)^2 / (W_1 W_2 W_3 W_4)",
+   "roots h": [
+    -8.967711,
+    -8.028805,
+    0.266934,
+    269.729582
+   ],
+   "periods (0 real, 1 imaginary)": [
+    1,
+    1,
+    0,
+    1
+   ],
+   "ratio": 1.0000000000000022,
+   "passes": true
+  },
+  {
+   "family": "pcu",
+   "t": 18,
+   "Green function at the origin": 0.056635275655742084,
+   "test": "(4 pi^2 G)^2 / (W_1 W_2 W_3 W_4)",
+   "roots h": [
+    -8.971316,
+    -8.025579,
+    0.236251,
+    304.760643
+   ],
+   "periods (0 real, 1 imaginary)": [
+    1,
+    1,
+    0,
+    1
+   ],
+   "ratio": 1.0000000000000007,
+   "passes": true
+  },
+  {
+   "family": "pcu",
+   "t": 19,
+   "Green function at the origin": 0.05354491988707411,
+   "test": "(4 pi^2 G)^2 / (W_1 W_2 W_3 W_4)",
+   "roots h": [
+    -8.974343,
+    -8.022871,
+    0.210658,
+    341.786557
+   ],
+   "periods (0 real, 1 imaginary)": [
+    1,
+    1,
+    0,
+    1
+   ],
+   "ratio": 1.0000000000000004,
+   "passes": true
+  },
+  {
+   "family": "pcu",
+   "t": 20,
+   "Green function at the origin": 0.05077967164120244,
+   "test": "(4 pi^2 G)^2 / (W_1 W_2 W_3 W_4)",
+   "roots h": [
+    -8.976912,
+    -8.020576,
+    0.189071,
+    380.808416
+   ],
+   "periods (0 real, 1 imaginary)": [
+    1,
+    1,
+    0,
+    1
+   ],
+   "ratio": 1.0000000000000016,
+   "passes": true
+  },
+  {
+   "family": "pcu",
+   "t": 21,
+   "Green function at the origin": 0.04829005508794883,
+   "test": "(4 pi^2 G)^2 / (W_1 W_2 W_3 W_4)",
+   "roots h": [
+    -8.97911,
+    -8.018612,
+    0.170686,
+    421.827036
+   ],
+   "periods (0 real, 1 imaginary)": [
+    1,
+    1,
+    0,
+    1
+   ],
+   "ratio": 1.0000000000000022,
+   "passes": true
+  },
+  {
+   "family": "pcu",
+   "t": 22,
+   "Green function at the origin": 0.046036279829782964,
+   "test": "(4 pi^2 G)^2 / (W_1 W_2 W_3 W_4)",
+   "roots h": [
+    -8.981006,
+    -8.016919,
+    0.154891,
+    464.843034
+   ],
+   "periods (0 real, 1 imaginary)": [
+    1,
+    1,
+    0,
+    1
+   ],
+   "ratio": 1.0000000000000029,
+   "passes": true
+  },
+  {
+   "family": "pcu",
+   "t": 23,
+   "Green function at the origin": 0.043985953555999914,
+   "test": "(4 pi^2 G)^2 / (W_1 W_2 W_3 W_4)",
+   "roots h": [
+    -8.982654,
+    -8.015448,
+    0.141216,
+    509.856886
+   ],
+   "periods (0 real, 1 imaginary)": [
+    1,
+    1,
+    0,
+    1
+   ],
+   "ratio": 1.0000000000000024,
+   "passes": true
+  },
+  {
+   "family": "pcu",
+   "t": 24,
+   "Green function at the origin": 0.04211242053286232,
+   "test": "(4 pi^2 G)^2 / (W_1 W_2 W_3 W_4)",
+   "roots h": [
+    -8.984095,
+    -8.014163,
+    0.129294,
+    556.868964
+   ],
+   "periods (0 real, 1 imaginary)": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "ratio": 1.0000000000000013,
+   "passes": true
+  }
+ ],
+ "inside the band": [
+  {
+   "family": "bcu",
+   "t": 1,
+   "density of states": 0.11960089527730473,
+   "count of grid waves": 0.12136488340192045,
+   "test": "4 pi^3 rho |t|^(1/3) / (|part of w^2| |D|^(1/6))",
+   "w = m w1 + n w2 and the part": [
+    "Re",
+    0,
+    1
+   ],
+   "ratio": 0.9999999999913078,
+   "passes": true
+  },
+  {
+   "family": "bcu",
+   "t": 2,
+   "density of states": 0.0768944688211149,
+   "count of grid waves": 0.07681755829903979,
+   "test": "4 pi^3 rho |t|^(1/3) / (|part of w^2| |D|^(1/6))",
+   "w = m w1 + n w2 and the part": [
+    "Re",
+    0,
+    1
+   ],
+   "ratio": 0.9999999999822085,
+   "passes": true
+  },
+  {
+   "family": "bcu",
+   "t": 3,
+   "density of states": 0.05526398330456597,
+   "count of grid waves": 0.05462962962962963,
+   "test": "4 pi^3 rho |t|^(1/3) / (|part of w^2| |D|^(1/6))",
+   "w = m w1 + n w2 and the part": [
+    "Re",
+    0,
+    1
+   ],
+   "ratio": 0.9999999999936133,
+   "passes": true
+  },
+  {
+   "family": "bcu",
+   "t": 4,
+   "density of states": 0.04118614249000303,
+   "count of grid waves": 0.040820759030635576,
+   "test": "4 pi^3 rho |t|^(1/3) / (|part of w^2| |D|^(1/6))",
+   "w = m w1 + n w2 and the part": [
+    "Re",
+    0,
+    1
+   ],
+   "ratio": 0.999999999985237,
+   "passes": true
+  },
+  {
+   "family": "bcu",
+   "t": 5,
+   "density of states": 0.030724910754607992,
+   "count of grid waves": 0.03058984910836763,
+   "test": "4 pi^3 rho |t|^(1/3) / (|part of w^2| |D|^(1/6))",
+   "w = m w1 + n w2 and the part": [
+    "Re",
+    0,
+    1
+   ],
+   "ratio": 0.9999999999944128,
+   "passes": true
+  },
+  {
+   "family": "bcu",
+   "t": 6,
+   "density of states": 0.02209464120989962,
+   "count of grid waves": 0.0218907178783722,
+   "test": "4 pi^3 rho |t|^(1/3) / (|part of w^2| |D|^(1/6))",
+   "w = m w1 + n w2 and the part": [
+    "Re",
+    0,
+    1
+   ],
+   "ratio": 0.9999999999946546,
+   "passes": true
+  },
+  {
+   "family": "bcu",
+   "t": 7,
+   "density of states": 0.013981567987114885,
+   "count of grid waves": 0.01392318244170096,
+   "test": "4 pi^3 rho |t|^(1/3) / (|part of w^2| |D|^(1/6))",
+   "w = m w1 + n w2 and the part": [
+    "Re",
+    0,
+    1
+   ],
+   "ratio": 0.9999999999948748,
+   "passes": true
+  },
+  {
+   "family": "fcu",
+   "t": -3,
+   "density of states": 0.16496690052936375,
+   "count of grid waves": 0.16121399176954732,
+   "test": "4 pi^3 rho |t+4|^(1/3) / (W_1 W_2 / 2)",
+   "choice": [
+    1,
+    1
+   ],
+   "ratio": 0.9999999999959492,
+   "passes": true
+  },
+  {
+   "family": "fcu",
+   "t": -2,
+   "density of states": 0.1430159049823069,
+   "count of grid waves": 0.14164951989026064,
+   "test": "4 pi^3 rho |t+4|^(1/3) / (W_1 W_2 / 2)",
+   "choice": [
+    1,
+    1
+   ],
+   "ratio": 0.9999999999948853,
+   "passes": true
+  },
+  {
+   "family": "fcu",
+   "t": -1,
+   "density of states": 0.13125042401008175,
+   "count of grid waves": 0.12887517146776406,
+   "test": "4 pi^3 rho |t+4|^(1/3) / (W_1 W_2 / 2)",
+   "choice": [
+    1,
+    0
+   ],
+   "ratio": 1.0000000000749176,
+   "passes": true
+  },
+  {
+   "family": "fcu",
+   "t": 1,
+   "density of states": 0.07275014646249935,
+   "count of grid waves": 0.07314814814814816,
+   "test": "4 pi^3 rho |t+4|^(1/3) / (|Re(a conj(b))| |D|^(1/6)), a and b periods",
+   "choice": [
+    [
+     1,
+     -2
+    ],
+    [
+     2,
+     3
+    ]
+   ],
+   "ratio": 0.9999999999851111,
+   "passes": true
+  },
+  {
+   "family": "fcu",
+   "t": 2,
+   "density of states": 0.05539475808374171,
+   "count of grid waves": 0.05521262002743484,
+   "test": "4 pi^3 rho |t+4|^(1/3) / (|Re(a conj(b))| |D|^(1/6)), a and b periods",
+   "choice": [
+    [
+     1,
+     2
+    ],
+    [
+     2,
+     -3
+    ]
+   ],
+   "ratio": 0.9999999999944477,
+   "passes": true
+  },
+  {
+   "family": "fcu",
+   "t": 3,
+   "density of states": 0.04424142942404722,
+   "count of grid waves": 0.04454732510288066,
+   "test": "4 pi^3 rho |t+4|^(1/3) / (|Re(a conj(b))| |D|^(1/6)), a and b periods",
+   "choice": [
+    [
+     1,
+     -2
+    ],
+    [
+     2,
+     3
+    ]
+   ],
+   "ratio": 0.9999999999946345,
+   "passes": true
+  },
+  {
+   "family": "fcu",
+   "t": 4,
+   "density of states": 0.03617483609401414,
+   "count of grid waves": 0.03641975308641975,
+   "test": "4 pi^3 rho |t+4|^(1/3) / (|Re(a conj(b))| |D|^(1/6)), a and b periods",
+   "choice": [
+    [
+     3,
+     -2
+    ],
+    [
+     3,
+     2
+    ]
+   ],
+   "ratio": 0.9999999999947534,
+   "passes": true
+  },
+  {
+   "family": "fcu",
+   "t": 5,
+   "density of states": 0.029938341735845718,
+   "count of grid waves": 0.030006858710562415,
+   "test": "4 pi^3 rho |t+4|^(1/3) / (|Re(a conj(b))| |D|^(1/6)), a and b periods",
+   "choice": [
+    [
+     0,
+     1
+    ],
+    [
+     1,
+     2
+    ]
+   ],
+   "ratio": 0.9999999999948312,
+   "passes": true
+  },
+  {
+   "family": "fcu",
+   "t": 6,
+   "density of states": 0.024882887677055033,
+   "count of grid waves": 0.025034293552812073,
+   "test": "4 pi^3 rho |t+4|^(1/3) / (|Re(a conj(b))| |D|^(1/6)), a and b periods",
+   "choice": [
+    [
+     0,
+     1
+    ],
+    [
+     1,
+     2
+    ]
+   ],
+   "ratio": 0.9999999999948911,
+   "passes": true
+  },
+  {
+   "family": "fcu",
+   "t": 7,
+   "density of states": 0.02062189313789674,
+   "count of grid waves": 0.020404663923182444,
+   "test": "4 pi^3 rho |t+4|^(1/3) / (|Re(a conj(b))| |D|^(1/6)), a and b periods",
+   "choice": [
+    [
+     0,
+     1
+    ],
+    [
+     1,
+     2
+    ]
+   ],
+   "ratio": 0.9999999999949338,
+   "passes": true
+  },
+  {
+   "family": "fcu",
+   "t": 8,
+   "density of states": 0.016895814446733593,
+   "count of grid waves": 0.016872427983539096,
+   "test": "4 pi^3 rho |t+4|^(1/3) / (|Re(a conj(b))| |D|^(1/6)), a and b periods",
+   "choice": [
+    [
+     0,
+     1
+    ],
+    [
+     1,
+     2
+    ]
+   ],
+   "ratio": 0.999999999994976,
+   "passes": true
+  },
+  {
+   "family": "fcu",
+   "t": 9,
+   "density of states": 0.013502064370575806,
+   "count of grid waves": 0.013425925925925926,
+   "test": "4 pi^3 rho |t+4|^(1/3) / (|Re(a conj(b))| |D|^(1/6)), a and b periods",
+   "choice": [
+    [
+     0,
+     1
+    ],
+    [
+     1,
+     2
+    ]
+   ],
+   "ratio": 0.9999999999949752,
+   "passes": true
+  },
+  {
+   "family": "fcu",
+   "t": 10,
+   "density of states": 0.01023548255392967,
+   "count of grid waves": 0.01001371742112483,
+   "test": "4 pi^3 rho |t+4|^(1/3) / (|Re(a conj(b))| |D|^(1/6)), a and b periods",
+   "choice": [
+    [
+     1,
+     -3
+    ],
+    [
+     2,
+     1
+    ]
+   ],
+   "ratio": 0.9999999999950008,
+   "passes": true
+  },
+  {
+   "family": "fcu",
+   "t": 11,
+   "density of states": 0.006754781316141746,
+   "count of grid waves": 0.006807270233196159,
+   "test": "4 pi^3 rho |t+4|^(1/3) / (|Re(a conj(b))| |D|^(1/6)), a and b periods",
+   "choice": [
+    [
+     0,
+     1
+    ],
+    [
+     1,
+     -1
+    ]
+   ],
+   "ratio": 0.9999999999950383,
+   "passes": true
+  }
+ ],
+ "summary": {
+  "bcu, outside the band": {
+   "test": [
+    "4 pi^2 |G| |t|^(1/3) / W^2"
+   ],
+   "pass": 16,
+   "tried": 16,
+   "largest distance of a passing ratio from 1": 1.5543122344752192e-15
+  },
+  "fcu, outside the band": {
+   "test": [
+    "4 pi^2 |G| |t+4|^(1/3) / (W_1 W_2)"
+   ],
+   "pass": 34,
+   "tried": 34,
+   "largest distance of a passing ratio from 1": 1.5543122344752192e-15
+  },
+  "pcu, outside the band": {
+   "test": [
+    "(4 pi^2 G)^2 / (W_1 W_2 W_3 W_4)"
+   ],
+   "pass": 18,
+   "tried": 18,
+   "largest distance of a passing ratio from 1": 2.886579864025407e-15
+  },
+  "bcu, inside the band": {
+   "test": [
+    "4 pi^3 rho |t|^(1/3) / (|part of w^2| |D|^(1/6))"
+   ],
+   "pass": 7,
+   "tried": 7,
+   "largest distance of a passing ratio from 1": 1.779154601422306e-11
+  },
+  "fcu, inside the band": {
+   "test": [
+    "4 pi^3 rho |t+4|^(1/3) / (W_1 W_2 / 2)",
+    "4 pi^3 rho |t+4|^(1/3) / (|Re(a conj(b))| |D|^(1/6)), a and b periods"
+   ],
+   "pass": 14,
+   "tried": 14,
+   "largest distance of a passing ratio from 1": 7.491762765710064e-11
+  },
+  "bcu, outside the band, LMFDB curve": {
+   "test": "G pi^2 / (sqrt(D) w^2) is a fraction with numerator x denominator <= 1000",
+   "pass": 16,
+   "tried": 16
+  }
+ }
+}

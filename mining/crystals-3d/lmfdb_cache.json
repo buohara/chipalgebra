@@ -1,0 +1,155 @@
+{
+"0,-1,0,-1,0": {
+"L-function": "80.b",
+"cm": 0,
+"label": "80.b3",
+"torsion": 2
+},
+"0,-1,0,-13,22": {
+"L-function": "300.a",
+"cm": 0,
+"label": "300.a1",
+"torsion": 2
+},
+"0,-1,0,-1668,26532": {
+"L-function": "101400.d",
+"cm": 0,
+"label": "101400.d1",
+"torsion": 2
+},
+"0,-1,0,12,36": {
+"L-function": "1176.b",
+"cm": 0,
+"label": "1176.b2",
+"torsion": 2
+},
+"0,0,0,-15,22": {
+"L-function": "36.a",
+"cm": -12,
+"label": "36.a2",
+"torsion": 6
+},
+"0,0,0,-15,50": {
+"L-function": "1800.d",
+"cm": 0,
+"label": "1800.d2",
+"torsion": 2
+},
+"0,0,0,-168,-833": {
+"L-function": "35280.m",
+"cm": 0,
+"label": "35280.m1",
+"torsion": 2
+},
+"0,0,0,-168,833": {
+"L-function": "8820.m",
+"cm": 0,
+"label": "8820.m1",
+"torsion": 2
+},
+"0,0,0,-4095,100450": {
+"L-function": null,
+"label": null,
+"lookup": "conductor above 500000, outside the LMFDB"
+},
+"0,0,0,-495,4114": {
+"L-function": "60984.bg",
+"cm": 0,
+"label": "60984.bg1",
+"torsion": 2
+},
+"0,0,0,-7,-6": {
+"L-function": "40.a",
+"cm": 0,
+"label": "40.a2",
+"torsion": 4
+},
+"0,0,0,0,1": {
+"L-function": "36.a",
+"cm": -3,
+"label": "36.a4",
+"torsion": 6
+},
+"0,1,0,-1,0": {
+"L-function": "20.a",
+"cm": 0,
+"label": "20.a3",
+"torsion": 6
+},
+"0,1,0,-23,-51": {
+"L-function": "768.g",
+"cm": 0,
+"label": "768.g1",
+"torsion": 2
+},
+"1,-1,0,-2,-1": {
+"L-function": "49.a",
+"cm": -7,
+"label": "49.a4",
+"torsion": 2
+},
+"1,-1,0,-237,-1336": {
+"L-function": "20691.n",
+"cm": 0,
+"label": "20691.n1",
+"torsion": 2
+},
+"1,-1,1,-125,516": {
+"L-function": "35739.d",
+"cm": 0,
+"label": "35739.d1",
+"torsion": 2
+},
+"1,-1,1,-335,2342": {
+"L-function": "143325.cc",
+"cm": 0,
+"label": "143325.cc1",
+"torsion": 2
+},
+"1,-1,1,-4970,135632": {
+"L-function": null,
+"label": null,
+"lookup": "conductor above 500000, outside the LMFDB"
+},
+"1,-1,1,-6,-4": {
+"L-function": "17.a",
+"cm": 0,
+"label": "17.a2",
+"torsion": 4
+},
+"1,-1,1,10,12": {
+"L-function": "1575.d",
+"cm": 0,
+"label": "1575.d2",
+"torsion": 2
+},
+"1,-1,1,7,56": {
+"L-function": "7605.b",
+"cm": 0,
+"label": "7605.b2",
+"torsion": 2
+},
+"1,1,1,-23,20": {
+"L-function": "867.a",
+"cm": 0,
+"label": "867.a1",
+"torsion": 2
+},
+"1,1,1,-3338,72470": {
+"L-function": null,
+"label": null,
+"lookup": "conductor above 500000, outside the LMFDB"
+},
+"1,1,1,-701,6698": {
+"L-function": "388815.q",
+"cm": 0,
+"label": "388815.q1",
+"torsion": 2
+},
+"1,1,1,-8,56": {
+"L-function": "9075.c",
+"cm": 0,
+"label": "9075.c2",
+"torsion": 2
+}
+}

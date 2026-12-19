@@ -1,0 +1,115 @@
+{
+ "pcu": {
+  "neighbours": 6,
+  "tau": "X + Y + Z + 1/Z + 1/Y + 1/X",
+  "uniform wave": "E = 6",
+  "special values": [
+   {
+    "t": "-6",
+    "on real waves": "band edge"
+   },
+   {
+    "t": "-2",
+    "on real waves": "saddle energy"
+   },
+   {
+    "t": "2",
+    "on real waves": "saddle energy"
+   },
+   {
+    "t": "6",
+    "on real waves": "band edge"
+   }
+  ],
+  "band from the grid": [
+   -5.997,
+   5.997
+  ],
+  "critical energies on real waves": [
+   -6.0,
+   -2.0,
+   2.0,
+   6.0
+  ],
+  "agree": true
+ },
+ "bcu": {
+  "neighbours": 8,
+  "tau": "X*Y*Z + X + Y + Z + 1/Z + 1/Y + 1/X + 1/(X*Y*Z)",
+  "uniform wave": "E = 8",
+  "half-step form": "(x + 1/x)(y + 1/y)(z + 1/z), with X = yz/x, Y = xz/y, Z = xy/z",
+  "special values": [
+   {
+    "t": "-8",
+    "on real waves": "band edge"
+   },
+   {
+    "t": "0",
+    "on real waves": "saddle energy, reached along lines of waves"
+   },
+   {
+    "t": "8",
+    "on real waves": "band edge"
+   }
+  ],
+  "band from the grid": [
+   -7.996,
+   7.996
+  ],
+  "critical energies on real waves": [
+   -8.0,
+   0.0,
+   8.0
+  ],
+  "agree": true
+ },
+ "fcu": {
+  "neighbours": 12,
+  "tau": "X + X/Z + X/Y + Y + Y/Z + Z + 1/Z + Z/Y + 1/Y + Y/X + Z/X + 1/X",
+  "uniform wave": "E = 12",
+  "half-step form": "u1 u2 + u2 u3 + u1 u3 with u = x + 1/x, ..., and X = yz, Y = xz, Z = xy",
+  "special values": [
+   {
+    "t": "-4",
+    "on real waves": "band edge, reached along lines of waves"
+   },
+   {
+    "t": "0",
+    "on real waves": "saddle energy"
+   },
+   {
+    "t": "12",
+    "on real waves": "band edge"
+   }
+  ],
+  "band from the grid": [
+   -3.999,
+   11.997
+  ],
+  "critical energies on real waves": [
+   -4.0,
+   0.0,
+   12.0
+  ],
+  "agree": true
+ },
+ "dia": {
+  "neighbours": 4,
+  "f": "X + Y + Z + 1",
+  "equation": "E^2 = (1 + X + Y + Z)(1 + 1/X + 1/Y + 1/Z)",
+  "uniform wave": "E = +-4",
+  "family": "fcu",
+  "map": "t = E^2 - 4",
+  "special values": [
+   "-4",
+   "-2",
+   "0",
+   "2",
+   "4"
+  ],
+  "band from the grid": [
+   0.033,
+   4.0
+  ]
+ }
+}

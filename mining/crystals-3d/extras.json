@@ -1,0 +1,2112 @@
+{
+ "relation": {
+  "curve": "y^2 = x (12 - x)(x + 4), x = t_fcu, y = t_pcu (t_fcu + 4)",
+  "conductor": 24,
+  "rank, lower and upper bound": [
+   0,
+   0
+  ],
+  "points of finite order": 8,
+  "points (t_fcu, t_pcu)": [
+   [
+    -12,
+    "-6"
+   ],
+   [
+    -12,
+    "6"
+   ],
+   [
+    -4,
+    "none"
+   ],
+   [
+    0,
+    "0"
+   ],
+   [
+    4,
+    "-2"
+   ],
+   [
+    4,
+    "2"
+   ],
+   [
+    12,
+    "0"
+   ]
+  ]
+ },
+ "degree 3": [
+  {
+   "family": "bcu",
+   "t": 10,
+   "curve": "40.a",
+   "conductor of the degree-3 L-function": 400,
+   "functional equation, bits": -50,
+   "L(1)": 0.9539393907152721,
+   "L(2)": 0.9415004408975952,
+   "Green function": 0.11162962068716543,
+   "G against L(1), L(2) with powers of pi": "no simple fraction",
+   "L(2) x conductor / (pi x area of the period lattice)": "40"
+  },
+  {
+   "family": "bcu",
+   "t": 17,
+   "curve": "17.a",
+   "conductor of the degree-3 L-function": 289,
+   "functional equation, bits": -47,
+   "L(1)": 0.6760706855607231,
+   "L(2)": 0.785005907489131,
+   "Green function": 0.06062694274715857,
+   "G against L(1), L(2) with powers of pi": "no simple fraction",
+   "L(2) x conductor / (pi x area of the period lattice)": "17"
+  },
+  {
+   "family": "fcu",
+   "t": 16,
+   "curve": "20.a",
+   "conductor of the degree-3 L-function": 100,
+   "functional equation, bits": -52,
+   "L(1)": 0.34075580791485244,
+   "L(2)": 0.6726250042986375,
+   "Green function": 0.0673540584669237,
+   "G against L(1), L(2) with powers of pi": "no simple fraction",
+   "L(2) x conductor / (pi x area of the period lattice)": "10/3"
+  }
+ ],
+ "L-values, bcu outside the band": {
+  "rows": [
+   {
+    "t": 9,
+    "D": 17,
+    "twist d": -3,
+    "conductors": [
+     2601,
+     2601
+    ],
+    "G pi^2 / (real period of E_d x real period of E_dD)": "51/4",
+    "signs": [
+     1,
+     1
+    ],
+    "L(E_d, 1), L(E_dD, 1)": [
+     1.2869081915361786,
+     2.809089743387436
+    ],
+    "G pi^2 / (L(E_d,1) L(E_dD,1))": "17/48",
+    "L-value relation": true
+   },
+   {
+    "t": 10,
+    "D": 1,
+    "twist d": 1,
+    "conductors": [
+     40,
+     40
+    ],
+    "G pi^2 / (real period of E_d x real period of E_dD)": "1/2",
+    "signs": [
+     1,
+     1
+    ],
+    "L(E_d, 1), L(E_dD, 1)": [
+     0.7422062367111932,
+     0.7422062367111932
+    ],
+    "G pi^2 / (L(E_d,1) L(E_dD,1))": "2",
+    "L-value relation": true
+   },
+   {
+    "t": 11,
+    "D": 57,
+    "twist d": -3,
+    "conductors": [
+     35739,
+     35739
+    ],
+    "G pi^2 / (real period of E_d x real period of E_dD)": "57/4",
+    "signs": [
+     1,
+     -1
+    ],
+    "L-value relation": false,
+    "note": "a value at s = 1 is zero by the sign of the functional equation",
+    "next pair with both signs +1": {
+     "twist d": -11,
+     "conductors": [
+      393129,
+      393129
+     ],
+     "G pi^2 / (L(E_d,1) L(E_dD,1))": "627/1600",
+     "L-value relation": true
+    }
+   },
+   {
+    "t": 12,
+    "D": 5,
+    "twist d": -3,
+    "conductors": [
+     900,
+     900
+    ],
+    "G pi^2 / (real period of E_d x real period of E_dD)": "15/4",
+    "signs": [
+     1,
+     1
+    ],
+    "L(E_d, 1), L(E_dD, 1)": [
+     1.4486943347528654,
+     1.9436274066757455
+    ],
+    "G pi^2 / (L(E_d,1) L(E_dD,1))": "5/16",
+    "L-value relation": true
+   },
+   {
+    "t": 13,
+    "D": 105,
+    "twist d": -7,
+    "conductors": [
+     143325,
+     143325
+    ],
+    "G pi^2 / (real period of E_d x real period of E_dD)": "105/4",
+    "signs": [
+     1,
+     1
+    ],
+    "L(E_d, 1), L(E_dD, 1)": [
+     1.6924610213064721,
+     1.1561709839088745
+    ],
+    "G pi^2 / (L(E_d,1) L(E_dD,1))": "105/256",
+    "L-value relation": true
+   },
+   {
+    "t": 14,
+    "D": 33,
+    "twist d": -3,
+    "conductors": [
+     60984,
+     60984
+    ],
+    "G pi^2 / (real period of E_d x real period of E_dD)": "33/2",
+    "signs": [
+     1,
+     -1
+    ],
+    "L-value relation": false,
+    "note": "a value at s = 1 is zero by the sign of the functional equation",
+    "next pair with both signs +1": {
+     "twist d": -84,
+     "conductors": [
+      853776,
+      853776
+     ],
+     "G pi^2 / (L(E_d,1) L(E_dD,1))": "231/128",
+     "L-value relation": true
+    }
+   },
+   {
+    "t": 15,
+    "D": 161,
+    "twist d": -7,
+    "conductors": [
+     388815,
+     388815
+    ],
+    "G pi^2 / (real period of E_d x real period of E_dD)": "161/4",
+    "signs": [
+     -1,
+     1
+    ],
+    "L-value relation": false,
+    "note": "a value at s = 1 is zero by the sign of the functional equation"
+   },
+   {
+    "t": 16,
+    "D": 12,
+    "twist d": 1,
+    "conductors": [
+     36,
+     144
+    ],
+    "G pi^2 / (real period of E_d x real period of E_dD)": "1/4",
+    "signs": [
+     1,
+     1
+    ],
+    "L(E_d, 1), L(E_dD, 1)": [
+     0.7010910526627271,
+     1.2143253239437908
+    ],
+    "G pi^2 / (L(E_d,1) L(E_dD,1))": "3/4",
+    "L-value relation": true
+   },
+   {
+    "t": 17,
+    "D": 1,
+    "twist d": 1,
+    "conductors": [
+     17,
+     17
+    ],
+    "G pi^2 / (real period of E_d x real period of E_dD)": "1/4",
+    "signs": [
+     1,
+     1
+    ],
+    "L(E_d, 1), L(E_dD, 1)": [
+     0.38676993838778007,
+     0.38676993838778007
+    ],
+    "G pi^2 / (L(E_d,1) L(E_dD,1))": "4",
+    "L-value relation": true
+   },
+   {
+    "t": 18,
+    "D": 65,
+    "twist d": -4,
+    "conductors": [
+     202800,
+     202800
+    ],
+    "G pi^2 / (real period of E_d x real period of E_dD)": "65/2",
+    "signs": [
+     1,
+     -1
+    ],
+    "L-value relation": false,
+    "note": "a value at s = 1 is zero by the sign of the functional equation",
+    "next pair with both signs +1": {
+     "twist d": -3,
+     "conductors": [
+      304200,
+      304200
+     ],
+     "G pi^2 / (L(E_d,1) L(E_dD,1))": "65/384",
+     "L-value relation": true
+    }
+   },
+   {
+    "t": 19,
+    "D": 33,
+    "twist d": 1,
+    "conductors": [
+     20691,
+     20691
+    ],
+    "G pi^2 / (real period of E_d x real period of E_dD)": "33/4",
+    "signs": [
+     -1,
+     1
+    ],
+    "L-value relation": false,
+    "note": "a value at s = 1 is zero by the sign of the functional equation",
+    "next pair with both signs +1": {
+     "twist d": 57,
+     "conductors": [
+      393129,
+      393129
+     ],
+     "G pi^2 / (L(E_d,1) L(E_dD,1))": "209/192",
+     "L-value relation": true
+    }
+   },
+   {
+    "t": 20,
+    "D": 21,
+    "twist d": -3,
+    "conductors": [
+     8820,
+     8820
+    ],
+    "G pi^2 / (real period of E_d x real period of E_dD)": "21/4",
+    "signs": [
+     1,
+     1
+    ],
+    "L(E_d, 1), L(E_dD, 1)": [
+     1.5318862191162195,
+     3.0085648093541932
+    ],
+    "G pi^2 / (L(E_d,1) L(E_dD,1))": "7/64",
+    "L-value relation": true
+   },
+   {
+    "t": 21,
+    "D": 377,
+    "twist d": -3,
+    "conductors": [
+     8954127,
+     8954127
+    ],
+    "G pi^2 / (real period of E_d x real period of E_dD)": "1131/4",
+    "signs": [
+     -1,
+     1
+    ],
+    "L-value relation": false,
+    "note": "a value at s = 1 is zero by the sign of the functional equation"
+   },
+   {
+    "t": 22,
+    "D": 105,
+    "twist d": -3,
+    "conductors": [
+     970200,
+     970200
+    ],
+    "G pi^2 / (real period of E_d x real period of E_dD)": "105/2",
+    "signs": [
+     1,
+     -1
+    ],
+    "L-value relation": false,
+    "note": "a value at s = 1 is zero by the sign of the functional equation"
+   },
+   {
+    "t": 23,
+    "D": 465,
+    "twist d": -3,
+    "conductors": [
+     4973175,
+     4973175
+    ],
+    "G pi^2 / (real period of E_d x real period of E_dD)": "465/4",
+    "signs": [
+     -1,
+     1
+    ],
+    "L-value relation": false,
+    "note": "a value at s = 1 is zero by the sign of the functional equation"
+   },
+   {
+    "t": 24,
+    "D": 8,
+    "twist d": 1,
+    "conductors": [
+     768,
+     768
+    ],
+    "G pi^2 / (real period of E_d x real period of E_dD)": "1/2",
+    "signs": [
+     1,
+     1
+    ],
+    "L(E_d, 1), L(E_dD, 1)": [
+     2.17265616621035,
+     1.536299908314105
+    ],
+    "G pi^2 / (L(E_d,1) L(E_dD,1))": "1/8",
+    "L-value relation": true
+   }
+  ],
+  "summary": {
+   "period relation": [
+    16,
+    16
+   ],
+   "L-value relation": [
+    8,
+    16
+   ],
+   "one value zero by sign": 8,
+   "of these, relation with the next pair of twists": [
+    4,
+    4
+   ]
+  }
+ },
+ "moments": {
+  "primes": [
+   5,
+   2000
+  ],
+  "rows": [
+   {
+    "family": "pcu",
+    "t": 0,
+    "primes": 301,
+    "moments 1 to 4": [
+     -0.037,
+     1.897,
+     2.661,
+     8.989
+    ],
+    "primes with a = 0": 153,
+    "least and greatest x": [
+     -1.0,
+     2.991
+    ]
+   },
+   {
+    "family": "pcu",
+    "t": 1,
+    "primes": 299,
+    "moments 1 to 4": [
+     -0.019,
+     0.965,
+     -0.015,
+     2.814
+    ],
+    "primes with a = 0": 10,
+    "least and greatest x": [
+     -2.826,
+     2.812
+    ]
+   },
+   {
+    "family": "pcu",
+    "t": 3,
+    "primes": 300,
+    "moments 1 to 4": [
+     0.976,
+     1.9,
+     3.702,
+     9.075
+    ],
+    "primes with a = 0": 152,
+    "least and greatest x": [
+     -0.993,
+     2.988
+    ]
+   },
+   {
+    "family": "pcu",
+    "t": 4,
+    "primes": 300,
+    "moments 1 to 4": [
+     -0.012,
+     0.984,
+     -0.083,
+     2.784
+    ],
+    "primes with a = 0": 9,
+    "least and greatest x": [
+     -2.711,
+     2.639
+    ]
+   },
+   {
+    "family": "pcu",
+    "t": 5,
+    "primes": 299,
+    "moments 1 to 4": [
+     -0.04,
+     0.914,
+     -0.169,
+     2.609
+    ],
+    "primes with a = 0": 15,
+    "least and greatest x": [
+     -2.806,
+     2.742
+    ]
+   },
+   {
+    "family": "pcu",
+    "t": 7,
+    "primes": 299,
+    "moments 1 to 4": [
+     -0.013,
+     0.961,
+     -0.102,
+     2.777
+    ],
+    "primes with a = 0": 14,
+    "least and greatest x": [
+     -2.822,
+     2.896
+    ]
+   },
+   {
+    "family": "pcu",
+    "t": 8,
+    "primes": 299,
+    "moments 1 to 4": [
+     -0.037,
+     1.086,
+     -0.356,
+     3.433
+    ],
+    "primes with a = 0": 10,
+    "least and greatest x": [
+     -2.851,
+     2.759
+    ]
+   },
+   {
+    "family": "pcu",
+    "t": 9,
+    "primes": 298,
+    "moments 1 to 4": [
+     -0.028,
+     0.986,
+     -0.2,
+     2.802
+    ],
+    "primes with a = 0": 9,
+    "least and greatest x": [
+     -2.965,
+     2.682
+    ]
+   },
+   {
+    "family": "pcu",
+    "t": 10,
+    "primes": 301,
+    "moments 1 to 4": [
+     -0.03,
+     1.819,
+     -0.357,
+     8.436
+    ],
+    "primes with a = 0": 157,
+    "least and greatest x": [
+     -2.981,
+     2.961
+    ]
+   },
+   {
+    "family": "pcu",
+    "t": 11,
+    "primes": 298,
+    "moments 1 to 4": [
+     -0.062,
+     0.943,
+     -0.147,
+     2.463
+    ],
+    "primes with a = 0": 19,
+    "least and greatest x": [
+     -2.846,
+     2.378
+    ]
+   },
+   {
+    "family": "pcu",
+    "t": 12,
+    "primes": 299,
+    "moments 1 to 4": [
+     -0.012,
+     0.945,
+     -0.102,
+     2.506
+    ],
+    "primes with a = 0": 12,
+    "least and greatest x": [
+     -2.753,
+     2.431
+    ]
+   },
+   {
+    "family": "pcu",
+    "t": 13,
+    "primes": 297,
+    "moments 1 to 4": [
+     0.008,
+     0.982,
+     -0.003,
+     2.926
+    ],
+    "primes with a = 0": 8,
+    "least and greatest x": [
+     -2.507,
+     2.866
+    ]
+   },
+   {
+    "family": "pcu",
+    "t": 14,
+    "primes": 300,
+    "moments 1 to 4": [
+     0.033,
+     0.914,
+     0.098,
+     2.21
+    ],
+    "primes with a = 0": 12,
+    "least and greatest x": [
+     -2.642,
+     2.714
+    ]
+   },
+   {
+    "family": "pcu",
+    "t": 15,
+    "primes": 298,
+    "moments 1 to 4": [
+     -0.078,
+     1.089,
+     -0.392,
+     3.196
+    ],
+    "primes with a = 0": 14,
+    "least and greatest x": [
+     -2.632,
+     2.512
+    ]
+   },
+   {
+    "family": "pcu",
+    "t": 16,
+    "primes": 298,
+    "moments 1 to 4": [
+     0.0,
+     0.959,
+     -0.022,
+     2.865
+    ],
+    "primes with a = 0": 18,
+    "least and greatest x": [
+     -2.888,
+     2.714
+    ]
+   },
+   {
+    "family": "pcu",
+    "t": 17,
+    "primes": 297,
+    "moments 1 to 4": [
+     0.049,
+     1.008,
+     0.162,
+     2.721
+    ],
+    "primes with a = 0": 16,
+    "least and greatest x": [
+     -2.731,
+     2.561
+    ]
+   },
+   {
+    "family": "pcu",
+    "t": 18,
+    "primes": 300,
+    "moments 1 to 4": [
+     -0.019,
+     1.957,
+     -0.24,
+     9.712
+    ],
+    "primes with a = 0": 156,
+    "least and greatest x": [
+     -2.99,
+     2.975
+    ]
+   },
+   {
+    "family": "pcu",
+    "t": 19,
+    "primes": 297,
+    "moments 1 to 4": [
+     -0.045,
+     0.978,
+     -0.116,
+     2.919
+    ],
+    "primes with a = 0": 13,
+    "least and greatest x": [
+     -2.877,
+     2.561
+    ]
+   },
+   {
+    "family": "pcu",
+    "t": 20,
+    "primes": 298,
+    "moments 1 to 4": [
+     0.002,
+     0.872,
+     -0.08,
+     2.259
+    ],
+    "primes with a = 0": 16,
+    "least and greatest x": [
+     -2.607,
+     2.479
+    ]
+   },
+   {
+    "family": "pcu",
+    "t": 21,
+    "primes": 298,
+    "moments 1 to 4": [
+     -0.024,
+     0.97,
+     -0.046,
+     2.888
+    ],
+    "primes with a = 0": 14,
+    "least and greatest x": [
+     -2.839,
+     2.593
+    ]
+   },
+   {
+    "family": "pcu",
+    "t": 22,
+    "primes": 299,
+    "moments 1 to 4": [
+     0.054,
+     0.98,
+     0.123,
+     2.674
+    ],
+    "primes with a = 0": 12,
+    "least and greatest x": [
+     -2.844,
+     2.834
+    ]
+   },
+   {
+    "family": "pcu",
+    "t": 23,
+    "primes": 297,
+    "moments 1 to 4": [
+     -0.064,
+     0.931,
+     -0.014,
+     2.432
+    ],
+    "primes with a = 0": 16,
+    "least and greatest x": [
+     -2.648,
+     2.706
+    ]
+   },
+   {
+    "family": "pcu",
+    "t": 24,
+    "primes": 298,
+    "moments 1 to 4": [
+     -0.028,
+     0.743,
+     0.066,
+     1.358
+    ],
+    "primes with a = 0": 8,
+    "least and greatest x": [
+     -2.113,
+     2.565
+    ]
+   },
+   {
+    "family": "bcu",
+    "t": 1,
+    "primes": 300,
+    "moments 1 to 4": [
+     0.983,
+     1.888,
+     3.664,
+     9.002
+    ],
+    "primes with a = 0": 158,
+    "least and greatest x": [
+     -0.997,
+     2.983
+    ]
+   },
+   {
+    "family": "bcu",
+    "t": 2,
+    "primes": 300,
+    "moments 1 to 4": [
+     -0.035,
+     0.945,
+     -0.197,
+     2.63
+    ],
+    "primes with a = 0": 10,
+    "least and greatest x": [
+     -2.679,
+     2.582
+    ]
+   },
+   {
+    "family": "bcu",
+    "t": 3,
+    "primes": 299,
+    "moments 1 to 4": [
+     -0.003,
+     0.855,
+     -0.206,
+     2.282
+    ],
+    "primes with a = 0": 13,
+    "least and greatest x": [
+     -2.912,
+     2.94
+    ]
+   },
+   {
+    "family": "bcu",
+    "t": 4,
+    "primes": 301,
+    "moments 1 to 4": [
+     0.988,
+     1.912,
+     3.715,
+     9.079
+    ],
+    "primes with a = 0": 153,
+    "least and greatest x": [
+     -0.997,
+     2.992
+    ]
+   },
+   {
+    "family": "bcu",
+    "t": 5,
+    "primes": 299,
+    "moments 1 to 4": [
+     -0.057,
+     0.956,
+     -0.133,
+     2.842
+    ],
+    "primes with a = 0": 11,
+    "least and greatest x": [
+     -2.628,
+     2.886
+    ]
+   },
+   {
+    "family": "bcu",
+    "t": 6,
+    "primes": 300,
+    "moments 1 to 4": [
+     -0.007,
+     1.007,
+     -0.173,
+     2.996
+    ],
+    "primes with a = 0": 11,
+    "least and greatest x": [
+     -2.853,
+     2.839
+    ]
+   },
+   {
+    "family": "bcu",
+    "t": 7,
+    "primes": 299,
+    "moments 1 to 4": [
+     -0.052,
+     0.917,
+     -0.205,
+     2.506
+    ],
+    "primes with a = 0": 14,
+    "least and greatest x": [
+     -2.689,
+     2.693
+    ]
+   },
+   {
+    "family": "bcu",
+    "t": 9,
+    "primes": 300,
+    "moments 1 to 4": [
+     -0.021,
+     0.97,
+     -0.17,
+     2.843
+    ],
+    "primes with a = 0": 14,
+    "least and greatest x": [
+     -2.779,
+     2.568
+    ]
+   },
+   {
+    "family": "bcu",
+    "t": 10,
+    "primes": 300,
+    "moments 1 to 4": [
+     -0.027,
+     0.935,
+     0.818,
+     2.54
+    ],
+    "primes with a = 0": 5,
+    "least and greatest x": [
+     -1.0,
+     2.925
+    ]
+   },
+   {
+    "family": "bcu",
+    "t": 11,
+    "primes": 299,
+    "moments 1 to 4": [
+     -0.033,
+     1.055,
+     -0.307,
+     3.391
+    ],
+    "primes with a = 0": 10,
+    "least and greatest x": [
+     -2.849,
+     2.952
+    ]
+   },
+   {
+    "family": "bcu",
+    "t": 12,
+    "primes": 300,
+    "moments 1 to 4": [
+     -0.037,
+     0.871,
+     -0.161,
+     2.45
+    ],
+    "primes with a = 0": 6,
+    "least and greatest x": [
+     -2.884,
+     2.738
+    ]
+   },
+   {
+    "family": "bcu",
+    "t": 13,
+    "primes": 298,
+    "moments 1 to 4": [
+     -0.051,
+     0.976,
+     -0.004,
+     2.896
+    ],
+    "primes with a = 0": 13,
+    "least and greatest x": [
+     -2.952,
+     2.863
+    ]
+   },
+   {
+    "family": "bcu",
+    "t": 14,
+    "primes": 299,
+    "moments 1 to 4": [
+     -0.105,
+     1.004,
+     -0.404,
+     3.202
+    ],
+    "primes with a = 0": 10,
+    "least and greatest x": [
+     -2.848,
+     2.722
+    ]
+   },
+   {
+    "family": "bcu",
+    "t": 15,
+    "primes": 298,
+    "moments 1 to 4": [
+     0.005,
+     1.0,
+     -0.105,
+     2.826
+    ],
+    "primes with a = 0": 14,
+    "least and greatest x": [
+     -2.779,
+     2.772
+    ]
+   },
+   {
+    "family": "bcu",
+    "t": 16,
+    "primes": 301,
+    "moments 1 to 4": [
+     -0.043,
+     1.912,
+     -0.223,
+     9.079
+    ],
+    "primes with a = 0": 153,
+    "least and greatest x": [
+     -2.992,
+     2.974
+    ]
+   },
+   {
+    "family": "bcu",
+    "t": 17,
+    "primes": 299,
+    "moments 1 to 4": [
+     -0.061,
+     0.938,
+     0.754,
+     2.445
+    ],
+    "primes with a = 0": 8,
+    "least and greatest x": [
+     -1.0,
+     2.722
+    ]
+   },
+   {
+    "family": "bcu",
+    "t": 18,
+    "primes": 299,
+    "moments 1 to 4": [
+     -0.085,
+     1.024,
+     -0.391,
+     2.955
+    ],
+    "primes with a = 0": 14,
+    "least and greatest x": [
+     -2.895,
+     2.504
+    ]
+   },
+   {
+    "family": "bcu",
+    "t": 19,
+    "primes": 299,
+    "moments 1 to 4": [
+     -0.1,
+     1.038,
+     -0.372,
+     3.411
+    ],
+    "primes with a = 0": 13,
+    "least and greatest x": [
+     -2.876,
+     2.849
+    ]
+   },
+   {
+    "family": "bcu",
+    "t": 20,
+    "primes": 299,
+    "moments 1 to 4": [
+     -0.006,
+     0.976,
+     -0.021,
+     2.955
+    ],
+    "primes with a = 0": 10,
+    "least and greatest x": [
+     -2.867,
+     2.81
+    ]
+   },
+   {
+    "family": "bcu",
+    "t": 21,
+    "primes": 298,
+    "moments 1 to 4": [
+     -0.035,
+     0.975,
+     -0.295,
+     2.679
+    ],
+    "primes with a = 0": 12,
+    "least and greatest x": [
+     -2.885,
+     2.534
+    ]
+   },
+   {
+    "family": "bcu",
+    "t": 22,
+    "primes": 298,
+    "moments 1 to 4": [
+     0.054,
+     1.008,
+     0.184,
+     3.16
+    ],
+    "primes with a = 0": 14,
+    "least and greatest x": [
+     -2.755,
+     2.866
+    ]
+   },
+   {
+    "family": "bcu",
+    "t": 23,
+    "primes": 298,
+    "moments 1 to 4": [
+     0.017,
+     1.021,
+     0.301,
+     3.132
+    ],
+    "primes with a = 0": 10,
+    "least and greatest x": [
+     -2.85,
+     2.913
+    ]
+   },
+   {
+    "family": "bcu",
+    "t": 24,
+    "primes": 301,
+    "moments 1 to 4": [
+     -0.008,
+     0.901,
+     -0.061,
+     2.367
+    ],
+    "primes with a = 0": 10,
+    "least and greatest x": [
+     -2.896,
+     2.756
+    ]
+   },
+   {
+    "family": "fcu",
+    "t": -13,
+    "primes": 299,
+    "moments 1 to 4": [
+     0.003,
+     0.993,
+     -0.027,
+     2.67
+    ],
+    "primes with a = 0": 11,
+    "least and greatest x": [
+     -2.647,
+     2.735
+    ]
+   },
+   {
+    "family": "fcu",
+    "t": -12,
+    "primes": 301,
+    "moments 1 to 4": [
+     -0.035,
+     1.954,
+     -0.308,
+     9.605
+    ],
+    "primes with a = 0": 152,
+    "least and greatest x": [
+     -2.996,
+     2.981
+    ]
+   },
+   {
+    "family": "fcu",
+    "t": -11,
+    "primes": 298,
+    "moments 1 to 4": [
+     -0.046,
+     0.981,
+     -0.056,
+     2.694
+    ],
+    "primes with a = 0": 14,
+    "least and greatest x": [
+     -2.803,
+     2.862
+    ]
+   },
+   {
+    "family": "fcu",
+    "t": -10,
+    "primes": 299,
+    "moments 1 to 4": [
+     -0.011,
+     0.923,
+     0.115,
+     2.592
+    ],
+    "primes with a = 0": 17,
+    "least and greatest x": [
+     -2.878,
+     2.7
+    ]
+   },
+   {
+    "family": "fcu",
+    "t": -9,
+    "primes": 299,
+    "moments 1 to 4": [
+     -0.028,
+     0.993,
+     0.0,
+     3.041
+    ],
+    "primes with a = 0": 15,
+    "least and greatest x": [
+     -2.797,
+     2.8
+    ]
+   },
+   {
+    "family": "fcu",
+    "t": -8,
+    "primes": 300,
+    "moments 1 to 4": [
+     0.019,
+     0.929,
+     -0.143,
+     2.652
+    ],
+    "primes with a = 0": 14,
+    "least and greatest x": [
+     -2.808,
+     2.846
+    ]
+   },
+   {
+    "family": "fcu",
+    "t": -7,
+    "primes": 299,
+    "moments 1 to 4": [
+     -0.016,
+     0.969,
+     -0.011,
+     2.682
+    ],
+    "primes with a = 0": 12,
+    "least and greatest x": [
+     -2.775,
+     2.456
+    ]
+   },
+   {
+    "family": "fcu",
+    "t": -6,
+    "primes": 301,
+    "moments 1 to 4": [
+     -0.036,
+     1.897,
+     -0.186,
+     8.989
+    ],
+    "primes with a = 0": 153,
+    "least and greatest x": [
+     -2.991,
+     2.974
+    ]
+   },
+   {
+    "family": "fcu",
+    "t": -5,
+    "primes": 299,
+    "moments 1 to 4": [
+     -0.028,
+     0.971,
+     -0.18,
+     2.773
+    ],
+    "primes with a = 0": 14,
+    "least and greatest x": [
+     -2.943,
+     2.638
+    ]
+   },
+   {
+    "family": "fcu",
+    "t": -3,
+    "primes": 300,
+    "moments 1 to 4": [
+     -0.034,
+     1.9,
+     -0.269,
+     9.075
+    ],
+    "primes with a = 0": 152,
+    "least and greatest x": [
+     -2.988,
+     2.969
+    ]
+   },
+   {
+    "family": "fcu",
+    "t": -2,
+    "primes": 300,
+    "moments 1 to 4": [
+     -0.01,
+     0.914,
+     -0.123,
+     2.61
+    ],
+    "primes with a = 0": 4,
+    "least and greatest x": [
+     -2.683,
+     2.586
+    ]
+   },
+   {
+    "family": "fcu",
+    "t": -1,
+    "primes": 300,
+    "moments 1 to 4": [
+     0.006,
+     0.993,
+     -0.024,
+     2.665
+    ],
+    "primes with a = 0": 12,
+    "least and greatest x": [
+     -2.647,
+     2.735
+    ]
+   },
+   {
+    "family": "fcu",
+    "t": 1,
+    "primes": 299,
+    "moments 1 to 4": [
+     -0.027,
+     0.925,
+     -0.019,
+     2.54
+    ],
+    "primes with a = 0": 12,
+    "least and greatest x": [
+     -2.913,
+     2.693
+    ]
+   },
+   {
+    "family": "fcu",
+    "t": 2,
+    "primes": 300,
+    "moments 1 to 4": [
+     -0.032,
+     0.945,
+     0.034,
+     2.422
+    ],
+    "primes with a = 0": 9,
+    "least and greatest x": [
+     -2.927,
+     2.64
+    ]
+   },
+   {
+    "family": "fcu",
+    "t": 3,
+    "primes": 300,
+    "moments 1 to 4": [
+     -0.042,
+     0.897,
+     -0.155,
+     2.538
+    ],
+    "primes with a = 0": 6,
+    "least and greatest x": [
+     -2.859,
+     2.637
+    ]
+   },
+   {
+    "family": "fcu",
+    "t": 4,
+    "primes": 301,
+    "moments 1 to 4": [
+     0.987,
+     1.882,
+     3.617,
+     8.786
+    ],
+    "primes with a = 0": 157,
+    "least and greatest x": [
+     -0.998,
+     2.995
+    ]
+   },
+   {
+    "family": "fcu",
+    "t": 5,
+    "primes": 299,
+    "moments 1 to 4": [
+     -0.05,
+     0.888,
+     -0.031,
+     2.351
+    ],
+    "primes with a = 0": 17,
+    "least and greatest x": [
+     -2.701,
+     2.719
+    ]
+   },
+   {
+    "family": "fcu",
+    "t": 6,
+    "primes": 300,
+    "moments 1 to 4": [
+     -0.008,
+     1.023,
+     0.118,
+     3.025
+    ],
+    "primes with a = 0": 6,
+    "least and greatest x": [
+     -2.595,
+     2.772
+    ]
+   },
+   {
+    "family": "fcu",
+    "t": 7,
+    "primes": 298,
+    "moments 1 to 4": [
+     -0.031,
+     1.118,
+     -0.041,
+     3.572
+    ],
+    "primes with a = 0": 13,
+    "least and greatest x": [
+     -2.639,
+     2.82
+    ]
+   },
+   {
+    "family": "fcu",
+    "t": 8,
+    "primes": 301,
+    "moments 1 to 4": [
+     0.011,
+     0.892,
+     -0.085,
+     2.195
+    ],
+    "primes with a = 0": 11,
+    "least and greatest x": [
+     -2.613,
+     2.604
+    ]
+   },
+   {
+    "family": "fcu",
+    "t": 9,
+    "primes": 300,
+    "moments 1 to 4": [
+     -0.0,
+     0.91,
+     -0.071,
+     2.341
+    ],
+    "primes with a = 0": 10,
+    "least and greatest x": [
+     -2.906,
+     2.848
+    ]
+   },
+   {
+    "family": "fcu",
+    "t": 10,
+    "primes": 299,
+    "moments 1 to 4": [
+     -0.001,
+     1.016,
+     -0.105,
+     3.253
+    ],
+    "primes with a = 0": 14,
+    "least and greatest x": [
+     -2.807,
+     2.832
+    ]
+   },
+   {
+    "family": "fcu",
+    "t": 11,
+    "primes": 299,
+    "moments 1 to 4": [
+     0.002,
+     1.017,
+     -0.102,
+     3.247
+    ],
+    "primes with a = 0": 15,
+    "least and greatest x": [
+     -2.893,
+     2.792
+    ]
+   },
+   {
+    "family": "fcu",
+    "t": 13,
+    "primes": 299,
+    "moments 1 to 4": [
+     0.033,
+     0.868,
+     0.167,
+     2.44
+    ],
+    "primes with a = 0": 7,
+    "least and greatest x": [
+     -2.783,
+     2.717
+    ]
+   },
+   {
+    "family": "fcu",
+    "t": 14,
+    "primes": 300,
+    "moments 1 to 4": [
+     -0.017,
+     0.983,
+     0.005,
+     2.835
+    ],
+    "primes with a = 0": 13,
+    "least and greatest x": [
+     -2.65,
+     2.654
+    ]
+   },
+   {
+    "family": "fcu",
+    "t": 15,
+    "primes": 299,
+    "moments 1 to 4": [
+     0.03,
+     0.884,
+     0.085,
+     2.214
+    ],
+    "primes with a = 0": 12,
+    "least and greatest x": [
+     -2.602,
+     2.785
+    ]
+   },
+   {
+    "family": "fcu",
+    "t": 16,
+    "primes": 300,
+    "moments 1 to 4": [
+     0.001,
+     0.951,
+     0.887,
+     2.612
+    ],
+    "primes with a = 0": 6,
+    "least and greatest x": [
+     -1.0,
+     2.874
+    ]
+   },
+   {
+    "family": "fcu",
+    "t": 17,
+    "primes": 298,
+    "moments 1 to 4": [
+     0.036,
+     0.904,
+     0.148,
+     2.271
+    ],
+    "primes with a = 0": 12,
+    "least and greatest x": [
+     -2.724,
+     2.759
+    ]
+   },
+   {
+    "family": "fcu",
+    "t": 18,
+    "primes": 300,
+    "moments 1 to 4": [
+     0.032,
+     0.913,
+     0.1,
+     2.072
+    ],
+    "primes with a = 0": 8,
+    "least and greatest x": [
+     -2.35,
+     2.533
+    ]
+   },
+   {
+    "family": "fcu",
+    "t": 19,
+    "primes": 298,
+    "moments 1 to 4": [
+     0.099,
+     0.976,
+     0.26,
+     2.642
+    ],
+    "primes with a = 0": 13,
+    "least and greatest x": [
+     -2.621,
+     2.64
+    ]
+   },
+   {
+    "family": "fcu",
+    "t": 20,
+    "primes": 300,
+    "moments 1 to 4": [
+     -0.016,
+     0.909,
+     -0.113,
+     2.133
+    ],
+    "primes with a = 0": 10,
+    "least and greatest x": [
+     -2.834,
+     2.61
+    ]
+   },
+   {
+    "family": "fcu",
+    "t": 21,
+    "primes": 299,
+    "moments 1 to 4": [
+     -0.028,
+     0.993,
+     0.0,
+     3.041
+    ],
+    "primes with a = 0": 15,
+    "least and greatest x": [
+     -2.797,
+     2.8
+    ]
+   },
+   {
+    "family": "fcu",
+    "t": 22,
+    "primes": 298,
+    "moments 1 to 4": [
+     0.061,
+     0.904,
+     0.128,
+     2.651
+    ],
+    "primes with a = 0": 13,
+    "least and greatest x": [
+     -2.736,
+     2.766
+    ]
+   },
+   {
+    "family": "fcu",
+    "t": 23,
+    "primes": 299,
+    "moments 1 to 4": [
+     -0.042,
+     1.02,
+     -0.036,
+     3.063
+    ],
+    "primes with a = 0": 20,
+    "least and greatest x": [
+     -2.89,
+     2.706
+    ]
+   },
+   {
+    "family": "fcu",
+    "t": 24,
+    "primes": 300,
+    "moments 1 to 4": [
+     -0.018,
+     0.971,
+     0.118,
+     2.787
+    ],
+    "primes with a = 0": 8,
+    "least and greatest x": [
+     -2.404,
+     2.766
+    ]
+   },
+   {
+    "family": "fcu",
+    "t": 25,
+    "primes": 298,
+    "moments 1 to 4": [
+     -0.066,
+     0.948,
+     -0.306,
+     2.847
+    ],
+    "primes with a = 0": 11,
+    "least and greatest x": [
+     -2.901,
+     2.702
+    ]
+   },
+   {
+    "family": "fcu",
+    "t": 26,
+    "primes": 298,
+    "moments 1 to 4": [
+     0.079,
+     1.073,
+     0.516,
+     3.063
+    ],
+    "primes with a = 0": 14,
+    "least and greatest x": [
+     -2.484,
+     2.879
+    ]
+   },
+   {
+    "family": "fcu",
+    "t": 27,
+    "primes": 299,
+    "moments 1 to 4": [
+     0.022,
+     0.925,
+     0.056,
+     2.492
+    ],
+    "primes with a = 0": 10,
+    "least and greatest x": [
+     -2.641,
+     2.582
+    ]
+   },
+   {
+    "family": "fcu",
+    "t": 28,
+    "primes": 300,
+    "moments 1 to 4": [
+     -0.01,
+     0.914,
+     -0.123,
+     2.61
+    ],
+    "primes with a = 0": 4,
+    "least and greatest x": [
+     -2.683,
+     2.586
+    ]
+   },
+   {
+    "family": "fcu",
+    "t": 29,
+    "primes": 298,
+    "moments 1 to 4": [
+     -0.002,
+     0.88,
+     -0.105,
+     2.311
+    ],
+    "primes with a = 0": 15,
+    "least and greatest x": [
+     -2.714,
+     2.633
+    ]
+   },
+   {
+    "family": "fcu",
+    "t": 30,
+    "primes": 299,
+    "moments 1 to 4": [
+     0.042,
+     0.953,
+     0.033,
+     2.985
+    ],
+    "primes with a = 0": 13,
+    "least and greatest x": [
+     -2.89,
+     2.743
+    ]
+   },
+   {
+    "family": "fcu",
+    "t": 31,
+    "primes": 297,
+    "moments 1 to 4": [
+     -0.027,
+     0.931,
+     -0.249,
+     2.716
+    ],
+    "primes with a = 0": 11,
+    "least and greatest x": [
+     -2.823,
+     2.535
+    ]
+   },
+   {
+    "family": "fcu",
+    "t": 32,
+    "primes": 300,
+    "moments 1 to 4": [
+     -0.008,
+     0.911,
+     -0.026,
+     2.246
+    ],
+    "primes with a = 0": 17,
+    "least and greatest x": [
+     -2.583,
+     2.352
+    ]
+   },
+   {
+    "family": "fcu",
+    "t": 33,
+    "primes": 298,
+    "moments 1 to 4": [
+     0.038,
+     1.032,
+     -0.007,
+     2.982
+    ],
+    "primes with a = 0": 15,
+    "least and greatest x": [
+     -2.873,
+     2.507
+    ]
+   },
+   {
+    "family": "fcu",
+    "t": 34,
+    "primes": 298,
+    "moments 1 to 4": [
+     -0.057,
+     1.056,
+     -0.148,
+     2.995
+    ],
+    "primes with a = 0": 8,
+    "least and greatest x": [
+     -2.641,
+     2.81
+    ]
+   },
+   {
+    "family": "fcu",
+    "t": 35,
+    "primes": 297,
+    "moments 1 to 4": [
+     -0.056,
+     0.817,
+     -0.245,
+     2.228
+    ],
+    "primes with a = 0": 18,
+    "least and greatest x": [
+     -2.788,
+     2.516
+    ]
+   },
+   {
+    "family": "fcu",
+    "t": 36,
+    "primes": 300,
+    "moments 1 to 4": [
+     -0.024,
+     0.968,
+     -0.21,
+     2.843
+    ],
+    "primes with a = 0": 10,
+    "least and greatest x": [
+     -2.775,
+     2.772
+    ]
+   },
+   {
+    "family": "fcu",
+    "t": 37,
+    "primes": 298,
+    "moments 1 to 4": [
+     -0.045,
+     0.933,
+     0.057,
+     2.701
+    ],
+    "primes with a = 0": 5,
+    "least and greatest x": [
+     -2.963,
+     2.772
+    ]
+   }
+  ],
+  "summary": {
+   "pcu": {
+    "energies": 23,
+    "second moment above 1.5": {
+     "0": [
+      -0.037,
+      1.897,
+      2.661,
+      8.989
+     ],
+     "3": [
+      0.976,
+      1.9,
+      3.702,
+      9.075
+     ],
+     "10": [
+      -0.03,
+      1.819,
+      -0.357,
+      8.436
+     ],
+     "18": [
+      -0.019,
+      1.957,
+      -0.24,
+      9.712
+     ]
+    },
+    "second moment above 1.5: primes with a = 0, of": {
+     "0": [
+      153,
+      301
+     ],
+     "3": [
+      152,
+      300
+     ],
+     "10": [
+      157,
+      301
+     ],
+     "18": [
+      156,
+      300
+     ]
+    },
+    "the others: most primes with a = 0": 19,
+    "the others: range of the second moment": [
+     0.743,
+     1.089
+    ],
+    "the others: mean of moments 1 to 4": [
+     -0.017,
+     0.958,
+     -0.074,
+     2.665
+    ],
+    "the others: range of the fourth moment": [
+     1.358,
+     3.433
+    ]
+   },
+   "bcu": {
+    "energies": 23,
+    "second moment above 1.5": {
+     "1": [
+      0.983,
+      1.888,
+      3.664,
+      9.002
+     ],
+     "4": [
+      0.988,
+      1.912,
+      3.715,
+      9.079
+     ],
+     "16": [
+      -0.043,
+      1.912,
+      -0.223,
+      9.079
+     ]
+    },
+    "second moment above 1.5: primes with a = 0, of": {
+     "1": [
+      158,
+      300
+     ],
+     "4": [
+      153,
+      301
+     ],
+     "16": [
+      153,
+      301
+     ]
+    },
+    "the others: most primes with a = 0": 14,
+    "the others: range of the second moment": [
+     0.855,
+     1.055
+    ],
+    "the others: mean of moments 1 to 4": [
+     -0.032,
+     0.969,
+     -0.057,
+     2.825
+    ],
+    "the others: range of the fourth moment": [
+     2.282,
+     3.411
+    ]
+   },
+   "fcu": {
+    "energies": 48,
+    "second moment above 1.5": {
+     "-12": [
+      -0.035,
+      1.954,
+      -0.308,
+      9.605
+     ],
+     "-6": [
+      -0.036,
+      1.897,
+      -0.186,
+      8.989
+     ],
+     "-3": [
+      -0.034,
+      1.9,
+      -0.269,
+      9.075
+     ],
+     "4": [
+      0.987,
+      1.882,
+      3.617,
+      8.786
+     ]
+    },
+    "second moment above 1.5: primes with a = 0, of": {
+     "-12": [
+      152,
+      301
+     ],
+     "-6": [
+      153,
+      301
+     ],
+     "-3": [
+      152,
+      300
+     ],
+     "4": [
+      157,
+      301
+     ]
+    },
+    "the others: most primes with a = 0": 20,
+    "the others: range of the second moment": [
+     0.817,
+     1.118
+    ],
+    "the others: mean of moments 1 to 4": [
+     -0.005,
+     0.953,
+     0.002,
+     2.674
+    ],
+    "the others: range of the fourth moment": [
+     2.072,
+     3.572
+    ]
+   }
+  }
+ }
+}

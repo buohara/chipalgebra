@@ -87,7 +87,9 @@ A part that fails for some system is a result, and it is recorded with the syste
 
 **The table so far.** The rows are ordered by the dimension of the mesh and then by degree, which together play
 the part of the period. Within a row the systems are grouped by the family of their equation. A cell marked open
-has not been measured. The rows for 3D, spacetime and the 5D mesh are being worked on now.
+has not been measured. Six agents mined the 3D crystals, the free and gauge fields in 4D and the 5D mesh on
+18 December 2026. Their findings are in [mining](mining/) and are not yet folded into this table or into the
+parts above.
 
 | Mesh | Degree | Family | Systems | Transitions | Group |
 |---|---|---|---|---|---|
@@ -101,6 +103,131 @@ has not been measured. The rows for 3D, spacetime and the 5D mesh are being work
 | 5D mesh of the conformal algebra | 5 | free field: u₁ + … + u₅ = M | made-up theories | M = ±10, ±6, ±2 | open |
 
 The strip of each plane system, with the L-function between its transitions, is in [kb/INDEX.md](kb/INDEX.md).
+
+**The search for elements.** This section says how the table is to be searched for and built. It is a starting
+point and not a set of rules. A better way to attach an L-function to a model, a better card or a better ordering
+replaces what is written here.
+
+The aim, in the user's words (18 December 2026): "let's find L-functions for physical systems (I'm especially
+thinking nuclear in 4D, possibly 5D CGA), try to identify new 'elements'. I'm guessing symmetry breaking by energy
+level splits regions. The normal periodic table is room temperature standard QM. Maybe really cold is like another
+region for superconductors with a different periodic table. Then really high energies get into exotic things like
+plasmas and gravity."
+
+The task, in the user's words (18 December 2026): "find L function and s patterns with the toolbox of Frobenius,
+Galois, characteristic equations, differential operator stencils from GA/GC, etc. along the energy ladder. Take a
+crack at gravity, 5D CGA if they want."
+
+| Tool | What it does here |
+|---|---|
+| stencils of differential operators, from geometric algebra and geometric calculus | They place the field and the operator on the cells of the mesh and give the model's whole-number equation. |
+| Frobenius | The solutions are counted modulo p and over larger fields. The counts give the numbers at each prime. |
+| characteristic equations | Each prime has one equation whose roots are its numbers. Its degree, its sizes and its bad primes go on the card. |
+| Galois groups | They give the symmetry of the solutions: how an L-function splits into pieces, and the group of each piece. |
+| counting techniques | [kb/COUNTING.md](kb/COUNTING.md) lists the ways to count without plain enumeration. |
+| the LMFDB | It is the catalogue against which every piece is looked up. |
+| direct sums on the mesh | They give the physical quantities that are compared with the values at whole-number s. |
+
+A pattern in s is a regularity in how these L-functions behave along s as the rung changes: the values at whole
+numbers, the zeros at the centre, the sign of the mirror symmetry, and where the strip lies.
+
+Gravity and theories on the 5D mesh of the conformal algebra are open to any agent that wants to try them. No
+setup is prescribed for either.
+
+*Building blocks.* An L-function is a sum over levels n, and it is also a product with one factor for each prime.
+Hydrogen is the plainest case. Shell n holds 2n² electrons, which gives 2, 8, 18, 32, and the series of these
+numbers is
+
+```
+2/1^s + 8/2^s + 18/3^s + 32/4^s + …  =  2 ζ(s − 2)  =  2 × product over primes of 1/(1 − p²/p^s)
+```
+
+Shell 6 has 36 orbitals, which is the product of the 4 and the 9 of shells 2 and 3. Inside one L-function the
+primes are the building blocks, and a level that is a product of primes is built from them.
+
+Between L-functions there is a second kind of building block. The L-function of a system splits into pieces that
+do not split further, and the same pieces recur in different systems. These pieces are the candidate elements of
+the table, and a system is a compound with a formula. The photon on the 4D mesh is one copy of a modular form
+(6.4.a.a), three copies of an elliptic curve (24.a) and plain powers of p. The formula was checked at p = 5, 7, 11
+and 13.
+
+```
+count modulo p = p³ − 4p² + 3p − 7 − a_p(form) − 3p a_p(curve)
+p = 7:           343 − 196 + 21 − 7 + 16 − 0 = 177
+```
+
+The curve 24.a also occurs in the electron on the square net at E = 2.
+
+*The variable s.* The level n enters with the weight n^(−s), so s works as an inverse temperature for the levels.
+It is not the temperature of the model, which is the parameter along the strip of each row. The last column is
+measured on the square net at E = 5.
+
+| s | What happens | True value, and the product over the primes below 10 |
+|---|---|---|
+| large | Only the lowest levels count, and each prime's factor stands alone. This is the cold side. | s = 3: 0.8381 and 0.8407 |
+| the edge of the strip | The number of levels grows as fast as their weight falls. | s = 1.5: 0.5229 and 0.5629 |
+| the critical strip | The value exists only for all primes together. The zeros and the mirror symmetry of s live here. | s = 1: 0.3502 and 0.4102; the primes below 1000 give 0.2980 and the product does not settle |
+
+*Three ways to attach an L-function to a model.*
+
+| Way | What supplies the numbers | When it works |
+|---|---|---|
+| by states | the number of states at level n | when the level counts multiply |
+| by equation | the solutions of the model's whole-number equation modulo each prime | when the model reduces to such an equation; this is the route of the knowledge base |
+| by value | an exact quantity recognised as the L-function at a whole number | as a check that ties the other two to something measured |
+
+A particle on a square with periodic edges shows the first way. Its levels are E = m² + n². Level 5 has 8 states,
+level 13 has 8, and level 65 = 5 × 13 has 16. Levels 3, 7 and 21 have none. Divided by 4 the counts multiply, and
+the series of counts is 4 ζ(s) L(s), where L gives +1 to primes of the form 4k + 1 and −1 to primes of the form
+4k + 3. In suitable units the partition function at temperature T and at 1/T differ by the factor T, and that is
+the mirror symmetry of this L-function. The second way meets the first here: the circle x² + y² = 1 has p − 1 or
+p + 1 points modulo p by the same rule on primes.
+
+*The energy ladder.* Physics already has a table on several rungs of the energy scale. The guess is that these
+tables are instances of one format, that the dividers between rungs are places where a symmetry breaks or a
+binding gives way, and that the same format finds elements on the rungs that have no table.
+
+| Rung | Elements | The table physics has | Its labels |
+|---|---|---|---|
+| very cold | pairs and collective excitations: superconductors, superfluids, quantum Hall states | ten symmetry classes of electron phases, with a pattern that repeats in the dimension; Hall states labelled by fractions | which symmetries survive, the dimension, a fraction |
+| room temperature | atoms | the periodic table, with shells of 2, 8, 18, 32 | n, l, m and spin |
+| hot | ions and free electrons: plasmas | none | |
+| nuclear | nuclei | the chart of nuclei, with closed shells at 2, 8, 20, 28, 50, 82, 126 | shell, spin, isospin |
+| hadronic | protons, neutrons, mesons | families of 8 and 10, which predicted a missing particle | representations of SU(3) |
+| electroweak | quarks, leptons, W, Z, Higgs | the standard model | representations of the gauge groups |
+| beyond | unknown; gravity | none | |
+
+Two rungs can be written in the format by hand. The atom gives 2 ζ(s − 2). The simplest nuclear shell model, a
+particle in an oscillator well, has shells of 2, 6, 12, 20 states. That is n(n + 1) = n² + n, so its series is
+ζ(s − 2) + ζ(s − 1), and the two rungs share the piece ζ(s − 2). The filled shells give the closed-shell numbers
+2, 8, 20. Real nuclei continue with 28, 50, 82, 126 because spin and orbit are coupled, and that is not in this
+simple series.
+
+*The method.* It is the method by which the periodic table was found.
+
+| Step | What is done |
+|---|---|
+| 1. Calibrate | The tables that physics already has are written in the format, as the atom and the oscillator are above. |
+| 2. Collect | Systems are run on every rung of the ladder with the toolbox above. Nuclear physics on the 4D mesh comes first, and gravity and the 5D mesh are open to agents that want them. |
+| 3. Split | Each L-function is broken into pieces that do not break further. |
+| 4. Card | Each piece gets a card with a few numbers on it. |
+| 5. Sort | The cards are laid out in different orders until a repeat or a regular step shows. |
+| 6. Predict | A gap in the layout names an element not yet seen, and a system that contains it is searched for. |
+| 7. Combine | Each system is written as a formula in the elements, and the rules of combination are read from systems built out of others. |
+
+The card holds the following. The roles in the last column are guesses.
+
+| On the card | Plain meaning | Role |
+|---|---|---|
+| size | how large its numbers are at each prime | the row |
+| count | how many numbers each prime gives | the place in the row |
+| bad primes | the primes where it misbehaves | where it can occur |
+| symmetry label | how it transforms under the symmetry of the system | how many times it enters a compound |
+| centre | whether it has a zero at the centre of the strip, and its sign | its character in the collective regime |
+| rung and way | the rung of the ladder it was found on, and how it was attached | what changes across a divider |
+
+The LMFDB is a catalogue of possible elements, sorted by the same numbers. The search runs from systems to the
+catalogue and from the catalogue to systems.
 
 **The route and the knowledge base.** Each system goes through six stages, and the result is an entry in
 [kb](kb/). The entries are written by `python3 -m route build` and are not edited by hand.
@@ -345,17 +472,19 @@ have the stated size, and predict the next count. No case passes with n − 1 nu
 
 **Next.**
 
-1. The route is to be extended from two step factors to four, so that 4D QED, the electroweak theory and the
+1. The search for elements starts with a card for every piece found so far and with the calibration of the known
+   tables. Nuclear physics on the 4D mesh and theories on the 5D mesh come first among new systems.
+2. The route is to be extended from two step factors to four, so that 4D QED, the electroweak theory and the
    strong force can have entries. The earlier 4D counts (photon, W, Z, Higgs, a field in an SU(2) background, a
    charged field with half a unit of flux) are the first systems to bring in. No SU(3) field is on the mesh yet.
-2. Made-up theories on the 5D mesh of the conformal algebra can use the same extension.
-3. Seventy-eight equations of the RCSR nets are curves of genus three or more. Their characteristic equations
+3. Made-up theories on the 5D mesh of the conformal algebra can use the same extension.
+4. Seventy-eight equations of the RCSR nets are curves of genus three or more. Their characteristic equations
    have degree six or more at each prime and are not counted yet.
-4. The nets are not yet linked to materials. JARVIS-WTB and the OPTIMADE providers hold hopping models and
+5. The nets are not yet linked to materials. JARVIS-WTB and the OPTIMADE providers hold hopping models and
    structures that can be matched to each net.
-5. The plane models have not been read as partition functions. Their states, their energy and their phases in s
+6. The plane models have not been read as partition functions. Their states, their energy and their phases in s
    are still to be found.
-6. Several questions are open in 4D: the curve behind a slice's four numbers, the whole L-function of one slice,
+7. Several questions are open in 4D: the curve behind a slice's four numbers, the whole L-function of one slice,
    a direct sum of the three-line diagram, the electron with ψ even in a fixed A, and what turns the two numbers
    per prime into physical values.
 

@@ -17,6 +17,24 @@ useful for a general chemistry?" The exotic regimes here are plasmas, nuclear ma
 fields, and made-up theories on the 5D mesh. A row from one of them is compared with the rows of ordinary matter,
 and anything without a counterpart there is recorded as a candidate new structure.
 
+The search (user, 2026-12-18): "let's find L-functions for physical systems (I'm especially thinking nuclear in
+4D, possibly 5D CGA), try to identify new 'elements'. I'm guessing symmetry breaking by energy level splits
+regions. The normal periodic table is room temperature standard QM. Maybe really cold is like another region for
+superconductors with a different periodic table. Then really high energies get into exotic things like plasmas
+and gravity." The README section "The search for elements" holds the working picture: the pieces of L-functions
+as candidate elements, three ways to attach an L-function to a model (by states, by equation, by value), the
+energy ladder, the card for each piece, and the method.
+
+The task (user, 2026-12-18): "find L function and s patterns with the toolbox of Frobenius, Galois, characteristic
+equations, differential operator stencils from GA/GC, etc. along the energy ladder. Take a crack at gravity, 5D
+CGA if they want." A pattern in s is a regularity along s as the rung changes: values at whole numbers, zeros at
+the centre, the sign of the mirror symmetry, where the strip lies. Gravity and the 5D mesh are open to any agent
+that wants them, and no setup is prescribed for either.
+
+That picture is a starting point and not a set of rules (user, 2026-12-18: "don't get too strict. If agents come
+up with good, clever ideas, let's be open to them"). An agent with a better attachment, card, ordering or model
+says so, tries it, and reports it with the same care as any other result.
+
 Every agent that works on a system serves this goal, and does three things for the system.
 
 | Task | What is recorded |
@@ -81,7 +99,7 @@ in a new direction, check the literature and report one-line verdicts.
 
 Systems are classified by physics area (user, 2026-12-18): QED, electroweak, strong, nuclear, Ising models,
 semiconductor, plasmas. QED, electroweak and strong are taken on the 4D mesh only: no plane stand-ins. Made-up
-theories on the 5D mesh of the conformal algebra are also in scope. The route handles two step factors so far;
+theories on the 5D mesh of the conformal algebra are also in scope, and so is gravity. The route handles two step factors so far;
 on a mesh of n dimensions the equation is not a curve, and for the free field each prime gives n numbers
 (`free_ladder.py`). A cell with more vertices raises that number: a plane curve of genus g gives 2g.
 A new system is added in `route/systems.py` and the knowledge base is rebuilt. Entries are never edited by hand.

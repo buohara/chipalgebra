@@ -9,8 +9,10 @@ have been checked in this repository. COUNTING.md says when to use each.
     Field.sqrt(a)      one square root, for arrays
     value_counts       how often a function of one step factor takes each value
     convolve           number of ways to reach each total with independent pieces (one Fourier transform)
-    euler_factor       the equation of the numbers at p, from counts over p, p^2, ..., using the mirror symmetry
-                       of the numbers so that half the counts suffice
+    convolve_product   the same for a product of independent pieces (one transform over the powers of a generator)
+    numbers_at_prime   the equation of the numbers at p, from counts over p, p^2, ...: half the counts fix it
+                       through the mirror symmetry of the numbers, and every further count tests it
+    euler_factor       the earlier form of numbers_at_prime, kept for the scripts that use it; it cannot test itself
     torus_count        plain enumeration in chunks, for checking the fast routes at small p
     ap_table           a_p(t) for every t modulo p of a family of genus-one curves, from PARI, with no enumeration
 
@@ -137,26 +139,55 @@ def value_counts(F, func):
     return np.bincount(func(x), minlength=F.q).astype(np.int64)
 
 
+def _round(rest, total, n):
+    """whole numbers rest + total / n, with the plain average total / n kept exact"""
+    a0, a1 = divmod(total, n)
+    x = rest + LD(a1) / LD(n)
+    near = np.rint(x)
+    if abs(a0) > 2 ** 62 or float(np.max(np.abs(x))) > 2.0 ** 62 or float(np.max(np.abs(x - near))) > 0.1:
+        raise ValueError("transform lost precision; use a smaller field or split the sum")
+    return near.astype(np.int64) + a0
+
+
 def convolve(F, pieces):
     """N[v] = number of ways to choose one value from each piece with total v, weighted by the pieces' counts.
-    pieces: arrays of length q (for example F.c). Exact: the result is rounded and the rounding is checked."""
-    hat = None
-    bound = 1.0
-    for d in pieces:
-        h = scipy.fft.fftn(np.asarray(d, dtype=LD).reshape(F.shape()))
+    pieces: arrays of length q (for example F.c). Exact: the average is carried as a whole number, the rest is
+    rounded, and the rounding is checked. Pieces that are not whole numbers are transformed as they are."""
+    arrays = [np.asarray(d) for d in pieces]
+    whole = all(np.issubdtype(d.dtype, np.integer) for d in arrays)
+    hat, total = None, 1
+    for d in arrays:
+        h = scipy.fft.fftn(d.astype(LD).reshape(F.shape()))
         hat = h if hat is None else hat * h
-        bound *= float(np.abs(np.asarray(d, dtype=np.float64)).sum())
-    if bound > 2.0 ** 62:
-        raise ValueError("counts too large for an exact transform; split the sum or use a smaller field")
-    out = scipy.fft.ifftn(hat).real.reshape(-1)
-    near = np.rint(out)
-    if float(np.max(np.abs(out - near))) > 0.2:
-        raise ValueError("transform lost precision")
-    return near.astype(np.int64)
+        total = total * int(d.sum()) if whole else 0
+    if whole:
+        hat[(0,) * F.k] = 0
+    return _round(scipy.fft.ifftn(hat).real.reshape(-1), total, F.q)
+
+
+def convolve_product(F, pieces):
+    """N[v] = number of ways to choose one value from each piece with PRODUCT v, for an equation such as
+    u1 u2 u3 = t. The nonzero elements are the powers of one generator, so a product is a sum of exponents and one
+    transform of length q - 1 gives every t at once. N[0] counts the choices with at least one zero."""
+    arrays = [np.asarray(d) for d in pieces]
+    hat, total, nonzero = None, 1, 1
+    for d in arrays:
+        h = scipy.fft.fft(d[F.exp].astype(LD))
+        hat = h if hat is None else hat * h
+        total *= int(d.sum())
+        nonzero *= int(d[1:].sum())
+    hat[0] = 0
+    N = np.zeros(F.q, dtype=np.int64)
+    N[F.exp] = _round(scipy.fft.ifft(hat).real, nonzero, F.q - 1)
+    N[0] = total - nonzero
+    return N
 
 
 def euler_factor(sums, degree, weight, p):
     """The equation x^d - e_1 x^(d-1) + e_2 x^(d-2) - ... = 0 whose roots are the d numbers at p.
+
+    Kept for the scripts that use it. Its 'checks' has nothing to test when the number of sums is between d / 2
+    and d, and a wrong degree then passes the size test more often than not. New work uses numbers_at_prime.
 
     sums: the sums of the first, second, ... powers of the numbers (from counts over p, p^2, ...). At least
     ceil(d / 2) of them are needed: the numbers are mirrored (x and p^weight / x both occur), which fixes the other
@@ -194,6 +225,46 @@ def euler_factor(sums, degree, weight, p):
             checks &= lhs == rhs
         out.append({"e": [int(v) if v.denominator == 1 else v for v in full[1:]], "sign": sign, "sizes": sizes,
                     "whole": all(v.denominator == 1 for v in full), "checks": bool(checks)})
+    return out
+
+
+def numbers_at_prime(sums, degree, weight, p):
+    """The equation of the d numbers at p, with a test. Use this in place of euler_factor.
+
+    The first floor(d / 2) sums and the mirror symmetry (x and p^weight / x both occur) fix the equation up to one
+    sign. Every further sum is then tested against it. Returns the candidates {'e': [e_1..e_d], 'sign', 'whole',
+    'sizes', 'tested': number of further sums, 'checks': all of them reproduced, or None when there were none}.
+    A candidate with 'checks' None is not a result: a wrong degree passes the other tests more often than not."""
+    d, m, h = degree, len(sums), degree // 2
+    if m < max(h, 1):
+        raise ValueError(f"need at least {max(h, 1)} power sums")
+    P = [Fraction(x) for x in sums]
+    e = [Fraction(1)]
+    for k in range(1, h + 1):
+        e.append(sum((-1) ** (i - 1) * e[k - i] * P[i - 1] for i in range(1, k + 1)) / k)
+    out = []
+    for sign in (1, -1):
+        full = list(e)
+        for j in range(h + 1, d + 1):
+            i = d - j
+            if (weight * (d - 2 * i)) % 2:
+                full = None
+                break
+            full.append(sign * Fraction(p) ** (weight * (d - 2 * i) // 2) * full[i])
+        if full is None or (d % 2 == 0 and sign == -1 and full[h] != 0):
+            continue
+        pred = []                                             # the sums the candidate gives, by Newton's rule
+        for k in range(1, m + 1):
+            x = k * (full[k] if k <= d else 0)
+            x -= sum((-1) ** (i - 1) * (full[k - i] if k - i <= d else 0) * pred[i - 1] for i in range(1, k))
+            pred.append((-1) ** (k - 1) * x)
+        tested = m - h
+        roots = np.roots([float((-1) ** i * v) for i, v in enumerate(full)])
+        size = p ** (weight / 2)
+        out.append({"e": [int(v) if v.denominator == 1 else v for v in full[1:]], "sign": sign,
+                    "whole": all(v.denominator == 1 for v in full),
+                    "sizes": bool(np.all(np.abs(np.abs(roots) - size) < 1e-3 * size)), "tested": tested,
+                    "checks": all(pred[k] == P[k] for k in range(h, m)) if tested else None})
     return out
 
 

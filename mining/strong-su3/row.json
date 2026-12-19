@@ -1,0 +1,949 @@
+{
+ "system": "strong/colour-triplet-clock-shift",
+ "area": "strong",
+ "mesh": "4D mesh (hypercubic), every kind of cell; three colours on every cell (48 parts per site)",
+ "background": {
+  "name": "B, clock and shift",
+  "turns": "shift S on direction 1, clock C = diag(1, w, w^2) on direction 2 (w a cube root of unity), 1 on directions 3 and 4",
+  "flux": "face 12: w^2 times 1 (one third of a unit, in the centre of SU(3)); no flux on the other five faces",
+  "reduces_to": "the same operator as a U(1) field with one third of a unit of flux in the plane 12"
+ },
+ "parameter": "M = 8 + m^2; s = M - u3 - u4; tau = X1^3 + 1/X1^3 + X2^3 + 1/X2^3; u_i = X_i + 1/X_i",
+ "equation": {
+  "all cells (the field)": "(2 tau - 2 s^3 + 21 s)^2 = 27 (16 - s^2)",
+  "vertex block (named check)": "s^3 - 6 s = tau",
+  "checked": "both against singular 48 x 48 and 3 x 3 arrays and plain enumeration, p = 7 and 13 (count_B.py)"
+ },
+ "pieces": {
+  "how": "the centre Z_3 x Z_3 acts on (X1, X2); its nine characters give three kinds of piece of the plane 12",
+  "a0": "once: X + 1/X + Y + 1/Y = t (the free square net at t), genus 1",
+  "a1": "four times, with its twist by -3: z^2 = (y^3 - 3 y - t)^2 - 4, genus 2",
+  "a2": "four times, with its twist by -3: y^2 = x^3 - 48 x + 16 t^2 - 128, genus 1",
+  "t": "s^3 - 6 s for the vertex block; a root tau of the all-cells equation for the field",
+  "fibre_checks": "190 of 190 for each of a0, a1, a2 (p = 1 mod 3, 7..61); 48 of 48 over p^2 for p = 5, 11, 17"
+ },
+ "multiplicities": {
+  "48 x 48 operator": {
+   "all-cells equation of B": 8,
+   "all-cells equation of A": 4,
+   "free equation": 48
+  },
+  "3 x 3 vertex array": {
+   "vertex equation of A, B, C": 1,
+   "free equation": 3
+  },
+  "plane 12, count over p = 1 mod 3": {
+   "a0": 1,
+   "a1": 4,
+   "a2": 4
+  },
+  "plane 12, L-function": {
+   "L(a0)": 1,
+   "L(a1)": 2,
+   "L(a1 twisted by -3)": 2,
+   "L(a2)": 2,
+   "L(a2 twisted by -3)": 2
+  },
+  "4D vertex block": "(a0, a1, a2 at s^3 - 6 s) x (free plane 34 at M - s): 1, 4, 4; each splits into plus and minus at M = 0"
+ },
+ "degree": {
+  "all cells, general M": {
+   "measured": null,
+   "computed_from_special_fibres": 40,
+   "piece": "a0"
+  },
+  "all cells, M = 0": {
+   "measured": "minus piece: more than 12 numbers at p = 7, more than 10 at p = 13",
+   "computed_from_special_fibres": "16 + 20",
+   "piece": "a0"
+  },
+  "vertex block, general M": {
+   "measured": "more than 8 numbers (M = 1, p = 17)",
+   "computed_from_special_fibres": 18,
+   "piece": "a0"
+  },
+  "vertex block, M = 0": {
+   "a0": "6 + 10 (measured)",
+   "a2": "6 + 10 (measured)",
+   "a1": "not counted"
+  },
+  "vertex block, M = 2, -2": {
+   "measured": "more than 12 numbers at M = 2, p = 7",
+   "computed_from_special_fibres": 14,
+   "piece": "a0"
+  },
+  "vertex block, M = 4, -4, 6, -6": {
+   "measured": null,
+   "computed_from_special_fibres": 16,
+   "piece": "a0"
+  },
+  "plane 12 alone (plane check)": 26
+ },
+ "size": "p^(3/2) for every number found on the 4D mesh; p^(1/2) in the plane check",
+ "kinds_of_number": {
+  "what": "numbers of p-adic size p^0, p^1, p^2, p^3 in each piece (vertex block, M = 0), computed from the two families and compared with the powers of p in the measured equations",
+  "computed": {
+   "a0 plus": [
+    1,
+    2,
+    2,
+    1
+   ],
+   "a0 minus": [
+    2,
+    3,
+    3,
+    2
+   ],
+   "a2 plus": [
+    0,
+    3,
+    3,
+    0
+   ],
+   "a2 minus": [
+    1,
+    4,
+    4,
+    1
+   ]
+  },
+  "primes_where_the_measured_slopes_equal_them": {
+   "a0 plus": "7 of 8",
+   "a0 minus": "1 of 2",
+   "a2 plus": "8 of 8",
+   "a2 minus": "2 of 2"
+  },
+  "a2 plus": "p times six numbers of size p^(1/2) at 8 of 8 primes: the pattern of an abelian variety of dimension 3",
+  "a2 plus divided by p, equation at p": {
+   "7": [
+    1,
+    2,
+    6,
+    8,
+    42,
+    98,
+    343
+   ],
+   "13": [
+    1,
+    1,
+    5,
+    -30,
+    65,
+    169,
+    2197
+   ],
+   "17": [
+    1,
+    -3,
+    -7,
+    114,
+    -119,
+    -867,
+    4913
+   ],
+   "19": [
+    1,
+    3,
+    33,
+    98,
+    627,
+    1083,
+    6859
+   ],
+   "23": [
+    1,
+    -3,
+    25,
+    6,
+    575,
+    -1587,
+    12167
+   ],
+   "29": [
+    1,
+    -3,
+    1,
+    -94,
+    29,
+    -2523,
+    24389
+   ],
+   "31": [
+    1,
+    -2,
+    -3,
+    196,
+    -93,
+    -1922,
+    29791
+   ],
+   "37": [
+    1,
+    2,
+    -14,
+    -158,
+    -518,
+    2738,
+    50653
+   ]
+  }
+ },
+ "numbers_at_M_0_vertex_block": {
+  "a0 plus": {
+   "degree": 6,
+   "primes": {
+    "7": {
+     "equation": [
+      1,
+      -4,
+      189,
+      -9016,
+      64827,
+      -470596,
+      40353607
+     ],
+     "further_counts_reproduced": 4,
+     "factor_degrees": [
+      6
+     ]
+    },
+    "13": {
+     "equation": [
+      1,
+      -26,
+      1547,
+      -123708,
+      3398759,
+      -125497034,
+      10604499373
+     ],
+     "further_counts_reproduced": 3,
+     "factor_degrees": [
+      6
+     ]
+    },
+    "17": {
+     "equation": [
+      1,
+      90,
+      7871,
+      475116,
+      38670223,
+      2172381210,
+      118587876497
+     ],
+     "further_counts_reproduced": 1,
+     "factor_degrees": [
+      6
+     ]
+    },
+    "19": {
+     "equation": [
+      1,
+      132,
+      16929,
+      1718360,
+      116116011,
+      6210056292,
+      322687697779
+     ],
+     "further_counts_reproduced": 1,
+     "factor_degrees": [
+      2,
+      4
+     ]
+    },
+    "23": {
+     "equation": [
+      1,
+      -72,
+      17365,
+      -939504,
+      211279955,
+      -10658584008,
+      1801152661463
+     ],
+     "further_counts_reproduced": 1,
+     "factor_degrees": [
+      6
+     ]
+    },
+    "29": {
+     "equation": [
+      1,
+      -150,
+      25723,
+      -6139300,
+      627358247,
+      -89223498150,
+      14507145975869
+     ],
+     "further_counts_reproduced": 1,
+     "factor_degrees": [
+      6
+     ]
+    },
+    "31": {
+     "equation": [
+      1,
+      16,
+      -13299,
+      -3536480,
+      -396190509,
+      14200058896,
+      26439622160671
+     ],
+     "further_counts_reproduced": 1,
+     "factor_degrees": [
+      6
+     ]
+    },
+    "37": {
+     "equation": [
+      1,
+      110,
+      10915,
+      -5448620,
+      552877495,
+      282229904990,
+      129961739795077
+     ],
+     "further_counts_reproduced": 1,
+     "factor_degrees": [
+      2,
+      4
+     ]
+    }
+   }
+  },
+  "a0 minus": {
+   "degree": 10,
+   "primes": {
+    "7": {
+     "equation": [
+      1,
+      20,
+      267,
+      560,
+      -37534,
+      -1511944,
+      -12874162,
+      65883440,
+      10774413069,
+      276825744020,
+      4747561509943
+     ],
+     "further_counts_reproduced": 2,
+     "factor_degrees": [
+      10
+     ]
+    },
+    "13": {
+     "equation": [
+      1,
+      22,
+      -143,
+      -15704,
+      1111682,
+      347064484,
+      2442365354,
+      -75800208536,
+      -1516443410339,
+      512557872694582,
+      51185893014090757
+     ],
+     "further_counts_reproduced": 1,
+     "factor_degrees": [
+      2,
+      8
+     ]
+    }
+   }
+  },
+  "a2 plus": {
+   "degree": 6,
+   "primes": {
+    "7": {
+     "equation": [
+      1,
+      14,
+      294,
+      2744,
+      100842,
+      1647086,
+      40353607
+     ],
+     "further_counts_reproduced": 4,
+     "factor_degrees": [
+      6
+     ]
+    },
+    "13": {
+     "equation": [
+      1,
+      13,
+      845,
+      -65910,
+      1856465,
+      62748517,
+      10604499373
+     ],
+     "further_counts_reproduced": 3,
+     "factor_degrees": [
+      6
+     ]
+    },
+    "17": {
+     "equation": [
+      1,
+      -51,
+      -2023,
+      560082,
+      -9938999,
+      -1231016019,
+      118587876497
+     ],
+     "further_counts_reproduced": 1,
+     "factor_degrees": [
+      2,
+      4
+     ]
+    },
+    "19": {
+     "equation": [
+      1,
+      57,
+      11913,
+      672182,
+      81711267,
+      2681615217,
+      322687697779
+     ],
+     "further_counts_reproduced": 1,
+     "factor_degrees": [
+      2,
+      4
+     ]
+    },
+    "23": {
+     "equation": [
+      1,
+      -69,
+      13225,
+      73002,
+      160908575,
+      -10214476341,
+      1801152661463
+     ],
+     "further_counts_reproduced": 1,
+     "factor_degrees": [
+      6
+     ]
+    },
+    "29": {
+     "equation": [
+      1,
+      -87,
+      841,
+      -2292566,
+      20511149,
+      -51749628927,
+      14507145975869
+     ],
+     "further_counts_reproduced": 1,
+     "factor_degrees": [
+      6
+     ]
+    },
+    "31": {
+     "equation": [
+      1,
+      -62,
+      -2883,
+      5839036,
+      -85887453,
+      -55025228222,
+      26439622160671
+     ],
+     "further_counts_reproduced": 1,
+     "factor_degrees": [
+      6
+     ]
+    },
+    "37": {
+     "equation": [
+      1,
+      74,
+      -19166,
+      -8003174,
+      -970815398,
+      189863754266,
+      129961739795077
+     ],
+     "further_counts_reproduced": 1,
+     "factor_degrees": [
+      6
+     ]
+    }
+   }
+  },
+  "a2 minus": {
+   "degree": 10,
+   "primes": {
+    "7": {
+     "equation": [
+      1,
+      -1,
+      126,
+      1421,
+      -86779,
+      825944,
+      -29765197,
+      167179229,
+      5084554482,
+      -13841287201,
+      4747561509943
+     ],
+     "further_counts_reproduced": 2,
+     "factor_degrees": [
+      10
+     ]
+    },
+    "13": {
+     "equation": [
+      1,
+      -38,
+      2782,
+      -29744,
+      327353,
+      118699516,
+      719194541,
+      -143568606896,
+      29501717255686,
+      -885327234654278,
+      51185893014090757
+     ],
+     "further_counts_reproduced": 1,
+     "factor_degrees": [
+      10
+     ]
+    }
+   }
+  }
+ },
+ "bad_primes_at_M_0": {
+  "predicted": [
+   2,
+   3,
+   5,
+   11
+  ],
+  "rule": "p is bad when M meets a second special value x + y modulo p; x in {0, +-2, +-sqrt 6, +-1 +- sqrt 3}, y in {0, +-4}",
+  "measured": {
+   "a0 plus": {
+    "5": {
+     "full_degree": false,
+     "reduced": {
+      "number": 5,
+      "e": [
+       -16,
+       270,
+       -2000,
+       15625
+      ],
+      "extra": 5
+     }
+    },
+    "11": {
+     "full_degree": false,
+     "reduced": {
+      "number": 11,
+      "e": [
+       -84,
+       3718,
+       -111804,
+       1771561
+      ],
+      "extra": 4
+     }
+    }
+   },
+   "a0 minus": {
+    "5": {
+     "full_degree": false,
+     "reduced": {
+      "number": 5,
+      "e": [
+       -4,
+       140,
+       -1580,
+       21750,
+       -197500,
+       2187500,
+       -7812500,
+       244140625
+      ],
+      "extra": 3
+     }
+    },
+    "11": {
+     "full_degree": false,
+     "reduced": {
+      "number": 11,
+      "e": [
+       -28,
+       988,
+       -26620,
+       -107690,
+       -35431220,
+       1750302268,
+       -66022535348,
+       3138428376721
+      ],
+      "extra": 2
+     }
+    }
+   },
+   "a2 plus": {
+    "5": {
+     "full_degree": false,
+     "reduced": {
+      "number": -5,
+      "e": [
+       10,
+       150,
+       1250,
+       15625
+      ],
+      "extra": 5
+     }
+    },
+    "11": {
+     "full_degree": false,
+     "reduced": {
+      "number": -11,
+      "e": [
+       0,
+       -242,
+       0,
+       1771561
+      ],
+      "extra": 4
+     }
+    }
+   },
+   "a2 minus": {
+    "5": {
+     "full_degree": false,
+     "reduced": {
+      "number": -5,
+      "e": [
+       4,
+       140,
+       1700,
+       15750,
+       212500,
+       2187500,
+       7812500,
+       244140625
+      ],
+      "extra": 3
+     }
+    },
+    "11": {
+     "full_degree": false,
+     "reduced": {
+      "number": -11,
+      "e": [
+       -20,
+       -440,
+       15004,
+       226270,
+       19970324,
+       -779486840,
+       -47158953820,
+       3138428376721
+      ],
+      "extra": 2
+     }
+    }
+   }
+  },
+  "good_primes_measured": {
+   "a0 plus": [
+    7,
+    13,
+    17,
+    19,
+    23,
+    29,
+    31,
+    37
+   ],
+   "a0 minus": [
+    7,
+    13
+   ],
+   "a2 plus": [
+    7,
+    13,
+    17,
+    19,
+    23,
+    29,
+    31,
+    37
+   ],
+   "a2 minus": [
+    7,
+    13
+   ]
+  }
+ },
+ "group": {
+  "statement": "consistent with the whole symplectic group USp(6) (plus pieces) and USp(10) (minus pieces); SU(3) does not appear",
+  "spread_of_first_sums_at_M_0": {
+   "a0 plus": {
+    "primes": 2258,
+    "mean": -0.024900523287500084,
+    "m2": 0.917487637718769,
+    "m4": 2.3601473297329663,
+    "m6": 9.639109386932484,
+    "max": 3.232498378468506,
+    "standard_errors": [
+     0.020150756014657555,
+     0.02593139894035089,
+     0.14380542196145416,
+     1.039610585018141
+    ],
+    "second_sum_mean": -0.9106791346913157
+   },
+   "a0 minus": {
+    "primes": 2258,
+    "mean": -9.387207725999769e-05,
+    "m2": 1.0334807070260579,
+    "m4": 3.2082257867088333,
+    "m6": 16.239129573949274,
+    "max": 3.784769879382506,
+    "standard_errors": [
+     0.021393863285467562,
+     0.030786439842447024,
+     0.21202979930749388,
+     2.0341772473921704
+    ],
+    "second_sum_mean": -0.9695012389083367
+   },
+   "a2 plus": {
+    "primes": 2258,
+    "mean": -0.01848783311317348,
+    "m2": 0.9923744763181049,
+    "m4": 2.810696635140267,
+    "m6": 12.827878163362497,
+    "max": 3.4463153402750617,
+    "standard_errors": [
+     0.020960470158750178,
+     0.028436443622658247,
+     0.1773665243703755,
+     1.4699640181010933
+    ],
+    "second_sum_mean": -1.1754825598829104
+   },
+   "a2 minus": {
+    "primes": 2258,
+    "mean": -0.0015948069298634278,
+    "m2": 0.9981329071918777,
+    "m4": 2.929209861824921,
+    "m6": 14.209596356624303,
+    "max": 3.6833236346759617,
+    "standard_errors": [
+     0.021024789912606395,
+     0.029258178218249453,
+     0.19646759182339288,
+     1.8711495162908183
+    ],
+    "second_sum_mean": -1.0115854829942859
+   }
+  },
+  "reference": "USp(d), d >= 6: mean x^2 = 1, mean x^4 = 3, mean x^6 = 15; mean of second sum / p^3 = -1",
+  "where_the_gauge_group_shows": "only its centre: the pieces come 1 + 4 + 4 with twists by -3"
+ },
+ "rank": {
+  "4D": "not determined",
+  "plane check": {
+   "E = 1": {
+    "a0": "15.a, order 0",
+    "a2": "135.a, order 1",
+    "a2 twisted by -3": "135.b, order 0"
+   },
+   "E = 3": {
+    "a0": "195.a, order 0",
+    "a2": "585.a, order 1",
+    "a2 twisted by -3": "195.d, order 0"
+   },
+   "E = 4": {
+    "a0": "1320.f, order 1",
+    "a2": "11880.c, order 1",
+    "a2 twisted by -3": "11880.o, order 1"
+   }
+  }
+ },
+ "lmfdb": {
+  "4D pieces at M = 0": {
+   "a0 plus (degree 6, weight 3)": [],
+   "a0 minus (degree 10, weight 3)": [],
+   "a2 plus divided by p (degree 6, weight 1)": [],
+   "meaning": "an empty list: no L-function of the LMFDB has these factors at 7 and 13"
+  },
+  "plane check, label and times": {
+   "E = 1": {
+    "15.a": 1,
+    "135.a": 2,
+    "135.b": 2,
+    "18225.c.54675.1 (genus 2, group SU(2)xSU(2))": 2,
+    "twist by -3 of the genus-2 curve, not looked up": 2
+   },
+   "E = 3": {
+    "195.a": 1,
+    "585.a": 2,
+    "195.d": 2,
+    "genus 2, conductor 47385, not in the LMFDB": 2,
+    "its twist by -3": 2
+   },
+   "E = 4": {
+    "1320.f": 1,
+    "11880.c": 2,
+    "11880.o": 2,
+    "genus 2, conductor 200475, not in the LMFDB": 2,
+    "its twist by -3": 2
+   }
+  }
+ },
+ "transitions": {
+  "vertex block": {
+   "plane 12, s": {
+    "band edges": [
+     "+-(1 + sqrt 3)",
+     "+-2",
+     "+-(sqrt 3 - 1)"
+    ],
+    "saddles": [
+     "0",
+     "+-sqrt 6"
+    ]
+   },
+   "plane 34, M - s": {
+    "band edges": [
+     "+-4"
+    ],
+    "saddle": [
+     "0"
+    ]
+   },
+   "special M": "the 25 real sums x + y; whole numbers 0, +-2, +-4, +-6",
+   "band": "-(5 + sqrt 3) <= M <= 5 + sqrt 3; the field without mass at M = 5 + sqrt 3 = 6.732, not a whole number"
+  },
+  "all cells": {
+   "plane 12, s": "bands [-3.590, -3.322], [-3.112, -0.619], [0.620, 3.112], [3.322, 3.590]; edges and saddles are the roots of the equation at tau = +-4 and 0 (strip_B.py)",
+   "special M": "46 real sums; whole numbers +-2, +-6, and 0, +-4, +-8 from the ends of the conic",
+   "band": "|M| <= 7.590; the field without mass at M = 7.590"
+  }
+ },
+ "strip": [
+  {
+   "M": 0,
+   "what": "centre of the band; the saddles of both planes coincide; mirror s -> -s",
+   "vertex block": "a0: 6 + 10 numbers, a2: 6 + 10 numbers, all of size p^(3/2), not in the LMFDB",
+   "all cells": "a0 minus piece: more than 12 numbers; computed 16 + 20"
+  },
+  {
+   "M": 1,
+   "what": "general value inside the band",
+   "vertex block": "more than 8 numbers at p = 17; computed 18",
+   "all cells": "computed 40"
+  }
+ ],
+ "other_M": {
+  "special_residues": {
+   "5": 5,
+   "7": 7,
+   "11": 11,
+   "13": 13,
+   "17": 7,
+   "19": 13,
+   "23": 15
+  },
+  "1009": {
+   "values": 984,
+   "max": 2.946898738822684,
+   "m2": 0.8986737986672692,
+   "m4": 2.452791284704039,
+   "m6": 10.374711597135102
+  },
+  "10007": {
+   "values": 9982,
+   "max": 3.662090132530267,
+   "m2": 0.9540383284989924,
+   "m4": 2.708897561328934,
+   "m6": 12.672008810603966
+  },
+  "100003": {
+   "values": 99990,
+   "max": 4.242072259174454,
+   "m2": 0.9897548538392783,
+   "m4": 2.9344021349114513,
+   "m6": 14.500325734600683
+  },
+  "M=1,p=17": {
+   "sums": [
+    -50,
+    2338,
+    92590,
+    -21795822,
+    6814826190
+   ],
+   "degrees_that_fit": []
+  }
+ },
+ "conjecture": {
+  "degree": "contradicts: not 4. Vertex block at M = 0: 16 numbers for a0 (6 + 10) and 16 for a2, at 20 of 20 (piece, prime) cases; all cells: more than 12. One piece of six (a2 plus) is p times the numbers of an abelian variety of dimension 3",
+  "transitions": "supports: the special M are the sums of band edges and saddles of the two planes; the degree read from them was right in 12 of 12 cases. All known physics",
+  "conductor": "supports: at M = 0 the predicted odd bad primes 5 and 11 are bad in 8 of 8 (piece, prime) cases; 20 of 20 cases at 7, 13, 17, 19, 23, 29, 31, 37 are good",
+  "fingerprint": "supports: B is U(1) with one third of a unit of flux (same arrays); its piece a0 at energy E is the free square net at E^3 - 6 E (190 of 190 traces; 15.a at E = 1)",
+  "values": "does not bear on it: no value was computed",
+  "rank": "plane check only: a2 has a zero at s = 1 at 3 of 3 energies, from the point (8, 4t), which comes from the points at infinity of the plane curve and not from a wave; the plane curve has genus 13 and finitely many fraction waves",
+  "group": "contradicts for this background: symplectic groups, no SU(3); only the centre Z_3 shows. The test is weak: the flux lies in the centre",
+  "prediction": "does not bear on it as stated; in the other direction 12 of 12 held: the degrees 6 and 10 and the bad primes 5 and 11 were read from the transitions before the count"
+ },
+ "other_backgrounds": {
+  "A, octahedral": {
+   "turns": "quarter turns of the cube about x, y, z on directions 1, 2, 3; 1 on direction 4",
+   "flux": "faces 12, 13, 23: a turn of order 3, not in the centre",
+   "vertex block": "(s - u1)(s - u2)(s - u3) + sum_i (s - u_i)(u_i^2 - 4) = 0, s = M - u4",
+   "all cells": "degree 12 in s, does not split (all_cells_A.txt)",
+   "checked": "against singular 3 x 3 and 48 x 48 arrays at p = 5, 7, every M (count_A.py)",
+   "reduces_to": "the SU(2) quarter-turn background on spin 1; counts differ from the SU(2) quadric at 7 of 7 primes",
+   "numbers_per_prime": "not attempted"
+  },
+  "C, mixed": {
+   "turns": "S, C, diag(1, -1, -1), 1",
+   "vertex block": "whole-number cubic (equations.py)",
+   "all cells": "not derived"
+  }
+ },
+ "scripts": [
+  "equations.py",
+  "su3lib.py",
+  "count_B.py",
+  "euler_B.py",
+  "strip_B.py",
+  "hodge_B.py",
+  "split_B.py",
+  "mass2_B.py",
+  "cells_B_attempt.py",
+  "count_A.py",
+  "third_turn.py",
+  "make_row.py"
+ ]
+}
