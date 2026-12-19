@@ -1,11 +1,11 @@
-# Results in detail
+# Results in Detail
 
 This page holds the detailed tables behind the results in the [README](../README.md): the knowledge base, the
 equations on the mesh, and the earlier results in the plane and in 4D. The dated record of every measurement
 is in [NOTES.md](../experiments/mesh_lfunction/NOTES.md). Two earlier threads, the reading of an L-function as
 a gas and the counts for Feynman diagrams, are in [the archive](../archive/docs/lfunction_threads.md).
 
-## The route and the knowledge base
+## The Route and the Knowledge Base
 
 Each system goes through six stages, and the result is an entry in
 [kb](../kb/). The entries are written by `python3 -m route build` and are not edited by hand.
@@ -74,7 +74,7 @@ divided by 2π. The average of the logarithm is 1.50798260228, which is 6 L′(0
 belongs to the screened charge on the square net at K = 1 and to the electron in a magnetic field of half a unit
 of flux per face at E = ±3. [kb/README.md](../kb/README.md) describes the entries.
 
-## The equations
+## The Equations
 
 On the mesh, ∇ = ∇∧ + ∇· acts on cells of every dimension. ∇∧ (interior sum): a k-cell
 to the (k+1)-cells around it. ∇· (boundary sum): a k-cell to the (k−1)-cells on its boundary. Each grade of a field
@@ -119,7 +119,7 @@ tried and failed: [TRIED.md](../experiments/mesh_lfunction/TRIED.md); status: [S
 | free massive field, M = 18, 21 (sign −) | loop integrals | degree 4; **no value yet** | direct sum |
 | electron (Dirac, Hestenes form) | counts of solutions | partly: some pieces are elliptic curves, two pieces unknown | — |
 
-## Electron and electromagnetism in 4D (open)
+## Electron and Electromagnetism in 4D (Open)
 
 Where each piece sits on the mesh
 ([note with pictures](lfunction/hestenes_mesh.pdf)):
@@ -133,7 +133,7 @@ Where each piece sits on the mesh
 
 With these placements the free electron gives the relation of energy, momentum and mass.
 
-## Mass as the limit of a ratio (line case checked)
+## Mass as the Limit of a Ratio (Line Case Checked)
 
 On the wire with constant c = 3, the voltages along the
 line are 0, 1, 3, 8, 21, 55, 144, …, and their ratios converge:
@@ -156,7 +156,7 @@ p = 7: 843 = 120·7 + 3; Fermat's trick), so under prime refinement the mass is 
 needs roots of x, and only special masses stay whole numbers. Open: the same for the 4D mass term, for charge
 (edge rotor R → R^N), and for renormalization in other theories.
 
-## From curves to higher dimensions
+## From Curves to Higher Dimensions
 
 The script is [free_ladder.py](../experiments/mesh_lfunction/free_ladder.py). On a plane
 mesh the equation has two step factors and is a curve. On a mesh of n dimensions it has n step factors. The free

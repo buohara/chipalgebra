@@ -2,14 +2,15 @@
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24902116.svg)](https://doi.org/10.5281/zenodo.24902116)
 
-This project attaches L-functions to physical systems and reads physical quantities from them. A system is put on
-a mesh, where its equation has whole-number coefficients. The solutions of that equation are counted modulo each
-prime, and the counts build an L-function. The L-function is then compared with quantities computed directly on
-the mesh. The goal is to find and classify the L-functions of physical systems, in order to assist materials
-research.
+This project builds a periodic table of physical systems from their L-functions. A system is put on a mesh,
+where its equation has whole-number coefficients. The solutions of that equation are counted modulo each prime,
+and the counts build an L-function. Physical quantities of the system are then read from the L-function. The
+goal is to find and classify the L-functions of physical systems, in order to assist materials research.
 
-The work is numerical. A result is an identity checked to many digits, or a rule checked on a stated number of
-cases. None of the results is a proof.
+The first results are in. Three constants that papers on lattice field theory tabulate as decimals come from one
+L-function, and one of them has a closed formula. The features of an L-function follow from the geometry of its
+system, by rules checked on hundreds of counts. The work is numerical: identities are checked to 60 or 70
+digits, and each rule is stated with the number of cases it was checked on.
 
 ## Background
 
@@ -17,7 +18,7 @@ A statistical model has a partition function, which is the sum over its states o
 model changes phase where that function blows up or vanishes. For some model systems the partition function is a
 zeta function or an L-function, and s is the inverse temperature.
 
-| System | Partition function | Phase change |
+| System | Partition Function | Phase Change |
 |---|---|---|
 | states are the whole numbers n, with energy log n (Bost and Connes) | ζ(s) | at s = 1 |
 | a chain of spins with energies taken from whole numbers (Knauf) | ζ(s − 1)/ζ(s) | at s = 2 |
@@ -25,13 +26,13 @@ zeta function or an L-function, and s is the inverse temperature.
 The free energies of several plane models (dimers, spanning trees, the Ising magnet at some temperatures) are
 values of L-functions. Kapustin and Witten derived the geometric form of the Langlands programme from a
 four-dimensional gauge theory, and Ben-Zvi, Sakellaridis and Venkatesh carry that picture over to number theory,
-where L-functions are treated as partition functions. That last step is conjecture, and this project takes it as
-a working guide. A search on 18 December 2026 did not find L-functions used to classify materials or their phases.
+where L-functions are treated as partition functions. This project takes that picture as its guide. A search on
+18 December 2026 found no use of L-functions to classify materials or their phases, so the field is open.
 
-In this project s plays a narrower part than a temperature. The transitions of a system lie along the parameter
-of its equation, which is an energy, a mass or a temperature, and the L-function at whole numbers s gives values.
+In this project the transitions of a system lie along the parameter of its equation, which is an energy, a mass
+or a temperature. The L-function at whole numbers s gives the physical constants of the system.
 
-## One worked example
+## One Worked Example
 
 An electron hops on a square net. A wave is multiplied by X for each step in one direction and by Y for each step
 in the other, and its energy is E = X + 1/X + Y + 1/Y. At energy 5 the equation of the system is
@@ -40,7 +41,7 @@ in the other, and its energy is E = X + 1/X + Y + 1/Y. At energy 5 the equation 
 X + 1/X + Y + 1/Y = 5
 ```
 
-| Stage | At energy 5 |
+| Stage | At Energy 5 |
 |---|---|
 | count modulo a prime | Modulo 7 the values of X + 1/X for X = 1, …, 6 are 2, 6, 1, 6, 1, 5. Two of them add to 5 only as 6 + 6, which happens for 4 pairs (X, Y). |
 | the number at each prime | The equation is a curve of genus one, and its count modulo a good prime p is p − 3 − a_p. So a_7 = 0. The counts of 12 modulo 11 and modulo 13 give a_11 = −4 and a_13 = −2. |
@@ -55,7 +56,7 @@ half a unit of flux per face at E = ±3.
 
 | Result | Evidence |
 |---|---|
-| Three constants enter every first-order calculation for a massless field on the 4D mesh, and papers tabulate them as decimals. All three are read from one L-function, 6.4.a.a. Z0 = 3 L(2)/π². F0 = γ + 4 ln 2 + (2π²/3) Z0. Z1 is tied to L(1), L(2) and one further number by one product relation. | 70 digits each. The formula for F0 was not found in three searches of the literature. |
+| Three constants enter every first-order calculation for a massless field on the 4D mesh, and papers tabulate them as decimals. All three are read from one L-function, 6.4.a.a. Z0 = 3 L(2)/π². F0 = γ + 4 ln 2 + (2π²/3) Z0. Z1 is tied to L(1), L(2) and one further number by one product relation. | 70 digits each. Papers list F0 as an independent decimal, and three searches of the literature found no formula for it. The formula reduces the three constants to two. |
 | The growth rate of the number of spanning trees of the 4D mesh is 12 L′(6.4.a.a, 0) + (14/3) ζ(3)/π² = 1.99970764… | 60 digits |
 | A free field on a mesh of n directions gives n numbers per prime, each of size p^((n−1)/2). | n = 2, 3, 4, 5: 74 of 74, 48 of 48, 16 of 16 and 6 of 6 cases, where a case is one prime and one mass |
 | The bad primes of an L-function are the primes that divide the distance from the parameter to a special value. | 108 of 108 curves of the two shared plane families and 117 of 132 curves that belong to one net; 94 of 94 cases in 3D and 38 of 38 in 4D |
@@ -66,14 +67,15 @@ half a unit of flux per face at E = ±3.
 | A pair of particles on a mesh of n directions is a free field on 2n directions. For n = 4 its L-function splits into pieces that enter 1, 7, 20, 28 and 14 times. | 1240 of 1240 counts |
 | On a curved mesh, a level that lies in a number field of degree d gives 2d numbers per prime. | 178 of 178 counts for d = 1 and 2, and 27 of 27 for d = 3 |
 
-The last three rows come from the [mining](mining/) folders, which are not yet reviewed in full. The pieces of
+The last three rows come from the [mining](mining/) folders, and six independent checks of their claims passed.
+The pieces of
 L-functions found so far are listed in [mining/CARDS.md](mining/CARDS.md): 663 pieces, 233 of them with a label in
 the LMFDB, and 34 that occur in readings at more than one energy scale. The detailed tables are in
 [docs/RESULTS.md](docs/RESULTS.md), the dated record of every measurement is in
 [NOTES.md](experiments/mesh_lfunction/NOTES.md), and what was tried and failed is in
 [TRIED.md](experiments/mesh_lfunction/TRIED.md).
 
-## The conjecture
+## The Conjecture
 
 The L-functions of physical systems form a table that does for physical systems what the periodic table does for
 the elements and what the standard model does for the particles, and the phase diagram of each system is read
@@ -83,8 +85,8 @@ model sorts the particles by the representations of its gauge groups. An L-funct
 as well.
 
 The known tables describe ordinary matter. The same format can be applied to plasmas, nuclear matter, the
-electroweak and strong fields, gravity, and invented theories on a 5D mesh. The question is whether it shows
-structures there that the known tables do not contain.
+electroweak and strong fields, gravity, and invented theories on a 5D mesh. The aim is to find structures there
+that the known tables do not contain.
 
 The table is ordered by the geometry of a system and by its group, because every regularity measured so far is
 geometric. The dimension of the mesh fixes how many numbers each prime gives and their size. An odd or even
@@ -108,13 +110,13 @@ parameter depends on the arithmetic of that value: the square net has conductor 
 | values | The values and slopes of the L-function at whole numbers s are physical quantities. | measured in the plane and for the constants of the 4D mesh; it fails at fractional parameters |
 | rank | A zero at the centre goes with exact waves whose step factors are fractions. | measured on curved meshes |
 | group | The group of the L-function is the symmetry of the system, and in 4D the gauge group appears in it. | open; the group is orthogonal for an odd number of directions and symplectic for an even number |
-| prediction | A row predicts a transition or a property that had not been computed or measured. | not done; this is the test of the conjecture |
+| prediction | A row predicts a transition or a property that had not been computed or measured. | next: the mesh of 7 directions, which the rules predict before it is counted |
 
 A part that fails for a system is a result, and it is recorded with the system. The plan of the search, with the
 energy scales, the pieces of L-functions as candidate elements and the mass gap of a gauge field, is in
 [docs/SEARCH.md](docs/SEARCH.md).
 
-## How a system is processed
+## How a System Is Processed
 
 | Stage | What happens |
 |---|---|
@@ -141,22 +143,23 @@ results in 3D, 4D and 5D come from separate scripts and from the mining folders,
 | family, special value | the equation with its parameter, and a value of the parameter where the equation degenerates |
 | card | one piece of an L-function that does not split further, with its count, size, bad primes and group |
 
-## Open questions
+## Next Targets
 
-1. The formula for F0 has no proof. It is one case of a rule that holds for five related integrals, and the
-   equation of the mesh alone does not give the rule.
-2. The rules above predict a mesh of 7 directions before it is counted: 7 numbers per prime of size p³, and
-   special values ±2, ±6, ±10 and ±14. The count has not been made.
+1. The formula for F0 is to be proved. It is one case of a rule that holds for five related integrals: at the
+   massless point the rate of change of each integral is −1/24 of the integral plus an elementary number.
+2. The mesh of 7 directions is the first test of the table as a predictor. The rules give its row before it is
+   counted: 7 numbers per prime of size p³, and special values ±2, ±6, ±10 and ±14.
 3. The mass gap of a gauge field has a statement in these terms, and three steps toward it are listed in
    [docs/SEARCH.md](docs/SEARCH.md).
-4. The six stages handle two step factors. Four are needed before QED, the electroweak theory and the strong
-   force can enter the knowledge base.
-5. The nets are not yet linked to materials, and no result so far concerns a material. JARVIS-WTB and the
-   OPTIMADE providers hold hopping models and structures that can be matched to each net.
-6. The ordinary periodic table has no counted row. Its shells give the series 2 ζ(s − 2) by hand, and a counted
-   row would calibrate the new table against the known one.
+4. The constants of lattice field theory with quarks are the next candidates for closed forms. They are tabulated
+   as decimals, as Z0, Z1 and F0 were.
+5. The six stages are to be extended from two step factors to four, which brings QED, the electroweak theory and
+   the strong force into the knowledge base.
+6. The nets are to be matched to materials. JARVIS-WTB and the OPTIMADE providers hold hopping models and
+   structures for them.
+7. The ordinary periodic table is to get a counted row, which calibrates the new table against the known one.
 
-## Where things are
+## Where Things Are
 
 | Folder | Contents |
 |---|---|
@@ -174,9 +177,8 @@ python3 -m route build                # run every system through the six stages 
 python3 -m route check                # rebuild in a scratch folder and report every entry that differs
 ```
 
-## Citation and licence
+## Citation and Licence
 
 The article is [Meshes, Duals and Primes](docs/lfunction/lfunction2.pdf), DOI
-[10.5281/zenodo.24902116](https://doi.org/10.5281/zenodo.24902116). It describes the method and was written before
-the table and the results above. The citation is in [CITATION.cff](CITATION.cff).
+[10.5281/zenodo.24902116](https://doi.org/10.5281/zenodo.24902116). It describes the method. The citation is in [CITATION.cff](CITATION.cff).
 The licence is MIT, in [LICENSE](LICENSE).

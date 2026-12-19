@@ -1,4 +1,4 @@
-# The search for a table of L-functions
+# The Search for a Table of L-Functions
 
 This page holds the plan of the search: the axes of the table, the pieces of L-functions as candidate elements,
 the ways to attach an L-function to a system, the places to look, and the open directions. It is a starting point
@@ -6,7 +6,7 @@ and not a set of rules. The measured results are in the [README](../README.md) a
 [NOTES.md](../experiments/mesh_lfunction/NOTES.md), and every piece found so far is in
 [mining/CARDS.md](../mining/CARDS.md).
 
-## The aim
+## The Aim
 
 The aim, in the user's words (18 December 2026): "let's find L-functions for physical systems (I'm especially
 thinking nuclear in 4D, possibly 5D CGA), try to identify new 'elements'. I'm guessing symmetry breaking by energy
@@ -23,7 +23,7 @@ Langlands/Galois/Frobenius etc toolbox to discover a generalized periodic table.
 group of its system and labels each piece of an L-function by how it transforms under that group. A piece with no
 counterpart among the pieces already found is a candidate new element.
 
-## The axes of the table
+## The Axes of the Table
 
 The table is ordered by the geometry of a system and by its group. This order replaced an order by energy scale
 on 19 December 2026, because every regularity measured so far is geometric. The system is
@@ -61,7 +61,7 @@ energy E:    1      2      3      4      5      6       7       10
            └── inside the band ──┘      └────── outside the band ──────┘
 ```
 
-## The energy scales: where systems are looked for
+## The Energy Scales: Where Systems Are Looked For
 
 The energy scales of physics are the list of places where systems are looked for. They are not an axis of the
 table. A scale is a label of how a system is read, and one equation can be read at several scales. The equation of
@@ -90,7 +90,7 @@ simple series.
 
 The ordinary periodic table has no counted row yet. It enters only through the series 2 ζ(s − 2), written by hand.
 
-## Building blocks
+## Building Blocks
 
 An L-function is a sum over levels n, and it is also a product with one factor for each prime.
 Hydrogen is the plainest case. Shell n holds 2n² electrons, which gives 2, 8, 18, 32, and the series of these
@@ -116,7 +116,7 @@ p = 7:           343 − 196 + 21 − 7 + 16 − 0 = 177
 
 The curve 24.a also occurs in the electron on the square net at E = 2.
 
-## The variable s
+## The Variable s
 
 The level n enters with the weight n^(−s), so s works as an inverse temperature for the levels.
 It is not the temperature of the model, which is the parameter along the strip of each row. The last column is
@@ -128,7 +128,7 @@ measured on the square net at E = 5.
 | the edge of the strip | The number of levels grows as fast as their weight falls. | s = 1.5: 0.5229 and 0.5629 |
 | the critical strip | The value exists only for all primes together. The zeros and the mirror symmetry of s live here. | s = 1: 0.3502 and 0.4102; the primes below 1000 give 0.2980 and the product does not settle |
 
-## Three ways to attach an L-function to a model
+## Three Ways to Attach an L-Function to a Model
 
 | Way | What supplies the numbers | When it works |
 |---|---|---|
@@ -143,7 +143,7 @@ the series of counts is 4 ζ(s) L(s), where L gives +1 to primes of the form 4k 
 the mirror symmetry of this L-function. The second way meets the first here: the circle x² + y² = 1 has p − 1 or
 p + 1 points modulo p by the same rule on primes.
 
-## The toolbox
+## The Toolbox
 
 The tools below are called the L-function toolbox. Agents use any of it, and they are free to go outside it.
 
@@ -164,7 +164,7 @@ numbers, the zeros at the centre, the sign of the mirror symmetry, and where the
 Gravity and theories on the 5D mesh of the conformal algebra are open to any agent that wants to try them. No
 setup is prescribed for either.
 
-## The method
+## The Method
 
 It is the method by which the periodic table was found.
 
@@ -178,7 +178,7 @@ It is the method by which the periodic table was found.
 | 6. Predict | A gap in the layout names a piece not yet seen, and a system that contains it is searched for. | one prediction is stated and not counted: the mesh of 7 directions |
 | 7. Combine | Each system is written as a formula in its pieces. | the photon on the 4D mesh, and a pair of particles |
 
-## The card
+## The Card
 
 A card is one piece of an L-function that does not split further.
 
@@ -229,7 +229,7 @@ systems.
    along the mass is the first test of a shared ingredient between forces.
 7. The ordinary periodic table is to be given a counted row, so that the known table calibrates the new one.
 
-## The mass gap in the language of the cards
+## The Mass Gap in the Language of the Cards
 
 The equation of a field on the mesh of n directions is
 u₁ + … + uₙ = M with M = 2n + m². The table states the mass gap of a gauge field in these terms. The last row but
@@ -247,8 +247,9 @@ one is a guess, and the rest is measured or done by hand.
 Three steps are open: the same
 first level for SL(3, Z/N), two copies of a group joined by a face, and a gauge field on the 4D mesh.
 
-## Closed forms for the constants of the 4D mesh
+## Closed Forms for the Constants of the 4D Mesh
 
 The constants Z0, Z1 and F0 of the massless field on the 4D mesh are read from the card 6.4.a.a. The formulas are
 in the [README](../README.md), and the measurements are in the sections of
-[NOTES.md](../experiments/mesh_lfunction/NOTES.md) dated 19 December 2026. The formula for F0 has no proof yet.
+[NOTES.md](../experiments/mesh_lfunction/NOTES.md) dated 19 December 2026. A proof of the formula for F0 is the next
+target, and the constants of the mesh with quarks are the next candidates.

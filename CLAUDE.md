@@ -74,6 +74,11 @@ explained away. A regularity counts as measured only with the number of cases th
 - Be concise. Show, don't tell: prefer a diagram, table or short example to paragraphs.
 - Write proper declarative sentences, in replies and in the README alike. No slogans, no tagline openers,
   no imperatives (user, 2026-12-18).
+- State results with confidence, in replies and in documents. The evidence (digits, cases passed of cases tried)
+  is stated once beside the result. No apologetic or defensive wording around it, and open items are written as
+  next targets (user, 2026-12-19). A failed check or a step that did not happen is still reported, plainly and
+  once.
+- Headings are in title case (user, 2026-12-19).
 - Plain, educated explanations. Assume graduate-level mathematical physics; do not assume
   specialist jargon without a one-line definition.
 - Explain with a worked case that can be checked by hand, not by pointing to papers.

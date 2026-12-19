@@ -1,4 +1,4 @@
-# Earlier threads of the L-function work
+# Earlier Threads of the L-Function Work
 
 Two threads were set aside on 19 December 2026, when the table of L-functions took the geometry of a system
 and its group as its axes. The text was moved here from the README with its wording unchanged. The scripts
@@ -9,7 +9,7 @@ stay in [experiments/mesh_lfunction](../../experiments/mesh_lfunction/), and the
 | the L-function as the partition function of a gas, with s as an inverse temperature | It was worked out for the line only. In the table the transitions of a system lie along the parameter of its family, and s gives values. |
 | counts for Feynman diagrams, and equations with one time direction | They came before the table, and none of their pieces has a card. |
 
-## The line, by hand
+## The Line, by Hand
 
 The script is [line_gas.py](../../experiments/mesh_lfunction/line_gas.py). The wire's equation
 V(k+1) = 3V(k) − V(k−1) keeps Q = a² − 3ab + b² for neighbouring values a, b.
@@ -33,7 +33,7 @@ against 430.4. The sum is therefore finite for s > 1 and infinite at s = 1, so t
 The constant 0.4304 is mass/√5, where the wire's mass is log 2.618 = 0.9624.
 
 
-## A two-loop count (13 December, open)
+## A Two-Loop Count (13 December, Open)
 
 A diagram with two loops, an electron loop with one photon across it,
 was counted modulo primes with each line on the plain mass equation. Modulo p the count equals the diagram with
@@ -49,7 +49,7 @@ The details are in [NOTES.md](../../experiments/mesh_lfunction/NOTES.md). The sc
 product with the geometry inside s, was set aside the same day ([TRIED.md](../../experiments/mesh_lfunction/TRIED.md)).
 
 
-## Rows moved from the table of 4D results
+## Rows Moved from the Table of 4D Results
 
 | Model | Quantity | L-function → result | Compared against |
 |---|---|---|---|
