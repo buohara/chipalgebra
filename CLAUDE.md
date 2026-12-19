@@ -143,7 +143,7 @@ There are no unit tests. `python3 -m route check` recomputes every entry and rep
 ## Commands
 
 ```sh
-pip install -r requirements.txt       # numpy, scipy, mpmath, sympy, cypari, psycopg2-binary
+pip install -r requirements.txt       # numpy, scipy, mpmath, sympy, cypari, psycopg2-binary, numba
 python3 -m route fetch                # download the RCSR files into data/rcsr (not kept in git)
 python3 -m route build                # run every system through the six stages and rewrite kb/ (about 3 minutes)
 python3 -m route build --no-rcsr      # the built-in nets only (about 1 minute)

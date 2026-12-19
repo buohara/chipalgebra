@@ -31,12 +31,13 @@ u₁ + … + uₙ = M with uᵢ = Xᵢ + 1/Xᵢ, on a mesh of n directions.
 
 | Geometry | What it fixes on the card | Measured |
 |---|---|---|
-| the dimension n | n numbers per prime, each of size p^((n-1)/2) | n = 2, 3, 4, 5, 6, 8 |
-| n odd or even | the group is orthogonal for odd n and symplectic for even n | 3D, 5D against 2D, 4D, 8D |
+| the dimension n | n numbers per prime, each of size p^((n-1)/2) | n = 2, 3, 4, 5, 6, 7, 8; for n = 7 predicted first, then 87 of 87 |
+| n odd or even | the group is orthogonal for odd n and symplectic for even n | 3D, 5D, 7D against 2D, 4D, 8D; in 7D one number is ±p³ in 87 of 87 cases |
 | the same parity | a zero at the centre occurs only for even n | 2D: 83 of 169 with a zero. 4D: sign − at 20 of 49. 5D: sign + and no zero at 32 of 32. 3D is not determined. |
 | the corners, where every X_i = ±1 | the special values M = 2(n − 2k); the number of corners at each is the number of basis k-vectors, C(n, k) | every n |
-| the distance from M to those values | the bad primes are the primes dividing M − 2(n − 2k) | 94 of 94 in 3D, 38 of 38 in 4D |
-| M at the top corner, M = 2n | the card has n − 1 numbers for odd n and n − 2 for even n, and its bad primes are exactly the primes up to n | n = 3, 4, 5, 6, 8: 5 of 5, with conductors 24, 6, 120, 1440, 10080 |
+| the distance from M to those values | the bad primes are the primes dividing M − 2(n − 2k) | 94 of 94 in 3D, 38 of 38 in 4D; in 7D a number is lost at 56 of 56 such primes and at 0 of 87 others |
+| the symmetry group of a corner, of order j! (n − j)! for j directions at −1 | the class of the rotor numbers at that special value, up to squares | 3D, 5D; 82 of 82 in 7D |
+| M at the top corner, M = 2n | the card has n − 1 numbers for odd n and n − 2 for even n, and its bad primes are exactly the primes up to n | n = 3, 4, 5, 6, 8: 5 of 5, with conductors 24, 6, 120, 1440, 10080. For n = 7: six numbers at 7 of 7 primes from 11 to 31, and not at 3, 5, 7. For odd n the product of the numbers has the sign ((−1)^((n−1)/2) n! / p): 21 of 21. |
 | a curved mesh with a symmetry group | a level in a number field of degree d gives 2d numbers per prime | d = 1, 2 (178 of 178 counts), 3 (27 of 27) |
 | a pair of particles, 2n directions | the piece with 2n − 2k active directions enters C(2n, k) − C(2n, k−1) times | n = 4: 1, 7, 20, 28, 14; 1240 of 1240 counts |
 
@@ -175,7 +176,7 @@ It is the method by which the periodic table was found.
 | 3. Split | Each L-function is broken into pieces that do not break further. | done for every system counted |
 | 4. Card | Each piece gets a card with a few numbers on it. | 663 cards |
 | 5. Sort | The cards are laid out in different orders until a regularity shows. | the order by geometry shows the regularities of the table above |
-| 6. Predict | A gap in the layout names a piece not yet seen, and a system that contains it is searched for. | one prediction is stated and not counted: the mesh of 7 directions |
+| 6. Predict | A gap in the layout names a piece not yet seen, and a system that contains it is searched for. | the row of the mesh of 7 directions was predicted and then counted (143 of 143 cases); the row of 9 directions is stated and not counted |
 | 7. Combine | Each system is written as a formula in its pieces. | the photon on the 4D mesh, and a pair of particles |
 
 ## The Card
@@ -220,8 +221,10 @@ systems.
 2. A whole-number mass on the hypercubic mesh never gives a card that is good at 3 and at 5, because the bad
    primes divide M(M² − 16)(M² − 64) in 4D and the five factors cover every remainder modulo 3 and modulo 5.
    Masses that are fractions, and meshes with other steps, reach the rest of the catalogue.
-3. The rules predict the mesh of 7 directions before it is counted: 7 numbers per prime of size p³, an orthogonal
-   group, no zero at the centre, and special values ±2, ±6, ±10 and ±14.
+3. The row of the mesh of 7 directions was predicted and then counted, and it holds in 143 of 143 cases. The row
+   of the mesh of 9 directions is written in [NOTES.md](../experiments/mesh_lfunction/NOTES.md) before any count:
+   nine numbers of size p⁴, special values ±2 to ±18, the sign of the real number, and sixteen rotor numbers.
+   The rotor numbers are a card of their own: 2^((n−1)/2) numbers behind the n numbers of an odd mesh.
 4. Three kinds of system are not counted: plane nets whose curves have genus three or more (78 equations of the
    RCSR nets), 3D nets with larger cells, and the electron with flux in both planes.
 5. The centre is not determined for the 94 cards of the 3D crystals.

@@ -4,3 +4,4 @@ mpmath
 sympy
 cypari
 psycopg2-binary
+numba

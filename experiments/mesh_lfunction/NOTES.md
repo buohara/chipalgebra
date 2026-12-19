@@ -1161,3 +1161,51 @@ twins. At M = 8 the number 96 P_j′ + 4 P_j is elementary for each of them, 5 o
   and its partner. One rate of change in M cannot reach the partner, and it returns the value and elementary
   numbers. Two rates of change reach the partner, which is where Z1 and P1″ appear. Results of this kind are
   proved for other families of equations. A proof for this mesh is not written.
+
+## The Mesh of 7 Directions: The Predicted Row, Counted Exactly (2026-12-19, `seven_directions.py`)
+
+- Equation: u_1 + ... + u_7 = M, u_i = X_i + 1/X_i, M = 14 + m² (the second difference on a mesh of 7 directions,
+  `ga.py`). Limit checked: the uniform wave solves it at M = 14.
+- The row was written from the meshes of 2 to 5 directions before any count. The 5D agent wrote it on 18 December
+  and counted 17 cases at p = 11, 13 and 17 in extended precision (`mining/cga-5d/seven_prediction.py`); the README
+  had not recorded that count. The present count is exact and covers 143 cases at seven primes.
+- Method: the transform of `free_ladder.py`, taken modulo four primes l = 1 mod p below 2^30, where a p-th root of
+  1 exists. Each count is rebuilt from its four remainders. 70 fields were counted, the largest with
+  19^7 = 893,871,739 elements, in 10 minutes on 8 cores. The counts are kept in `seven_directions.json`.
+- Checks of the counter: the pieces rebuild the direct count N_p(M) in 24 of 24 cases (p = 11, 13; every M). The
+  lists of the 5D agent equal the exact lists in 15 of 15.
+
+| Predicted | Counted |
+|---|---|
+| seven numbers of size p³ at every M off the special values | 87 of 87 cases, p = 11 to 31. The same sums fit 5, 6, 8 or 9 numbers in 0 of 87, 0 of 87, 0 of 43 and 0 of 43 cases. |
+| the same with no symmetry assumed: 7 sums fix the numbers and the 8th sum tests them | 8 of 8 cases (p = 11, 13); 6 numbers fit in 0 of 8 |
+| special values ±2, ±6, ±10, ±14, with six numbers there | 56 of 56 cases have six numbers, and 0 of 56 have seven |
+| an orthogonal group: one of the seven numbers is s p³, s = ±1 | 87 of 87 |
+| s = ((M² − 196)(M² − 100)(M² − 36)(M² − 4) / p), the character of all special values | 87 of 87 |
+| the field without mass, M = 14: six numbers at every prime above 7 | 7 of 7 primes from 11 to 31. At 3, 5 and 7 the six numbers do not fit (3 of 3). The prime 2 is outside this counter. |
+| eight rotor numbers behind the seven, with a class fixed by the special values (below) | 82 of 82 cases; the other 5 cases have rotor sum 0 |
+
+- A case is one prime and one M modulo p. For each case the first sums fix the equation of the numbers, and the
+  equation must then give every later sum: sums over p, ..., p^8 at p = 11 and 13, to p^7 at 17 and 19, to p^6 at
+  23, and to p^5 at 29 and 31.
+- Example, m² = 1 (M = 15), p = 11: x^7 + 679 x^6 − 1948375 x^5 − 1896178537 x^4 + 2523813632747 x^3
+  + 4594166332452125 x^2 − 2836351507033227029 x − 7400249944258160101211 = 0, with s = 1.
+- The rotor numbers. The seven numbers divided by s p³ are 1, e^(±iθ₁), e^(±iθ₂), e^(±iθ₃): the numbers of a
+  rotation in 7 directions. The rotor of that rotation has the 8 numbers e^(i(±θ₁ ± θ₂ ± θ₃)/2), and the square of
+  their sum is 1 + e_1 + e_2 + e_3 of the seven. The count gives p^6 times this square as d t² with t whole. The
+  class d is the product, over the pairs ±v of special values with M² − v² not a square modulo p, of 35, 5, 15, 1
+  for v = 14, 10, 6, 2. The sum of the rotor numbers is therefore t √d / p³.
+- The class at a special value is the order of the symmetry group of its corner, up to squares. A corner with j
+  directions at −1 is fixed by j! (7 − j)! permutations of the directions: 7! = 35 · 12², 6! = 5 · 12²,
+  2! 5! = 15 · 4², 3! 4! = 12². The 5D agent found the same rule on the meshes of 3 and 5 directions.
+- New rule at the massless point: the product of the n − 1 numbers at M = 2n is s p^((n−1)²/2) with
+  s = ((−1)^((n−1)/2) n! / p), which is (−6/p), (30/p) and (−35/p) for n = 3, 5, 7. It holds in 21 of 21 cases
+  (7 primes for each n), from the same kept counts.
+- The equations of the six numbers at M = 14 are printed by the script for p = 11 to 31. At p = 19, 23 and 31,
+  where s = −1, the middle coefficient is 0.
+
+**The row of the mesh of 9 directions, written before any count.** Special values ±2, ±6, ±10, ±14, ±18. Nine
+numbers of size p⁴ at every other M, and eight on a special value. One of the nine is s p⁴ with
+s = ((M² − 324)(M² − 196)(M² − 100)(M² − 36)(M² − 4) / p). Sixteen rotor numbers, the square of whose sum has the
+class d = product of 70, 70, 70, 30, 5 over the pairs v = 18, 14, 10, 6, 2 with M² − v² not a square (9! , 8!,
+2! 7!, 3! 6!, 4! 5! up to squares). At M = 18, eight numbers with product (70/p) p^32, and bad primes 2, 3, 5, 7.

@@ -83,14 +83,14 @@ The principal conjecture is divided into eight parts, which are tested separatel
 
 | Conjecture | Statement | Status |
 |---|---|---|
-| Degree | The number of numbers per prime is determined by the geometry. For a free field it equals the dimension of the mesh. | Confirmed for 2 to 5 directions, in 144 of 144 cases. |
+| Degree | The number of numbers per prime is determined by the geometry. For a free field it equals the dimension of the mesh. | Confirmed for 2 to 5 directions in 144 of 144 cases, and for 7 directions in 87 of 87 cases. |
 | Transitions | A transition of a system is a value of the parameter at which its equation degenerates. | Confirmed for band edges, saddle energies, touching bands and the Ising critical temperatures, all of which were known beforehand. |
 | Conductor | The primes of the conductor are the primes at which the parameter meets a transition. | Confirmed for 225 of 240 planar curves, 94 of 94 cases in 3D and 38 of 38 cases in 4D. |
 | Fingerprint | Two systems with the same L-function share their exact quantities up to rational factors, and a duality appears as an equality of L-functions. | Confirmed in 15 cases. |
 | Values | The values and derivatives of the L-function at integers s are physical quantities of the system. | Confirmed in the plane at integer parameters and for the constants of the 4D mesh. It fails at fractional parameters. |
 | Rank | A zero at the centre corresponds to exact waves with rational step factors. | Confirmed on curved meshes, in 33 of 33 cases. |
 | Group | The group of the L-function is the symmetry group of the system, and for a gauge field the gauge group appears in it. | Open. The group is orthogonal for an odd number of directions and symplectic for an even number. |
-| Prediction | A row of the table predicts a transition or a property that had not been computed or measured. | Untested. The first test is the mesh of 7 directions. |
+| Prediction | A row of the table predicts a transition or a property that had not been computed or measured. | Confirmed for a property in one test. The row of the mesh of 7 directions was written from the meshes of 2 to 5 directions and then counted, and it holds in 143 of 143 cases. No transition has been predicted. |
 
 A part that fails for a system is recorded as a result for that system.
 
@@ -101,6 +101,7 @@ A part that fails for a system is recorded as a result for that system.
 | Three constants enter every first-order calculation for a massless field on the 4D mesh, and the literature tabulates them as decimals. All three are determined by one L-function, 6.4.a.a. Z0 = 3 L(2)/π². F0 = γ + 4 ln 2 + (2π²/3) Z0. Z1 is related to L(1), L(2) and one further number by a single product relation. | Each identity holds to 70 digits. The literature lists F0 as an independent constant, and three literature searches found no formula for it. The formula reduces the three constants to two. |
 | The growth rate of the number of spanning trees of the 4D mesh equals 12 L′(6.4.a.a, 0) + (14/3) ζ(3)/π² = 1.99970764… | 60 digits |
 | A free field on a mesh of n directions contributes n numbers per prime, each of size p^((n−1)/2). | For n = 2, 3, 4, 5: 74 of 74, 48 of 48, 16 of 16 and 6 of 6 cases. A case is one prime and one mass. |
+| The row of the mesh of 7 directions was predicted from the meshes of 2 to 5 directions and then counted. Each prime contributes seven numbers of size p³, and six at the special values ±2, ±6, ±10 and ±14. One of the seven is ±p³, with the sign given by a stated rule. The seven are the numbers of a rotation in 7 directions, and the 8 numbers of its rotor lie behind them. | 87 of 87 cases off the special values and 56 of 56 on them, at the primes 11 to 31. The sign holds in 87 of 87 cases and the rule for the rotor numbers in 82 of 82. The counts are exact, over fields of up to 893,871,739 elements. |
 | The bad primes of an L-function are the primes that divide the distance from the parameter to a special value. | 108 of 108 curves of the two shared planar families, 117 of 132 curves that belong to a single net, 94 of 94 cases in 3D and 38 of 38 cases in 4D |
 | At the massless point M = 2n the L-function has fewer numbers per prime, and its bad primes are exactly the primes up to n. | 5 of 5 cases: n = 3, 4, 5, 6, 8 |
 | In the plane, the density of states and the response at the origin are rational multiples of a period of the curve, and the free energy is a rational multiple of L′(0). | 17 of 17, 79 of 79 and 54 of 54 curves. The rule for the free energy fails at all 25 fractional parameters, and all three rules fail for the 15 curves that belong to a single net. |
@@ -121,8 +122,9 @@ are in [TRIED.md](experiments/mesh_lfunction/TRIED.md).
 1. The formula for F0 requires a proof. It is one instance of a rule satisfied by five related integrals: at the
    massless point, the derivative of each integral with respect to the parameter M equals −1/24 of the integral
    plus an elementary number.
-2. The mesh of 7 directions provides the first test of the table as a predictor. The rules give 7 numbers per
-   prime of size p³ and the special values ±2, ±6, ±10 and ±14, in advance of any count.
+2. The mesh of 9 directions is the next test of the table as a predictor. Its row is written in
+   [NOTES.md](experiments/mesh_lfunction/NOTES.md) in advance of any count: nine numbers per prime of size p⁴, the
+   special values ±2 to ±18, the sign of the real number, and sixteen rotor numbers.
 3. The mass gap of a gauge field admits a statement in these terms. Three steps toward it are listed in
    [docs/SEARCH.md](docs/SEARCH.md).
 4. The constants of lattice field theory with quarks are candidates for closed forms of the same kind, since the
@@ -175,7 +177,7 @@ the LMFDB. The results in 3D, 4D and 5D were obtained with separate scripts and 
 | [archive](archive/) | Earlier work: hardware from algebras, integer rotors, a learning-cell chip, and two [earlier threads](archive/docs/lfunction_threads.md) of the L-function work. |
 
 ```sh
-pip install -r requirements.txt       # numpy, scipy, mpmath, sympy, cypari, psycopg2-binary
+pip install -r requirements.txt       # numpy, scipy, mpmath, sympy, cypari, psycopg2-binary, numba
 python3 -m route fetch                # download the RCSR files into data/rcsr (not kept in git)
 python3 -m route build                # run every system through the six stages and rewrite kb/ (about 3 minutes)
 python3 -m route check                # rebuild in a scratch folder and report every entry that differs
