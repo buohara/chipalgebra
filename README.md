@@ -237,6 +237,58 @@ The card holds the following. The roles in the last column are guesses.
 The LMFDB is a catalogue of possible elements, sorted by the same numbers. The search runs from systems to the
 catalogue and from the catalogue to systems.
 
+**The cards so far (18 December 2026).** [mining/CARDS.md](mining/CARDS.md) holds one card for every piece
+found so far. It is written by `mining/cards.py` from the knowledge base and from the rows of the six mining
+folders, and the mining rows are not yet reviewed. The deck has 416 cards. 171 have a label in the LMFDB and 245 do
+not.
+
+A card is a list of numbers over the primes, and a system is a place where the list occurs. The smallest case can
+be checked by hand. The equation x² = −1 has 1 + χ(p) solutions modulo p, where χ(p) is +1 when p leaves
+remainder 1 on division by 4 and −1 when it leaves 3. The circle x² + y² = 1 has p − χ(p) solutions. Both counts
+contain the one list χ, so the card of χ names both equations. In the same way the card 24.a occurs once in the
+electron on the square net at energy 2, where the count is p − 3 − a, and three times in the photon on the 4D
+mesh, where the count is p³ − 4p² + 3p − 7 − b − 3p·a with b the number of the card 6.4.a.a (4 of 4 primes for
+each formula).
+
+The layout by size and count has these filled boxes. Each entry is the number of cards.
+
+| Size | 2 numbers | 3 | 4 | 5 | 6 | 10 | 12 |
+|---|---|---|---|---|---|---|---|
+| √p (plane nets) | 223 | | 6 | | 2 | | |
+| p (3D crystals) | 4 | 94 | | | | | |
+| p^(3/2) (4D fields) | 4 | | 51 | | 2 | 3 | 1 |
+| p² (5D field) | | | 3 | 13 | | | |
+
+The conductor of a card is one whole number built from its bad primes, each raised to a power that says how
+badly the card misbehaves there. For χ it is 4, because the list repeats with period 4. For 24.a it is
+24 = 2³ × 3, and for 15.a it is 15 = 3 × 5. It is the first number of a label, and the catalogue is sorted by it.
+It measures how heavy a card is.
+
+Four regularities were measured on the deck.
+
+| Regularity | Measured |
+|---|---|
+| Light cards are common. | A two-number card with conductor below 100 occurs in 2.78 systems on average (23 cards). The average is 1.54 between 100 and 1000 (35 cards), 1.25 between 1000 and 10000 (48 cards), and 1.00 above 500000 (56 cards). |
+| Only the smallest cards are shared between rungs. | 20 of the 223 two-number cards of size √p are on more than one rung, and 0 of the 193 other cards. Eight of the 20 link a crystal to a 4D system. A 4D system contains plane cards because its equation restricted to two directions is a plane equation. |
+| About half of the cards have a zero at the centre, on both rungs where the centre is recorded. | 83 of 169 plane curves and 21 of 49 free 4D fields. The centre is not recorded for the 94 cards of the 3D crystals or the 13 of the 5D field. |
+| The primes 3 and 5 are bad on every card of the 4D and 5D free fields. | 49 of 49 and 13 of 13. The bad primes divide M(M² − 16)(M² − 64), and the five factors M, M ± 4, M ± 8 cover every remainder modulo 3 and modulo 5. The 5D factors M ± 2, M ± 6, M ± 10 do the same. |
+
+The deck points to five directions for the search.
+
+1. The catalogue has 92 curves with conductor below 100, and the deck holds 23 of them. The 69 without a system
+   include 11.a, the lightest of all, and 37.a, the lightest with a zero at the centre. Each is a gap in the sense
+   of Mendeleev: a card that exists and has no system yet. The cards in the deck come from nets built on squares,
+   triangles and hexagons. A guess is that nets with faces of five or seven sides hold some of the missing ones.
+2. A whole-number mass on the hypercubic mesh never gives a card that is good at 3 and at 5. Masses that are
+   fractions, and meshes with other steps, reach the rest of the catalogue.
+3. The empty boxes of the layout name systems to count: plane nets whose curves have genus three or more (six or
+   more numbers of size √p), 3D nets with larger cells (four or more numbers of size p), and the electron with
+   flux in both planes (16 numbers expected).
+4. The centre is still to be found for the cards of the 3D crystals and of the 5D field.
+5. No large card has been seen in two different 4D theories. The pieces of the SU(2) and SU(3) backgrounds were
+   counted at few masses, and comparing them with the free field along the mass is the first test of a shared
+   ingredient between forces.
+
 **The route and the knowledge base.** Each system goes through six stages, and the result is an entry in
 [kb](kb/). The entries are written by `python3 -m route build` and are not edited by hand.
 
@@ -480,8 +532,9 @@ have the stated size, and predict the next count. No case passes with n − 1 nu
 
 **Next.**
 
-1. The search for elements starts with a card for every piece found so far and with the calibration of the known
-   tables. Nuclear physics on the 4D mesh and theories on the 5D mesh come first among new systems.
+1. The search for elements continues from the cards with the five directions listed under "The cards so far" and
+   with the calibration of the known tables. Nuclear physics on the 4D mesh and theories on the 5D mesh come first
+   among new systems.
 2. The route is to be extended from two step factors to four, so that 4D QED, the electroweak theory and the
    strong force can have entries. The earlier 4D counts (photon, W, Z, Higgs, a field in an SU(2) background, a
    charged field with half a unit of flux) are the first systems to bring in. No SU(3) field is on the mesh yet.

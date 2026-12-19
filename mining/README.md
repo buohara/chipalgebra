@@ -8,6 +8,12 @@ The objective of every agent (user, 18 December 2026): the symmetries of the sys
 used to find its L-functions and to sort the pieces into a generalized periodic table. A piece with no counterpart
 among the pieces already found is a candidate new element.
 
+## The cards
+
+[CARDS.md](CARDS.md) lists every piece found so far, one card each, from the knowledge base and from the rows of
+the mining folders. `python3 mining/cards.py` rewrites it and [cards.json](cards.json). An agent reads the cards
+before it starts and compares each piece it finds with them.
+
 ## Rounds
 
 The search along the energy ladder runs in rounds.

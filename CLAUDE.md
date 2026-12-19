@@ -105,6 +105,7 @@ in a new direction, check the literature and report one-line verdicts.
 | [route](route/) | the shared code, one module per stage: `nets` (1), `equation` (2), `family` (3), `frobenius` (4), `identify` (5), `read` (6); `systems` lists the systems by area, `kb` writes the entries, `report` writes the index pages |
 | [kb/COUNTING.md](kb/COUNTING.md), [route/count.py](route/count.py) | the counting techniques (ways to count modulo primes without plain enumeration) and the code for them; agents read the first before they count |
 | [mining](mining/) | one folder per agent and model: findings, the row of the table, scripts; `mining/README.md` holds the layout and the rules |
+| [mining/CARDS.md](mining/CARDS.md), `mining/cards.py` | the cards: every piece of an L-function found so far, one row each, written by the script |
 | [kb](kb/) | the knowledge base: `INDEX.md` by physics area, `LFUNCTIONS.md` by L-function, one JSON entry per system and per family; `README.md` describes an entry |
 | [experiments/mesh_lfunction](experiments/mesh_lfunction/) | earlier scripts (`INDEX.md`), measured results (`NOTES.md`), what was tried and failed (`TRIED.md`) |
 | [docs/lfunction](docs/lfunction/) | the article and working notes; its own `CLAUDE.md` holds the article's rules |
