@@ -1099,3 +1099,41 @@ is searched with whole coefficients up to 2000.
   constants of the 2D and 3D lattices). For 4D, a formula of the same shape is known for the product polynomial
   (x + 1/x)(y + 1/y)(z + 1/z)(w + 1/w) − 16, as 8 L'(f, 0) − 28 ζ'(−2) (arXiv 1305.2143). The sum polynomial of the
   mesh was not found.
+
+## Partner numbers: the product relation for Z1 and the closed form of F0 (2026-12-19, `partner_test.py`)
+
+A curve has two loops and two kinds of integral over each: the periods K, K′ and their partners E, E′, tied by
+K E′ + K′ E − K K′ = π/2. The test asks whether Z1 and F0 are partner numbers of the card 6.4.a.a. The twin of a
+quantity on the mesh is the same integral with one direction taken along the decaying solution (K0 in place of I0).
+All numbers are computed to 70 digits, and relations are searched with whole coefficients up to 10^4.
+
+| Stage | Result |
+|---|---|
+| square net, t = 5 | φ(0,0) = a = (2/5π) K and φ(1,1) = b = (17K − 25E)/20π. The twins are a′ = K′/5 and b′ = (8K′ − 25E′ + 25)/40. The search finds 8(a b′ + a′ b) = 5a − 1, which is the relation of K and E in mesh form. |
+| 3D mesh, M = 6 | φ(1,1,0) = (5/12) φ(0,0,0) − 1/(8π² φ(0,0,0)), difference 1 × 10^-70. The partner is the reciprocal of the value, so 3D has no new number. |
+| 4D mesh, M = 8, the twin | P1 = ∫ e^(−8t) I0(2t)³ K0(2t) dt = 0.277029894488341885308387555316 = (5/4) L(6.4.a.a, 1), difference 0 at 70 digits. Its rate of change in M obeys 96 P1′ + 4 P1 + 1 = 0 (4 × 10^-71). |
+| 4D mesh, M = 8, Z1 | P1 (12 Z1 − 3 + 4/π²) − Z0 (1536 P1″ − 16 P1 − 4) = −1/π², residue 7 × 10^-70, found in a list of 10 numbers. P1″ = 0.00440076421789593425949383183791. |
+| F0 | F0 = γ + 4 ln 2 + (2π²/3) Z0 = γ + 4 ln 2 + 2 L(6.4.a.a, 2), residue 5 × 10^-69. With the published 27 digits of Z0 the formula gives 4.369225233874758718, against the published 4.369225233874758. |
+
+- Z1 is a partner number of 6.4.a.a. The card carries four numbers: the values Z0 = 3 L(2)/π² and P1 = (5/4) L(1),
+  and the partners 12 Z1 − 3 + 4/π² and 1536 P1″ − 16 P1 − 4. One product relation ties them, so Z1 has no closed
+  form alone and is fixed by L(1), L(2), π and one new number.
+- F0 is not independent of Z0. In words: ⟨1/(k² + m²)²⟩ = −ln(m²/16)/16π² + Z0/24 as m → 0. The twin has the same
+  shape, P1′ = −P1/24 − 1/96. The three constants of the 4D mesh reduce to two.
+- The relation for F0 was found in 3 of 3 lists that held γ, ln 2 and π² Z0, and in 0 of 3 lists without π² Z0.
+  The 7 earlier searches for F0 (sections above) had no γ in their lists. The definition puts γ beside F0 by
+  convention, so those searches could not succeed.
+- F0 enters the product relation with coefficient 0. The twin is smooth at M = 8 and has no logarithm, so there is
+  no twin of F0.
+- The leftover of the previous section is settled: ⟨k² ln k²⟩ = 48 Z1 − 4 + 8⟨ln k²⟩ is a partner number plus a
+  slope. The guess that it needs a number built from two cards is not needed.
+- Not found: P1‴, and three values of the twin at neighbouring vertices, against P1, P1″, 1 and 1/π² (0 of 4).
+  The product of the 3D value and its twin against 1/π, √2/π, √3/π, √6/π and 1 (0 of 1). F0 against Z0, Z1, π²,
+  ln 2 and ln 3 without γ (0 of 1). The search over 16 numbers had its bound at 10^3, below the coefficient 1536,
+  and could not have found the relation.
+- These are numerical identities at 70 digits and are not proofs.
+- Literature, three searches. The sources found (the review hep-lat/0211036 and papers that quote it) list F0 as a
+  number beside Z0 and Z1, with no formula. Glasser and Guttmann (cond-mat/9408097) give the logarithm near M = 8
+  with its coefficient and no constant beside it. Periods and partner numbers of forms of weight 4 with a product
+  relation are known for other families of equations (Bönisch, Klemm, Scheidegger, Zagier). The 4D mesh was not
+  found in either role. The relation for Z1 is known in kind, and the formula for F0 may be new.

@@ -316,6 +316,21 @@ rate of the number of spanning trees of the 4D mesh. The second average, Z1 and 
 searches each ([lattice_constants.py](experiments/mesh_lfunction/lattice_constants.py),
 [lattice_slopes.py](experiments/mesh_lfunction/lattice_slopes.py)).
 
+A later test the same day settled both, to 70 digits ([partner_test.py](experiments/mesh_lfunction/partner_test.py)).
+The earlier searches for F0 had left Euler's constant γ out of their lists, and the definition of F0 carries it.
+
+```
+F0 = γ + 4 ln 2 + (2π²/3) Z0 = γ + 4 ln 2 + 2 L(6.4.a.a, 2)
+P1 (12 Z1 − 3 + 4/π²) − Z0 (1536 P1″ − 16 P1 − 4) = −1/π²
+```
+
+F0 is therefore not independent of Z0, and the three constants reduce to two. In the second line P1 is the twin of
+Z0, which is the same integral with one direction taken along the decaying solution, and P1″ is its second rate of
+change in M. The twin is the other value of the card, P1 = (5/4) L(6.4.a.a, 1). Z1 is a partner number of the card,
+in the sense in which the integral E is the partner of the period K on a curve: it has no closed form alone, and
+one product relation fixes it from L(1), L(2), π and one new number. These are numerical identities and not proofs.
+The formula for F0 was not found in three searches of the literature.
+
 *The mass gap in the language of the cards.* The equation of a field on the mesh of n directions is
 u₁ + … + uₙ = M with M = 2n + m². The table states the mass gap of a gauge field in these terms. The last row but
 one is a guess, and the rest is measured or done by hand.
@@ -577,8 +592,8 @@ have the stated size, and predict the next count. No case passes with n − 1 nu
 
 **Next.**
 
-The two directions of 19 December come first: the closed forms for Z1 and F0, and then the mass gap in the
-language of the cards.
+The two directions of 19 December come first. The closed forms for Z0, Z1 and F0 are settled as far as the card
+6.4.a.a goes, and the mass gap in the language of the cards is next.
 
 1. The search for elements continues from the cards with the five directions listed under "The cards so far" and
    with the calibration of the known tables. Nuclear physics on the 4D mesh and theories on the 5D mesh come first
