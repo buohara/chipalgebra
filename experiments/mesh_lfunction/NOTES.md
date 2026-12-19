@@ -1209,3 +1209,149 @@ numbers of size p⁴ at every other M, and eight on a special value. One of the 
 s = ((M² − 324)(M² − 196)(M² − 100)(M² − 36)(M² − 4) / p). Sixteen rotor numbers, the square of whose sum has the
 class d = product of 70, 70, 70, 30, 5 over the pairs v = 18, 14, 10, 6, 2 with M² − v² not a square (9! , 8!,
 2! 7!, 3! 6!, 4! 5! up to squares). At M = 18, eight numbers with product (70/p) p^32, and bad primes 2, 3, 5, 7.
+
+## The Mesh of 9 Directions: The Row Written in Advance, Then Counted (2026-12-19, `nine_directions.py`)
+
+- Equation: u_1 + ... + u_9 = M, u_i = X_i + 1/X_i, M = 18 + m². Limit checked: the uniform wave solves it at
+  M = 18.
+- The row is the last paragraph of the section above. It was committed and pushed (commit 5230515) before any
+  count on this mesh.
+- Method: the exact counter of `seven_directions.py` with pieces up to n = 9 and five primes l for the largest
+  fields. 66 fields were counted, the largest with 19^7 = 893,871,739 elements, in 19 minutes on 8 cores. The
+  counts are kept in `nine_directions.json`.
+- Checks of the counter: the pieces rebuild the direct count N_p(M) in 24 of 24 cases (p = 11, 13; every M). The
+  lists B_7 of this run equal those of `seven_directions.json` at 64 of 64 fields.
+
+| Written in Advance | Counted |
+|---|---|
+| nine numbers of size p⁴ at every M off the special values | 73 of 73 cases, p = 11 to 31. The same sums fit 7, 8, 10 or 11 numbers in 0 of 73, 0 of 73, 0 of 20 and 0 of 20 cases. |
+| special values ±2, ±6, ±10, ±14, ±18, with eight numbers there | 70 of 70 cases have eight numbers, and 0 of 70 have nine |
+| one of the nine is s p⁴ | 73 of 73 |
+| s = ((M² − 324)(M² − 196)(M² − 100)(M² − 36)(M² − 4) / p) | 73 of 73 |
+| sixteen rotor numbers, the square of whose sum has the class d = product of 70, 70, 70, 30, 5 | 68 of 68 cases; the other 5 cases have rotor sum 0 |
+| M = 18: eight numbers with product (70/p) p^32 | eight numbers at 7 of 7 primes from 11 to 31, and the sign at 7 of 7 |
+| M = 18: bad primes 2, 3, 5, 7 | at 3, 5 and 7 the eight numbers do not fit (3 of 3). The prime 2 is outside this counter. |
+
+- For each case four sums fix the nine numbers, the fifth fixes s, and every later sum is a test: sums to p^8 at
+  p = 11 and 13, to p^7 at 17 and 19, and to p^6 at 23, 29 and 31.
+- Example, m = 2 (M = 22), p = 13: the equation of the nine numbers begins x^9 + 7897 x^8 − 1199916796 x^7 + ...,
+  and the script prints it in full.
+
+**The row of a free field on a mesh of n = 2h + 1 directions.** With the counts on 3, 5, 7 and 9 directions the
+row has one form (3 and 5 from `mining/cga-5d`, 7 and 9 from the two sections here):
+
+| Feature | Rule |
+|---|---|
+| special values | M = 2(n − 2j), j = 0 to n: the corners with j directions at −1 |
+| count and size | n numbers of size p^h off the special values, and n − 1 on one of them |
+| group | a rotation in n directions: one number is s p^h, and the others pair as z and p^(2h)/z |
+| sign | s is the character of the product of M² − v² over the special values v > 0 |
+| rotor | 2^h numbers behind the n; the square of their sum has the class d |
+| class | d is the product of j! (n − j)! over the pairs ±v with M² − v² not a square: the order of the symmetry group of the corner, up to squares |
+| massless point M = 2n | n − 1 numbers with product ((−1)^h n! / p) p^(2h²), and bad primes the primes up to n |
+
+## The Gluon Field With Its Group Switched On: One Face and the States on a Loop (2026-12-19, `su3_face.py`)
+
+A step of the free field is a point X of a circle, and it enters the equation through u = X + 1/X. With a group
+switched on, a step is an element U of the group and it enters through its trace. For SU(2), u = tr U. For SU(3),
+u = tr U + tr U⁻¹, and with the eigenvalues X, Y and 1/(XY) of U this is the equation of the triangular net:
+
+```
+X + Y + 1/(XY) + 1/X + 1/Y + XY = M
+```
+
+The special values 6, −3 and −2 are the values at U = 1, at the two other elements of the centre, and at the
+elements with eigenvalues 1, −1, −1. The symmetry is the group of the 6 permutations of the eigenvalues.
+
+**Attached by equation.** T(M) is the number of solutions of the triangular net at M with X and Y not 0, and c(u)
+is the number of solutions of X + 1/X = u.
+
+| Group | Elements with the given u | Counted |
+|---|---|---|
+| SL(2, Z/p) | p² − p + p c(u) | 39 of 39 cases, p = 3 to 13 |
+| SL(3, Z/p) | p⁷ − 2p⁵ − 3p⁴ + 4p³ + p³ T(M), and p⁶ + p⁵ − 2p⁴ more at M = −2 | 26 of 26 cases, p = 3, 5, 7, 11 |
+
+The card of one face of SU(3) is therefore the card of the triangular net at M, two numbers of size √p, multiplied
+by p³. The exponent 3 is the number of pairs of eigenvalues. The formula follows from one count: the elements with
+the characteristic equation t³ − a t² + b t − 1 = 0 number p⁶ + (p⁵ + p⁴)(r − 1) + p³ χ, with r the number of roots
+in Z/p and χ the character of the discriminant, and the line a + b = M is summed. The sum over M is the order of
+the group, which was checked. At p = 7 the counts are T(M) = 6, 6, 0, 0, 8, 15, 1 for M = 0 to 6.
+
+The curves are already in the deck, from the triangular and honeycomb nets of the materials rows: 36.a at M = 0,
+14.a at M = −1, 30.a at M = 1, 20.a at M = 2 and M = −4, 90.a at M = 3, 84.b at M = 4, 66.a at M = −5. T(M) =
+p − 5 − a_p holds at every good prime below 100 for these 8 values (177 of 177).
+
+**Attached by states.** The states of the gluon field of SU(3) on a loop are the pairs (x, y) with x, y ≥ 1. The
+state (x, y) has energy (x² + xy + y²)/3 − 1 and d = xy(x + y)/2 components. N = x² + xy + y² is the norm form of
+the lattice of the triangular net, which is the ring of whole numbers of the field Q(√−3).
+
+| Sum over the states | Equals | Checked term by term |
+|---|---|---|
+| N^(−s) | ζ(s) L(χ₋₃, s) − ζ(2s) | 3000 of 3000 values of N |
+| d² N^(−s) | ( ζ(s − 3) L(χ₋₃, s − 3) − L(3.7.b.a, s) ) / 54 | 100 of 100 values of N |
+
+The first sum belongs to a closed surface in the shape of a torus, and the second to one in the shape of a sphere,
+such as the six faces of a cube. This assignment follows from the orthogonality of the characters of the group and
+was done by hand. For SU(2) the states are the whole numbers x ≥ 1 with energy (x² − 1)/4, and both sums are values
+of ζ alone.
+
+**The gap on a loop.** The lowest state is (1, 1) with N = 3, and the next are (1, 2) and (2, 1) with N = 7. The gap
+is (7 − 3)/3 = 4/3. A positive form on a lattice takes separated values, and that is the whole reason. The prime 3
+is the one prime that ramifies in Q(√−3), and 7 is the first prime that splits.
+
+**Three quotients of the group in the counts (user's guess, 2026-12-19: counting on SU(3) produces the arithmetic
+of quotient groups).**
+
+| Quotient | Where it shows |
+|---|---|
+| Elements up to conjugation: the eigenvalues up to their 6 permutations | The number of elements with a given cubic is p⁶ · 1 + (p⁵ + p⁴)(r − 1) + p³ χ. The three coefficients are the three characters of the permutation group of 3 objects, taken at the way the cubic factors modulo p: 1, 2, 1 for three roots; 1, 0, −1 for one root; 1, −1, 1 for none. |
+| The group over its diagonal elements | The weights p⁶, p⁵ + p⁴ and p³ are p³ times the terms of (p + 1)(p² + p + 1) = p³ + 2p² + 2p + 1, the number of points of that quotient. |
+| The group over its centre of 3 elements | N = (x − y)² + 3xy, so 3 divides N exactly on the states where the centre acts trivially. Those states sum to 3^(−s) ζ(s) L(χ₋₃, s) − 9^(−s) ζ(2s), and the other states to the same two L-functions with their factors at the prime 3 removed (3000 of 3000 values of N). |
+
+**Next target.** The faces of the 4D mesh share edges. The count there is the one-site mesh of 4 directions, with
+the equation: the sum over the 6 faces of tr(gᵢ gⱼ gᵢ⁻¹ gⱼ⁻¹) and of its inverse equals M.
+
+## The Bridge Test: Independent Elements of SU(2) Against the Constants of the Mesh (2026-12-19, `group_average.py`)
+
+**Where the equation comes from.** An element U of SU(2) has eigenvalues e^(ik) and e^(−ik), and tr U = 2 cos k. The
+average over the group of a function of the trace is the average over k of that function times 2 sin² k. The free
+field has the same k with the weight 1. The weight was checked twice: the average of 1 is 1, and the average of
+(tr U)² is 1. The average of exp(t tr U) is I₁(2t)/t, where the free field has I₀(2t), so that
+
+```
+H_n = average of 1/(2n − tr U₁ − … − tr U_n) = integral over t > 0 of exp(−2n t) (I₁(2t)/t)^n
+```
+
+The average is positive. For one element at M = 3 the integral equals (3 − √5)/2 to 100 digits.
+
+**Prediction.** The weight 2 sin² k = (4 − u²)/2 is a polynomial in u = 2 cos k. The average over the group is
+therefore a sum of averages over the mesh with polynomials on top, and it lies in the span of the constants of
+the mesh of n directions.
+
+**Result.** The prediction holds in 3 of 3 cases, at 100 digits.
+
+| Elements | Relation | Residue |
+|---|---|---|
+| 2 | H₂ = 2 − 16/(3π) = 0.302347273686… | 0 |
+| 3 | 240 H₃ = 720 − 850 W − 1149/(π² W), with W = 0.252731009858… the constant of the 3D mesh; H₃ = 0.185577217996… | 0 |
+| 4 | 1575 H₄ = 183552 Z0 + 301632 Z1 + 82624/π² − 69108; H₄ = 0.134722721660… | 7 · 10⁻⁹⁷ |
+
+In the case of 4 elements each of Z0, Z1 and 1/π² is needed: with any one of them left out, no relation exists
+with whole numbers up to 10⁹. With Z0 = 3 L(6.4.a.a, 2)/π², the constant of four independent elements of SU(2) is
+written on the card 6.4.a.a and with Z1. At 60 digits the search for the case of 4 elements returned nothing, and
+100 digits are required.
+
+The four mesh integrals behind H₄ were reduced as well. A_j is the average over the mesh of u₁² … u_j²/(8 − Σu), and
+H₄ = 16 Z0 − 16 A₁ + 6 A₂ − A₃ + A₄/16.
+
+```
+     A₁ = 1 + 4 Z0 − 12 Z1
+  27 A₂ = −552 + 2352 Z0 + 1344 Z1 + 608/π²
+ 225 A₃ = −26952 + 103488 Z0 + 86208 Z1 + 19456/π²
+1575 A₄ = −629952 + 2565888 Z0 + 2116608 Z1 + 96256/π²
+```
+
+**Reading.** Group elements that do not share an edge produce no new constants: their averages are the constants
+of the free mesh with rational factors. New numbers can enter the gluon field only where faces share edges. The
+constant Z1 appears with a nonzero factor, so a name for Z1 serves the group as well as the free field.
+

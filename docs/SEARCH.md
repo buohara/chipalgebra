@@ -31,13 +31,13 @@ u₁ + … + uₙ = M with uᵢ = Xᵢ + 1/Xᵢ, on a mesh of n directions.
 
 | Geometry | What it fixes on the card | Measured |
 |---|---|---|
-| the dimension n | n numbers per prime, each of size p^((n-1)/2) | n = 2, 3, 4, 5, 6, 7, 8; for n = 7 predicted first, then 87 of 87 |
-| n odd or even | the group is orthogonal for odd n and symplectic for even n | 3D, 5D, 7D against 2D, 4D, 8D; in 7D one number is ±p³ in 87 of 87 cases |
+| the dimension n | n numbers per prime, each of size p^((n-1)/2) | n = 2 to 9; for n = 7 and 9 predicted first, then 87 of 87 and 73 of 73 |
+| n odd or even | the group is orthogonal for odd n and symplectic for even n | 3D, 5D, 7D, 9D against 2D, 4D, 8D; one number is ±p^((n−1)/2) in 87 of 87 cases in 7D and 73 of 73 in 9D |
 | the same parity | a zero at the centre occurs only for even n | 2D: 83 of 169 with a zero. 4D: sign − at 20 of 49. 5D: sign + and no zero at 32 of 32. 3D is not determined. |
 | the corners, where every X_i = ±1 | the special values M = 2(n − 2k); the number of corners at each is the number of basis k-vectors, C(n, k) | every n |
-| the distance from M to those values | the bad primes are the primes dividing M − 2(n − 2k) | 94 of 94 in 3D, 38 of 38 in 4D; in 7D a number is lost at 56 of 56 such primes and at 0 of 87 others |
-| the symmetry group of a corner, of order j! (n − j)! for j directions at −1 | the class of the rotor numbers at that special value, up to squares | 3D, 5D; 82 of 82 in 7D |
-| M at the top corner, M = 2n | the card has n − 1 numbers for odd n and n − 2 for even n, and its bad primes are exactly the primes up to n | n = 3, 4, 5, 6, 8: 5 of 5, with conductors 24, 6, 120, 1440, 10080. For n = 7: six numbers at 7 of 7 primes from 11 to 31, and not at 3, 5, 7. For odd n the product of the numbers has the sign ((−1)^((n−1)/2) n! / p): 21 of 21. |
+| the distance from M to those values | the bad primes are the primes dividing M − 2(n − 2k) | 94 of 94 in 3D, 38 of 38 in 4D; a number is lost at 56 of 56 such primes in 7D and 70 of 70 in 9D, and at none of the others |
+| the symmetry group of a corner, of order j! (n − j)! for j directions at −1 | the class of the rotor numbers at that special value, up to squares | 3D, 5D; 82 of 82 in 7D; 68 of 68 in 9D |
+| M at the top corner, M = 2n | the card has n − 1 numbers for odd n and n − 2 for even n, and its bad primes are exactly the primes up to n | n = 3, 4, 5, 6, 8: 5 of 5, with conductors 24, 6, 120, 1440, 10080. For n = 7 and 9: n − 1 numbers at 7 of 7 primes from 11 to 31, and not at 3, 5, 7. For odd n the product of the numbers has the sign ((−1)^((n−1)/2) n! / p): 28 of 28 for n = 3, 5, 7, 9. |
 | a curved mesh with a symmetry group | a level in a number field of degree d gives 2d numbers per prime | d = 1, 2 (178 of 178 counts), 3 (27 of 27) |
 | a pair of particles, 2n directions | the piece with 2n − 2k active directions enters C(2n, k) − C(2n, k−1) times | n = 4: 1, 7, 20, 28, 14; 1240 of 1240 counts |
 
@@ -176,7 +176,7 @@ It is the method by which the periodic table was found.
 | 3. Split | Each L-function is broken into pieces that do not break further. | done for every system counted |
 | 4. Card | Each piece gets a card with a few numbers on it. | 663 cards |
 | 5. Sort | The cards are laid out in different orders until a regularity shows. | the order by geometry shows the regularities of the table above |
-| 6. Predict | A gap in the layout names a piece not yet seen, and a system that contains it is searched for. | the row of the mesh of 7 directions was predicted and then counted (143 of 143 cases); the row of 9 directions is stated and not counted |
+| 6. Predict | A gap in the layout names a piece not yet seen, and a system that contains it is searched for. | the rows of the meshes of 7 and 9 directions were predicted and then counted (143 of 143 cases each) |
 | 7. Combine | Each system is written as a formula in its pieces. | the photon on the 4D mesh, and a pair of particles |
 
 ## The Card
@@ -215,16 +215,35 @@ systems.
 
 ## Directions
 
+The directions were ranked on 19 December 2026. Promise and novelty are estimates. The literature was searched for
+the formula for F0 only.
+
+| # | Direction | Promise | Novelty | Cost |
+|---|---|---|---|---|
+| 1 | A rule for the value of s and the rational factors, which names the constant Z1 | High. One unnamed number, the second derivative P1″, stands between the product relation and a closed form. | High | Thought and fitting |
+| 2 | SU(3) on the 4D mesh as a sum over closed surfaces, each an L-function of Q(√−3) | High, with longer odds. The mass gap becomes a statement about one number field. | High. The case of a loop is classical, and the assembly on the 4D mesh in this form is not. | One script for SU(2); a method by characters for SU(3) |
+| 3 | The bridge test: the average of 1/(8 − Σ tr Uᵢ) over four elements of SU(2) against 1, Z0, Z1 and 1/π². Done on 19 December 2026: the relation holds at 100 digits, and so do the cases of two and three elements (3 of 3, [group_average.py](../experiments/mesh_lfunction/group_average.py)). | Medium. It joins the constants to the group. | Medium | Minutes |
+| 4 | A proof of the formula for F0 | Certain. 70 digits become a theorem. | The formula is the novelty, and the proof secures it. | Writing |
+| 5 | The quark card on the 4D mesh, then the constants with quarks | Medium. More formulas of the same kind. | Medium | One or two agent runs |
+| 6 | The rotor numbers of the odd meshes | Unknown | Unknown | Minutes for 3 directions |
+| 7 | More free meshes, more energies, names for the 430 unnamed cards | Spent. The row of the free field is a rule, and the LMFDB has no tables for most of the unnamed sizes. | Low | Not planned |
+
+Directions 1 and 4 together make a complete account of the constants of the 4D mesh. Direction 2 is the most
+original of the seven. Direction 3 was run first. Its result is that group elements which do not share an edge produce no new constants, so the new numbers of direction 2
+can enter only where faces share edges.
+
+### Further Open Items in the Deck
+
 1. The catalogue has 92 curves with conductor below 100, and the deck holds 27 of them. The 65 without a system
    include 11.a, the lightest of all, and 37.a, the lightest with a zero at the centre. Each is a card that exists
    and has no system yet. A guess is that nets with faces of five or seven sides hold some of them.
 2. A whole-number mass on the hypercubic mesh never gives a card that is good at 3 and at 5, because the bad
    primes divide M(M² − 16)(M² − 64) in 4D and the five factors cover every remainder modulo 3 and modulo 5.
    Masses that are fractions, and meshes with other steps, reach the rest of the catalogue.
-3. The row of the mesh of 7 directions was predicted and then counted, and it holds in 143 of 143 cases. The row
-   of the mesh of 9 directions is written in [NOTES.md](../experiments/mesh_lfunction/NOTES.md) before any count:
-   nine numbers of size p⁴, special values ±2 to ±18, the sign of the real number, and sixteen rotor numbers.
-   The rotor numbers are a card of their own: 2^((n−1)/2) numbers behind the n numbers of an odd mesh.
+3. The rows of the meshes of 7 and 9 directions were predicted and then counted, and each holds in 143 of 143
+   cases. The row of an odd mesh now has one form, written in
+   [NOTES.md](../experiments/mesh_lfunction/NOTES.md). The rotor numbers are the open part: 2^((n−1)/2) numbers
+   behind the n numbers of an odd mesh, which are candidates for cards of their own.
 4. Three kinds of system are not counted: plane nets whose curves have genus three or more (78 equations of the
    RCSR nets), 3D nets with larger cells, and the electron with flux in both planes.
 5. The centre is not determined for the 94 cards of the 3D crystals.
@@ -241,14 +260,20 @@ one is a guess, and the rest is measured or done by hand.
 | Statement | In the language of the cards | State |
 |---|---|---|
 | The field is massless. | M = 2n. The constant wave, with every step factor equal to 1, solves the equation, and the card has lost numbers. | measured for n = 3, 4, 5, 6, 8 |
-| A step is a trace. | An element of SU(2) with eigenvalues X and 1/X has trace u = X + 1/X. For SU(3), tr U + tr U⁻¹ is the equation of the triangular net. | by hand |
+| A step is a trace. | An element of SU(2) with eigenvalues X and 1/X has trace u = X + 1/X. For SU(3), tr U + tr U⁻¹ is the equation of the triangular net. The elements of SL(3, Z/p) with tr U + tr U⁻¹ = M number p⁷ − 2p⁵ − 3p⁴ + 4p³ + p³ T(M), with T(M) the count of the triangular net. | measured: 26 of 26 cases ([su3_face.py](../experiments/mesh_lfunction/su3_face.py)) |
+| The states of the group form a lattice. | The states of the gluon field of SU(3) on a loop are the points (x, y), x, y ≥ 1, of the lattice of the triangular net, with energy (x² + xy + y²)/3 − 1. The lowest have norms 3 and 7, and the gap on a loop is 4/3. Sums over the states are L-functions of Q(√−3). | measured term by term: 3000 of 3000 and 100 of 100 |
+| The quotients of the group organise the counts. | The count at one cubic is a sum over the three characters of the permutations of the eigenvalues. The centre of 3 elements is the prime 3: it divides the norm exactly on the states where the centre acts trivially. | measured: 26 of 26 and 3000 of 3000 |
 | The special values are the special elements. | The triangular family has the special values 6, −3 and −2. They are the values at U = 1, at the two other elements of the centre, and at the three elements with eigenvalues 1, −1, −1. | by hand |
 | m = 0 needs a continuous family of elements that commute with all others. | The constant wave changes a face by g₁g₂g₁⁻¹g₂⁻¹. On the circle every element commutes with every other. In SU(3) only three isolated elements do. | by hand |
 | Nothing holds a gauge field of SU(2) or SU(3) at M = 2n. | A card that has lost numbers needs a symmetry that keeps M at the special value. | a guess, not tested |
 | A gap survives refinement for one copy of the group. | The first level of a circle of N points falls to 0 as N grows. The first level of the mesh with group PSL(2, Z/N) stays above 0.16 at 12 of 12 values of N up to 53. | measured ([group_gap.py](../experiments/mesh_lfunction/group_gap.py)); a lower bound for every N is a known theorem, whose proof uses the size 2√p of a card |
 
 Three steps are open: the same
-first level for SL(3, Z/N), two copies of a group joined by a face, and a gauge field on the 4D mesh.
+first level for SL(3, Z/N), two copies of a group joined by a face, and a gauge field on the 4D mesh. The last is
+direction 2 of the ranked list: the field on the 4D mesh is a sum over closed surfaces of faces, a surface in the
+shape of a torus contributes ζ(s) L(χ₋₃, s) − ζ(2s), and one in the shape of a sphere contributes
+(ζ(s − 3) L(χ₋₃, s − 3) − L(3.7.b.a, s))/54. The assignment of the sums to surfaces was done by hand, and the count
+with shared edges has not been made.
 
 ## Closed Forms for the Constants of the 4D Mesh
 

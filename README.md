@@ -83,14 +83,14 @@ The principal conjecture is divided into eight parts, which are tested separatel
 
 | Conjecture | Statement | Status |
 |---|---|---|
-| Degree | The number of numbers per prime is determined by the geometry. For a free field it equals the dimension of the mesh. | Confirmed for 2 to 5 directions in 144 of 144 cases, and for 7 directions in 87 of 87 cases. |
+| Degree | The number of numbers per prime is determined by the geometry. For a free field it equals the dimension of the mesh. | Confirmed for 2 to 5 directions in 144 of 144 cases, for 7 directions in 87 of 87 cases, and for 9 directions in 73 of 73 cases. |
 | Transitions | A transition of a system is a value of the parameter at which its equation degenerates. | Confirmed for band edges, saddle energies, touching bands and the Ising critical temperatures, all of which were known beforehand. |
 | Conductor | The primes of the conductor are the primes at which the parameter meets a transition. | Confirmed for 225 of 240 planar curves, 94 of 94 cases in 3D and 38 of 38 cases in 4D. |
 | Fingerprint | Two systems with the same L-function share their exact quantities up to rational factors, and a duality appears as an equality of L-functions. | Confirmed in 15 cases. |
 | Values | The values and derivatives of the L-function at integers s are physical quantities of the system. | Confirmed in the plane at integer parameters and for the constants of the 4D mesh. It fails at fractional parameters. |
 | Rank | A zero at the centre corresponds to exact waves with rational step factors. | Confirmed on curved meshes, in 33 of 33 cases. |
 | Group | The group of the L-function is the symmetry group of the system, and for a gauge field the gauge group appears in it. | Open. The group is orthogonal for an odd number of directions and symplectic for an even number. |
-| Prediction | A row of the table predicts a transition or a property that had not been computed or measured. | Confirmed for a property in one test. The row of the mesh of 7 directions was written from the meshes of 2 to 5 directions and then counted, and it holds in 143 of 143 cases. No transition has been predicted. |
+| Prediction | A row of the table predicts a transition or a property that had not been computed or measured. | Confirmed for properties in two tests. The rows of the meshes of 7 and 9 directions were written from the smaller meshes and then counted, and each holds in 143 of 143 cases. The row of 9 directions was published before any count on that mesh. No transition has been predicted. |
 
 A part that fails for a system is recorded as a result for that system.
 
@@ -101,7 +101,9 @@ A part that fails for a system is recorded as a result for that system.
 | Three constants enter every first-order calculation for a massless field on the 4D mesh, and the literature tabulates them as decimals. All three are determined by one L-function, 6.4.a.a. Z0 = 3 L(2)/π². F0 = γ + 4 ln 2 + (2π²/3) Z0. Z1 is related to L(1), L(2) and one further number by a single product relation. | Each identity holds to 70 digits. The literature lists F0 as an independent constant, and three literature searches found no formula for it. The formula reduces the three constants to two. |
 | The growth rate of the number of spanning trees of the 4D mesh equals 12 L′(6.4.a.a, 0) + (14/3) ζ(3)/π² = 1.99970764… | 60 digits |
 | A free field on a mesh of n directions contributes n numbers per prime, each of size p^((n−1)/2). | For n = 2, 3, 4, 5: 74 of 74, 48 of 48, 16 of 16 and 6 of 6 cases. A case is one prime and one mass. |
-| The row of the mesh of 7 directions was predicted from the meshes of 2 to 5 directions and then counted. Each prime contributes seven numbers of size p³, and six at the special values ±2, ±6, ±10 and ±14. One of the seven is ±p³, with the sign given by a stated rule. The seven are the numbers of a rotation in 7 directions, and the 8 numbers of its rotor lie behind them. | 87 of 87 cases off the special values and 56 of 56 on them, at the primes 11 to 31. The sign holds in 87 of 87 cases and the rule for the rotor numbers in 82 of 82. The counts are exact, over fields of up to 893,871,739 elements. |
+| The rows of the meshes of 7 and 9 directions were predicted from the smaller meshes and then counted. A mesh of n = 2h + 1 directions contributes n numbers of size p^h per prime, and n − 1 at the special values M = 2(n − 2j). One of the n is ±p^h, with the sign given by the special values. The n numbers are those of a rotation in n directions, and the 2^h numbers of its rotor lie behind them. | For 7 directions: 87 of 87 cases off the special values, 56 of 56 on them, and the rotor rule in 82 of 82. For 9 directions: 73 of 73, 70 of 70 and 68 of 68. The primes are 11 to 31, and the counts are exact, over fields of up to 893,871,739 elements. |
+| With the group SU(3) switched on, a step is a group element and enters the equation through tr U + tr U⁻¹, which is the equation of the triangular net in the eigenvalues of U. One face carries the card of the triangular net multiplied by p³. The states of the field on a loop are the points of the lattice of that net, and sums over them are L-functions of the field Q(√−3): ζ(s) L(χ₋₃, s) − ζ(2s), and with the weights of the surface of a cube the modular form 3.7.b.a. The lowest two states have norms 3 and 7, which gives the gap 4/3 on a loop. | The count over SL(3, Z/p) in 26 of 26 cases, p = 3, 5, 7, 11. The two sums term by term at 3000 of 3000 and 100 of 100 values of the norm. |
+| The average of 1/(8 − tr U₁ − … − tr U₄) over four independent elements of SU(2) is a rational combination of the constants of the 4D mesh: 1575 H₄ = 183552 Z0 + 301632 Z1 + 82624/π² − 69108, with H₄ = 0.13472272… The corresponding averages over two and three elements are 2 − 16/(3π) and a combination of the two constants of the 3D mesh. | 3 of 3 cases predicted and then found, at 100 digits. In the case of four elements no relation exists with Z0, Z1 or 1/π² left out. |
 | The bad primes of an L-function are the primes that divide the distance from the parameter to a special value. | 108 of 108 curves of the two shared planar families, 117 of 132 curves that belong to a single net, 94 of 94 cases in 3D and 38 of 38 cases in 4D |
 | At the massless point M = 2n the L-function has fewer numbers per prime, and its bad primes are exactly the primes up to n. | 5 of 5 cases: n = 3, 4, 5, 6, 8 |
 | In the plane, the density of states and the response at the origin are rational multiples of a period of the curve, and the free energy is a rational multiple of L′(0). | 17 of 17, 79 of 79 and 54 of 54 curves. The rule for the free energy fails at all 25 fractional parameters, and all three rules fail for the 15 curves that belong to a single net. |
@@ -119,23 +121,31 @@ are in [TRIED.md](experiments/mesh_lfunction/TRIED.md).
 
 ## Exploration Directions
 
-1. The formula for F0 requires a proof. It is one instance of a rule satisfied by five related integrals: at the
-   massless point, the derivative of each integral with respect to the parameter M equals −1/24 of the integral
-   plus an elementary number.
-2. The mesh of 9 directions is the next test of the table as a predictor. Its row is written in
-   [NOTES.md](experiments/mesh_lfunction/NOTES.md) in advance of any count: nine numbers per prime of size p⁴, the
-   special values ±2 to ±18, the sign of the real number, and sixteen rotor numbers.
-3. The mass gap of a gauge field admits a statement in these terms. Three steps toward it are listed in
-   [docs/SEARCH.md](docs/SEARCH.md).
-4. The constants of lattice field theory with quarks are candidates for closed forms of the same kind, since the
-   literature likewise tabulates them as decimals.
-5. An extension of the method from two step factors to four would admit QED, the electroweak theory and the strong
-   force to the knowledge base.
-6. The nets remain to be matched to materials. JARVIS-WTB and the OPTIMADE providers supply hopping models and
-   structures for this purpose.
-7. A counted row for the ordinary periodic table would calibrate the new table against the known one.
+The directions are listed in order of priority, as ranked on 19 December 2026.
 
-The full plan of the search is in [docs/SEARCH.md](docs/SEARCH.md).
+1. The constant Z1 has no closed form. One number in its product relation, a second derivative of an integral with
+   respect to the parameter M, has no name. A rule for the value of s and for the rational factors would name it,
+   and would allow a constant to be predicted from its card and not fitted.
+2. The gluon field of SU(3) on the 4D mesh is a sum over closed surfaces of faces, and each surface contributes an
+   L-function of the field Q(√−3). The mass gap is a statement about that sum. The count on the 4D mesh, where
+   faces share edges, is the open step.
+3. The constants of the 4D mesh and the group were joined by one test, which was run on 19 December 2026 and is
+   reported under Results. Group elements that do not share an edge produce no new constants, so new numbers can
+   enter the gluon field only where faces share edges. This sharpens direction 2.
+4. The formula for F0 requires a proof. It is one instance of a rule satisfied by five related integrals: at the
+   massless point, the derivative of each integral with respect to M equals −1/24 of the integral plus an
+   elementary number.
+5. The constants of lattice field theory with quarks are candidates for closed forms of the same kind. The quark
+   field has its own equation on the 4D mesh, and its card is counted first.
+6. The rotor numbers of the odd meshes are candidates for L-functions of their own: 2, 4, 8 and 16 numbers
+   behind the meshes of 3, 5, 7 and 9 directions. The case of 3 directions should be a curve of genus one, which
+   the LMFDB can confirm.
+7. Three longer-standing items remain: the extension of the knowledge base from two step factors to four, the
+   matching of the nets to materials through JARVIS-WTB and the OPTIMADE providers, and a counted row for the
+   ordinary periodic table.
+
+Further counts of the free field at new energies or on larger meshes are not planned, because the row of the free
+field is now a rule. The full plan of the search is in [docs/SEARCH.md](docs/SEARCH.md).
 
 ## Method
 

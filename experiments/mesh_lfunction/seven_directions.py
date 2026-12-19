@@ -180,27 +180,30 @@ def moduli(p, how_many=4):
     return out
 
 
-def pieces(p, k, K):
-    """{n: [B_n(M) for M = 0 .. p-1]} over the field of p^k elements, n = 1 .. 7, exact"""
+def pieces(p, k, K, nmax=NMAX):
+    """{n: [B_n(M) for M = 0 .. p-1]} over the field of p^k elements, n = 1 .. nmax, exact"""
     build_c, transform_axis, plane_sums = K
     q = p ** k
     nch = 64
+    how_many = 4                                               # enough primes l for numbers of size (nmax + 1) q^((nmax-1)/2)
+    while 2 ** (29 * how_many) < 4 * (nmax + 1) * q ** (nmax // 2):
+        how_many += 1
     c = build_c(p, k, np.array(irreducible(p, k), dtype=np.int64), nch)
     assert int(c.sum(dtype=np.int64)) == q - 1
     rem = []
-    for ell, w in moduli(p):
+    for ell, w in moduli(p, how_many):
         W = np.array([[pow(w, j * m, ell) for m in range(p)] for j in range(p)], dtype=np.uint64)
         a = c.astype(np.uint32)
         for axis in range(k):
             transform_axis(a, p, p ** axis, W, np.uint64(ell), nch)
-        A = plane_sums(a, p, np.uint64(ell), np.uint64(q % ell), NMAX, nch)
+        A = plane_sums(a, p, np.uint64(ell), np.uint64(q % ell), nmax, nch)
         del a
         qinv = pow(q, -1, ell)
         rem.append({n: [(-1 - sum(int(A[n, t]) * pow(w, (-t * M) % p, ell) for t in range(p))) * qinv % ell
-                        for M in range(p)] for n in range(1, NMAX + 1)})
-    ells = [e for e, _ in moduli(p)]
+                        for M in range(p)] for n in range(1, nmax + 1)})
+    ells = [e for e, _ in moduli(p, how_many)]
     out = {}
-    for n in range(1, NMAX + 1):
+    for n in range(1, nmax + 1):
         row = []
         for M in range(p):
             value, modulus = sp.ntheory.modular.crt(ells, [r[n][M] for r in rem])
